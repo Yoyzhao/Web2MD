@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web2MD · 网页转 Markdown 工作台（5A 原型）</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <!-- ① 顶部栏 -->
+    <header class="topbar" role="banner">
+      <div class="brand-group">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 13l3 3-3 3"/></svg>
+        </span>
+        <span class="brand-title">Web2MD</span>
+        <span class="brand-sub">网页转 Markdown 工作台 · 本地纯净转换</span>
+      </div>
+      <div class="top-actions">
+        <button class="badge badge-success" type="button" id="health-badge" aria-label="后端状态：已连接，点击重新检测">
+          <span class="status-dot status-dot-ok" aria-hidden="true"></span>后端已连接
+        </button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-open-samples">内置示例</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="btn-help">使用帮助</button>
+      </div>
+    </header>
+
+    <!-- ② 输入与配置工具条区（固定在顶部，操作锚点稳定） -->
+    <section class="control-zone" aria-label="输入与转换参数区">
+      <div class="panel input-card">
+        <div class="input-head">
+          <div class="seg-group" role="radiogroup" aria-label="输入方式">
+            <button class="seg-item" role="radio" aria-checked="true" data-input-tab="url" type="button">URL 链接</button>
+            <button class="seg-item" role="radio" aria-checked="false" data-input-tab="file" type="button">网页文件</button>
+            <button class="seg-item" role="radio" aria-checked="false" data-input-tab="paste" type="button">粘贴 HTML</button>
+          </div>
+          <div class="inline-note" id="input-hint-text">输入公开或内网文章链接，后端安全抓取后本地转换（默认不抓取内网）。</div>
+        </div>
+
+        <!-- URL 输入面板（默认） -->
+        <div class="input-panel" id="panel-url" role="region" aria-label="URL 链接输入">
+          <div class="url-row">
+            <input class="field-input url-main" id="url-input" type="url" placeholder="https://example.com/article" aria-label="文章 URL 地址" value="">
+            <select class="field-select url-charset" id="url-charset" aria-label="字符编码">
+              <option value="">自动识别编码</option>
+              <option value="utf-8">UTF-8</option>
+              <option value="gbk">GBK</option>
+              <option value="gb18030">GB18030</option>
+              <option value="big5">Big5</option>
+            </select>
+            <button class="btn btn-primary url-submit" id="btn-parse-url" type="button">解析并转换</button>
+          </div>
+          <div class="inline-note">
+            <label class="checkbox-row"><input type="checkbox" id="url-allow-private">允许抓取内网/本机地址（如 127.0.0.1、192.168.x.x）</label>
+            <span>安全说明：内网授权仅本次有效，刷新不保留；链路本地地址（169.254.x.x）始终拒绝；支持 Enter 直接提交。</span>
+          </div>
+        </div>
+
+        <!-- 网页文件输入面板 -->
+        <div class="input-panel" id="panel-file" role="region" aria-label="网页文件输入" hidden>
+          <div class="drop-zone" id="drop-zone" role="button" tabindex="0" aria-label="拖拽或点击选择网页文件">
+            <div>
+              <div class="drop-zone-main">拖拽 .html / .htm / .mhtml / .mht / .zip 到此处，或点击选择文件</div>
+              <div class="muted">支持浏览器“另存为 → 网页，单个文件（.mhtml）”与“网页，全部（.zip）”；当前版本一次处理一个文件（单文件 ≤20MB，ZIP 解压 ≤50MB）。</div>
+            </div>
+            <div class="row" style="display:flex;gap:8px;align-items:center;">
+              <select class="field-select url-charset" aria-label="文件编码">
+                <option value="">编码自动识别</option>
+                <option value="utf-8">UTF-8</option>
+                <option value="gbk">GBK</option>
+                <option value="gb18030">GB18030</option>
+                <option value="big5">Big5</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" type="button">选择文件</button>
+            </div>
+          </div>
+          <div class="file-card" id="sample-file-card" hidden>
+            <div><strong>已载入示例文件：</strong><span class="mono">Chrome 另存 - Python 文档.mhtml</span> · 486 KB · 编码 utf-8 · 类型 mhtml</div>
+            <div style="display:flex;gap:6px;"><button class="btn btn-sm btn-ghost" type="button">移除</button></div>
+          </div>
+          <details class="muted" style="font-size:12px;">
+            <summary style="cursor:pointer;color:var(--text-link);">查看浏览器另存指引（遇到登录墙/截断/JS 空壳时推荐）</summary>
+            <div style="padding:6px 0 0 8px;line-height:1.7;">在 Chrome / Edge 打开目标文章并完整滚动 → 按 Ctrl+S → 保存类型选「网页，单个文件（*.mhtml）」或「网页，全部」生成 ZIP → 拖入此处解析。</div>
+          </details>
+        </div>
+
+        <!-- 粘贴 HTML 输入面板 -->
+        <div class="input-panel" id="panel-paste" role="region" aria-label="粘贴 HTML 输入" hidden>
+          <div class="paste-row">
+            <textarea class="field-textarea paste-main" id="paste-input" aria-label="粘贴网页 HTML 源码" placeholder="在此粘贴网页 HTML 源码（纯前端本地转换，即使后端离线也可使用）…"></textarea>
+            <div class="paste-side">
+              <label class="label" for="paste-base-url">基准 URL（可选，用于补全相对链接）</label>
+              <input class="field-input" id="paste-base-url" type="url" placeholder="https://example.com/article">
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-primary" id="btn-parse-paste" type="button">转换粘贴内容</button>
+                <button class="btn btn-ghost" id="btn-clear-paste" type="button">清空</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 工具条：主界面精简，仅保留图片模式/三档/出处/高级入口/导出/复制 -->
+      <div class="panel toolbar" role="region" aria-label="转换配置与导出工具条" id="config-toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-source" id="toolbar-source-title" title="当前来源摘要">未载入文档（空态）</span>
+          <span class="badge" id="toolbar-chars-badge">0 字</span>
+        </div>
+
+        <div class="toolbar-group" aria-label="图片模式">
+          <span class="toolbar-label">图片</span>
+          <div class="seg-group" role="radiogroup" aria-label="图片模式">
+            <button class="seg-item" role="radio" aria-checked="true" data-image-mode="online" type="button">在线链接</button>
+            <button class="seg-item" role="radio" aria-checked="false" data-image-mode="local" type="button">本地下载</button>
+          </div>
+          <button class="toolbar-help" type="button" data-popover="image-help" aria-label="图片模式说明">?</button>
+        </div>
+
+        <div class="toolbar-group" aria-label="内容模式">
+          <div class="seg-group" role="radiogroup" aria-label="内容模式">
+            <button class="seg-item" role="radio" aria-checked="true" data-content-mode="smart" type="button">智能正文</button>
+            <button class="seg-item" role="radio" aria-checked="false" data-content-mode="denoised-full" type="button">全文去噪</button>
+            <button class="seg-item" role="radio" aria-checked="false" data-content-mode="raw-full" type="button">原始全文</button>
+          </div>
+          <span class="mode-desc" id="content-mode-desc">识别正文并去侧栏广告</span>
+        </div>
+
+        <div class="toolbar-group" aria-label="出处样式">
+          <label class="toolbar-label" for="metadata-select">出处</label>
+          <select class="field-select toolbar-select" id="metadata-select" aria-label="出处样式">
+            <option value="frontmatter" selected>frontmatter</option>
+            <option value="quote">quote（引用块）</option>
+            <option value="none">none（不加）</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group" aria-label="设置与导出操作">
+          <button class="btn btn-secondary btn-sm" id="btn-open-drawer" type="button" aria-haspopup="dialog">高级设置</button>
+          <button class="btn btn-primary btn-sm" id="btn-export-main" type="button">导出 .md</button>
+          <button class="btn btn-secondary btn-sm" id="btn-export-html" type="button">导出 .html</button>
+          <button class="btn btn-secondary btn-sm" id="btn-export-folder" type="button" title="File System Access 目录直写">保存到文件夹</button>
+          <button class="btn btn-ghost btn-sm" id="btn-copy-md" type="button">复制 Markdown</button>
+        </div>
+      </div>
+
+      <!-- 消息/警告汇总区域（原型演示用，默认折叠提示） -->
+      <div id="notice-stack" aria-live="polite"></div>
+    </section>
+
+    <!-- ③ 主工作区（T-003 填充左右对比与点选交互） -->
+    <main class="workspace-main" id="workspace-main" aria-label="左右对比工作区">
+      
+      <!-- 三段漏斗统计条 -->
+      <div class="panel metrics-strip" id="metrics-strip" aria-label="三段漏斗统计">
+        <div class="funnel-item">
+          <span class="funnel-label">原始输入</span>
+          <span class="funnel-num" id="funnel-raw">图 0 · 表 0 · 题 0 · 0 字</span>
+        </div>
+        <span class="funnel-arrow" aria-hidden="true">→</span>
+        <div class="funnel-item">
+          <span class="funnel-label">转换源</span>
+          <span class="funnel-num" id="funnel-source">图 0 · 表 0 · 题 0 · 0 字</span>
+        </div>
+        <button class="funnel-diff" id="diff-scope-btn" type="button" data-popover="funnel-detail" title="点击查看裁减与转换原因明细">
+          范围/去噪裁减 0 张图 ▾
+        </button>
+        <span class="funnel-arrow" aria-hidden="true">→</span>
+        <div class="funnel-item">
+          <span class="funnel-label">Markdown</span>
+          <span class="funnel-num" id="funnel-md">图 0 · 表 0 · 题 0 · 0 字</span>
+        </div>
+        <button class="funnel-diff funnel-diff-md" id="diff-md-btn" type="button" data-popover="funnel-detail" title="点击查看转换差异说明">
+          转换差异说明 ▾
+        </button>
+        <div class="funnel-right">
+          <span class="funnel-cost mono" id="funnel-cost">耗时 0 ms</span>
+          <button class="btn btn-ghost btn-sm" id="btn-funnel-info" type="button">为什么变少？</button>
+        </div>
+      </div>
+
+      <!-- 排除 chips 行与锁定状态（有点选或锁定内容时显示） -->
+      <div class="chips-bar" id="chips-bar" hidden>
+        <div class="chips-list" id="exclude-chips" aria-label="当前点选排除项"></div>
+        <div class="lock-badge-slot" id="lock-badge-slot"></div>
+      </div>
+
+      <!-- 左右分栏 -->
+      <div class="split-container" id="split-container">
+        <!-- 左栏 -->
+        <section class="panel pane-left" id="pane-left" aria-label="左栏：原网页预览与转换范围">
+          <div class="pane-top">
+            <div class="pane-head-row">
+              <div class="pane-title-group">
+                <span class="pane-title">输入网页</span>
+                <div class="seg-group" role="radiogroup" aria-label="左栏视图切换">
+                  <button class="seg-item" role="radio" aria-checked="true" data-left-view="preview" type="button">网页预览</button>
+                  <button class="seg-item" role="radio" aria-checked="false" data-left-view="source" type="button">HTML 源码</button>
+                </div>
+              </div>
+              <div class="pane-head-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-toggle-pick" type="button" aria-pressed="false">点选</button>
+                <button class="btn btn-ghost btn-sm" id="btn-split-equal" type="button" title="恢复 50:50 等宽">等宽</button>
+              </div>
+            </div>
+            <div class="pane-toggles-row">
+              <label class="checkbox-row" id="only-inscope-label">
+                <input type="checkbox" id="chk-only-inscope" checked>仅看转换范围
+              </label>
+              <label class="checkbox-row" id="mark-removed-label">
+                <input type="checkbox" id="chk-mark-removed" checked>标记已去噪区域
+              </label>
+              <label class="checkbox-row" title="开启后左右滚动按比例同步（默认关闭）">
+                <input type="checkbox" id="chk-sync-scroll">同步滚动
+              </label>
+              <span class="toggle-hint" id="left-toggle-hint">预览区与转换源同源</span>
+            </div>
+            <div class="raw-full-notice" id="raw-full-notice" hidden>原始全文不做正文范围裁剪（仍清理隐藏重复副本），无需切换转换范围。</div>
+          </div>
+
+          <!-- 点选单行操作浮条（点选激活时显示） -->
+          <div class="picker-bar" id="picker-bar" hidden role="region" aria-label="点选操作条">
+            <div class="seg-group" role="radiogroup" aria-label="点选子模式">
+              <button class="seg-item" role="radio" aria-checked="true" data-point-mode="include" type="button">点选正文</button>
+              <button class="seg-item" role="radio" aria-checked="false" data-point-mode="exclude" type="button">点选排除</button>
+            </div>
+            <span class="picker-tip" id="picker-tip">点击区域选正文</span>
+            <button class="btn btn-secondary btn-sm" id="btn-pick-up" type="button" title="扩大选择粒度">↑ 扩大</button>
+            <button class="btn btn-secondary btn-sm" id="btn-pick-down" type="button" title="缩小选择粒度">↓ 缩小</button>
+            <button class="btn btn-ghost btn-sm" id="btn-pick-undo" type="button" disabled>撤销上次</button>
+            <button class="btn btn-ghost btn-sm" id="btn-pick-reset" type="button">全部重置</button>
+            <button class="btn btn-primary btn-sm" id="btn-pick-done" type="button">完成</button>
+          </div>
+
+          <div class="pane-body" id="left-pane-body">
+            <!-- 空态引导（默认显示） -->
+            <div class="empty-guide" id="empty-guide">
+              <div class="empty-box">
+                <span class="badge badge-brand">开始转换</span>
+                <h2 class="empty-title">选择输入方式，或从内置示例开始体验</h2>
+                <p class="empty-desc">① 粘贴 URL 安全抓取 ② 导入浏览器另存的 .mhtml / .zip ③ 直接粘贴 HTML（离线可用）。所有转换都在本机完成。</p>
+                <div class="sample-grid" id="sample-grid">
+                  <button class="sample-card" type="button" data-sample="code-table">
+                    <span class="sample-tag">代码与表格</span>
+                    <span class="sample-title">普通代码表格文章</span>
+                    <span class="sample-desc">含 Python 代码块、GFM 参数对照表与嵌套标题</span>
+                    <span class="sample-go">载入示例 →</span>
+                  </button>
+                  <button class="sample-card" type="button" data-sample="tasks-quote">
+                    <span class="sample-tag">列表与引用</span>
+                    <span class="sample-title">任务清单与引用文章</span>
+                    <span class="sample-desc">含 checkbox 任务列表、多级引用与加粗强调</span>
+                    <span class="sample-go">载入示例 →</span>
+                  </button>
+                  <button class="sample-card" type="button" data-sample="denoise-demo">
+                    <span class="sample-tag">去噪演示</span>
+                    <span class="sample-title">广告浮窗与懒加载去噪</span>
+                    <span class="sample-desc">含侧栏推广、悬浮弹窗、隐藏重复与懒加载图</span>
+                    <span class="sample-go">载入示例 →</span>
+                  </button>
+                  <button class="sample-card" type="button" data-sample="math-tab">
+                    <span class="sample-tag">综合边界</span>
+                    <span class="sample-title">公式 + 多 Tab + 折叠 FAQ</span>
+                    <span class="sample-desc">含 LaTeX 公式、行号代码、系统 Tab 与媒体占位</span>
+                    <span class="sample-go">载入示例 →</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 预览/源码容器（载入示例后显示） -->
+            <div class="preview-host" id="preview-host" hidden>
+              <iframe class="preview-iframe" id="left-preview-iframe" sandbox="" title="左栏网页预览（禁脚本沙箱）"></iframe>
+              <textarea class="code-editor-area mono" id="left-source-view" readonly hidden aria-label="HTML 源码只读视图"></textarea>
+              <!-- 父页面覆盖标记与点选模拟层：不插入 iframe 内部 DOM -->
+              <div class="overlay-layer" id="overlay-layer" aria-label="去噪标记覆盖层"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 可拖拽分隔条 -->
+        <div class="split-divider" id="split-divider" role="separator" aria-orientation="vertical" aria-label="调整左右栏宽度（双击恢复等宽）" title="拖拽调整宽度，双击恢复等宽" tabindex="0">
+          <span class="divider-grip"></span>
+        </div>
+
+        <!-- 右栏 -->
+        <section class="panel pane-right" id="pane-right" aria-label="右栏：Markdown 结果">
+          <div class="pane-top">
+            <div class="pane-head-row">
+              <div class="pane-title-group">
+                <span class="pane-title">Markdown</span>
+                <span class="badge badge-warning" id="dirty-badge" hidden>已手动修改</span>
+                <button class="btn btn-ghost btn-sm" id="btn-reset-markdown" type="button" disabled>重置</button>
+              </div>
+              <div class="seg-group" role="radiogroup" aria-label="右栏视图切换">
+                <button class="seg-item" role="radio" aria-checked="true" data-right-view="markdown" type="button">Markdown 源码</button>
+                <button class="seg-item" role="radio" aria-checked="false" data-right-view="render" type="button">渲染预览</button>
+              </div>
+            </div>
+          </div>
+          <div class="pane-body right-body">
+            <div class="editor-wrap" id="editor-wrap">
+              <textarea class="md-editor mono" id="md-editor" spellcheck="false" aria-label="Markdown 可编辑源码" placeholder="载入示例或输入 URL / 文件 / 粘贴 HTML 后，Markdown 将显示在这里。可直接编辑体验‘已手动修改’保护……"></textarea>
+            </div>
+            <div class="render-wrap" id="render-wrap" hidden>
+              <iframe class="preview-iframe" id="right-preview-iframe" sandbox="" title="右栏渲染预览（禁脚本沙箱）"></iframe>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- 高级设置右侧抽屉（默认收起，关闭不挤压主区） -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <aside class="drawer-panel" id="advanced-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="dialog-header">
+        <h2 id="drawer-title">高级设置（转换与正确性参数）</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-secondary btn-sm" id="btn-reset-preset" type="button">恢复默认安全预设</button>
+          <button class="btn btn-ghost btn-sm" id="btn-close-drawer" type="button" aria-label="关闭高级设置">×</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-form" id="drawer-form">
+          <p class="muted">所有参数保存在本地白名单偏好（不含网页正文与内网开关），变更实时本地重算，不重新抓取网页。</p>
+
+          <details class="drawer-group" open>
+            <summary>1. 预设与基础排版（Turndown）</summary>
+            <div class="drawer-group-body">
+              <div class="param-row">
+                <div><span class="param-name">参数预设方案</span><span class="param-key">preset</span></div>
+                <select class="field-select" aria-label="参数预设方案">
+                  <option value="default-gfm" selected>默认（GFM 标准）</option>
+                  <option value="concise">简洁文档</option>
+                  <option value="custom">自定义</option>
+                </select>
+              </div>
+              <div class="param-row">
+                <div><span class="param-name">列表符号</span><span class="param-key">bulletListMarker（默认显式 '-'）</span></div>
+                <select class="field-select" id="sel-bullet" aria-label="列表符号"><option value="-" selected>-</option><option value="+">+</option></select>
+              </div>
+              <div class="param-row">
+                <div><span class="param-name">标题样式</span><span class="param-key">headingStyle</span></div>
+                <select class="field-select" aria-label="标题样式"><option value="atx" selected>atx（# 标题）</option><option value="setext">setext（下划线标题）</option></select>
+              </div>
+              <div class="param-row">
+                <div><span class="param-name">代码块样式</span><span class="param-key">codeBlockStyle · 缩进块不支持语言标记</span></div>
+                <select class="field-select" id="sel-code-style" aria-label="代码块样式"><option value="fenced" selected>fenced（围栏代码块）</option><option value="indented">indented（缩进块）</option></select>
+              </div>
+              <div class="param-row">
+                <div><span class="param-name">斜体与加粗符号</span><span class="param-key">emDelimiter / strongDelimiter</span></div>
+                <div style="display:flex;gap:6px;">
+                  <select class="field-select" aria-label="斜体符号"><option value="_" selected>_</option><option value="*">*</option></select>
+                  <select class="field-select" aria-label="加粗符号"><option value="**" selected>**</option><option value="__">__</option></select>
+                </div>
+              </div>
+              <div class="param-row">
+                <div><span class="param-name">链接样式与引用格式</span><span class="param-key">linkStyle / linkReferenceStyle</span></div>
+                <div style="display:flex;gap:6px;">
+                  <select class="field-select" id="sel-link-style" aria-label="链接样式"><option value="inlined" selected>inlined</option><option value="referenced">referenced</option></select>
+                  <select class="field-select" id="sel-link-ref" aria-label="引用链接格式" disabled><option value="full" selected>full</option><option value="collapsed">collapsed</option><option value="shortcut">shortcut</option></select>
+                </div>
+              </div>
+              <div class="param-row">
+                <div><span class="param-name">水平分割线</span><span class="param-key">hr</span></div>
+                <select class="field-select" aria-label="水平分割线"><option value="---" selected>---</option><option value="***">***</option></select>
+              </div>
+            </div>
+          </details>
+
+          <details class="drawer-group" open>
+            <summary>2. GFM 与内容保留开关</summary>
+            <div class="drawer-group-body">
+              <div class="param-switch"><div><span class="param-name">表格 GFM</span><span class="param-key">tables（默认开）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="表格 GFM"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">删除线（~~ 双波浪）</span><span class="param-key">strikethrough（默认开）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="删除线开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">任务列表（- [x]）</span><span class="param-key">taskListItems（默认开）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="任务列表开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">保留正文图片</span><span class="param-key">keepImages</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="保留图片开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">清理空锚点链接（href="#"）</span><span class="param-key">removeEmptyLinks</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="清理空锚点链接"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">白名单媒体占位块</span><span class="param-key">keepMediaPlaceholders（B 站/视频/音频）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="媒体占位块开关"><span>开启</span></label></div>
+            </div>
+          </details>
+
+          <details class="drawer-group" open>
+            <summary>3. 自动去噪子开关（精确对应契约开关）</summary>
+            <div class="drawer-group-body">
+              <div class="param-switch"><div><span class="param-name">选项卡标签内容全保留</span><span class="param-key">keepAllTabs（默认关：关=只留当前激活面板；开=带 h3 标签名全保留）</span></div><label class="checkbox-row"><input type="checkbox" aria-label="keepAllTabs 开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">悬浮与挂件过滤</span><span class="param-key">denoiseHiddenFloat（默认开：关=保留弹窗挂件供对照，隐藏重复副本仍删除）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="denoiseHiddenFloat 开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">特征与链接密度去噪</span><span class="param-key">denoiseFeatureDensity（默认开：控制分词词根与高链接密度去噪）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="denoiseFeatureDensity 开关"><span>开启</span></label></div>
+            </div>
+          </details>
+
+          <details class="drawer-group" open>
+            <summary>4. 转换正确性硬开关（默认全开）</summary>
+            <div class="drawer-group-body">
+              <div class="param-switch"><div><span class="param-name">公式转 LaTeX</span><span class="param-key">keepMathLatex · 关闭时复杂公式可能显示为网页纯文本</span></div><label class="checkbox-row"><input type="checkbox" checked id="chk-math" aria-label="keepMathLatex 开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">代码块规范化与语言标记</span><span class="param-key">smartCodeBlock</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="smartCodeBlock 开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">表格防错列保护</span><span class="param-key">tableSafety（复杂表保留 HTML 表）</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="tableSafety 开关"><span>开启</span></label></div>
+              <div class="param-switch"><div><span class="param-name">零宽字符清理（跳过代码）</span><span class="param-key">stripZeroWidth</span></div><label class="checkbox-row"><input type="checkbox" checked aria-label="stripZeroWidth 开关"><span>开启</span></label></div>
+            </div>
+          </details>
+
+          <details class="drawer-group" open>
+            <summary>5. 手输排除规则（仅当前文档会话有效）</summary>
+            <div class="drawer-group-body">
+              <label class="label" for="custom-css-input">手输 CSS 排除选择器（每行一条，customCssSelectors）</label>
+              <textarea class="field-textarea" id="custom-css-input" style="min-height:76px;" placeholder=".ad-banner&#10;.related-posts"></textarea>
+              <p class="muted">生命周期规则：加载新 URL/新文件/粘贴新 HTML 时自动清空；「全部重置」只清锁定与点选排除，<strong>保留手输规则</strong>。标记颜色为浅灰“手动 CSS 忽略”。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="dialog-footer"><button class="btn btn-primary" id="btn-finish-drawer" type="button">完成</button></div>
+    </aside>
+
+    <!-- 通用弹窗挂载容器（T-003 填充） -->
+    
+    <!-- ① dirty 覆盖确认弹窗 -->
+    <div class="modal-backdrop" id="modal-dirty" hidden>
+      <div class="proto-modal" role="dialog" aria-modal="true" aria-labelledby="dirty-title">
+        <div class="dialog-header"><h3 id="dirty-title">检测到已手动修改 Markdown</h3><span class="badge badge-warning">isDirty 保护</span></div>
+        <div class="dialog-body">
+          <p>重新转换会覆盖右栏当前的手动编辑内容。为避免误丢修改，已阻止直接覆盖。</p>
+          <div class="code-preview-box mono" id="dirty-preview-box"># 已手动修改的标题（示例片段）…</div>
+          <p class="muted" style="margin-top:8px;">选择“覆盖重转”会将当前手改文本保存为本次会话临时副本（不写 localStorage，关闭页面即失效）。</p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-dirty" type="button">取消（保留编辑）</button>
+          <button class="btn btn-secondary" id="btn-dirty-view-backup" type="button">查看当前手改</button>
+          <button class="btn btn-primary" id="btn-dirty-confirm" type="button">覆盖重转并保留副本</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 导出确认弹窗 -->
+    <div class="modal-backdrop" id="modal-export" hidden>
+      <div class="proto-modal" role="dialog" aria-modal="true" aria-labelledby="export-title">
+        <div class="dialog-header"><h3 id="export-title">确认导出文件</h3><span class="badge badge-brand" id="export-format-badge">Markdown .md</span></div>
+        <div class="dialog-body">
+          <label class="label" for="export-filename">文件名（非法字符自动清洗）</label>
+          <input class="field-input" id="export-filename" type="text" value="深入理解网页正文提取与去噪清洗">
+          <div id="export-html-options" style="margin-top:12px;" hidden>
+            <span class="label">单 HTML 图片处理策略</span>
+            <label class="checkbox-row" style="display:flex;margin-bottom:4px;"><input type="radio" name="html-img-policy" checked>保留图片链接（默认，文件更小）</label>
+            <label class="checkbox-row" style="display:flex;"><input type="radio" name="html-img-policy">内嵌图片（Base64，离线可看，超上限自动回退）</label>
+          </div>
+          <div class="export-summary-box">
+            <div>编码与换行：<strong>UTF-8 无 BOM · LF</strong></div>
+            <div>图片模式：<span id="export-img-mode-text">在线链接（原图地址）</span></div>
+            <div>出处块：<span id="export-meta-text">frontmatter（单 HTML 自动剥离仅显示正文）</span></div>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-export" type="button">取消</button>
+          <button class="btn btn-primary" id="btn-export-confirm" type="button">确认导出</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 图片仍在下载中弹窗 -->
+    <div class="modal-backdrop" id="modal-downloading" hidden>
+      <div class="proto-modal" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+        <div class="dialog-header"><h3 id="dl-title">图片仍在下载中</h3><span class="badge badge-warning" id="dl-progress-badge">14 / 20</span></div>
+        <div class="dialog-body">
+          <div class="progress-track" aria-label="模拟下载进度"><div class="progress-fill" id="dl-progress-fill" style="width:70%;"></div></div>
+          <p style="margin-top:10px;">当前正在下载本地图片（已完成 <strong id="dl-done-num">14</strong> 张，剩余 <strong id="dl-left-num">6</strong> 张进行中）。未完成的图片不会写入本地路径。</p>
+          <p class="muted" style="margin-top:6px;">选择“等待下载完成”可稍后再导出；选择“按当前已完成部分导出”时，未完成项在导出副本中保留原在线链接。</p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-secondary" id="btn-dl-wait" type="button">等待下载完成</button>
+          <button class="btn btn-primary" id="btn-dl-partial-export" type="button">按当前已完成部分导出</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 图片失败明细/重试弹窗 -->
+    <div class="modal-backdrop" id="modal-failures" hidden>
+      <div class="proto-modal proto-modal-wide" role="dialog" aria-modal="true" aria-labelledby="fail-title">
+        <div class="dialog-header"><h3 id="fail-title">本地下载图片明细</h3><span class="badge badge-error" id="fail-count-badge">3 项未成功</span></div>
+        <div class="dialog-body">
+          <table class="fail-table" id="fail-table">
+            <thead><tr><th>序号</th><th>图片地址（点击复制）</th><th>失败原因</th><th>当前处理</th></tr></thead>
+            <tbody id="fail-tbody"></tbody>
+          </table>
+          <div id="remove-confirm-inline" class="remove-confirm-box" hidden>
+            <span>确认从正文中移除剩余失败图片的引用语法？（其他文字不受影响）</span>
+            <button class="btn btn-sm btn-danger" id="btn-remove-confirm-yes" type="button">确认移除</button>
+            <button class="btn btn-sm btn-ghost" id="btn-remove-confirm-no" type="button">取消</button>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn btn-ghost" data-close-modal="modal-failures" type="button">关闭</button>
+          <button class="btn btn-secondary" id="btn-retry-failures" type="button">重试失败项</button>
+          <button class="btn btn-danger" id="btn-remove-failures" type="button">移除失败图片引用</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ 使用帮助弹层 -->
+    <div class="modal-backdrop" id="modal-help" hidden>
+      <div class="proto-modal proto-modal-wide" role="dialog" aria-modal="true" aria-labelledby="help-title">
+        <div class="dialog-header"><h3 id="help-title">Web2MD 使用帮助（5A 交互草案）</h3><button class="btn btn-ghost btn-sm" data-close-modal="modal-help" type="button" aria-label="关闭帮助">×</button></div>
+        <div class="dialog-body help-grid">
+          <div><h4>1. 三种输入方式</h4><p>URL 抓取（默认，安全静态获取，内网开关仅单次有效）；网页文件导入（浏览器 Ctrl+S 另存 .mhtml 或 .zip 最完整，可绕过登录墙与 JS 空壳）；粘贴 HTML（纯前端转换，断网/后端离线可用）。</p></div>
+          <div><h4>2. 三档内容模式怎么选</h4><p><strong>智能正文</strong>（默认）：自动识别文章主体；<strong>全文去噪</strong>：保留全页并去导航/页脚/推广；<strong>原始全文</strong>：最大保真，仍清除隐藏重复与弹窗。</p></div>
+          <div><h4>3. 三色去噪标记</h4><p>原色 = 已进入转换；浅灰 = 自动去噪或手输 CSS 忽略（点击只看原因说明，不直接改内容）；红斜纹 = 点选排除（点击红标或 chip × 可恢复）。</p></div>
+          <div><h4>4. 可视化点选技巧</h4><p>点击左栏「点选」后默认「点选正文」单选锁定；切「点选排除」可排除推广卡片。↑/↓ 调整粒度（上限 body），支持撤销、全部重置（保留手输 CSS），按 Esc 或「完成」退出并恢复原视图。</p></div>
+          <div><h4>5. 隐私与安全红线</h4><p>网页脚本永不执行（iframe 沙箱无 allow-scripts），预览链接不可跳转；内网地址默认拒绝抓取；偏好仅白名单保存，不写入正文与内网开关。</p></div>
+          <div><h4>6. 原型演示说明</h4><p>当前为 5A 静态交互原型：数据为内置模拟样例，不发后端请求、不写 localStorage、导出只演示确认流程不写盘。URL hash 支持 <code>#demo=1</code>、<code>#pick=1</code>、<code>#marks=1</code> 快速查看状态。</p></div>
+        </div>
+        <div class="dialog-footer"><button class="btn btn-primary" data-close-modal="modal-help" type="button">知道了</button></div>
+      </div>
+    </div>
+
+
+    <!-- Popover 静态挂载容器（T-003 填充） -->
+    
+    <!-- Popover 浮层 -->
+    <div class="proto-popover" id="popover-box" hidden role="region" aria-label="说明浮层">
+      <div class="popover-head"><strong id="popover-title">说明</strong><button class="btn btn-ghost btn-sm" id="btn-close-popover" type="button" aria-label="关闭说明">×</button></div>
+      <div class="popover-content" id="popover-content"></div>
+    </div>
+
+    <!-- 底部轻提示 toast -->
+    <div class="proto-toast" id="proto-toast" hidden role="status" aria-live="polite"></div>
+
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

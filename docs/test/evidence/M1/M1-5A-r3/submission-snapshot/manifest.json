@@ -1,0 +1,106 @@
+{
+  "recordId": "M1-5A-r3",
+  "milestone": "M1",
+  "stage": "5A",
+  "statusAtSubmission": "待验收 + 待结论",
+  "submittedAt": "2026-12-24 23:58（UTC+8）",
+  "supersedesSubmission": "M1-5A-r2（待验收期间被用户进一步美化指令取代，其快照保留于 docs/test/evidence/M1/M1-5A-r2/）",
+  "baseline": {
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "localGitCommitBaseline": "0dbe0f56b6665746da62675c4ec79bdd8a60fcd6",
+    "skillVersion": "general-1.71.8"
+  },
+  "snapshotDirRepoRelative": "docs/test/evidence/M1/M1-5A-r3/submission-snapshot",
+  "files": [
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "e63c3fae8b3c7d9ee5a57e142e271285524967466431133c43f24457f79c79d1",
+      "sizeBytes": 42123
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "0cf862768f5f6ce6869a0727fe674423c98bdc33e69b5d1396f034075ce30460",
+      "sizeBytes": 216406
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5A.md",
+      "sha256": "56f3e4775a30d1509ca336e702a7d8ba807a4f1e5336e40fbafa43bd400b933a",
+      "sizeBytes": 39595
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "sizeBytes": 190944
+    },
+    {
+      "path": "docs/prototype/app.js",
+      "sha256": "39e99458e5667d42e41d9732208fe11168efa30a7d181d3b08fd82ed338c2267",
+      "sizeBytes": 128075
+    },
+    {
+      "path": "docs/prototype/design-spec.md",
+      "sha256": "8a518b3cc03080ab8e2f87ba9e5d1abcdb1650865351cda548bc7f1d4ebd1118",
+      "sizeBytes": 27458
+    },
+    {
+      "path": "docs/prototype/index.html",
+      "sha256": "357c57db973950603d8fb3446ec68629adff31dc22f3b2e3aab623292a3440fe",
+      "sizeBytes": 51854
+    },
+    {
+      "path": "docs/prototype/index.md",
+      "sha256": "8bc50d089a4703b68004da6b1588257c313231eaccc63282763f71a9497c097c",
+      "sizeBytes": 6760
+    },
+    {
+      "path": "docs/prototype/styles.css",
+      "sha256": "b4db040aab9f3293d8b89ed81c34ad01dc2e13510032cab30ef96891565b48b8",
+      "sizeBytes": 54321
+    },
+    {
+      "path": "docs/prototype/tokens.html",
+      "sha256": "b6dba37b66d481c119efba359d60b7ce473c8d95220b7bd510ce3f3095f366e4",
+      "sizeBytes": 13198
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "sha256": "5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193",
+      "sizeBytes": 15346
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "sha256": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1",
+      "sizeBytes": 113820
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "sha256": "8d40fd61d730361166624518968166695035e2e55cb84eff794e7a5e6fb70dec",
+      "sizeBytes": 259774
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r3/contrast-report.json",
+      "sha256": "42e6c95fe09be6c6d91a558927197eba92a26677c81a8629a308e3742d7dd8f2",
+      "sizeBytes": 4856
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r3/contrast-report.md",
+      "sha256": "819d20874f8321691ce1f7f412967ccd64240f1aed0eb87490a863619b0c63ba",
+      "sizeBytes": 2919
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r3/interaction-test-results.json",
+      "sha256": "f75bd77ce81866f65c2368ffd7ee49c9cbb06ab8a103dd6ef2fd00f5ea21a374",
+      "sizeBytes": 4637
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r3/keyboard-cross-check.json",
+      "sha256": "b08175d3b731fe67bb333d67fe7b1a47adedffc91ff5e70be81df77cf6382a20",
+      "sizeBytes": 1648
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r3/viewport-overflow-check.json",
+      "sha256": "a7d1975c40429c0db767476575521ce66d602a10198d64c1ce3bd158aaac1035",
+      "sizeBytes": 2641
+    }
+  ]
+}

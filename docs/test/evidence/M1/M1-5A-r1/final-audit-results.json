@@ -1,0 +1,132 @@
+{
+  "total": 25,
+  "passed": 25,
+  "allPass": true,
+  "checks": [
+    {
+      "name": "PRD SHA256 冻结未变",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "两份 manifest.json 哈希一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "16 个快照文件三方哈希 100% 一致",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "阶段 5A 为 待验收 | 待结论 且链接 M1-5A-r1",
+      "pass": true,
+      "detail": "| 5A | 前端原型 | 待验收 | 待结论 | [M1-5A-r1](#m1-5a-r1)（2026-12-24 提交：3/3 任务完成，含唯一权威设计入口 `docs/prototype/index.md` 与持久提交快照，等待用户审阅原型视觉与交互） |"
+    },
+    {
+      "name": "T-001 总表状态为已完成",
+      "pass": true,
+      "detail": "| T-001 | 设计 Token、色彩对比度与基础组件样式原型 | M1/5A | 已完成 | P0 | main | [详情](#t-001-调度) |"
+    },
+    {
+      "name": "T-002 总表状态为已完成",
+      "pass": true,
+      "detail": "| T-002 | 工作台总体布局、三输入区、工具栏与高级设置抽屉原型 | M1/5A | 已完成 | P0 | main | [详情](#t-002-调度) "
+    },
+    {
+      "name": "T-003 总表状态为已完成",
+      "pass": true,
+      "detail": "| T-003 | 左右对比、三色标记、点选操作条、漏斗弹层与确认弹窗交互原型 | M1/5A | 已完成 | P0 | main | [详情](#t-003-"
+    },
+    {
+      "name": "STEP-5A 验证表无未验证占位残留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "STEP-5A 阶段完成结果已填非占位",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "M1-5A-r1 结论为 待结论 / 无 / 无",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "project-progress.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "STEP-5A.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "index.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "design-spec.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "index.md 含 index.html 与 design-spec 链接且声明唯一入口",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design-spec.md 含骨架/组件映射/交互流程/状态说明/5B待细化",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design-spec.md 无未替换章节占位",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "index.md 阶段状态已更新为已提交验收",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型无 localStorage.setItem/sessionStorage 写入",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型无原生 alert/confirm/prompt",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型 iframe sandbox 属性不含 allow-scripts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型 HTML 无外部 CDN script/link",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Git HEAD 仍为本地提交基线 0dbe0f5（未执行新提交）",
+      "pass": true,
+      "detail": "0dbe0f56b6665746da62675c4ec79bdd8a60fcd6"
+    },
+    {
+      "name": "web/ 无任何文件产出（未写生产代码）",
+      "pass": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "server/ 无任何文件产出（5A 未写后端）",
+      "pass": true,
+      "detail": "count=0"
+    }
+  ]
+}

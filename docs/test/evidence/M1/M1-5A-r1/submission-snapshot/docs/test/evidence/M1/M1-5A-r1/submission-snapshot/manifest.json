@@ -1,0 +1,95 @@
+{
+  "recordId": "M1-5A-r1",
+  "milestone": "M1",
+  "stage": "5A",
+  "statusAtSubmission": "待验收 + 待结论",
+  "submittedAt": "2026-12-24 20:52（UTC+8）",
+  "baseline": {
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "localGitCommitBaseline": "0dbe0f56b6665746da62675c4ec79bdd8a60fcd6",
+    "skillVersion": "general-1.71.8"
+  },
+  "snapshotDirRepoRelative": "docs/test/evidence/M1/M1-5A-r1/submission-snapshot",
+  "files": [
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "4c409681b2de3654c08936242f390f30f51621bf437d974c26b718f0e951ff3b",
+      "sizeBytes": 197736
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5A.md",
+      "sha256": "bfea5a27fc9bd50d79a36a672a9b0276f7278e635d02b07ea35c4c13c01f1a28",
+      "sizeBytes": 35381
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "sizeBytes": 190944
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "sha256": "8d40fd61d730361166624518968166695035e2e55cb84eff794e7a5e6fb70dec",
+      "sizeBytes": 259774
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "sha256": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1",
+      "sizeBytes": 113820
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "sha256": "5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193",
+      "sizeBytes": 15346
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "e63c3fae8b3c7d9ee5a57e142e271285524967466431133c43f24457f79c79d1",
+      "sizeBytes": 42123
+    },
+    {
+      "path": "docs/prototype/index.md",
+      "sha256": "7976c17576436aafcdbfb6ae119608832632c3bab6c86024b3abeef5f962e522",
+      "sizeBytes": 4454
+    },
+    {
+      "path": "docs/prototype/index.html",
+      "sha256": "b79db328806b82e8f740cd59f091ac4171c53d1497abb00c294f4d871c4d3ac4",
+      "sizeBytes": 39481
+    },
+    {
+      "path": "docs/prototype/tokens.html",
+      "sha256": "c0a262fca42175b6e36deb004de4b6fded901648134c38c56379e13a7f424396",
+      "sizeBytes": 19123
+    },
+    {
+      "path": "docs/prototype/styles.css",
+      "sha256": "884d53e5e67493f2dfd0a396a5709fa899c89031086e8df87107fc2293a22912",
+      "sizeBytes": 31916
+    },
+    {
+      "path": "docs/prototype/app.js",
+      "sha256": "e7865c19bca999a5d151a89925ed42be50dafc4af60ef14f05ad59f433577bde",
+      "sizeBytes": 79311
+    },
+    {
+      "path": "docs/prototype/design-spec.md",
+      "sha256": "e8051eb5fa16b00a73a03502e3348aa971c5056c08ca9acd5f22d92e0c3502f3",
+      "sizeBytes": 20330
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r1/contrast-report.md",
+      "sha256": "0be538c1545351e7bcbad8b247027afa804e7259a14821e9c4e5d6c2f40a4261",
+      "sizeBytes": 2616
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r1/contrast-report.json",
+      "sha256": "e294dd2085d5f5538faa7d3b0719493748cc899e4bbce690290748843390a12c",
+      "sizeBytes": 4765
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5A-r1/interaction-test-results.json",
+      "sha256": "46d8d7588a8aaa1c66353e79031ab15aafc528cec34fe9200e39bc26e4c1a568",
+      "sizeBytes": 2782
+    }
+  ]
+}

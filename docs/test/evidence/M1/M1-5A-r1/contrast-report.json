@@ -1,0 +1,201 @@
+{
+  "checkedAt": "2026-12-24",
+  "cssSource": "docs/prototype/styles.css",
+  "method": "WCAG 2.x relative luminance contrast ratio (L1+0.05)/(L2+0.05)",
+  "textCombosCount": 20,
+  "textPassCount": 20,
+  "textMinRatio": 5.91,
+  "textAllPass": true,
+  "textResults": [
+    {
+      "label": "主标题/标题（白面板）",
+      "fg": "#0F172A",
+      "bg": "#FFFFFF",
+      "ratio": 17.85,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "正文文字（白面板）",
+      "fg": "#1E293B",
+      "bg": "#FFFFFF",
+      "ratio": 14.63,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "正文文字（画布背景）",
+      "fg": "#1E293B",
+      "bg": "#F6F7F9",
+      "ratio": 13.65,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "正文文字（浅灰填充）",
+      "fg": "#1E293B",
+      "bg": "#F1F5F9",
+      "ratio": 13.35,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "次要说明文字（白面板）",
+      "fg": "#475569",
+      "bg": "#FFFFFF",
+      "ratio": 7.58,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "次要说明文字（画布背景）",
+      "fg": "#475569",
+      "bg": "#F6F7F9",
+      "ratio": 7.07,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "次要说明文字（浅灰填充）",
+      "fg": "#475569",
+      "bg": "#F1F5F9",
+      "ratio": 6.92,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "主按钮白字（品牌靛蓝）",
+      "fg": "#FFFFFF",
+      "bg": "#4F46E5",
+      "ratio": 6.29,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "品牌链接/选中文字（白面板）",
+      "fg": "#4338CA",
+      "bg": "#FFFFFF",
+      "ratio": 7.9,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "选中分段文字（浅靛蓝底）",
+      "fg": "#3730A3",
+      "bg": "#EEF2FF",
+      "ratio": 8.88,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "品牌浅底徽标文字",
+      "fg": "#3730A3",
+      "bg": "#E0E7FF",
+      "ratio": 8.06,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "成功提示文字（浅绿底）",
+      "fg": "#065F46",
+      "bg": "#ECFDF5",
+      "ratio": 7.29,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "警告提示文字（浅琥珀底）",
+      "fg": "#92400E",
+      "bg": "#FFFBEB",
+      "ratio": 6.84,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "错误提示/红标药丸文字（浅红底）",
+      "fg": "#B91C1C",
+      "bg": "#FEF2F2",
+      "ratio": 5.91,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "红色排除角标文字（实白底）",
+      "fg": "#B91C1C",
+      "bg": "#FFFFFF",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "危险按钮白字",
+      "fg": "#FFFFFF",
+      "bg": "#B91C1C",
+      "ratio": 6.47,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "去噪浅灰角标文字（实色灰底）",
+      "fg": "#1E293B",
+      "bg": "#E2E8F0",
+      "ratio": 11.87,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "去噪角标文字（白底）",
+      "fg": "#1E293B",
+      "bg": "#FFFFFF",
+      "ratio": 14.63,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "点选高亮标签白字（深墨蓝底）",
+      "fg": "#FFFFFF",
+      "bg": "#1E293B",
+      "ratio": 14.63,
+      "threshold": 4.5,
+      "pass": true
+    },
+    {
+      "label": "信息提示文字（浅蓝底）",
+      "fg": "#1E40AF",
+      "bg": "#EFF6FF",
+      "ratio": 8.01,
+      "threshold": 4.5,
+      "pass": true
+    }
+  ],
+  "nonTextReference": [
+    {
+      "label": "默认边框在白面板",
+      "fg": "#E5E7EB",
+      "bg": "#FFFFFF",
+      "ratio": 1.24,
+      "reference": ">= 3.0（非文本参考）"
+    },
+    {
+      "label": "强边框/输入框描边在白面板",
+      "fg": "#CBD5E1",
+      "bg": "#FFFFFF",
+      "ratio": 1.48,
+      "reference": ">= 3.0（非文本参考）"
+    },
+    {
+      "label": "主按钮边界（品牌靛蓝对白面板）",
+      "fg": "#4F46E5",
+      "bg": "#FFFFFF",
+      "ratio": 6.29,
+      "reference": ">= 3.0（非文本参考）"
+    },
+    {
+      "label": "点选高亮描边（琥珀色对白面板）",
+      "fg": "#D97706",
+      "bg": "#FFFFFF",
+      "ratio": 3.19,
+      "reference": ">= 3.0（非文本参考）"
+    }
+  ]
+}

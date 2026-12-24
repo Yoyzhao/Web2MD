@@ -1,0 +1,7 @@
+=== check_local_secrets.py ===
+[OK] docs/secrets/ 已忽略，索引及当前提交无条目（未核对暂存的忽略规则）
+EXIT_CODE=0
+=== check_project_info.py ===
+docs/info/dev/dev-info.md 检查 1 条事实
+核对 1 条事实，0 个错误。仅检查已识别表格的结构与本地文档链接。
+EXIT_CODE=0

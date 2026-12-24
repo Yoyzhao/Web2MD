@@ -1,0 +1,81 @@
+{
+  "environment": "Chrome MCP isolatedContext=w2m-5a-t003-incognito（file:// 本地打开，无外部网络请求）",
+  "viewportsTested": [
+    "1440x900",
+    "1280x800"
+  ],
+  "defaults": {
+    "urlSelected": true,
+    "smartMode": true,
+    "onlineImages": true,
+    "frontmatterMeta": true,
+    "onlyInScopeChecked": true,
+    "syncScrollUnchecked": true,
+    "fourSampleCardsVisible": true,
+    "dirtyBadgeHiddenInitially": true
+  },
+  "flow1_urlToConvert": {
+    "loaded": true,
+    "mdHasContent": true,
+    "funnelUpdated": true,
+    "sandboxWhenOnlyInScopeTrue": "",
+    "anyIframeHasAllowScripts": false
+  },
+  "flow2_threeColorMarking": {
+    "sandboxAfterUncheckOnlyInScope": "allow-same-origin",
+    "anyIframeHasAllowScripts": false,
+    "greyBadgeCount": 4,
+    "redBadgeCount": 1,
+    "greyBadgeClickKeepsMarkdownUnchanged": true,
+    "greyBadgeClickOpensReasonPopover": true,
+    "redBadgeClickRestoresExcludeStack": true,
+    "redBadgeClickUpdatesMarkdown": true
+  },
+  "flow3_pointSelection": {
+    "activatesPickerBar": true,
+    "defaultSubModeInclude": true,
+    "excludeSubModeAndClickAddsExclude": true,
+    "resetAllKeepsCustomCss": true,
+    "hoverThenClickLocksSelectorAndShowsBadge": true,
+    "undoButtonEnabledAfterActionAndRestores": true,
+    "doneButtonExitsAndCleansCatcher": true,
+    "realKeyboardEscape": {
+      "activeAfterEsc": false,
+      "onlyInScopeBeforePick": true,
+      "onlyInScopeAfterEsc": true,
+      "barHidden": true,
+      "catcherRemovedFromDom": true
+    },
+    "barMetricsAt1280x800": {
+      "leftPaneWidthPx": 622,
+      "pickerBarClientWidthPx": 620,
+      "pickerBarScrollWidthPx": 620,
+      "pickerBarHeightPx": 40,
+      "singleLineNoOverflow": true,
+      "documentNoHorizontalOverflow": true
+    }
+  },
+  "flow4_dirtyProtection": {
+    "editingSetsDirtyAndShowsBadge": true,
+    "metadataStyleSwitchKeepsDirtyAndEditAndSkipsModal": true,
+    "contentModeSwitchOpensDirtyModalAndKeepsOldModeAndEdit": true,
+    "dirtyModalCancelKeepsEditAndMode": true,
+    "dirtyModalConfirmRecomputesAndBacksUpTempCopy": true,
+    "resetButtonRestoresCleanConversion": true
+  },
+  "flow5_exportAndImageDialogs": {
+    "exportHtmlDialogOpensWithBase64Options": true,
+    "confirmClosesExportModal": true,
+    "localImageModeChangesMainBtnToZipAndShowsProgressSimBar": true,
+    "downloadingModalOpensAndWaitCompletes": true,
+    "failuresModalOpensWith3Rows": true,
+    "retryFailuresReducesTo2": true,
+    "removeFailuresShowsInlineConfirmThenClearsTo0": true
+  },
+  "securityAndConsole": {
+    "allIframesNeverHaveAllowScripts": true,
+    "consoleErrorWarnAssertCount": 0,
+    "nodeCheckAppJsSyntax": "pass",
+    "externalHttpRequests": 0
+  }
+}

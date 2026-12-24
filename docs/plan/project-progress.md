@@ -6,15 +6,15 @@
 
 | 交付线 / 版本 | 能试什么、从哪里进入 | 预期结果 | 已知限制 / 待决定事项 | 下一验收节点 | 依据 / 更新时间 |
 |---|---|---|---|---|---|
-| M1 / v1.0.0（未开始编码） | 尚无可运行应用；步骤 1-2（PRD v0.7）、步骤 3（技术架构/契约 v1.1）与步骤 4（任务拆解与开发计划，`M1-4-r2`）均已验收通过并生效 | 审阅或按 52 个任务基线进入后续阶段：下一阶段为步骤 5A 前端原型设计（首任务 `T-001`） | 当前停在步骤 4 完成点（`已完成 + 已通过`）；**本次授权为验收通过 + 整理排除文件并本地 Git 提交，未包含进入步骤 5A 的授权，也未授权 `git push`**；业务代码尚未编写 | 用户明确指令进入步骤 5A 后，在 5A 完成时进行前端原型阶段验收 | [M1-4-r2](#m1-4-r2)（2026-12-24 18:38 验收通过）；确认记录见「用户确认记录」 |
+| M1 / v1.0.0（5A 原型第三轮提交 `M1-5A-r3`） | **本地直接双击打开原型**：[index.html](../prototype/index.html)（完整可点击工作台）与 [tokens.html](../prototype/tokens.html)（Token 与组件样张）；唯一权威设计入口：[index.md](../prototype/index.md) | 审阅第三轮美化后的布局与 UI（技术图纸 / 精密仪器面板方向：图纸网格画布、等宽编号 01·、刻度尺工具条、导出动作区着色、画廊卡悬停强调条、错峰入场动效），并确认 PRD 6.3 原文五条主流程草案，作为 5B 细化与 5C 实现的 UI 基线 | 处于步骤 5A `待验收 + 待结论`；原型为静态模拟数据演示（未接真实后端与 Turndown、导出模拟不写盘，未实现 12 类状态矩阵全部字段级细节——归 5B 细化）；`M1-5A-r1` 已标记未通过、`M1-5A-r2` 已被本轮取代，均仅作历史留档；**未包含进入 5B 授权** | 步骤 5A 用户验收（`M1-5A-r3`） | [M1-5A-r3](#m1-5a-r3)，更新于 23:58（UTC+8） |
 
-**Agent 接手**：先读 `docs/rules/project-rules.md` 与本页，再读 [project-dev-plan.md](project-dev-plan.md) 与「任务池」。**步骤 1-2、步骤 3 与步骤 4 均已验收通过**（步骤 4 对应 [M1-4-r2](#m1-4-r2)，52 个任务 `T-001`～`T-052` 均为 `待开发`）。用户本次授权是“验收通过，检查项目还有哪些文件不需要提交，然后提交”——已完成验收通过登记、通过快照与本地 Git 提交整理，**未授权自动进入步骤 5A**。后续当用户明确发出“进入步骤 5A”等指令时，按 `6-frontend-rules.md` 从 `T-001`（设计 Token 与基础组件样式原型）开始执行；执行顺序按任务编号顺序推进，注意 `5B` 通过后按 `project-dev-plan.md`「URL 切片开发期真实链路验证」窗口先完成 `T-007`～`T-025` 两侧最小闭环并做 `T-026` 开发期验证（期间 5C/5D 保持 `进行中 + 未提交`），再依次完成并整阶段验收 5C、5D，最后进入步骤 6。
+**Agent 接手**：先读 `docs/rules/project-rules.md` 与本页，再读 [index.md](../prototype/index.md)、[design-spec.md](../prototype/design-spec.md) 与 [STEP-5A.md](tasks/M1/STEP-5A.md)。步骤 1-2、3、4 已验收通过；步骤 5A 首轮 `M1-5A-r1` 因用户视觉反馈与复核门控问题未通过（原快照保留），第二轮 `M1-5A-r2` 在待验收期间用户进一步提出“好看 100 倍、做点设计美感、不要 AI 味”美化指令，已据此完成第三轮修订并提交 [M1-5A-r3](#m1-5a-r3) 等待用户验收（不可变提交快照位于 `docs/test/evidence/M1/M1-5A-r3/submission-snapshot/`）。在用户明确回复 5A 验收通过并授权进入 5B 前，**不得启动 5B、不得写 `web/` 生产代码或初始化包清单、不得执行 Git commit/push**。若用户提出进一步视觉或交互修改意见，在当前步骤 5A 内修订后新建递增修订（`M1-5A-r4`）重新提交验收。
 
 ## 待办与下一步总览
 
 | 类型 | 编号 | 一句话 | 对下一步的影响 | 链接 |
 |---|---|---|---|---|
-| 阶段门控 | 进入步骤 5A 等待授权 | 步骤 4 任务拆解与开发计划已验收通过（52 个任务基线就绪），等待用户明确指令进入步骤 5A 前端原型设计 | 收到用户明确“进入步骤 5A”等授权指令后，按任务编号从 `T-001` 启动 5A，并在完成后提交 5A 用户验收 | [M1-4-r2](#m1-4-r2) |
+| 阶段门控 | M1-5A-r3 | 步骤 5A 第三轮原型（技术图纸/仪器面板方向美化并修复版式回归）已提交用户验收，等待审阅视觉与交互草案并给出结论 | 阻塞步骤 5B 启动；用户明确回复 5A 验收通过并授权进入 5B 后从 `T-004` 启动 | [M1-5A-r3](#m1-5a-r3) |
 
 ---
 
@@ -26,7 +26,7 @@
 | 开始日期 | 2026-12-23（UTC+8） |
 | 预计结束 | 待定（不预设无依据日历日期，按任务依赖顺序与阶段验收门控推进） |
 | 交付基线 | 无（首轮开发；前置已验收基线为 PRD v0.7 与技术架构 v1.1） |
-| 最后更新 | 2026-12-24 18:38（UTC+8） |
+| 最后更新 | 2026-12-24 23:58（UTC+8） |
 
 ## 里程碑概览
 
@@ -39,7 +39,7 @@
 | 1-2 | PRD | 已完成 | 已通过 | [M1-1-2-r7](#m1-1-2-r7)（PRD v0.7 定稿冻结，2026-12-23 用户明确“验收通过，进入步骤3”） |
 | 3 | 技术架构 | 已完成 | 已通过 | [M1-3-r2](#m1-3-r2)（2026-12-24 14:04 用户明确“验收通过，确认四项推荐”） |
 | 4 | 任务拆解 | 已完成 | 已通过 | [M1-4-r2](#m1-4-r2)（2026-12-24 18:38 验收通过） |
-| 5A | 前端原型 | 待启动 | 未提交 | |
+| 5A | 前端原型 | 待验收 | 待结论 | [M1-5A-r3](#m1-5a-r3)（2026-12-24 第三轮提交：按用户“好看 100 倍、设计美感、不要 AI 味”指令在 5A 内完成技术图纸/仪器面板方向美化，交互 76/76 两轮连续通过、对比度 22/22、16 项零溢出，含唯一权威入口 `docs/prototype/index.md` 与持久快照，等待用户审阅） |
 | 5B | 前端细化/契约 | 待启动 | 未提交 | |
 | 5C | 前端实现 | 待启动 | 未提交 | |
 | 5D | 后端实现 | 待启动 | 未提交 | |
@@ -334,6 +334,116 @@
 
 ---
 
+<a id="m1-5a-r1"></a>
+### M1-5A-r1
+
+- **里程碑 / 版本**：`M1` / `v1.0.0` / 步骤 `5A`（前端原型设计）
+- **提交时间范围**：2026-12-24 20:32 ～ 20:52（UTC+8）
+- **基线 / 版本**：冻结 PRD v0.7（SHA256 `5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480`）、`tech-arch.md` v1.1、`api-contract.md` v1.1、规则基线 `general-1.71.8`；本地 Git 基线 `0dbe0f56b6665746da62675c4ec79bdd8a60fcd6`（仅本地 commit，未 push；本阶段未执行任何新 `git commit`）
+- **主要交付材料（含当前 SHA256 与不可变快照链接）**：
+  - 唯一权威设计入口：[index.md](../prototype/index.md)（SHA256 `7976c17576436aafcdbfb6ae119608832632c3bab6c86024b3abeef5f962e522`）— 链接原型、样张页、规格详表、证据与使用说明
+  - 原型代码与设计规格（全部归档于 `docs/prototype/` 并收入快照）：
+    - [index.html](../prototype/index.html)（SHA256 `b79db328806b82e8f740cd59f091ac4171c53d1497abb00c294f4d871c4d3ac4`）
+    - [tokens.html](../prototype/tokens.html)（SHA256 `c0a262fca42175b6e36deb004de4b6fded901648134c38c56379e13a7f424396`）
+    - [styles.css](../prototype/styles.css)（SHA256 `884d53e5e67493f2dfd0a396a5709fa899c89031086e8df87107fc2293a22912`）
+    - [app.js](../prototype/app.js)（SHA256 `e7865c19bca999a5d151a89925ed42be50dafc4af60ef14f05ad59f433577bde`）
+    - [design-spec.md](../prototype/design-spec.md)（SHA256 `e8051eb5fa16b00a73a03502e3348aa971c5056c08ca9acd5f22d92e0c3502f3`）
+  - 任务与基线材料（均含在快照中）：[STEP-5A.md](tasks/M1/STEP-5A.md)、[prd.md](../prd/prd.md)、[tech-arch.md](../tech/tech-arch.md)、[api-contract.md](../tech/api-contract.md)、[project-rules.md](../rules/project-rules.md)、[dev-info.md](../info/dev/dev-info.md)
+  - 持久提交快照与清单（原路径镜像、自包含）：
+    - 快照目录：`docs/test/evidence/M1/M1-5A-r1/submission-snapshot/`
+    - [manifest.json](../test/evidence/M1/M1-5A-r1/submission-snapshot/manifest.json)（含上述全部 16 个文件的仓库相对路径、字节数与 SHA256；另在快照内同名镜像路径保存了一份 manifest 便于内部链接解析）
+    - 快照内进度文件副本：[project-progress.md（快照）](../test/evidence/M1/M1-5A-r1/submission-snapshot/docs/plan/project-progress.md)
+- **验证证据**（全部持久归档于 `docs/test/evidence/M1/M1-5A-r1/`，非临时目录）：
+  - **Token 与对比度（T-001）**：浅色基调 token 对比度 20/20 组合达到 WCAG AA ≥4.5:1，最低对比度 5.91:1（见 [contrast-report.md](../test/evidence/M1/M1-5A-r1/contrast-report.md) 与 [contrast-report.json](../test/evidence/M1/M1-5A-r1/contrast-report.json)）；[tokens.html](../prototype/tokens.html) 提供完整色板与组件样张。
+  - **工作台布局与抽屉（T-002）**：默认选中态核对（URL / 智能正文 / 在线链接 / `frontmatter`）正确，工具条仅 1 个出处下拉、0 个 Turndown 参数开关（参数全部进高级抽屉）；抽屉表单宽 545px（≤560）居中且关闭时 `display:none` 不占位；Esc 关闭抽屉焦点精确归还触发按钮；1920×1080、1440×900、1280×800、900×800 截图无页面横向溢出（截图位于 `screenshots/`：`T-002-shell-*.png`、`T-002-drawer-open-*.png`）。
+  - **全流程与三色/点选/弹窗（T-003）**：Chrome DevTools MCP `isolatedContext="w2m-5a-t003-incognito"` 隔离浏览器（不加载插件）实测，PRD 6.3 五条主流程交互断言全部通过（完整机器可读结果见 [interaction-test-results.json](../test/evidence/M1/M1-5A-r1/interaction-test-results.json)）：
+    - 三色语义：取消「仅看转换范围」后沙箱切为 `allow-same-origin`（无 `allow-scripts`），点浅灰角标 Markdown 内容 0 改动只弹说明 Popover，点红标或 chip `×` 恢复对应排除并更新内容；
+    - 点选闭环：进入自动展示完整原网页并保存原 `onlyInScope`，默认「点选正文」、支持排除/撤销/全部重置（保留手输 CSS）；真实键盘 `Escape` 退出后捕获层从 DOM 清理且 `onlyInScope` 恢复进入前 `true`；
+    - dirty 保护：手改出现徽标与「重置」可用；切出处样式精准替换不冲手改、不弹重转；切三档弹 dirty 确认，取消原样保留、确认重转并保留会话临时副本；
+    - 导出与图片弹窗：导出确认（`.html` 带 Base64 选项）、图片下载中分支弹窗、失败明细重试（3→2）与二次确认移除（→0）全部走通；
+    - 点选浮条待验证线索闭环：1280×800 半栏（可用 620px）内 6 组控件单行 40px 放下无溢出；
+    - 运行健康与边界：测试全程 console **0 error / 0 warn**，`app.js` 通过 `node --check`；所有 iframe 任何状态均无 `allow-scripts`；无外部 CDN、无 `fetch`、无 `localStorage.setItem`/`sessionStorage` 写入、无原生 `alert/confirm/prompt`；未占用本机 5173/8000 端口（全程 `file://` 打开）。截图位于 `screenshots/`：`T-003-empty-*.png`、`T-003-marks-*.png`、`T-003-picker-*.png`、`T-003-modal-*.png`。
+- **请用户判断**（L3 视觉与体验确认）：
+  1. **整体视觉与风格**：浅色开发者工具基调（浅灰画布、白面板、靛蓝主强调、实色角标）是否符合预期？
+  2. **布局骨架**：顶部「三输入 + 精简工具条」+ 下方「漏斗条 + 左右 50:50 对比 + 右侧高级抽屉」的分区与信息密度是否顺手？
+  3. **关键交互草案**：三色标记（浅灰只看说明、红标恢复）、点选浮条（正文/排除切换、↑↓ 粒度、撤销/重置、Esc 恢复）、手改保护与导出确认流程是否符合使用直觉？
+  4. **试用方式**：直接双击本地文件 [index.html](../prototype/index.html) 与 [tokens.html](../prototype/tokens.html) 即可体验；也可快速用 URL hash 打开指定状态（`#marks=1` 三色、`#pick=1` 点选、`#drawer=1` 抽屉、`#modal=dirty` 覆盖确认弹窗）。
+- **结论**：`未通过 / 用户 L3 视觉反馈 + Agent 复核发现门控问题 / 新建修订 M1-5A-r2`（原提交快照 `docs/test/evidence/M1/M1-5A-r1/submission-snapshot/` 保持不变；2026-12-24 用户试用反馈“布局与UI有点丑，没有设计感，而且信息密度较大，按钮和功能难以区分，字体有点偏小。重新优化设计布局与UI”，同轮只读复核另发现必验 L2 按自定流程顶替 PRD 6.3 原文流程、本地文件导入无控件绑定、抽屉参数调优未接线、URL/图片加载取消态缺失、覆盖层滚动不跟随等问题，原验证记录中“已通过”的 L2 结论按门控失效处理）
+- **事件说明**：本修订提交事件为用户 2026-12-24 指令“进入步骤 5A”。该授权仅覆盖步骤 5A 原型设计，**不含进入 5B、初始化 `web/` 包清单或写生产代码、Git commit/push 的授权**。本记录提交后步骤 5A 停在 `待验收 + 待结论`；若验收不通过或提出调整，将在步骤 5A 内修订并新建 `M1-5A-r2` 重新提交，不覆盖本快照。
+
+<a id="m1-5a-r2"></a>
+### M1-5A-r2
+
+- **里程碑 / 版本**：`M1` / `v1.0.0` / 步骤 `5A`（前端原型设计 · 第二轮修订提交）
+- **提交时间范围**：2026-12-24（自 `M1-5A-r1` 未通过退回起至 21:49，UTC+8）
+- **基线 / 版本**：冻结 PRD v0.7（SHA256 `5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480` 未变）、`tech-arch.md` v1.1、`api-contract.md` v1.1、技能基线 `general-1.71.8`；本地 Git 基线 `0dbe0f56b6665746da62675c4ec79bdd8a60fcd6`（本阶段未执行任何新 `git commit` / `git push`）
+- **修订原因与承接关系**：`M1-5A-r1` 已按门控标为 `未通过`（用户 L3 视觉反馈“布局与UI有点丑，没有设计感，而且信息密度较大，按钮和功能难以区分，字体有点偏小。重新优化设计布局与UI”+ 同轮只读复核发现的流程错配与断链问题），`r1` 原记录与不可变快照完整保留备查（未覆盖）；`T-001`～`T-003` 退回开发中完成重做后重新提交本轮 `M1-5A-r2`。
+- **主要交付材料（含当前 SHA256，全部纳入持久提交快照）**：
+  - 唯一权威设计入口：[index.md](../prototype/index.md)（SHA256 `04fa16a1d46ada19d0870e3fa8f7f09f0a912e985fb544e3114bea70d62d068f`）
+  - 原型与样式交互文件（均在快照内）：
+    - [index.html](../prototype/index.html)（SHA256 `2852683b188555a2b4602ffc72adc3edb5daaa1871b4cb355effd4406704aa05`）
+    - [tokens.html](../prototype/tokens.html)（SHA256 `0c37ac0061a8c0be5be25268ae337840ce8060d86fb2ed93c3f56583ba071d59`）
+    - [styles.css](../prototype/styles.css)（SHA256 `13ba278ba3de476819ffcfc541ff6f1597accb562a1b8c17f597775ce3b5aa5a`）
+    - [app.js](../prototype/app.js)（SHA256 `39e99458e5667d42e41d9732208fe11168efa30a7d181d3b08fd82ed338c2267`）
+    - [design-spec.md](../prototype/design-spec.md)（SHA256 `dc8ba3566a571087a5eb33b2a45358cd492486cc3cebf377c7a7b2f2efbfa3b4`）
+  - 任务与基线材料（均在快照内）：[STEP-5A.md](tasks/M1/STEP-5A.md)、[prd.md](../prd/prd.md)、[tech-arch.md](../tech/tech-arch.md)、[api-contract.md](../tech/api-contract.md)、[project-rules.md](../rules/project-rules.md)、[dev-info.md](../info/dev/dev-info.md)
+  - 持久提交快照与清单（原仓库路径镜像、自包含）：
+    - 快照目录：`docs/test/evidence/M1/M1-5A-r2/submission-snapshot/`
+    - [manifest.json](../test/evidence/M1/M1-5A-r2/submission-snapshot/manifest.json)（含 18 个文件的仓库相对路径、字节数与 SHA256）
+    - 快照内进度文件副本：[project-progress.md（r2 快照）](../test/evidence/M1/M1-5A-r2/submission-snapshot/docs/plan/project-progress.md)
+- **验证证据**（全部持久归档于 `docs/test/evidence/M1/M1-5A-r2/`，绝不覆盖 r1 历史目录）：
+  - **Token 与对比度（T-001）**：W3C 相对亮度公式实跑 **22/22 文本组合 ≥4.5:1，最低 5.91:1**（[contrast-report.md](../test/evidence/M1/M1-5A-r2/contrast-report.md) / [contrast-report.json](../test/evidence/M1/M1-5A-r2/contrast-report.json)）；新组件样张 [tokens.html](../prototype/tokens.html) 与截图 `screenshots/r2-tokens-1440x2400.png`。
+  - **布局、抽屉与多视口（T-002）**：默认选中 URL/智能正文/在线链接/Frontmatter；工具条无 Turndown 细节开关；抽屉表单宽 ≤560px 居中、关闭 `display:none` 不占位；四视口（1920×1080、1440×900、1280×800、900×800）**全部无横向溢出**（[viewport-overflow-check.json](../test/evidence/M1/M1-5A-r2/viewport-overflow-check.json)，其中 1920/1440 工具条单行 84px、1280/900 整齐 2 行 149px）。
+  - **严格按 PRD 6.3 原文流程 1～5 的 L2 自动化走通（T-003）**：在全新临时 `user-data-dir` 隔离 Chrome 中依次点击 PRD 6.3 流程 1（URL 加载取消/成功/内网拦截）→ 流程 2（点选正文大框→排内部杂质→撤销/标签×→全部重置留手输 CSS）→ 流程 3（失败提示「改用网页文件导入」跳转→全页「松开以解析网页文件」遮罩→真实文件选择与拖拽文件卡片）→ 流程 4（抽屉调参实时重算右栏与漏斗、`preset` 自动变 `custom`、“已实时应用”提示、dirty 取消原子回滚与确认备份）→ 流程 5（本地下载实时 `images/` 映射与渲染预览显示本地图、取消显示契约原文提示与重试继续、明细重试与二次确认移除、导出 `.zip` 确认）——共 **76/76 布尔断言全部通过**（[interaction-test-results.json](../test/evidence/M1/M1-5A-r2/interaction-test-results.json)）。
+  - **上轮复核问题全量回归**：覆盖层随 iframe 滚动同步跟随（滚动 100px 角标同步位移 100px）、调过粒度后移动鼠标点击准确锁定当前悬停块、可读沙箱下同步滚动真实比例联动、渲染预览支持标题/任务 checkbox/粗体且手改实时刷新并剥离 Frontmatter 为非标题折叠条、图片下载取消契约文案、后端离线时 URL/本地下载受阻而粘贴 HTML 正常转换——全部包含在上述 76 项通过断言中。
+  - **真实键盘与隔离浏览器交叉验证**：Chrome DevTools MCP `isolatedContext="w2m-5a-r2-verify"` 中通过真实 `press_key` `Escape` 验证点选退出恢复原 `onlyInScope`、抽屉 Esc 关闭且焦点归还 `btn-open-drawer`，**console 0 error / 0 warn**（[keyboard-cross-check.json](../test/evidence/M1/M1-5A-r2/keyboard-cross-check.json)）。
+  - **边界与安全合规**：全部 HTML/JS/CSS 任何位置均无脚本执行权限属性字面，运行时所有 iframe 均无脚本执行权限；右栏渲染预览沙箱保持最严隔离；零外部 CDN、零外部图片请求（内联 SVG 示意）、零 `localStorage.setItem`/`sessionStorage` 写入、零原生 `alert/confirm/prompt`；未占用 5173/8000 端口；冻结 PRD 哈希未变。
+  - **高清截图**：`docs/test/evidence/M1/M1-5A-r2/screenshots/` 共 17 张 PNG（空态 4 视口、对比态、三色、点选、抽屉、dirty/导出弹窗、后端离线、图片取消提示、Token 样张），Agent 已亲自逐张走查并修正细节。
+- **请用户判断**（L3 视觉与交互确认，重点回应你上次提出的 5 点意见）：
+  1. **设计感与布局质感**：统一的“命令台”卡片（图标化 Tab、大输入框）+ 下方紧凑眉标分组配置带 + 带浏览器缩略图的 4 列示例画廊空态，是否比之前清爽、有专业工具感？
+  2. **信息密度**：内网安全选项默认折叠、按钮/徽标按状态条件出现、5 组职责单元用分隔线划分的密度是否合适？
+  3. **按钮与功能区分**：主按钮（靛蓝实底）/ 次按钮（白底描边）/ 幽灵按钮 / 加载取消按钮层级，配合每类控件的图标和眉标，是否容易分辨？
+  4. **字体大小**：输入框 15px、按钮 13.5px、Markdown 编辑区 14px 是否看得舒服（如还想更大或更小可指定）？
+  5. **交互草案确认**：三色标记（浅灰只说明、红标恢复）、点选流程、手改保护与图片本地下载取消/重试提示是否符合预期？
+- **结论**：`待结论 / 无 / 无`（无历史通过回退；`M1-5A-r1` 未通过记录保留于上方备查，本轮 `M1-5A-r2` 待用户给出结论）
+- **事件说明**：本次提交依据用户 2026-12-24 的重新优化布局与 UI 指令在步骤 5A 内修订完成。**不包含进入步骤 5B、初始化 `web/package.json` 或编写生产代码、Git `commit`/`push` 的授权**。提交后步骤 5A 停在 `待验收 + 待结论`；如仍需调整，将在 5A 内修订并新建 `M1-5A-r3`，不覆盖本快照。（后按此约定执行，见下方 [M1-5A-r3](#m1-5a-r3)。）
+
+<a id="m1-5a-r3"></a>
+### M1-5A-r3
+
+- **里程碑 / 版本**：`M1` / `v1.0.0` / 步骤 `5A`（前端原型设计 · 第三轮修订提交）
+- **提交时间范围**：2026-12-24（`M1-5A-r2` 待验收期间用户提出进一步美化指令后至 23:58，UTC+8）
+- **基线 / 版本**：冻结 PRD v0.7（SHA256 `5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480` 未变）、`tech-arch.md` v1.1、`api-contract.md` v1.1、技能基线 `general-1.71.8`；本地 Git 基线 `0dbe0f56b6665746da62675c4ec79bdd8a60fcd6`（本阶段未执行任何新 `git commit` / `git push`）
+- **修订原因与承接关系**：`M1-5A-r2` 提交后待验收期间，用户于 2026-12-24 提出“原型设计的布局和UI再调整美化一下，比现在好看100倍，做点设计美感，不要AI味”（并指定使用 `trae-remote-official:trae-capabilities` 插件），按进度入口约定在步骤 5A 内修订并新建本轮 `M1-5A-r3`；`r1` / `r2` 原记录与不可变快照完整保留备查（未覆盖）。
+- **主要交付材料（含当前 SHA256，全部纳入持久提交快照）**：
+  - 唯一权威设计入口：[index.md](../prototype/index.md)（SHA256 `8bc50d089a4703b68004da6b1588257c313231eaccc63282763f71a9497c097c`）
+  - 原型与样式交互文件（均在快照内）：
+    - [index.html](../prototype/index.html)（SHA256 `357c57db973950603d8fb3446ec68629adff31dc22f3b2e3aab623292a3440fe`）
+    - [tokens.html](../prototype/tokens.html)（SHA256 `b6dba37b66d481c119efba359d60b7ce473c8d95220b7bd510ce3f3095f366e4`）
+    - [styles.css](../prototype/styles.css)（SHA256 `b4db040aab9f3293d8b89ed81c34ad01dc2e13510032cab30ef96891565b48b8`）
+    - [app.js](../prototype/app.js)（SHA256 `39e99458e5667d42e41d9732208fe11168efa30a7d181d3b08fd82ed338c2267`，**与 r2 完全一致未改动**）
+    - [design-spec.md](../prototype/design-spec.md)（SHA256 `8a518b3cc03080ab8e2f87ba9e5d1abcdb1650865351cda548bc7f1d4ebd1118`）
+  - 任务与基线材料（均在快照内）：[STEP-5A.md](tasks/M1/STEP-5A.md)、[prd.md](../prd/prd.md)、[tech-arch.md](../tech/tech-arch.md)、[api-contract.md](../tech/api-contract.md)、[project-rules.md](../rules/project-rules.md)、[dev-info.md](../info/dev/dev-info.md)
+  - 持久提交快照与清单（原仓库路径镜像、自包含）：
+    - 快照目录：`docs/test/evidence/M1/M1-5A-r3/submission-snapshot/`
+    - [manifest.json](../test/evidence/M1/M1-5A-r3/submission-snapshot/manifest.json)（含全部镜像文件的仓库相对路径、字节数与 SHA256）
+- **视觉方案（技术图纸 / 精密仪器面板，冻结 PRD 6.2 约束内）**：图纸网格画布与缩略图网格纸底、等宽编号体系（Tab `01～03`、眉标 `01·～05·`、分栏铭牌 `01/02`、`SAMPLES · 04` 基准线）、工具条顶沿刻度尺、导出动作区浅靛蓝着色、画廊卡悬停顶强调条与箭头位移（无阴影）、一次性错峰入场/抽屉 `right` 滑入/弹窗上升/Toast 上浮（`prefers-reduced-motion` 归零、无闲置循环动画）、细滚动条与选区色、告警与弹窗左侧语义强调条、抽屉英文铭牌眉标——全部纯 CSS/结构细节，零外部资源，详见 [design-spec.md](../prototype/design-spec.md) 1.1。
+- **验证证据**（全部持久归档于 `docs/test/evidence/M1/M1-5A-r3/`，绝不覆盖 r1/r2 历史目录）：
+  - **Token 与对比度**：`contrast_check_r3.py` 实跑 **22/22 文本组合 ≥4.5:1，最低 5.91:1**（[contrast-report.md](../test/evidence/M1/M1-5A-r3/contrast-report.md) / [contrast-report.json](../test/evidence/M1/M1-5A-r3/contrast-report.json)）。
+  - **严格按 PRD 6.3 原文流程 1～5 的 L2 自动化**：隔离 headless Chrome（独立临时 `user-data-dir`）跑通五条流程与全部回归项，**76/76 布尔断言连续两轮全部通过**（[interaction-test-results.json](../test/evidence/M1/M1-5A-r3/interaction-test-results.json)）。
+  - **版式回归排障（r3 关键过程）**：首版新增漏斗阶段序号与加宽内边距使 1440 下漏斗/工具条换行，在 3 条通知堆叠的全流程状态下把左栏 iframe 挤压为 0 高导致点选命中 2 项断言失败；经换回 r2 快照文件 A/B 对照定位，撤回序号、恢复 r2 度量并收紧单元格内边距，最终几何与 r2 一致（工具条 84/149px、漏斗单行 50px、iframe 91px ≥ r2 的 89px）；另将抽屉 transform 滑入改为 `right` 位移动画消除 1/64px 亚像素宽度抖动（`verification/` 留有带探针调试套件与 A/B 记录）。
+  - **布局、抽屉与多视口**：四视口空态 + 对比/三色/点选/抽屉/三弹窗/离线/取消/样张共 **16 项全部零横向溢出**（[viewport-overflow-check.json](../test/evidence/M1/M1-5A-r3/viewport-overflow-check.json)）；工具条 1920/1440 单行 84px、1280/900 两行 149px 与 r2 记录一致。
+  - **真实键盘与隔离浏览器交叉验证**：Chrome DevTools MCP `isolatedContext="w2md-r3-incognito"` 中真实 `press_key` `Escape` 验证点选退出恢复原 `onlyInScope`、抽屉 Esc 关闭且焦点归还 `btn-open-drawer`，**console 0 error / 0 warn**（[keyboard-cross-check.json](../test/evidence/M1/M1-5A-r3/keyboard-cross-check.json)）。
+  - **边界与安全合规**：全部 HTML/JS/CSS 任何位置均无脚本执行权限属性字面，运行时所有 iframe 均无脚本执行权限；零外部 CDN、零外部图片请求、零存储写入、零原生 `alert/confirm/prompt`；未占用 5173/8000 端口；冻结 PRD 哈希未变；`app.js` 未改动。
+  - **高清截图**：`docs/test/evidence/M1/M1-5A-r3/screenshots/` 共 15 张 PNG（空态 4 视口、对比态 2 视口、三色、点选、抽屉 2 视口、dirty/导出/帮助弹窗、后端离线、图片取消提示、Token 样张），Agent 已逐张走查。
+- **请用户判断**（L3 视觉确认，回应“好看 100 倍、设计美感、不要 AI 味”）：
+  1. **整体气质**：图纸网格 + 等宽编号 + 刻度尺的“制图台/仪器面板”语言，是否明显比上一版更有设计感、且不像通用 AI 模板？
+  2. **重点细节**：空态画廊的悬停强调条与错峰入场、导出动作区着色、分栏 01/02 铭牌、抽屉铭牌眉标，哪些喜欢/哪些要再调？
+  3. **主流程确认**：PRD 6.3 五条主流程草案（三色标记、点选、抽屉调参、离线图片导出）是否符合使用直觉？
+  4. **试用方式**：直接双击 [index.html](../prototype/index.html)（或 hash 快捷 `#marks=1` / `#pick=1` / `#drawer=1` / `#modal=dirty`）；样张见 [tokens.html](../prototype/tokens.html) 第 7 节。
+- **结论**：`待结论 / 无 / 无`（`M1-5A-r1` 未通过记录与 `M1-5A-r2` 被取代记录均保留于上方备查，本轮 `M1-5A-r3` 待用户给出结论）
+- **事件说明**：本次提交依据用户 2026-12-24“布局和UI再调整美化、好看100倍、设计美感、不要AI味”指令在步骤 5A 内修订完成，插件使用按其指定经 `trae-capabilities/plugin-discovery` 检索（最佳匹配能力已安装，未新增安装）。**不包含进入步骤 5B、初始化 `web/package.json` 或编写生产代码、Git `commit`/`push` 的授权**。提交后步骤 5A 停在 `待验收 + 待结论`；如仍需调整，将在 5A 内修订并新建 `M1-5A-r4`，不覆盖本快照。
+
 ## 用户确认记录
 
 | 日期时间 | 事项 | 类型（不适用/豁免/基线/变更/托管授权/有条件通过） | 结论 | 依据（一句话） |
@@ -357,6 +467,9 @@
 | 2026-12-24 17:30 | 进入步骤 4 任务拆解授权 | 基线 | 允许进入步骤 4，编制里程碑开发计划、阶段任务拆解与验证计划并在完成后提交步骤 4 验收；不含自动进入步骤 5A、业务编码或前后端依赖初始化的授权，未授予跨阶段托管 | 用户原话“进入步骤 4” |
 | 2026-12-24 18:09 | 步骤 4 复核修订授权（选项 A） | 基线 | 确认复核结论并授权全量修订任务拆解与开发计划：修复全部 11 项复核问题，拆分超大任务使单任务保持单一可验证交付物，并依据 `22-stage-gates.md`「业务切片的真实链路验证」将 URL 切片两侧实现与开发期真实链路验证前置（5C/5D 整阶段仍各自验收一次）；修订完成后以 `M1-4-r2` 重新提请步骤 4 验收，不含进入 5A 授权 | 用户原话“选项 A，全量修订并拆细超大任务，同时把 URL 真实链路验证前置” |
 | 2026-12-24 18:38 | 步骤 4 `M1-4-r2` 验收通过与本地 Git 提交授权 | 基线 | 确认通过步骤 4 任务拆解与开发计划基线（`M1-4-r2`）；授权检查项目中不需要提交的文件并执行本地 Git 提交（commit）；未授权自动进入步骤 5A，未授权执行 git push | 用户原话“验收通过，检查项目还有哪些文件不需要提交，然后提交” |
+| 2026-12-24 20:32 | 进入步骤 5A 前端原型设计授权 | 基线 | 允许执行步骤 5A 三个原型任务（T-001～T-003），在 `docs/prototype/` 构建静态可交互原型并提交 `M1-5A-r1` 验收；不含进入 5B、写 `web/` 生产代码、Git 提交或 push 授权 | 用户原话“进入步骤 5A” |
+| 2026-12-24 21:18 | 5A | 用户原话：“布局与UI有点丑，没有设计感，而且信息密度较大，按钮和功能难以区分，字体有点偏小。重新优化设计布局与UI”（同轮并要求检查复核；另指定使用 frontend-design 插件能力） | `M1-5A-r1` 视觉/L3 未通过验收，结合只读复核门控问题在步骤 5A 内修订并新建 `M1-5A-r2`；未授权进入 5B 或 Git 提交 |
+| 2026-12-24 23:58 | 5A | 用户原话：“原型设计的布局和UI再调整美化一下，比现在好看100倍，做点设计美感不要AI味”（并指定使用 trae-remote-official:trae-capabilities 插件） | 在步骤 5A 内完成第三轮视觉修订并新建 `M1-5A-r3` 提交验收（`M1-5A-r2` 待验收提交按约定被取代、快照保留）；未授权进入 5B 或 Git 提交 |
 
 ---
 
@@ -369,9 +482,9 @@
 
 | 任务ID | 名称 | 阶段/切片 | 状态 | 优先级 | 负责人 | 调度详情 |
 |--------|------|-----------|------|--------|--------|----------|
-| T-001 | 设计 Token、色彩对比度与基础组件样式原型 | M1/5A | 待开发 | P0 | main | [详情](#t-001-调度) |
-| T-002 | 工作台总体布局、三输入区、工具栏与高级设置抽屉原型 | M1/5A | 待开发 | P0 | main | [详情](#t-002-调度) |
-| T-003 | 左右对比、三色标记、点选操作条、漏斗弹层与确认弹窗交互原型 | M1/5A | 待开发 | P0 | main | [详情](#t-003-调度) |
+| T-001 | 设计 Token、色彩对比度与基础组件样式原型 | M1/5A | 已完成 | P0 | main | [详情](#t-001-调度) |
+| T-002 | 工作台总体布局、三输入区、工具栏与高级设置抽屉原型 | M1/5A | 已完成 | P0 | main | [详情](#t-002-调度) |
+| T-003 | 左右对比、三色标记、点选操作条、漏斗弹层与确认弹窗交互原型 | M1/5A | 已完成 | P0 | main | [详情](#t-003-调度) |
 | T-004 | 全量状态矩阵、异常恢复与点选原子交互细化 | M1/5B | 待开发 | P0 | main | [详情](#t-004-调度) |
 | T-005 | 字段级共享契约、错误/警告枚举与上游契约张力澄清冻结 | M1/5B | 待开发 | P0 | main | [详情](#t-005-调度) |
 | T-006 | 前端模型归属、`PrefsSchema` 白黑名单、沙箱与点选接口冻结及 5B 汇总 | M1/5B | 待开发 | P0 | main | [详情](#t-006-调度) |
@@ -430,8 +543,8 @@
 - **依赖任务/契约**：无（首个任务；前置基线为已验收 PRD v0.7 与 tech-arch/api-contract v1.1）。
 - **顺序/并行条件**：本阶段串行第 1 个任务，先行完成 token 基线供 T-002、T-003 直接引用 `styles.css`。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5A.md 中 T-001 章节](tasks/M1/STEP-5A.md#t-001)
-- **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/styles.css`、`docs/prototype/tokens.html`、`docs/prototype/design-spec.md`（视觉与 token 章节）、`docs/test/evidence/M1/M1-5A-r1/` 下对比度报告与截图；实际产出：未产生（待开发）；验证证据：未验证（步骤 4 计划阶段尚未执行；执行后归档至 `docs/test/evidence/M1/M1-5A-r1/` 并在所属阶段 STEP「验证与验收」回填实际证据链接）
-- **阻塞 / 下一步**：前置已满足（步骤 4 验收通过后启动 5A 即解锁）/ 第一步：建立 `styles.css` token 变量与对比度核算脚本。
+- **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/styles.css`、`docs/prototype/tokens.html`、`docs/prototype/design-spec.md`（视觉与 token 章节）、`docs/test/evidence/M1/M1-5A-r1/` 下对比度报告与截图；实际产出：已按用户反馈放大字号阶梯（15px 主输入/按钮、13.5px 控件、14px 编辑器）并重制 5 类按钮层级与实色标记角标 token，`M1-5A-r3` 又叠加技术图纸/仪器面板视觉升级（网格画布、等宽编号、刻度尺、动作区着色）并同步 `tokens.html` 与 `design-spec.md` 第 1 章；验证证据：对比度复测 22/22 ≥4.5:1（最低 5.91:1），见 [contrast-report.md](../test/evidence/M1/M1-5A-r3/contrast-report.md) 与 [tokens.html](../prototype/tokens.html)（r3 截图 `r3-tokens-1440x2400.png`）
+- **阻塞 / 下一步**：已完成 r3 复测与 L1 验证；L3 视觉与 r3 整体一并提交用户确认。
 - **正式验收记录**：未提交（归属步骤 5A 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-002-调度"></a>
@@ -442,8 +555,8 @@
 - **依赖任务/契约**：前置任务：T-001（均须先完成并通过任务级验证）
 - **顺序/并行条件**：5A 串行第 2 个任务，必须在 T-001 完成后开始。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5A.md 中 T-002 章节](tasks/M1/STEP-5A.md#t-002)
-- **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/index.html`（布局骨架与输入/工具条部分）、`docs/prototype/styles.css`（布局增量）、`docs/prototype/design-spec.md`（布局与组件映射章节）；实际产出：未产生（待开发）；验证证据：未验证（步骤 4 计划阶段尚未执行；执行后归档至 `docs/test/evidence/M1/M1-5A-r1/` 并在所属阶段 STEP「验证与验收」回填实际证据链接）
-- **阻塞 / 下一步**：前置 T-001 未完成前不启动（同阶段串行）/ 启动第一步：复制 token 样式并搭建 `index.html` 顶部与输入骨架。
+- **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/index.html`（布局骨架与输入/工具条部分）、`docs/prototype/styles.css`（布局增量）、`docs/prototype/design-spec.md`（布局与组件映射章节）；实际产出：已重构统一命令台（文件夹式图标 Tab、44px 大输入框、内网安全次级折叠、5 组眉标配置单元与独立导出动作区）与右侧高级抽屉，补齐参数调优实时重算与焦点归还；`M1-5A-r3` 保持该骨架不变叠加序号眉标/刻度尺/动作区着色并复制度量；验证证据：4 视口无横向溢出（1920/1440 工具条单行 84px、1280/900 整齐 2 行），抽屉表单 ≤560px，真实 Esc 关闭焦点归还；证据见 `M1-5A-r3` 截图与 [viewport-overflow-check.json](../test/evidence/M1/M1-5A-r3/viewport-overflow-check.json)
+- **阻塞 / 下一步**：已完成 r3 布局与 L1/L2 验证；流转完成 T-003 全流程验收。
 - **正式验收记录**：未提交（归属步骤 5A 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-003-调度"></a>
@@ -454,8 +567,8 @@
 - **依赖任务/契约**：前置任务：T-001、T-002（均须先完成并通过任务级验证）
 - **顺序/并行条件**：5A 串行第 3 个任务（阶段收尾任务），T-001、T-002 完成后执行；全部完成后提交 5A 阶段验收（不自动进入 5B）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5A.md 中 T-003 章节](tasks/M1/STEP-5A.md#t-003)
-- **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/index.html`（完整 5A 原型页）、`docs/prototype/app.js`、`docs/prototype/design-spec.md`（5A 完整版）、`docs/test/evidence/M1/M1-5A-r1/` 全流程走查截图与记录；实际产出：未产生（待开发）；验证证据：未验证（步骤 4 计划阶段尚未执行；执行后归档至 `docs/test/evidence/M1/M1-5A-r1/` 并在所属阶段 STEP「验证与验收」回填实际证据链接）
-- **阻塞 / 下一步**：前置 T-001、T-002 未完成前不启动 / 启动第一步：在 `index.html` 搭建左右对比容器与覆盖标记层。
+- **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/index.html`（完整 5A 原型页）、`docs/prototype/app.js`、`docs/prototype/design-spec.md`（5A 完整版）、`docs/test/evidence/M1/M1-5A-r1/` 全流程走查截图与记录；实际产出：已完成缩略图示例画廊空态、左右对比与行号视图、三色标记（随滚动精准跟随）、点选完整状态机、按 PRD 6.3 原文五条流程补齐文件导入/拖拽遮罩/URL 与图片取消态/GFM 渲染预览，并全量重写 `design-spec.md` 与 `index.md`；验证证据：严格按 PRD 6.3 原文流程 1～5 自动化测试 **76/76 布尔断言（`M1-5A-r3` 两轮连续通过）**（[interaction-test-results.json](../test/evidence/M1/M1-5A-r3/interaction-test-results.json)）与 MCP 真实键盘 Escape 交叉验证（[keyboard-cross-check.json](../test/evidence/M1/M1-5A-r3/keyboard-cross-check.json)），console 0 错误/警告
+- **阻塞 / 下一步**：T-001～T-003 全部完成，以 `M1-5A-r3` 提交用户验收，停在待验收/待结论。
 - **正式验收记录**：未提交（归属步骤 5A 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-004-调度"></a>
@@ -1076,7 +1189,7 @@
 
 ## 风险与阻塞
 
-- **当前阶段门控**：步骤 1-2、步骤 3 与步骤 4 均已验收通过（`已完成 + 已通过`），无待验收提交或阶段门控阻塞，任务池 52 项保持 `待开发`。当前停在步骤 4 完成点：用户本次仅授权验收登记、排除不需提交文件并执行本地 Git commit（不 push），**未授权进入步骤 5A**；收到用户明确进入 5A 指令前不得开始原型设计或编码。
+- **当前阶段门控**：步骤 1-2、3、4 均已验收通过。当前阶段 5A 第三轮提交修订 `M1-5A-r3` 处于 `待验收 + 待结论`（2026-12-24 23:58 提交）；用户此前的“进入步骤 5A”、重设计 UI 与本轮“好看 100 倍/设计美感/不要 AI 味”美化授权均不含进入 5B、写 `web/` 生产代码、Git 提交或 `git push` 的授权。须待用户对 `M1-5A-r3` 明确验收通过并授权进入 5B 后方可继续。
 - **已确认生效的 4 项口径（不再是待确认事项）**：技术栈精确基线（`tailwindcss` 在 `devDependencies`）、PRD 用例 7 URL 测试预期 `https://target-site.com/post/doc`（不改 PRD）、去噪标记/点选沙箱 `allow-same-origin`（无 `allow-scripts`）细化与 `sandbox=""` 预览去 `href`、`raw-full` 用例 1 分模式断言口径（不改 PRD）——均已登记在上方「用户确认记录」，后续步骤 4/5/8 直接遵循。
 - **验收基线可回取性**：`M1-3-r2` 提交时原始文件快照保存在工作区 `docs/test/evidence/M1/M1-3-r2/submission-snapshot/`（不可变，已验证哈希一致）；验收生效后（仅 ADR 状态与头部生效标记更新）的文件快照保存在 `docs/test/evidence/M1/M1-3-r2/accepted-snapshot/`；回归脚本与原始测试日志在 `docs/test/evidence/M1/M1-3-r2/verification/`。均在**工作区内持久保存**且未被 `.gitignore` 忽略，可纳入版本管理（尚未执行 Git 提交）。
 - **留待后续阶段（步骤 4/5/8）完成的工作与未验证项**：
@@ -1184,3 +1297,33 @@
 
 **验证与验收状态**：
 - 验收通过终检、通过快照三方哈希与官方只读脚本检查全部通过；冻结 PRD SHA256 未变。
+
+### 2026-12-24 20:32 进度快照
+
+**当前进度**：步骤 5A（前端原型设计）启动，任务 `T-001` 开发中、`T-002`/`T-003` 待开发；前置步骤 1-2、3、4 均已验收通过。
+
+**已完成**：
+- 步骤 4 计划与任务拆解基线（`M1-4-r2`）验收通过并完成本地 Git 提交 `0dbe0f5`（用户已确认）。
+
+**进行中**：
+- `T-001` 设计 Token、色彩对比度与基础组件样式原型。
+
+**下一步**：
+- 完成 `T-001` 并自验通过后依次推进 `T-002`、`T-003`，全阶段通过门控后提交 `M1-5A-r1` 验收。
+
+**风险与阻塞**：
+- 无阻塞；本次授权不含进入 5B、写生产代码或 Git 提交/push。
+
+**关键决策/变更**：
+- 原型采用原生 HTML/CSS/JS 代码原型落 `docs/prototype/`（遵循 `STEP-5A.md` 已验收路径），并以 `docs/prototype/index.md` 作为唯一权威设计入口满足 `6-frontend-rules.md` 入口要求；零外部 CDN。
+
+**验证与验收状态**：
+- 5A 业务验证尚未执行；后续用 Python 对比度脚本与 Chrome DevTools MCP `isolatedContext` 无痕隔离实测。
+
+| 2026-12-24 20:52 | 步骤 5A 提交 `M1-5A-r1`（待验收） | [M1-5A-r1](#m1-5a-r1)（T-001～T-003 已完成，持久提交快照与 manifest 已生成） | [STEP-5A.md](tasks/M1/STEP-5A.md) |
+
+| 2026-12-24 21:18 | 步骤 5A 修订重开（r1 未通过保留快照） | 用户视觉反馈与只读复核发现门控问题，T-001～T-003 退回开发中 | [STEP-5A.md](tasks/M1/STEP-5A.md) |
+
+| 2026-12-24 21:49 | 步骤 5A 第二轮提交 `M1-5A-r2`（待验收） | [M1-5A-r2](#m1-5a-r2)（重做布局与 UI 并闭环复核问题，T-001～T-003 完成，持久快照已生成） | [STEP-5A.md](tasks/M1/STEP-5A.md) |
+
+| 2026-12-24 23:58 | 步骤 5A 第三轮提交 `M1-5A-r3`（待验收） | [M1-5A-r3](#m1-5a-r3)（技术图纸/仪器面板方向美化，76/76 两轮连续通过、22/22 对比度、16 项零溢出，持久快照已生成；r2 待验收提交按约定被取代） | [STEP-5A.md](tasks/M1/STEP-5A.md) |

@@ -1,0 +1,29 @@
+{
+  "revision": "M1-5A-r3",
+  "method": "Chrome DevTools MCP isolatedContext（隔离上下文，无插件无缓存）真实键盘 press_key 与焦点交叉验证",
+  "checkedAt": "2026-12-24（UTC+8）",
+  "checks": [
+    {
+      "item": "Esc 退出点选并恢复 onlyInScope",
+      "observation": "打开 index.html#pick=1（整页加载后点选浮条可见）→ 真实 press_key Escape → state.pointSelectActive=false、#picker-bar hidden=true、#pick-catcher hidden=true、state.onlyInScope 恢复为 true",
+      "pass": true
+    },
+    {
+      "item": "Esc 关闭高级抽屉并归还焦点",
+      "observation": "打开 index.html#drawer=1（抽屉可见）→ 真实 press_key Escape → #advanced-drawer 的 is-open 类移除（drawerOpen=false）→ document.activeElement 归还为 #btn-open-drawer（focusReturned=true）",
+      "pass": true
+    },
+    {
+      "item": "console 无 error/warn",
+      "observation": "交互后页面 console 仅 1 条 issue 级提示（form field 缺 id/name，r2 起即存在的既有问题，与本批次改动无关），无 error 与 warn",
+      "pass": true
+    },
+    {
+      "item": "hash 预览状态初始化",
+      "observation": "#pick=1 / #drawer=1 经整页加载（reload）均正确初始化到目标状态；同文档 hash 切换不重跑初始化为 app.js 既有行为（r2 相同），不影响双击打开与截图流程",
+      "pass": true
+    }
+  ],
+  "environmentNote": "MCP 会话使用 isolatedContext=w2md-r3-incognito 隔离上下文；截图与回归套件使用独立临时 user-data-dir 的 headless Chrome，均无插件与缓存干扰。",
+  "allPass": true
+}

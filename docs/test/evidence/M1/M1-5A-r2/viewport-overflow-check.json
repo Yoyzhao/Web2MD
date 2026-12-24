@@ -1,0 +1,30 @@
+[
+  {
+    "vw": 1920,
+    "sw": 1920,
+    "noOverflow": true,
+    "toolbarRowsTop": 84,
+    "viewportParam": "1920x1080"
+  },
+  {
+    "vw": 1440,
+    "sw": 1440,
+    "noOverflow": true,
+    "toolbarRowsTop": 84,
+    "viewportParam": "1440x900"
+  },
+  {
+    "vw": 1280,
+    "sw": 1280,
+    "noOverflow": true,
+    "toolbarRowsTop": 149,
+    "viewportParam": "1280x800"
+  },
+  {
+    "vw": 900,
+    "sw": 900,
+    "noOverflow": true,
+    "toolbarRowsTop": 149,
+    "viewportParam": "900x800"
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "environment": "Chrome headless=new 独立临时 user-data-dir（无插件无缓存隔离），file:// 本地加载，CDP 执行",
+  "viewport": "1440x900",
+  "defaults": {
+    "inputTabIsUrl": true,
+    "contentModeIsSmart": true,
+    "imageModeIsOnline": true,
+    "metadataIsFrontmatter": true,
+    "onlyInScopeChecked": true,
+    "syncScrollUnchecked": true,
+    "markRemovedChecked": true,
+    "welcome4ShowcaseCardsShown": true,
+    "compareHiddenBeforeLoad": true,
+    "fontSizeAndInputHeightEnlarged": true,
+    "noHorizontalOverflowAt1440": true,
+    "metrics": {
+      "mainBtnFs": 15,
+      "mdFs": 14,
+      "urlInpH": 44
+    }
+  },
+  "flow1_urlMainChain": {
+    "loadingChangesMainBtnToCancel": true,
+    "loadingStatusTextShownBelowInput": true,
+    "previewSandboxIsStrictlyEmptyWhenOnlyScope": true,
+    "clickCancelRestoresMainButton": true,
+    "clickCancelShowsCancelNotice": true,
+    "autoConvertsAfterFetchToRightMarkdown": true,
+    "funnelHasFiveStructureCountsIncludingCode": true,
+    "clickExportMainOpensConfirmDialog": true,
+    "privateUrlBlockedWithRedErrorAlert": true,
+    "errorAlertHasSwitchToFileButton": true,
+    "errorKeepsLastSuccessfulResult": true
+  },
+  "flow2_pointFineTune": {
+    "enterPointShowsCompleteOriginalWeb": true,
+    "defaultSubModeIsInclude": true,
+    "noIframeEverContainsForbiddenScriptsFlag": true,
+    "grainUpDownButtonsRespond": true,
+    "selectBodyContainerWritesIncludeSelectorAndBadge": true,
+    "rightOutputsOnlyLockedContainer": true,
+    "_dbgPromo": {
+      "connected": true,
+      "rect": [
+        27,
+        14,
+        477,
+        38
+      ],
+      "frH": 91,
+      "liveIframeIsSameNode": true,
+      "liveIframeH": 91,
+      "point": [
+        26,
+        32
+      ],
+      "hit": "DIV.promo-card",
+      "cand": "DIV.promo-card",
+      "docSame": true,
+      "heights": {
+        "topbar": 54,
+        "control": 505,
+        "notices": 249,
+        "workspace": 341,
+        "compare": 313,
+        "metrics": 50,
+        "split": 253,
+        "paneTop": 117,
+        "paneBody": 91,
+        "iframe": 91,
+        "winH": 900,
+        "noticeCount": 3,
+        "cmd": 248,
+        "tabs": 44,
+        "urlPanel": 97,
+        "toolbar": 105,
+        "toolbarSW": [
+          1394,
+          1394,
+          105.390625
+        ],
+        "metricsSW": [
+          1394,
+          1394,
+          50
+        ],
+        "funnelChildren": [
+          "funnel-stage:265",
+          "funnel-arrow:8",
+          "funnel-stage:229",
+          "funnel-diff:146",
+          "funnel-arrow:8",
+          "funnel-stage:255",
+          "funnel-diff funnel-diff-md:129",
+          "funnel-right:223"
+        ],
+        "toolbarKids": [
+          "tb-source w240 h85 dy10",
+          "cell w259 h85 dy10",
+          "cell w181 h85 dy10",
+          "cell w269 h85 dy10",
+          "tb-export w412 h85 dy10"
+        ]
+      }
+    },
+    "excludeInternalPromoRemovesFromMarkdown": true,
+    "excludeChipShownWithCloseBtn": true,
+    "undoLastRestoresExcludedBlock": true,
+    "chipCloseRestoresExcludedBlock": true,
+    "_dbgP": {
+      "connected": true,
+      "rect": [
+        23,
+        14,
+        477,
+        44
+      ],
+      "frH": 91,
+      "liveIframeIsSameNode": true,
+      "liveIframeH": 91,
+      "point": [
+        28,
+        27
+      ],
+      "hit": "P.",
+      "cand": "P.",
+      "docSame": true,
+      "heights": {
+        "topbar": 54,
+        "control": 505,
+        "notices": 249,
+        "workspace": 341,
+        "compare": 313,
+        "metrics": 50,
+        "split": 253,
+        "paneTop": 117,
+        "paneBody": 91,
+        "iframe": 91,
+        "winH": 900,
+        "noticeCount": 3,
+        "cmd": 248,
+        "tabs": 44,
+        "urlPanel": 97,
+        "toolbar": 105,
+        "toolbarSW": [
+          1394,
+          1394,
+          105.390625
+        ],
+        "metricsSW": [
+          1394,
+          1394,
+          50
+        ],
+        "funnelChildren": [
+          "funnel-stage:265",
+          "funnel-arrow:8",
+          "funnel-stage:229",
+          "funnel-diff:146",
+          "funnel-arrow:8",
+          "funnel-stage:255",
+          "funnel-diff funnel-diff-md:129",
+          "funnel-right:223"
+        ],
+        "toolbarKids": [
+          "tb-source w240 h85 dy10",
+          "cell w259 h85 dy10",
+          "cell w181 h85 dy10",
+          "cell w269 h85 dy10",
+          "tb-export w412 h85 dy10"
+        ]
+      }
+    },
+    "sessionCurrentCandidateBeforeClick": "<p>在将技术网页转换为 Markdown 时，最影响可用性的往往不是转换本身，而是侧栏链接、订阅弹窗与重复副本混入正文，造成内容缺失或冗余重复。</p>",
+    "sameDocAsCached": true,
+    "grainHoverTagBeforeClick": "p · 68 字",
+    "grainActualSelectorAfterClick": "#sim-article > p",
+    "grainMoveThenClickLocksHoveredBlock": true,
+    "resetAllClearsPickAndLockKeepsCustomCss": true,
+    "escExitsAndRestoresOnlyInScope": true
+  },
+  "flow3_localFile": {
+    "entryViaFailureNoticeJumpToFileTab": true,
+    "dragIntoWindowShowsFullPageOverlayText": true,
+    "dropHidesOverlayAndShowsFileCardAndRefreshes": true,
+    "clickDropZoneTriggersRealFileInput": true
+  },
+  "flow4_paramTuning": {
+    "drawerOpensAndFormWidthMax560": true,
+    "_drawerDiag": {
+      "open": true,
+      "w": 560,
+      "drawerW": 620,
+      "csDisplay": "flex",
+      "anim": "w2m-drawer-in",
+      "modalOpen": [],
+      "viewport": 1440
+    },
+    "changingTurndownParamRefreshesMarkdownLocally": true,
+    "presetAutoMarkedCustom": true,
+    "drawerShowsAppliedIndicator": true,
+    "headingStyleSetextApplied": true,
+    "keepImagesOffRemovesImageTokensAndUpdatesFunnel": true,
+    "linkStyleControlsLinkReferenceDisabled": true,
+    "customCssSelectorIgnoresBlockLocally": true,
+    "invalidCustomCssHighlightsInputError": true,
+    "dirtyParamChangeOpensConfirmAndBlocks": true,
+    "dirtyCancelRollsBackParamControlAndEdit": true,
+    "dirtyConfirmRecomputesAndKeepsTempBackup": true,
+    "escClosesDrawerAndRestoresFocusToTrigger": true
+  },
+  "backendOfflineFallback": {
+    "offlineShowsRedDotBannerAndNotice": true,
+    "urlFetchBlockedWithOfflineNotice": true,
+    "pasteHtmlStillConvertsWhenBackendOffline": true,
+    "localImageDownloadBlockedWhenOffline": true,
+    "reconnectRestoresOnline": true
+  },
+  "flow5_offlineImageExport": {
+    "switchingLocalShowsProgressCapsuleAndCancelBtn": true,
+    "mainExportButtonChangesToZipLabel": true,
+    "readyImagesImmediatelyMappedToLocalPathInMarkdown": true,
+    "renderPreviewShowsLocalImagesAndOnlineFallbackCards": true,
+    "cancelShowsExactContractNoticeText": true,
+    "cancelNoticeHasRetryContinueButton": true,
+    "downloadActuallyStopsAfterCancel": true,
+    "retryContinueResumesDownloadProgress": true,
+    "failuresDialogOpensWithRetryAndRemoveButtons": true,
+    "removeFailuresRequiresInlineConfirmation": true,
+    "removedFailureImagesRemovedFromMarkdownTokens": true,
+    "retryRemainingFailuresExecutes": true,
+    "exportDuringDownloadOpensChoiceDialog": true,
+    "exportZipConfirmDialogShown": true,
+    "confirmExportClosesDialogAndShowsSuccessAlert": true
+  },
+  "securityAndSandbox": {
+    "noIframeHasForbiddenScriptFlag": true,
+    "htmlSourceHasNoForbiddenScriptLiteral": true,
+    "rightPreviewSandboxIsStrictlyEmpty": true
+  },
+  "summary": {
+    "totalBooleanAssertions": 83,
+    "passedBooleanAssertions": 83,
+    "failedPaths": [],
+    "allPass": true
+  }
+}

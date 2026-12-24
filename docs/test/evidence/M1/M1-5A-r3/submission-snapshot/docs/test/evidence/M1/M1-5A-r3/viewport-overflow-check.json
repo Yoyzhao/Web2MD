@@ -1,0 +1,30 @@
+{
+  "revision": "M1-5A-r3",
+  "method": "自写纯标准库 CDP 工具 screenshot_cdp.py（隔离临时 user-data-dir，headless=new，--force-prefers-reduced-motion），每视口真实等待加载后执行 document.documentElement.scrollWidth - window.innerWidth",
+  "checkedAt": "2026-12-24（UTC+8）",
+  "results": [
+    { "url": "index.html（空态）", "viewport": "1920x1080", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html（空态）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html（空态）", "viewport": "1280x800", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html（空态）", "viewport": "900x800", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#demo=1（对比态）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#demo=1（对比态）", "viewport": "1280x800", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#marks=1（三色标记）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#pick=1（点选模式）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#drawer=1（高级抽屉）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#drawer=1（高级抽屉）", "viewport": "1280x800", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#modal=export（导出弹窗）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#modal=dirty（覆盖确认）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#modal=help（使用帮助）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#offline=1（后端离线）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "index.html#cancelled=1（图片取消）", "viewport": "1440x900", "scrollWidthMinusInnerWidth": 0, "pass": true },
+    { "url": "tokens.html（样张）", "viewport": "1440x2400", "scrollWidthMinusInnerWidth": 0, "pass": true }
+  ],
+  "layoutMetrics": {
+    "toolbarEmpty1440": "84px 单行（与 M1-5A-r2 记录一致）",
+    "toolbarEmpty1280and900": "149px 两行（与 M1-5A-r2 记录一致）",
+    "compareMetricsStrip1440": "50px 单行（含等宽阶段序号 01·02·03）",
+    "compareMetricsStrip1280": "88px 两行（与 r2 的换行形态一致）"
+  },
+  "allPass": true
+}

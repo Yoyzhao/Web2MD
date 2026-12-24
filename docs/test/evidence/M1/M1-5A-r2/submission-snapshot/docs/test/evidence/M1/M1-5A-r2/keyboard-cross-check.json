@@ -1,0 +1,20 @@
+{
+  "tool": "Chrome DevTools MCP press_key (真实浏览器键盘事件) + isolatedContext=w2m-5a-r2-verify",
+  "pickerEscape": {
+    "pointExitedAfterRealEsc": true,
+    "onlyInScopeRestored": true,
+    "pickerBarHidden": true
+  },
+  "drawerEscape": {
+    "drawerOpenAfterClick": true,
+    "drawerClosedAfterEsc": true,
+    "focusReturnedToOpenButton": true
+  },
+  "consoleErrorWarnAssertMessages": 0,
+  "cdpHeadlessFullFlowSuite": {
+    "file": "../interaction-test-results.json",
+    "totalBooleanAssertions": 76,
+    "passedBooleanAssertions": 76,
+    "allPass": true
+  }
+}

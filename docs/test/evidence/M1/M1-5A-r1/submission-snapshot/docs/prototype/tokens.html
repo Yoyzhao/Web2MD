@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web2MD · 设计 Token 与基础组件样张（5A T-001）</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; }
+    .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .sub { color: var(--text-secondary); font-size: var(--fs-sm); margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    @media (max-width: 900px) { .col-6, .col-4 { grid-column: span 12; } }
+    .pad { padding: 18px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-top: 12px; }
+    .swatch { border: 1px solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: #fff; }
+    .swatch-color { height: 46px; display: flex; align-items: flex-end; padding: 5px 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+    .swatch-meta { padding: 7px 9px; font-size: 12px; color: var(--text-body); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .type-line { display: flex; align-items: baseline; gap: 14px; border-bottom: 1px dashed var(--border-default); padding-bottom: 8px; }
+    .type-tag { width: 120px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
+    .mapping { font-size: 11px; color: var(--text-secondary); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-default); }
+    .mock-drawer {
+      width: 100%; max-width: 560px; margin: 12px auto 0; border: 1px solid var(--border-default);
+      border-radius: var(--radius-panel); background: var(--bg-panel); box-shadow: var(--shadow-overlay); overflow: hidden;
+    }
+    .mock-modal {
+      width: 100%; max-width: 470px; margin: 12px auto 0; border: 1px solid var(--border-default);
+      border-radius: var(--radius-panel); background: var(--bg-panel); box-shadow: var(--shadow-overlay); overflow: hidden;
+    }
+    .form-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-default); font-size: 13px; }
+    .mark-stage {
+      position: relative; border: 1px solid var(--border-default); border-radius: var(--radius-control);
+      background: #FFFFFF; padding: 14px 16px; overflow: hidden; font-size: 13px; line-height: 1.7; color: #111827;
+    }
+    .mark-layer { position: relative; margin: 8px 0; padding: 6px 8px; border-radius: 4px; }
+    .code-sample { background: var(--bg-code); border: 1px solid var(--border-default); border-radius: var(--radius-control); padding: 10px 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--text-primary); overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1>Web2MD 设计 Token 与基础组件基线</h1>
+        <p class="sub">步骤 5A · T-001 样张 ｜ 现代浅色开发者工具风（Linear / VS Code 浅色工具审美）｜ 全部文本组合经 W3C 相对亮度公式实测对比度 ≥ 4.5:1（最低 5.91:1）</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-secondary btn-sm" href="index.html">前往工作台原型 →</a>
+        <span class="badge badge-brand">浅色唯一主题（深色主题列 P1 不在本阶段）</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- 色板 -->
+      <section class="panel col-12 pad" aria-labelledby="sec-color">
+        <h2 id="sec-color">1. 色彩 Token 与语义分工</h2>
+        <p class="muted">遵循 PRD 6.2：画布 <code>#F6F7F9</code>、面板 <code>#FFFFFF</code>、边框 <code>#E5E7EB</code>、品牌靛蓝；成功/警告/错误采用低饱和底色配深色文字。所有文字色均取自对比度达标集合，不使用低对比度浅灰文字。</p>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch-color" style="background:#F6F7F9;">#F6F7F9</div><div class="swatch-meta">画布背景 --bg-canvas</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;">#FFFFFF</div><div class="swatch-meta">面板背景 --bg-panel</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F1F5F9;">#F1F5F9</div><div class="swatch-meta">浅灰填充 --bg-muted</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E5E7EB;">#E5E7EB</div><div class="swatch-meta">默认边框 --border-default</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#4F46E5;color:#fff;">#4F46E5</div><div class="swatch-meta">主按钮品牌靛蓝 --brand-600</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#4338CA;color:#fff;">#4338CA</div><div class="swatch-meta">链接/选中文字 --text-link</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#1E293B;color:#fff;">#1E293B</div><div class="swatch-meta">点选标签深底/正文 --text-body</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#ECFDF5;">#ECFDF5</div><div class="swatch-meta">成功浅底（字 #065F46）</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#FFFBEB;">#FFFBEB</div><div class="swatch-meta">警告浅底（字 #92400E）</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#FEF2F2;">#FEF2F2</div><div class="swatch-meta">错误浅底（字 #B91C1C）</div></div>
+        </div>
+      </section>
+
+      <!-- 字体与排版 -->
+      <section class="panel col-6 pad" aria-labelledby="sec-type">
+        <h2 id="sec-type">2. 字体层级与本地回退栈</h2>
+        <p class="muted">系统无衬线优先（中文 Microsoft YaHei / PingFang SC），代码用 Consolas / Cascadia Code 等宽回退，零外部字体请求。</p>
+        <div class="stack" style="margin-top:14px;">
+          <div class="type-line"><span class="type-tag">20px / h1</span><h1>标题：智能正文转换结果</h1></div>
+          <div class="type-line"><span class="type-tag">16px / h2</span><h2>小节标题：高级设置抽屉</h2></div>
+          <div class="type-line"><span class="type-tag">14px 正文</span><p>正文阅读字号，行高 1.55，适合对比区两侧信息阅读。</p></div>
+          <div class="type-line"><span class="type-tag">13px 控件</span><p style="font-size:13px;">工具条、表单与按钮默认字号（开发者工具高密度布局）。</p></div>
+          <div class="type-line"><span class="type-tag">12px 辅助</span><p class="muted">辅助说明、角标、chips 文字，颜色 <code>#475569</code> 保证可读。</p></div>
+          <div class="code-sample">def convert(text):<br>    return f"# {text}"</div>
+        </div>
+      </section>
+
+      <!-- 按钮 -->
+      <section class="panel col-6 pad" aria-labelledby="sec-btn">
+        <h2 id="sec-btn">3. 按钮层级与状态</h2>
+        <p class="muted">主次层级清晰：每屏核心提交只保留一个主按钮（品牌实底），导出/参数为次按钮，退出/重置为幽灵按钮。</p>
+        <div class="stack" style="margin-top:14px;">
+          <div class="row">
+            <button class="btn btn-primary" type="button">解析并转换（主按钮）</button>
+            <button class="btn btn-secondary" type="button">导出 .md</button>
+            <button class="btn btn-ghost" type="button">重置</button>
+            <button class="btn btn-danger" type="button">移除失败引用</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm btn-primary" type="button">小号主按钮</button>
+            <button class="btn btn-sm btn-secondary" type="button">小号次按钮</button>
+            <button class="btn btn-lg btn-primary" type="button">大号主操作 36px</button>
+          </div>
+          <div class="row">
+            <button class="btn btn-primary" type="button" disabled>加载中…（禁用防并发）</button>
+            <button class="btn btn-secondary" type="button" disabled>暂不可用</button>
+          </div>
+          <p class="muted">提示：按 <span class="kbd">Tab</span> 键切换焦点，可看到 2px 品牌靛蓝 <code>:focus-visible</code> 焦点环（不依赖鼠标悬停）。</p>
+        </div>
+        <div class="mapping">组件映射：5C 原生 button + Tailwind variant 封装（Button 组件）；禁用/加载态接 <code>SessionState.load</code>。</div>
+      </section>
+
+      <!-- 分段与表单 -->
+      <section class="panel col-6 pad" aria-labelledby="sec-seg">
+        <h2 id="sec-seg">4. 分段控件、表单与开关</h2>
+        <p class="muted">分段选中态采用「字重 semibold + 浅靛蓝底色 + 靛蓝边框」三重区分，不仅靠颜色。</p>
+        <div class="stack" style="margin-top:12px;">
+          <div class="row">
+            <div class="seg-group" role="radiogroup" aria-label="输入方式分段示例">
+              <button class="seg-item" role="radio" aria-checked="true" type="button">URL 链接</button>
+              <button class="seg-item" role="radio" aria-checked="false" type="button">网页文件</button>
+              <button class="seg-item" role="radio" aria-checked="false" type="button">粘贴 HTML</button>
+            </div>
+            <div class="seg-group" role="radiogroup" aria-label="内容模式分段示例">
+              <button class="seg-item" role="radio" aria-checked="true" type="button">智能正文</button>
+              <button class="seg-item" role="radio" aria-checked="false" type="button">全文去噪</button>
+              <button class="seg-item" role="radio" aria-checked="false" type="button">原始全文</button>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="demo-url">文章 URL（默认输入态）</label>
+            <input class="field-input" id="demo-url" type="text" placeholder="https://example.com/article">
+          </div>
+          <div>
+            <label class="label" for="demo-err">非法 URL（错误态）</label>
+            <input class="field-input is-invalid" id="demo-err" type="text" value="ftp://127.0.0.1/a" aria-describedby="err-msg">
+            <div class="field-error-text" id="err-msg">协议不支持：仅允许 http:// 或 https://（错误码 UNSUPPORTED_PROTOCOL）</div>
+          </div>
+          <div class="row">
+            <label class="checkbox-row"><input type="checkbox" checked>标记已去噪区域（默认开启）</label>
+            <label class="checkbox-row"><input type="checkbox">同步滚动（默认关闭）</label>
+            <label class="checkbox-row"><input type="checkbox">允许抓取内网/本机地址（默认关闭）</label>
+          </div>
+        </div>
+        <div class="mapping">组件映射：Radix <code>RadioGroup</code>（分段）、原生 <code>input/select/checkbox</code> 或 Radix <code>Checkbox</code>。</div>
+      </section>
+
+      <!-- 徽标 chips 与 Alert -->
+      <section class="panel col-6 pad" aria-labelledby="sec-tag">
+        <h2 id="sec-tag">5. 徽标、排除 Chips 与状态提示条</h2>
+        <div class="stack" style="margin-top:12px;">
+          <div class="row">
+            <span class="badge badge-brand">已锁定选取 article#main</span>
+            <span class="badge badge-success"><span class="status-dot status-dot-ok"></span>后端正常</span>
+            <span class="badge badge-error"><span class="status-dot status-dot-off"></span>后端未连接</span>
+            <span class="badge badge-warning">已手动修改</span>
+          </div>
+          <div class="row">
+            <span class="chip"><span class="chip-text">#1 .promo-banner</span><button class="chip-close" type="button" aria-label="删除排除规则 .promo-banner">×</button></span>
+            <span class="chip"><span class="chip-text">#2 aside.sidebar-ad</span><button class="chip-close" type="button" aria-label="删除排除规则 aside.sidebar-ad">×</button></span>
+          </div>
+          <div class="alert alert-info" role="status"><span class="alert-icon">i</span><div class="alert-body">非 UTF-8 页面已自动转换为 UTF-8（检测编码 gb18030），原文结构保持不变。</div></div>
+          <div class="alert alert-warning" role="alert"><span class="alert-icon">!</span><div class="alert-body"><div class="alert-title">疑似登录墙或分页截断（只警告不拦截）</div><div>可见正文偏少且存在密码框，建议用浏览器另存文件导入获得完整正文。</div><div class="alert-actions"><button class="btn btn-sm btn-secondary" type="button">改用网页文件导入</button></div></div></div>
+          <div class="alert alert-error" role="alert"><span class="alert-icon">×</span><div class="alert-body"><div class="alert-title">安全拦截 SSRF_BLOCKED</div><div>目标地址为内网/本机回环地址（127.0.0.1）。如确需抓取请勾选“允许抓取内网/本机地址”（仅本次有效）。</div></div></div>
+          <div class="alert alert-success" role="status"><span class="alert-icon">✓</span><div class="alert-body">转换完成：核心内容保留完整，用时 0.18s。</div></div>
+        </div>
+        <div class="mapping">组件映射：Radix <code>Popover</code>（明细展开）、Radix <code>Tooltip</code>；Alert 自定义轻封装（关闭按钮非自动消失）。</div>
+      </section>
+
+      <!-- 三色标记与点选 -->
+      <section class="panel col-12 pad" aria-labelledby="sec-mark">
+        <h2 id="sec-mark">6. 三色去噪标记与点选高亮语义样张</h2>
+        <p class="muted">严格对齐 <code>RemovedRegion.category</code>：仅点选排除（manual）为红色斜纹；手输 CSS（manual-css）为浅灰“手动 CSS 忽略”；其余自动去噪/范围外为浅灰原因角标。角标全部采用实色底保证任意网页背景下文字对比达标。</p>
+        <div class="mark-stage" style="margin-top:12px;">
+          <h3 style="margin-bottom:6px;">原网页正文（原色 = 已进入转换，无标记）</h3>
+          <p>本节介绍如何安装与运行命令行工具，保留正文段落与配图展示原色。</p>
+
+          <div class="mark-layer mark-auto">
+            <span class="mark-badge" type="button">导航与侧栏链接（链接密度 &gt;60% · 点击查看原因）</span>
+          </div>
+
+          <div class="mark-layer mark-manual-css">
+            <span class="mark-badge">手动 CSS 忽略（.ad-slot · 点击提示到高级设置编辑）</span>
+          </div>
+
+          <div class="mark-layer mark-manual">
+            <span class="mark-badge mark-badge-manual" type="button">已排除 #promo-card（点选排除 · 点击恢复）</span>
+          </div>
+
+          <div class="mark-layer mark-auto" style="background:rgba(100,116,139,0.08);">
+            <span class="mark-badge">未在选取范围内（锁定区域外提示）</span>
+          </div>
+
+          <div class="pick-outline" style="margin:12px 0 6px; padding:8px 10px; border-radius:4px;">
+            <span class="pick-tag">section.article-body · 486 字（点选悬停高亮）</span>
+          </div>
+        </div>
+        <div class="mapping">实现意图（5C）：覆盖层全部放在父页面容器绝对定位层（不插入 iframe 内部 DOM、不修改原网页盒模型）；点击浅灰只弹找回说明，点击红色或 chip × 才恢复。</div>
+      </section>
+
+      <!-- 抽屉与弹窗外观 -->
+      <section class="panel col-6 pad" aria-labelledby="sec-drawer">
+        <h2 id="sec-drawer">7. 右侧抽屉外观（表单限宽 ≤560px）</h2>
+        <div class="mock-drawer" role="region" aria-label="抽屉外观样张">
+          <div class="dialog-header"><h3>高级设置</h3><button class="btn btn-sm btn-secondary" type="button">恢复默认安全预设</button></div>
+          <div class="dialog-body">
+            <p class="muted" style="margin-bottom:8px;">参数实时本地重算，无需重新抓取网页。</p>
+            <div class="form-line"><span>列表符号（bulletListMarker）</span><code>-</code></div>
+            <div class="form-line"><span>链接样式（linkStyle）</span><span class="mono" style="font-size:12px;">inlined</span></div>
+            <div class="form-line"><span>悬浮与挂件过滤（denoiseHiddenFloat）</span><label class="checkbox-row"><input type="checkbox" checked aria-label="悬浮与挂件过滤样张"></label></div>
+            <div class="form-line" style="border-bottom:none;"><span>特征与链接密度去噪</span><label class="checkbox-row"><input type="checkbox" checked aria-label="特征与链接密度去噪样张"></label></div>
+          </div>
+          <div class="dialog-footer"><button class="btn btn-primary" type="button">完成</button></div>
+        </div>
+        <div class="mapping">组件映射：Radix <code>Dialog</code>（右侧固定定位抽屉变体）+ 原生表单控件（或 Radix <code>Select</code>）。</div>
+      </section>
+
+      <section class="panel col-6 pad" aria-labelledby="sec-modal">
+        <h2 id="sec-modal">8. 确认弹窗外观（Dialog）</h2>
+        <div class="mock-modal" role="region" aria-label="弹窗外观样张">
+          <div class="dialog-header"><h3>检测到已手动修改 Markdown</h3><span class="badge badge-warning">isDirty</span></div>
+          <div class="dialog-body">
+            <p>重新转换会覆盖当前右栏的手动编辑内容。确认后将保留一份临时副本供本次会话恢复。</p>
+            <div class="code-sample" style="margin-top:10px;">原手改内容预览（前 2 行）…</div>
+          </div>
+          <div class="dialog-footer"><button class="btn btn-ghost" type="button">取消（保留编辑）</button><button class="btn btn-primary" type="button">覆盖重转并保留副本</button></div>
+        </div>
+        <div class="mapping">组件映射：Radix <code>Dialog</code>（焦点锁定、Esc 关闭、aria-labelledby/describedby 由 Radix 保证）。</div>
+      </section>
+    </div>
+  </main>
+  <script>
+    // 仅样张演示：分段控件点击切换 aria-checked（原型不持久化到 localStorage）
+    document.querySelectorAll('.seg-group').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var btn = e.target.closest('.seg-item');
+        if (!btn || btn.disabled) return;
+        g.querySelectorAll('.seg-item').forEach(function (b) { b.setAttribute('aria-checked', 'false'); });
+        btn.setAttribute('aria-checked', 'true');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -86,8 +86,8 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 
 | 验收内容与依据 | 必验或阶段反馈 | 前置条件与验证步骤 | 预期结果 | 工具或确认人 | 实际结果与判定 | 证据或补证动作 |
 |---|---|---|---|---|---|---|
-| 全部文本前景/背景 token 组合满足 WCAG AA ≥4.5:1（PRD 3.3 可访问性） | 必验（L1 技术） | 运行对比度脚本读取 token 色值表计算对比度，检查输出 JSON | 普通文本与按钮文字组合 100% ≥4.5:1，无未核算的硬编码文字色 | Agent（Python 脚本） | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
-| 组件样张视觉方向符合现代浅色开发者工具基调（PRD 6.2） | 阶段反馈（L3 视觉） | 在 Chrome 隔离上下文打开 `tokens.html`，截图并在 1440×900 视口走查圆角、边框、间距与选中态 | 页面无外部网络请求、无样式错乱；分段选中态非仅靠颜色区分；焦点环清晰可见 | Agent 截图走查 + 用户 5A 验收 | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
+| 全部文本前景/背景 token 组合满足 WCAG AA ≥4.5:1（PRD 3.3 可访问性） | 必验（L1 技术） | 运行对比度脚本读取 token 色值表计算对比度，检查输出 JSON | 普通文本与按钮文字组合 100% ≥4.5:1，无未核算的硬编码文字色 | Agent（Python 脚本） | 已通过（L1 客观）：r2 修订后 contrast_check_r2.py 直接解析新版 styles.css 实跑 22/22 文本组合 ≥4.5:1，最低 5.91:1 | 报告 [contrast-report.md](../../../test/evidence/M1/M1-5A-r2/contrast-report.md) 与 [contrast-report.json](../../../test/evidence/M1/M1-5A-r2/contrast-report.json)，脚本位于 `docs/test/evidence/M1/M1-5A-r2/verification/contrast_check_r2.py` |
+| 组件样张视觉方向符合现代浅色开发者工具基调（PRD 6.2） | 阶段反馈（L3 视觉） | 在 Chrome 隔离上下文打开 `tokens.html`，截图并在 1440×900 视口走查圆角、边框、间距与选中态 | 页面无外部网络请求、无样式错乱；分段选中态非仅靠颜色区分；焦点环清晰可见 | Agent 截图走查 + 用户 5A 验收 | 待用户确认（L3 视觉；Agent 已完成走查）：tokens.html 与主原型已按用户反馈放大字号、加入统一线性 SVG 图标与 5 类按钮层级，Agent 截图走查无外部请求与样式错乱，待用户确认视觉基调 | 样张 [tokens.html](../../../prototype/tokens.html)，截图 [r2-tokens-1440x2400.png](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-tokens-1440x2400.png)；规格见 [design-spec.md](../../../prototype/design-spec.md) 第 1 章 |
 
 - **验证步骤**：原型通过本地静态文件直接打开（`file://` 或临时只读静态服务动态端口，禁止占用 5180/18080），验证完成后关闭临时页与服务。
 - **质量门控**：无 lint/单测要求（未进入 5C 工程）；执行 HTML 链接与本地资源引用扫描确认零外部 CDN；对比度脚本 exit 0。
@@ -107,7 +107,6 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 - **风险**：浅灰标记在彩色广告/图片背景上对比不足或角标过密遮挡正文。
 - **兼容性**：无（新建原型文件，不影响既有文档与代码）。
 - **回滚/恢复**：删除 `docs/prototype/` 下本任务新增文件即可完全回退，不涉及依赖或 Git 历史。
-
 <a id="t-002"></a>
 ## 工作台总体布局、三输入区、工具栏与高级设置抽屉原型
 
@@ -177,8 +176,8 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 
 | 验收内容与依据 | 必验或阶段反馈 | 前置条件与验证步骤 | 预期结果 | 工具或确认人 | 实际结果与判定 | 证据或补证动作 |
 |---|---|---|---|---|---|---|
-| 默认选中态与主界面精简符合 PRD 6.1 和 P0-4 配置分层 | 必验（L2 功能） | 打开 `index.html` 读取分段控件选中态与工具条可见控件清单 | 默认 `URL 链接`、`智能正文`、`在线链接`、`frontmatter` 选中；工具条无 Turndown 细节开关，全部在抽屉内 | Agent（DOM 断言脚本） | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
-| 抽屉限宽、窄屏适配与键盘可达满足 PRD 6.2/3.3 | 必验（L1 技术）+ 阶段反馈（L3 视觉） | 在 Chrome 隔离上下文分别设置 1920×1080、1440×900、1280×800、900×800 视口，键盘 Tab 遍历并截图 | 抽屉表单宽 ≤560px 居中；分段控件自身不换行；1280px 及以上三输入与主按钮无截断；900px 宽度工具条正常分组换行 | Agent（Chrome DevTools MCP 截图与 DOM 测量） | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
+| 默认选中态与主界面精简符合 PRD 6.1 和 P0-4 配置分层 | 必验（L2 功能） | 打开 `index.html` 读取分段控件选中态与工具条可见控件清单 | 默认 `URL 链接`、`智能正文`、`在线链接`、`frontmatter` 选中；工具条无 Turndown 细节开关，全部在抽屉内 | Agent（DOM 断言脚本） | 已通过（L2 功能）：隔离环境实测默认 URL 链接 / 智能正文 / 在线链接 / Frontmatter 选中；工具条无 Turndown 细节参数（仅 1 个出处 select、0 个 Turndown checkbox），参数全部收纳在高级抽屉内 | 截图 [r2-hero-empty-1440x900.png](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-hero-empty-1440x900.png) 与 [r2-hero-empty-1920x1080.png](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-hero-empty-1920x1080.png)；断言归档于 [interaction-test-results.json](../../../test/evidence/M1/M1-5A-r2/interaction-test-results.json) |
+| 抽屉限宽、窄屏适配与键盘可达满足 PRD 6.2/3.3 | 必验（L1 技术）+ 阶段反馈（L3 视觉） | 在 Chrome 隔离上下文分别设置 1920×1080、1440×900、1280×800、900×800 视口，键盘 Tab 遍历并截图 | 抽屉表单宽 ≤560px 居中；分段控件自身不换行；1280px 及以上三输入与主按钮无截断；900px 宽度工具条正常分组换行 | Agent（Chrome DevTools MCP 截图与 DOM 测量） | L1 客观项已通过：抽屉表单宽 ≤560px 居中且 display:none 关闭不占位、分段 flexWrap=nowrap、1920/1440/1280/900 四视口无横向溢出（1280/900 工具条整齐 2 行）、三输入切换与 linkStyle 联动通过；真实键盘 Escape 关闭抽屉且焦点归还 btn-open-drawer。L3 视觉体验部分待用户确认。 | 抽屉截图 [1440x900](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-drawer-1440x900.png)、[1280x800](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-drawer-1280x800.png)；窄屏空态 [900x800](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-hero-empty-900x800.png)；键盘交叉验证 [keyboard-cross-check.json](../../../test/evidence/M1/M1-5A-r2/keyboard-cross-check.json)、溢出检查 [viewport-overflow-check.json](../../../test/evidence/M1/M1-5A-r2/viewport-overflow-check.json) |
 
 - **验证步骤**：原型在 Chrome DevTools MCP 隔离上下文（无痕隔离 `isolatedContext`）中打开验证，结束关闭页签并清理上下文。
 - **质量门控**：原型 HTML 无外部脚本/样式/字体请求；所有控件有可访问名称（文本标签或 `aria-label`）；对比度引用 T-001 已达标 token。
@@ -198,7 +197,6 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 - **风险**：工具条按钮与说明文字过多导致 1280px 宽度拥挤误点。
 - **兼容性**：无。
 - **回滚/恢复**：回退 `docs/prototype/index.html` 与样式增量即可，不影响生产环境。
-
 <a id="t-003"></a>
 ## 左右对比、三色标记、点选操作条、漏斗弹层与确认弹窗交互原型
 
@@ -271,9 +269,9 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 
 | 验收内容与依据 | 必验或阶段反馈 | 前置条件与验证步骤 | 预期结果 | 工具或确认人 | 实际结果与判定 | 证据或补证动作 |
 |---|---|---|---|---|---|---|
-| 原型覆盖 PRD 6.1 全部区域与 6.3 五条关键流程的可视路径（P0-6/P0-8/P0-10 主流程草案） | 必验（L2 功能） | 在 Chrome 隔离上下文按 PRD 6.3 流程 1～5 依次点击原型控件，记录每步可见状态变化 | 五条流程均可在原型中找到明确入口、反馈与结果展示，无死按钮或断链入口 | Agent（Chrome DevTools MCP 交互与截图） | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
-| 三色标记语义与沙箱视觉说明准确（P0-6 用例 5/6/7、P0-10 安全约束的草案承接） | 必验（L1 技术） | 检查原型中浅灰/红标/区外标记样式与点击行为、点选浮条按钮可用态，检索原型 DOM 无 `allow-scripts` | 浅灰点击仅出说明、红标与 chip 关联排除恢复；锁定区外有“未在选取范围内”示意；原型任何 iframe 均无 `allow-scripts` | Agent（脚本断言 + 截图） | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
-| 整体视觉质感、信息密度与文案可读性符合用户预期 | 阶段反馈（L3 业务/体验） | 在 1920×1080、1440×900、1280×800 截图审阅后随 5A 验收摘要提交用户确认 | 用户确认布局方向、色彩基调与交互草案，或给出具体修改意见 | 用户（L3 验收） | 未验证（步骤 4 计划阶段，尚未执行） | 计划归档至 `docs/test/evidence/M1/M1-5A-r1/`；失败时保留原始命令输出/截图并登记 Bug 或差异，修复重跑后补证归档 |
+| 原型覆盖 PRD 6.1 全部区域与 6.3 五条关键流程的可视路径（P0-6/P0-8/P0-10 主流程草案） | 必验（L2 功能） | 在 Chrome 隔离上下文按 PRD 6.3 流程 1～5 依次点击原型控件，记录每步可见状态变化 | 五条流程均可在原型中找到明确入口、反馈与结果展示，无死按钮或断链入口 | Agent（Chrome DevTools MCP 交互与截图） | 已通过（Agent L2 实测）：严格按 PRD 6.3 原文流程 1～5 依次点击验证全部通过——流程1 URL 加载变取消/正在抓取提示/取消保留旧果/成功后右栏与漏斗更新/内网红条含跳转按钮；流程2 点选先锁正文大框再点选排除杂质、撤销/chip×恢复、全部重置留手输 CSS、Esc 恢复原 onlyInScope；流程3 失败提示跳转文件页/全页松开以解析网页文件遮罩/真实文件选择与 drop 出文件卡片刷新；流程4 抽屉调参实时本地重算右栏与漏斗、preset 自动变 custom、显示已实时应用提示且 dirty 取消原子回滚；流程5 本地下载实时写 images/ 且渲染预览显示本地图、取消显示契约原文提示与重试继续、明细重试与二次确认移除、导出 ZIP 确认。自动化 76/76 布尔断言全过 | 完整机器可读结果 [interaction-test-results.json](../../../test/evidence/M1/M1-5A-r2/interaction-test-results.json)（流程1～5 分项布尔结果）与真实键盘交叉验证 [keyboard-cross-check.json](../../../test/evidence/M1/M1-5A-r2/keyboard-cross-check.json)；流程截图 [对比态](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-work-main-1440x900.png)、[三色](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-marks-1440x900.png)、[点选](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-picker-1440x900.png)、[取消提示](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-cancelled-1440x900.png) |
+| 三色标记语义与沙箱视觉说明准确（P0-6 用例 5/6/7、P0-10 安全约束的草案承接） | 必验（L1 技术） | 检查原型中浅灰/红标/区外标记样式与点击行为、点选浮条按钮可用态，检索原型 DOM 无 `allow-scripts` | 浅灰点击仅出说明、红标与 chip 关联排除恢复；锁定区外有“未在选取范围内”示意；原型任何 iframe 均无 `allow-scripts` | Agent（脚本断言 + 截图） | 已通过（L1 技术）：三色与契约 9 个 category 枚举对齐——manual 红斜纹点击恢复排除、manual-css 浅灰提示去高级设置、其余浅灰类别点击只出说明 Popover 不改内容；锁定区外有锁定框与未在选取范围说明；any iframe 任何时刻均无禁脚本权限标志；onlyInScope=true 沙箱为严格空值，点选/完整标记切为可读同源沙箱且带 CSP script-src none；同源沙箱下覆盖层随 iframe 滚动精准跟随（滚动 100px 角标同步位移 100px） | 断言记录于 [interaction-test-results.json](../../../test/evidence/M1/M1-5A-r2/interaction-test-results.json)（含三色/沙箱/滚动跟随与安全字面断言），规格见 [design-spec.md](../../../prototype/design-spec.md) 第 3.2～3.3 节 |
+| 整体视觉质感、信息密度与文案可读性符合用户预期 | 阶段反馈（L3 业务/体验） | 在 1920×1080、1440×900、1280×800 截图审阅后随 5A 验收摘要提交用户确认 | 用户确认布局方向、色彩基调与交互草案，或给出具体修改意见 | 用户（L3 验收） | 待用户确认（L3 视觉体验）：已针对用户 r1 反馈完成重做（放大字号、降信息密度、主次与功能图标区分、命令台整合与缩略图示例画廊空态），Agent 已对 1920/1440/1280/900 多视口与全流程截图完成 3 轮走查微调，现提交用户审阅 | 预览入口：直接打开 [index.html](../../../prototype/index.html) 与 [tokens.html](../../../prototype/tokens.html)；截图 [1920 空态](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-hero-empty-1920x1080.png)、[1440 空态](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-hero-empty-1440x900.png)、[dirty 弹窗](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-modal-dirty-1440x900.png)、[导出弹窗](../../../test/evidence/M1/M1-5A-r2/screenshots/r2-modal-export-1440x900.png) |
 
 - **验证步骤**：使用 Chrome DevTools MCP 新建 `isolatedContext` 隔离浏览器上下文（不加载用户浏览器插件与缓存）验证，验证结束关闭页面并销毁隔离上下文。
 - **质量门控**：原型无外部 CDN 请求；无未捕获 JS 异常（检查 console）；iframe 相关标记说明不出现 `allow-scripts`；`design-spec.md` 相对链接有效。
@@ -296,14 +294,31 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 - **回滚/恢复**：将 `index.html`、`app.js`、`styles.css` 回退至 T-002 后快照或移除新增节点即可。
 
 ---
-
 ## 阶段完成结果
 
 > 阶段完成时只记录实际产出与偏差；任务状态和阶段验收结论统一写入 [project-progress.md](../../project-progress.md)。
 
-- **实际产出**：未执行（当前为步骤 4 任务拆解与开发计划阶段，本阶段尚未启动实施）
-- **方案偏差**：无（尚未执行）
-- **外溢发现**：无（步骤 4 计划阶段未开展本阶段业务实施）
-- **遗留项**：无
-- **验收摘要**：未提交（本阶段尚未进入实施；正式提交验收时按 `22-stage-gates.md` 第九节在本节追加当次验收摘要并关联进度文件中的稳定提交锚点，不覆盖历史修订摘要）
-- **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、开发环境 [dev-info.md](../../../info/dev/dev-info.md)、进度 [project-progress.md](../../project-progress.md)；当前无 CHG 或 Bug
+- **实际产出**（对应 `M1-5A-r3` 修订版，唯一权威设计入口为 `docs/prototype/index.md`）：
+  - 唯一权威设计入口：[index.md](../../../prototype/index.md)
+  - 可交互工作台原型与交互逻辑：[index.html](../../../prototype/index.html)、[app.js](../../../prototype/app.js)（**r3 未改动 app.js**）
+  - Token 与样式源、组件样张：[styles.css](../../../prototype/styles.css)、[tokens.html](../../../prototype/tokens.html)
+  - 规格详表（由入口引用）：[design-spec.md](../../../prototype/design-spec.md)
+  - 持久验证证据：`docs/test/evidence/M1/M1-5A-r3/`（对比度报告、76/76 全流程断言 JSON（两轮连续通过）、真实键盘交叉验证 JSON、全状态视口溢出检查 JSON、15 张多状态高清截图、排障探针脚本与提交快照；`M1-5A-r1` / `M1-5A-r2` 历史证据与快照未改动保留备查）。
+- **r3 修订范围**（用户指令“布局和UI再调整美化一下，比现在好看100倍，做点设计美感，不要AI味”）：仅 `styles.css` 视觉层重写 + `index.html` 4 处装饰性结构（版本标记、`SAMPLES·04` 基准线行、分栏 `01/02` 铭牌序号、导出格 `tb-export` class）+ `tokens.html` 样张同步；冻结 PRD 6.2 token、全部交互契约与 `app.js` 零改动。视觉方案为「技术图纸 / 精密仪器面板」：图纸网格画布、等宽编号体系、刻度尺工具条、导出动作区着色、画廊卡悬停强调条、一次性错峰入场动效、细滚动条与全局精修（详见 `design-spec.md` 1.1）。
+- **方案偏差**（相对步骤 4 任务卡约定的非语义性实现与原型边界说明）：
+  1. 原型文件落点沿用已验收任务卡的 `docs/prototype/` 根目录；为落实 `6-frontend-rules.md` 的“唯一权威设计入口”，以 `docs/prototype/index.md` 为唯一入口，`design-spec.md` 作为其引用详表。
+  2. r3 起抽屉/弹窗/Toast 增加**一次性**入场动效（抽屉用 `right` 位移滑入而非 `transform`，规避动画期亚像素宽度抖动；弹窗上升缩放、Toast 上浮），全部受 `prefers-reduced-motion` 全局归零，无闲置循环动画；`display:none` ↔ `display:flex` 即时显隐与焦点归还行为不变。
+  3. 原型为演示三色对齐与点选命中，在可读同源沙箱（仅允许同源访问、禁脚本且带 CSP）下由父页面读取矩形画覆盖层，鼠标捕获在父容器捕获层模拟穿透命中；5C 正式版按架构在可读 iframe 文档内直接监听并统一 `cleanups`。
+  4. 原型参数重算与 Turndown 输出采用内置内容块模板模拟（能真实反映列表符/标题/代码围栏/图片/链接/GFM 开关等参数差异），不引入真实 Turndown 或调用后端 API（严格遵循 T-003 范围外约束）。
+  5. 原无头截图工具 `--virtual-time-budget` 会导致 iframe 子文档光栅化不全，r2 起改用自写纯标准库 CDP WebSocket 工具（`screenshot_cdp.py`）在真实时间等待加载完成后截图，保证截图与真实浏览器一致；r3 复用该工具并将其复制到 r3 证据目录（r2 目录保持只读）。
+- **r3 版式回归教训（供 5B/5C 直接复用，已写入 design-spec 2.2 红线）**：1440 下工具条 5 单元与三段漏斗均为**贴边单行**（内容约 1356px / 1319px，可用约 1394px），首版新增的漏斗阶段序号与加宽内边距使其换行（漏斗 2 行、工具条导出格掉行），在 3 条通知堆叠的全流程状态下把左右分栏挤压到左栏 iframe 高度为 0，导致点选 `elementFromPoint` 命中断言失败 2 项；通过 A/B 对照（换回 r2 快照文件复跑）定位后，撤回漏斗序号、恢复 r2 度量并收紧单元格内边距，最终几何与 r2 完全一致（工具条 84/149px、iframe 91px ≥ r2 的 89px），76/76 两轮连续通过。另发现抽屉 transform 滑入动画会造成子元素宽度 1/64px 抖动（偶发 560.0156 > 560 触发断言失败），改为 `right` 位移动画后宽度恒定精确。
+- **外溢发现**：5A 原型中发现的通用 CSS `[hidden]` 需防 `display:flex` 覆盖、跨源沙箱 `contentWindow` 不可直接绑监听、iframe 滚动需重算覆盖层坐标、**贴边单行布局的宽度预算必须留缓冲并纳入回归**等经验已在 `design-spec.md` 与代码中落实，可供 5C 借鉴。
+- **遗留项**：无阻断性技术遗留；L3 视觉/体验确认（T-001 第 2 行、T-002 第 2 行混合 L3、T-003 第 3 行）待用户审阅拍板；12 类状态矩阵的字段级细化与 `zod` 契约核对按计划在 5B（`T-004`～`T-006`）完成。
+- **验收摘要**：
+  - 提交修订：`M1-5A-r3`（承接 `M1-5A-r2` 待验收期间用户的进一步美化指令，在 5A 内完成的第三轮修订提交）
+  - 固定基线：冻结 PRD v0.7（SHA256 `5d0668b3…0480` 未变）、`tech-arch.md` v1.1、`api-contract.md` v1.1、技能基线 `general-1.71.8` 与本地 Git 提交基线 `0dbe0f56b6665746da62675c4ec79bdd8a60fcd6`。
+  - 范围与产出：仅修改 `docs/prototype/`（styles.css / index.html / tokens.html / index.md / design-spec.md）、STEP-5A 记录与 `project-progress.md`，证据存于 `docs/test/evidence/M1/M1-5A-r3/`；未进入 5B、未写 `web/` 生产代码、未执行任何 Git 提交。
+  - 关键证据：对比度 22/22 ≥4.5:1（最低 5.91:1）；PRD 6.3 原文流程 1～5 自动化 **76/76 断言两轮连续通过**；MCP 隔离上下文真实 `press_key` Escape 键盘交叉验证通过且 console 0 error/warn；4 视口空态 + 12 项状态/样张共 16 项全部零横向溢出；15 张截图逐张走查。
+  - 未验证与风险：原型用模拟数据演示（未接真实后端抓取与 Turndown、导出模拟不写盘）；12 类完整状态矩阵的字段级契约与 `zod` 细化归 5B 范围。
+  - 正式验收记录链接：[project-progress.md 中 M1-5A-r3](../../project-progress.md#m1-5a-r3)
+- **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、进度 [project-progress.md](../../project-progress.md)；本轮为验收反馈修订（非独立 CHG），未新建 Bug 单。

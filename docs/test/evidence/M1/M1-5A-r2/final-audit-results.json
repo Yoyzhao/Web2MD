@@ -1,0 +1,137 @@
+{
+  "total": 26,
+  "passed": 26,
+  "allPass": true,
+  "checks": [
+    {
+      "name": "冻结 PRD SHA256 未变",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "r2 两份 manifest.json 哈希一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "r2 快照 18 个文件三方哈希 100% 一致",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "r1 历史不可变快照内部文件保持原样未篡改",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "阶段 5A 为 待验收 | 待结论 且锚点指向 M1-5A-r2",
+      "pass": true,
+      "detail": "| 5A | 前端原型 | 待验收 | 待结论 | [M1-5A-r2](#m1-5a-r2)（2026-12-24 第二轮提交：针对用户视觉反馈重做布局与 UI，并闭环复核发现的流程/状态问题，含唯一权威入口 `docs/prototype/index.md` 与持久快照，等待用户审阅） |"
+    },
+    {
+      "name": "T-001 在总表为已完成",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T-002 在总表为已完成",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T-003 在总表为已完成",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "M1-5A-r1 保留未通过历史记录",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "M1-5A-r2 结论为 待结论 / 无 / 无",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "STEP-5A 无未验证占位残留",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "STEP-5A 验证链接均指向 r2 证据而非被覆盖的 r1 目录",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T-001 L3 行以 待用户确认 开头（不代签）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "T-003 L3 行以 待用户确认 开头",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "project-progress.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "STEP-5A.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "index.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "design-spec.md 相对链接零缺失",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "index.md 唯一权威入口含原型/规格/5B 清单链接",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "design-spec.md 严格按 PRD 6.3 原文流程 1～5 编写",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型源码任何位置无禁脚本权限字面",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型无本地持久存储写入与原生弹窗",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "原型无外部 CDN 与外部 fetch 调用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Git HEAD 未变（未执行新 commit）",
+      "pass": true,
+      "detail": "0dbe0f56b6665746da62675c4ec79bdd8a60fcd6"
+    },
+    {
+      "name": "web/ 无任何文件（未写生产代码）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "server/ 无任何文件（未写后端代码）",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
