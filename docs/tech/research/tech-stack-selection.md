@@ -7,7 +7,7 @@
 - 验收记录引用：[project-progress.md](../../plan/project-progress.md) 的 [M1-3-r2](../../plan/project-progress.md#m1-3-r2)（当前状态：`待验收 + 待结论`）
 - 文档生命周期状态：活跃
 - 生效依据：本记录作为步骤 3 选型与依赖版本基线的权威证据文档，随 `M1-3-r2` 用户验收通过后生效；本记录中的验证证据均区分“已执行（含实测数据）”与“待实现后验证”
-> **证据持久化注记（2026-12-24 复核更新，I4 整改）**：本文早期记录中引用的 `$env:TEMP`（`C:\Users\Yoy\AppData\Local\Temp`）下 spike 目录与 `w2m-acceptance-snapshots` 路径，在跨会话后被宿主环境部分清理（文件已不在原路径）。这些条目记录的是当时真实执行的结果（精确版本、包数、审计与测试输出均已完整抄录在本文中），**但路径本身现已不可回取**。自 `M1-3-r2` 起，回归测试脚本、原始测试日志、结果 JSON 与验收快照统一持久保存于**工作区内** `.artifacts/acceptance/` 目录（已被 `.gitignore` 忽略但随工作区持久保存），不再依赖 `%TEMP%`。
+> **证据持久化注记（2026-12-24 复核更新，I4 整改）**：本文早期记录中引用的 `$env:TEMP`（`C:\Users\Yoy\AppData\Local\Temp`）下 spike 目录与 `w2m-acceptance-snapshots` 路径，在跨会话后被宿主环境部分清理（文件已不在原路径）。这些条目记录的是当时真实执行的结果（精确版本、包数、审计与测试输出均已完整抄录在本文中），**但路径本身现已不可回取**。自 `M1-3-r2` 起，回归测试脚本、原始测试日志、结果 JSON 与验收快照统一持久保存于**工作区内** `docs/test/evidence/` 目录（未被 `.gitignore` 忽略，可纳入版本管理（尚未执行 Git 提交）），不再依赖 `%TEMP%`。
 
 ---
 
@@ -282,10 +282,10 @@
 
 - **触发与授权**：用户要求对技术架构进行框架合理性、逻辑闭环与技术达标评审。评审用真实库与 Chrome 发现 B1–B4 四个阻断级缺陷与 I1–I5 影响级问题（以及 S1–S4 建议项）；用户明确回复“按建议修订修复”。按 `22-stage-gates.md`「待验收提交失效」先将 `M1-3-r1` 作废并转 `进行中 + 未提交`，修复后形成本记录与 `M1-3-r2` 重提验收。
 - **持久化证据文件（位于工作区内，已核实存在）**：
-  - 可复跑回归脚本：`.artifacts/acceptance/M1-3-r2/evidence/run_regression.py`（内置全部测试源码，自动在系统临时目录创建干净环境解析精确依赖并执行 Node 断言、`pnpm audit` 与 Tailwind 构建验证）；
-  - 实跑原始输出日志：`.artifacts/acceptance/M1-3-r2/evidence/regression-stdout.log`；
-  - 结果摘要 JSON：`.artifacts/acceptance/M1-3-r2/evidence/regression-summary.json`；
-  - Chrome 隔离环境实测记录：`.artifacts/acceptance/M1-3-r2/evidence/chrome-i1-result.json`。
+  - 可复跑回归脚本：`docs/test/evidence/M1/M1-3-r2/verification/run_regression.py`（内置全部测试源码，自动在系统临时目录创建干净环境解析精确依赖并执行 Node 断言、`pnpm audit` 与 Tailwind 构建验证）；
+  - 实跑原始输出日志：`docs/test/evidence/M1/M1-3-r2/verification/regression-stdout.log`；
+  - 结果摘要 JSON：`docs/test/evidence/M1/M1-3-r2/verification/regression-summary.json`；
+  - Chrome 隔离环境实测记录：`docs/test/evidence/M1/M1-3-r2/verification/chrome-i1-result.json`。
 - **Node 回归测试实跑结果（`REGRESSION_OK`，11/11 全部通过，`node` 退出码 0）**：
 
   | 用例 ID | 验证的整改项 | 实测输入与断言要点 | 结果 |

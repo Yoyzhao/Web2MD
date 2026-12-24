@@ -1,0 +1,19 @@
+=== official secrets (exit=0) ===
+[OK] docs/secrets/ 已忽略，索引及当前提交无条目（未核对暂存的忽略规则）
+
+=== official dev-info (exit=0) ===
+docs/info/dev/dev-info.md 检查 1 条事实
+核对 1 条事实，0 个错误。仅检查已识别表格的结构与本地文档链接。
+
+=== doc_check (exit=0) ===
+DATA_DICT rows=166, unique=166
+CHECKED 21 files, errors=0
+
+=== acceptance check (exit=0) ===
+ACCEPTANCE V2 CHECK errors=0 accepted_files=23
+
+=== contract alignment (exit=0) ===
+Parsed RemovedRegion.category enums (9): ['manual', 'manual-css', 'outside-lock', 'scope', 'hidden', 'float', 'feature', 'link-density', 'structure']
+Parsed WarningItem codes (9), QualityWarning codes (12)
+Early URL real-chain check task = T-026; 5C closure = T-032
+CONTRACT ALIGNMENT CHECK errors=0

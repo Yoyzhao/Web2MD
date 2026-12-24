@@ -32,6 +32,8 @@ htmlcov/
 
 # 日志与系统临时文件
 *.log
+# 例外：持久验收证据目录中的正式回归与终检日志属于验收证据，允许入库（普通运行 *.log 仍忽略）
+!docs/test/evidence/**/*.log
 logs/
 data/app_logs/
 Thumbs.db

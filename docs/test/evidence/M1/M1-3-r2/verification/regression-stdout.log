@@ -1,0 +1,14 @@
+[PASS] B1-1: baseUrl 为空（继承应用源 baseURI）时 Readability 不再改写 localhost，链接转纯文本、图片恢复原相对 src
+[PASS] B1-2: baseUrl 非空时标准绝对化正确且不污染 localhost
+[PASS] B2-1: title 含站点后缀时主标题恢复唯一（不产生双标题）
+[PASS] B2-2: 原文无 h1 时补 h1 且不重复，已有 h1 时不额外插
+[PASS] B3-1: 非第一 Tab 激活（p1 也 display:block）时按 Step 1 快照保留当前激活 p2
+[PASS] B3-2 + B4-2: keepAllTabs=true 时带标签小标题输出，且面板内部隐藏广告仍被清理
+[PASS] B4-1: 折叠恢复容器内部的独立隐藏广告被删除，正文完整保留
+[PASS] I2-1: 混合表格中普通表管道正确、含 pre 表与合并表保留 HTML 且回读代码/结构完整
+[PASS] I2-2: tables=false 时不输出 GFM 管道表格也不输出 HTML table 标签
+[PASS] I3-1: 通过注入 StyleProbe 快照消除 jsdom 默认 0 矩形误判
+[PASS] I1-1: 预览 srcdoc 构造后无任何 a[href]（sandbox="" 下点击也不会自导航），CSP meta 居首位
+
+REGRESSION_TOTAL=11 REGRESSION_PASSED=11
+REGRESSION_OK

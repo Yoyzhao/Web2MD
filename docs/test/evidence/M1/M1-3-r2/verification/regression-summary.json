@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-24T13:16:40.236952+08:00",
+  "regressionCasesPassed": 11,
+  "prodDepsCount": 22,
+  "devDepsSubsetNote": "本回归脚本 devDependencies 为构建/测试子集 6 项（完整 14 项 dev 清单见 dev-info.md，均精确版本）",
+  "pnpmAuditRc": 0,
+  "viteBuildRc": 0,
+  "tailwindCssBytes": 6070,
+  "minimumReleaseAgeExclude": false,
+  "logSha256": "5c8d19d157aa74c8d4bfa5bc3f134374ac97a29eff1b47e582a9af8653ddce76"
+}

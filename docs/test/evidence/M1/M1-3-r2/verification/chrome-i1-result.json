@@ -1,0 +1,31 @@
+{
+  "context": "isolatedContext=w2m-arch-review-incognito（chrome-devtools-mcp 独立隔离浏览器上下文，接近无痕环境）",
+  "method": "真实 DOMParser 执行修复后 buildPreviewSrcdoc 规则（a[href] 移除并转 data-preview-href + title，剥离 script/on*/原 meta[http-equiv]，CSP meta 插 <head> 首位），挂载 <iframe sandbox=\"\"> srcdoc，并用 MCP press_key 真实发送 Enter / Tab / Enter 键盘激活尝试",
+  "results": {
+    "initialLoads": 1,
+    "loadsAfterKeyboardAttempts": 1,
+    "navigatedAwayFromSrcdoc": false,
+    "contentDocumentIsNull": true,
+    "contentDocumentStillNull": true,
+    "sandboxAttr": "",
+    "mainWindowXss": "undefined"
+  },
+  "accessibilityTreeAfterKeys": [
+    "heading \"转换源标题\" level=1",
+    "\"正文中的参考链接\"（纯文本节点，不再带 url 的 link 角色）",
+    "\"转换源正文段落保持不变\""
+  ],
+  "controlBaselineEarlierSameSession": {
+    "withoutParentListener": {
+      "loadsAfterInitial": 1,
+      "loadsAfterClick": 2,
+      "navigatedAwayFromSrcdoc": true
+    },
+    "withParentCaptureListener": {
+      "loadsAfterInitial": 1,
+      "loadsAfterClick": 1,
+      "navigatedAwayFromSrcdoc": false
+    }
+  },
+  "cleanup": "测试完成后已通过 close_page 关闭 pageId=2，该 isolatedContext 已销毁；未触碰其余页面"
+}

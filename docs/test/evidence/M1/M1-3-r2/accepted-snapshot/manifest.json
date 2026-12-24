@@ -1,0 +1,61 @@
+{
+  "revision": "M1-3-r2",
+  "state": "accepted",
+  "acceptedAt": "2026-12-24T14:04:02+08:00",
+  "userQuote": "验收通过，确认四项推荐",
+  "note": "Differs from submission snapshot only in ADR status (提议->已接受), header effective-basis notes, INDEX ADR status column and progress acceptance records; technical decision text unchanged.",
+  "files": {
+    "docs/info/dev/dev-info.md": {
+      "sha256": "316a1166761da762da34558382831d0759ff80de3ed5937e40453d9815fefc6d",
+      "bytes": 42123
+    },
+    "docs/tech/tech-arch.md": {
+      "sha256": "059dae31bf7689431996c39dd286726bd13bbac57f5de2045c91b2cff0b709cc",
+      "bytes": 259741
+    },
+    "docs/tech/api-contract.md": {
+      "sha256": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1",
+      "bytes": 113820
+    },
+    "docs/tech/INDEX.md": {
+      "sha256": "210f1c37280322a1f9cfe788fab6881de783f6ff79e7361b92e4040b22333435",
+      "bytes": 2262
+    },
+    "docs/tech/research/tech-stack-selection.md": {
+      "sha256": "66bfed9b4d9be1bfc0d1dfc74ddc45cf02af9440e47926e1e99845496247b61b",
+      "bytes": 77505
+    },
+    "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md": {
+      "sha256": "e805b87345adc2fce45eb01d5a7226c6db15991cd7c13882d4baf2ee86e73fe1",
+      "bytes": 14137
+    },
+    "docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md": {
+      "sha256": "9cd19c7240a12072dad9bbf09d2a7c83c0545a12232e22260ff7ff2227489f52",
+      "bytes": 14688
+    },
+    "docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md": {
+      "sha256": "c8227d999745e342676f14f18fc613142ae6dbd94bb3b7b6e21c6d2ede08b65c",
+      "bytes": 10796
+    },
+    "docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md": {
+      "sha256": "b641bc721e039304e6c8bd9040f7d494d7b761f1d6b5c2d2d068754d75c7a86d",
+      "bytes": 29901
+    },
+    "docs/rules/project-rules.md": {
+      "sha256": "5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193",
+      "bytes": 15346
+    },
+    "docs/plan/project-progress.md": {
+      "sha256": "b850c1dde4368cf43c5a5bd85e8044422c2c1d71d6dd15b90516e216dcb5029c",
+      "bytes": 52249
+    },
+    "docs/prd/prd.md": {
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "bytes": 190944
+    },
+    ".gitignore": {
+      "sha256": "fed878aed4eab9daffd109918055093162d99033d38fc99778b392289c8ce295",
+      "bytes": 616
+    }
+  }
+}

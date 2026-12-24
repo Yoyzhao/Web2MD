@@ -1,0 +1,92 @@
+{
+  "revision": "M1-3-r2",
+  "createdAt": "2026-12-24T13:22:40+08:00",
+  "baseCommit": "3e5731ffa804f2b86795cc6917942f9bb166f508",
+  "supersedes": "M1-3-r1 (invalidated per 待验收提交失效)",
+  "persistentLocation": "E:\\Desktop\\Workspace2\\Web2MD\\.artifacts\\acceptance\\M1-3-r2\\snapshot",
+  "evidenceDir": "E:\\Desktop\\Workspace2\\Web2MD\\.artifacts\\acceptance\\M1-3-r2\\evidence",
+  "files": {
+    "docs/info/dev/dev-info.md": {
+      "sha256": "157ccdde23bf460719f761bc6f1a77d0a5d18ea5e581073b8f5bc49adc93f3d0",
+      "bytes": 42123
+    },
+    "docs/tech/tech-arch.md": {
+      "sha256": "f155fde4d4c2a94fd05d8ff3130062e4d30f282c8034ca33a1031b64ebfb53db",
+      "bytes": 259485
+    },
+    "docs/tech/api-contract.md": {
+      "sha256": "d18b1a62a009dcf0f3f48bf54f5734b28c2d61463144e90b2048c3c8bee79eb1",
+      "bytes": 113987
+    },
+    "docs/tech/INDEX.md": {
+      "sha256": "1ad54e136c163705794be76edc853822e905c8b96f2bfb04d4e789157f4185a4",
+      "bytes": 2318
+    },
+    "docs/tech/research/tech-stack-selection.md": {
+      "sha256": "66bfed9b4d9be1bfc0d1dfc74ddc45cf02af9440e47926e1e99845496247b61b",
+      "bytes": 77505
+    },
+    "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md": {
+      "sha256": "b4f9b44c2435ea1f1f5b9a1506a74f091b041beb77f4b6f901595ea931736f35",
+      "bytes": 13895
+    },
+    "docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md": {
+      "sha256": "80134401ab5d17caa022a94732970dffdc4ee7e78655b496c01ae07116eceb3f",
+      "bytes": 14440
+    },
+    "docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md": {
+      "sha256": "3ff38f99fed880a4b5f19f2f6fb4cecf38a9e5f7b1e20d93f1cfe224a52e4b9b",
+      "bytes": 10548
+    },
+    "docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md": {
+      "sha256": "e25cccf5e985aaa43afaf68865694b45fc5f7f4465d1a100f239f3a706a376a9",
+      "bytes": 29653
+    },
+    "docs/rules/project-rules.md": {
+      "sha256": "0b91cd79e2b946d75fbe610661810fbe7479c66c27b24148df34530539f5af2f",
+      "bytes": 15337
+    },
+    "docs/plan/project-progress.md": {
+      "sha256": "39d20527d92246006b229254957673fee093a7b046ab2cb603ccea2f93be4e68",
+      "bytes": 49116
+    },
+    "docs/prd/prd.md": {
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "bytes": 190944
+    },
+    ".gitignore": {
+      "sha256": "fed878aed4eab9daffd109918055093162d99033d38fc99778b392289c8ce295",
+      "bytes": 616
+    }
+  },
+  "evidenceFiles": {
+    "run_regression.py": {
+      "sha256": "52ac8860c3ec19aa19cf05620eb19e9031d6eae205bec5b97ec0377b362c720f",
+      "bytes": 31463
+    },
+    "regression-stdout.log": {
+      "sha256": "5c8d19d157aa74c8d4bfa5bc3f134374ac97a29eff1b47e582a9af8653ddce76",
+      "bytes": 1144
+    },
+    "regression-summary.json": {
+      "sha256": "df2d61dee6f2b6c63799bb3c3e3531d188627af0dc9482ebfec338f3358bfa33",
+      "bytes": 455
+    },
+    "chrome-i1-result.json": {
+      "sha256": "f0abe1629596b5072021554668a7324ec22a9df2699fc41a4634c40d21d6cd71",
+      "bytes": 1351
+    },
+    "doc_check.py": {
+      "sha256": "c1ee323386ded6f9cf8a4269a67a31c91c3a48af23d2a26878d46dc77868cff5",
+      "bytes": 6994
+    },
+    "apply-r2-tech-arch.py": {
+      "sha256": "c4c7ffea809e73309cb73bbaf09cd74aa0cd286f155200d1a1d6e0fbe108d9ea",
+      "bytes": 49684
+    },
+    "apply-r2-other-docs.py": {
+      "sha256": "d0e530e2b4c85c31cfca1d97830e26d0b982f97a023f736979ead10e8eb2fa0a",
+      "bytes": 26583
+    }
+  }
+}

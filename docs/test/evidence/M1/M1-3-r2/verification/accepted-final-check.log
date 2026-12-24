@@ -1,0 +1,10 @@
+DATA_DICT rows=166, unique=166
+CHECKED 12 files, errors=0
+OFFICIAL_SECRETS: [OK] docs/secrets/ 已忽略，索引及当前提交无条目（未核对暂存的忽略规则）
+OFFICIAL_DEVINFO: docs/info/dev/dev-info.md 检查 1 条事实
+核对 1 条事实，0 个错误。仅检查已识别表格的结构与本地文档链接。
+ACCEPTED_SNAPSHOT_VERIFIED: E:\Desktop\Workspace2\Web2MD\.artifacts\acceptance\M1-3-r2\accepted-snapshot (13 files)
+SUBMISSION_SNAPSHOT_STILL_INTACT: E:\Desktop\Workspace2\Web2MD\.artifacts\acceptance\M1-3-r2\snapshot (13 files)
+PRD_SHA256_UNCHANGED: True
+ADR_STATES_ACCEPTED_AND_INDEX_SYNCED: 4/4
+ALL_STEP3_ACCEPTED_VERIFIED

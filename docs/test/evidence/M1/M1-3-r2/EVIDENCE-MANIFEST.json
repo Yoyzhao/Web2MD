@@ -1,0 +1,180 @@
+{
+  "revision": "M1-3-r2",
+  "archivedAt": "2026-12-24T17:27:12+08:00",
+  "archivePolicy": "docs/test/evidence/<milestone-id>/<revision>/ per 12-project-structure.md 长期证据归档 (never .artifacts or %TEMP%)",
+  "gitIgnored": false,
+  "gitCommitted": false,
+  "note": "本地项目内持久归档，未被 .gitignore 忽略；尚未执行 Git 提交，存在跨机器未同步的本地单点风险，已如实说明，未擅自 git commit。",
+  "files": {
+    "accepted-snapshot/.gitignore": {
+      "sha256": "fed878aed4eab9daffd109918055093162d99033d38fc99778b392289c8ce295",
+      "bytes": 616
+    },
+    "accepted-snapshot/docs/info/dev/dev-info.md": {
+      "sha256": "316a1166761da762da34558382831d0759ff80de3ed5937e40453d9815fefc6d",
+      "bytes": 42123
+    },
+    "accepted-snapshot/docs/plan/project-progress.md": {
+      "sha256": "b850c1dde4368cf43c5a5bd85e8044422c2c1d71d6dd15b90516e216dcb5029c",
+      "bytes": 52249
+    },
+    "accepted-snapshot/docs/prd/prd.md": {
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "bytes": 190944
+    },
+    "accepted-snapshot/docs/rules/project-rules.md": {
+      "sha256": "5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193",
+      "bytes": 15346
+    },
+    "accepted-snapshot/docs/tech/api-contract.md": {
+      "sha256": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1",
+      "bytes": 113820
+    },
+    "accepted-snapshot/docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md": {
+      "sha256": "e805b87345adc2fce45eb01d5a7226c6db15991cd7c13882d4baf2ee86e73fe1",
+      "bytes": 14137
+    },
+    "accepted-snapshot/docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md": {
+      "sha256": "9cd19c7240a12072dad9bbf09d2a7c83c0545a12232e22260ff7ff2227489f52",
+      "bytes": 14688
+    },
+    "accepted-snapshot/docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md": {
+      "sha256": "c8227d999745e342676f14f18fc613142ae6dbd94bb3b7b6e21c6d2ede08b65c",
+      "bytes": 10796
+    },
+    "accepted-snapshot/docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md": {
+      "sha256": "b641bc721e039304e6c8bd9040f7d494d7b761f1d6b5c2d2d068754d75c7a86d",
+      "bytes": 29901
+    },
+    "accepted-snapshot/docs/tech/INDEX.md": {
+      "sha256": "210f1c37280322a1f9cfe788fab6881de783f6ff79e7361b92e4040b22333435",
+      "bytes": 2262
+    },
+    "accepted-snapshot/docs/tech/research/tech-stack-selection.md": {
+      "sha256": "66bfed9b4d9be1bfc0d1dfc74ddc45cf02af9440e47926e1e99845496247b61b",
+      "bytes": 77505
+    },
+    "accepted-snapshot/docs/tech/tech-arch.md": {
+      "sha256": "059dae31bf7689431996c39dd286726bd13bbac57f5de2045c91b2cff0b709cc",
+      "bytes": 259741
+    },
+    "accepted-snapshot/manifest.json": {
+      "sha256": "c169b0b0a67dc0fd1135d9033ac666678b53622c00fa9899acbc820bb5da6ff9",
+      "bytes": 2529
+    },
+    "submission-snapshot/.gitignore": {
+      "sha256": "fed878aed4eab9daffd109918055093162d99033d38fc99778b392289c8ce295",
+      "bytes": 616
+    },
+    "submission-snapshot/docs/info/dev/dev-info.md": {
+      "sha256": "157ccdde23bf460719f761bc6f1a77d0a5d18ea5e581073b8f5bc49adc93f3d0",
+      "bytes": 42123
+    },
+    "submission-snapshot/docs/plan/project-progress.md": {
+      "sha256": "39d20527d92246006b229254957673fee093a7b046ab2cb603ccea2f93be4e68",
+      "bytes": 49116
+    },
+    "submission-snapshot/docs/prd/prd.md": {
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "bytes": 190944
+    },
+    "submission-snapshot/docs/rules/project-rules.md": {
+      "sha256": "0b91cd79e2b946d75fbe610661810fbe7479c66c27b24148df34530539f5af2f",
+      "bytes": 15337
+    },
+    "submission-snapshot/docs/tech/api-contract.md": {
+      "sha256": "d18b1a62a009dcf0f3f48bf54f5734b28c2d61463144e90b2048c3c8bee79eb1",
+      "bytes": 113987
+    },
+    "submission-snapshot/docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md": {
+      "sha256": "b4f9b44c2435ea1f1f5b9a1506a74f091b041beb77f4b6f901595ea931736f35",
+      "bytes": 13895
+    },
+    "submission-snapshot/docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md": {
+      "sha256": "80134401ab5d17caa022a94732970dffdc4ee7e78655b496c01ae07116eceb3f",
+      "bytes": 14440
+    },
+    "submission-snapshot/docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md": {
+      "sha256": "3ff38f99fed880a4b5f19f2f6fb4cecf38a9e5f7b1e20d93f1cfe224a52e4b9b",
+      "bytes": 10548
+    },
+    "submission-snapshot/docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md": {
+      "sha256": "e25cccf5e985aaa43afaf68865694b45fc5f7f4465d1a100f239f3a706a376a9",
+      "bytes": 29653
+    },
+    "submission-snapshot/docs/tech/INDEX.md": {
+      "sha256": "1ad54e136c163705794be76edc853822e905c8b96f2bfb04d4e789157f4185a4",
+      "bytes": 2318
+    },
+    "submission-snapshot/docs/tech/research/tech-stack-selection.md": {
+      "sha256": "66bfed9b4d9be1bfc0d1dfc74ddc45cf02af9440e47926e1e99845496247b61b",
+      "bytes": 77505
+    },
+    "submission-snapshot/docs/tech/tech-arch.md": {
+      "sha256": "f155fde4d4c2a94fd05d8ff3130062e4d30f282c8034ca33a1031b64ebfb53db",
+      "bytes": 259485
+    },
+    "submission-snapshot/manifest.json": {
+      "sha256": "e874e2636c1fdcfcb9b9dcb702a74b45f270934214aa74ff932b094b1c1c7ddf",
+      "bytes": 3611
+    },
+    "verification/accepted-final-check.log": {
+      "sha256": "658cbf2fe2ae81f210cb66142a5bf49c3fe3369ab1c02f359c244b2129a4acd9",
+      "bytes": 666
+    },
+    "verification/apply-r2-other-docs.py": {
+      "sha256": "ae75785fcb38caf72e20862d67cac80ab80e0156967e0b0dd81ade3881b9526a",
+      "bytes": 26800
+    },
+    "verification/apply-r2-tech-arch.py": {
+      "sha256": "4f32f538622f2a59219b6e5efa60282f22f736cbd26adfc5ee27bb142f20b8cc",
+      "bytes": 49977
+    },
+    "verification/chrome-i1-result.json": {
+      "sha256": "f0abe1629596b5072021554668a7324ec22a9df2699fc41a4634c40d21d6cd71",
+      "bytes": 1351
+    },
+    "verification/doc_check.py": {
+      "sha256": "c1ee323386ded6f9cf8a4269a67a31c91c3a48af23d2a26878d46dc77868cff5",
+      "bytes": 6994
+    },
+    "verification/final-check-output.log": {
+      "sha256": "8b6f207844ce89868ea132c65a1424ccd092d1e2977e92c096b19d27666d2216",
+      "bytes": 532
+    },
+    "verification/finalize-r2.py": {
+      "sha256": "c835fd174a582fb35483ed74819530cc42676de51eb7d5ccf86c0a8b6e34a55d",
+      "bytes": 24463
+    },
+    "verification/record-acceptance.py": {
+      "sha256": "fb302d40bd0590eef468eaab8698c9a480547b593ccf965a47160e6d633b3143",
+      "bytes": 23282
+    },
+    "verification/regression-stdout.log": {
+      "sha256": "5c8d19d157aa74c8d4bfa5bc3f134374ac97a29eff1b47e582a9af8653ddce76",
+      "bytes": 1144
+    },
+    "verification/regression-summary.json": {
+      "sha256": "df2d61dee6f2b6c63799bb3c3e3531d188627af0dc9482ebfec338f3358bfa33",
+      "bytes": 455
+    },
+    "verification/run_regression.py": {
+      "sha256": "2b095cc34272ef8f3f78681c20fef02cf49955caee1a910e38d472a5f7b42e33",
+      "bytes": 32004
+    },
+    "current-workspace-materials-after-archive-path-sync": {
+      "docs/info/dev/dev-info.md": "e63c3fae8b3c7d9ee5a57e142e271285524967466431133c43f24457f79c79d1",
+      "docs/tech/tech-arch.md": "8d40fd61d730361166624518968166695035e2e55cb84eff794e7a5e6fb70dec",
+      "docs/tech/api-contract.md": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1",
+      "docs/tech/INDEX.md": "210f1c37280322a1f9cfe788fab6881de783f6ff79e7361b92e4040b22333435",
+      "docs/tech/research/tech-stack-selection.md": "099be946173665e633d1531eb4fba77c013dc0ed3a816227f91c86b0600c2584",
+      "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md": "e805b87345adc2fce45eb01d5a7226c6db15991cd7c13882d4baf2ee86e73fe1",
+      "docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md": "9cd19c7240a12072dad9bbf09d2a7c83c0545a12232e22260ff7ff2227489f52",
+      "docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md": "c8227d999745e342676f14f18fc613142ae6dbd94bb3b7b6e21c6d2ede08b65c",
+      "docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md": "b641bc721e039304e6c8bd9040f7d494d7b761f1d6b5c2d2d068754d75c7a86d",
+      "docs/rules/project-rules.md": "5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193",
+      ".gitignore": "fed878aed4eab9daffd109918055093162d99033d38fc99778b392289c8ce295"
+    },
+    "PRD-SHA256-frozen": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480"
+  }
+}

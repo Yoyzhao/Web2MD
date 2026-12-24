@@ -1,0 +1,123 @@
+{
+  "revision": "M1-4-r2",
+  "type": "accepted-snapshot（用户验收通过时持久快照）",
+  "acceptedAt": "2026-12-24 18:38",
+  "fileCount": 23,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 824,
+      "sha256": "65542d05b395bae15504b6703737433da5a66156e0839622480f09dfe3ca803c"
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "bytes": 190944,
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480"
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "bytes": 15346,
+      "sha256": "5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193"
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "bytes": 42123,
+      "sha256": "e63c3fae8b3c7d9ee5a57e142e271285524967466431133c43f24457f79c79d1"
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "bytes": 259774,
+      "sha256": "8d40fd61d730361166624518968166695035e2e55cb84eff794e7a5e6fb70dec"
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "bytes": 113820,
+      "sha256": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1"
+    },
+    {
+      "path": "docs/tech/INDEX.md",
+      "bytes": 2262,
+      "sha256": "210f1c37280322a1f9cfe788fab6881de783f6ff79e7361b92e4040b22333435"
+    },
+    {
+      "path": "docs/tech/research/tech-stack-selection.md",
+      "bytes": 77544,
+      "sha256": "099be946173665e633d1531eb4fba77c013dc0ed3a816227f91c86b0600c2584"
+    },
+    {
+      "path": "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md",
+      "bytes": 14137,
+      "sha256": "e805b87345adc2fce45eb01d5a7226c6db15991cd7c13882d4baf2ee86e73fe1"
+    },
+    {
+      "path": "docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md",
+      "bytes": 14688,
+      "sha256": "9cd19c7240a12072dad9bbf09d2a7c83c0545a12232e22260ff7ff2227489f52"
+    },
+    {
+      "path": "docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md",
+      "bytes": 10796,
+      "sha256": "c8227d999745e342676f14f18fc613142ae6dbd94bb3b7b6e21c6d2ede08b65c"
+    },
+    {
+      "path": "docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md",
+      "bytes": 29901,
+      "sha256": "b641bc721e039304e6c8bd9040f7d494d7b761f1d6b5c2d2d068754d75c7a86d"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 824,
+      "sha256": "65542d05b395bae15504b6703737433da5a66156e0839622480f09dfe3ca803c"
+    },
+    {
+      "path": "docs/plan/project-dev-plan.md",
+      "bytes": 10169,
+      "sha256": "d1ec73e0218df5d4f73dbc3c85670901d1dcf14a3cefd285c5a8d404e1969f01"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5A.md",
+      "bytes": 30170,
+      "sha256": "40af108e2d475eabab436b30bc56360c8538fc4024d2198bc564869e7b9b9663"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5B.md",
+      "bytes": 31945,
+      "sha256": "ae3e3d7b9ce1fab836331a73da5af5f9d395d79e9a704881512dbbde43a9803b"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5C.md",
+      "bytes": 225767,
+      "sha256": "a66525aec21e7359ca62dbc9205ff1b830aee674fbe49ada434fa29dffa4ca4a"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5D.md",
+      "bytes": 133763,
+      "sha256": "53cf5ba633d195e053a5bd92cb20a9e43c454ccf538dab272ec1ac784738b8ac"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-6.md",
+      "bytes": 29282,
+      "sha256": "8011c32850965409b25a89d505b99156230520338b2f1915207cbece03331f24"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-7.md",
+      "bytes": 25275,
+      "sha256": "87cb8204429c2a09f85d587b690d23eec1e4a56894be78297ebca3eb91eee210"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-8.md",
+      "bytes": 85424,
+      "sha256": "b963500603b6a0dfc1f99b8deb827c6032ff30c6852496bc0dd645de2602b3bd"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-9.md",
+      "bytes": 30884,
+      "sha256": "de6381cca7cfddcfa7ba4c7b509bc9d6a61d902548b354923261aa1022ef8572"
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "bytes": 189349,
+      "sha256": "0d67f79d604f8a25c291ba8e9a87cd44a0273daee661bfd199b41f82cf2c4325"
+    }
+  ]
+}
