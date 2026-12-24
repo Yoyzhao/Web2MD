@@ -1,7 +1,7 @@
 # 开发环境信息 — Web2MD
 
-- 版本：`v1.1`（步骤 3 评审整改开发环境基线，随 `M1-3-r2` 确认）
-- 日期：2026-12-24
+- 版本：`v1.2`（进度巡检同步当前检出、5A 已验收原型与 Skill 原位接续事实；技术栈、端口与依赖精确基线承自 v1.1 / `M1-3-r2` 不变）
+- 日期：2026-12-25
 - 需求与规则来源：[PRD v0.7（已定稿冻结）](../../prd/prd.md)、[项目规则](../../rules/project-rules.md)、工作区规则 `.trae/rules/prj.md`
 - 关联架构与契约：[技术架构](../../tech/tech-arch.md)、[API 契约与数据字典](../../tech/api-contract.md)、[技术选型调研与依赖验证记录](../../tech/research/tech-stack-selection.md)
 - 适用范围：M1（v1.0）本机开发环境日常编码、调试、联调、任务验收与常规测试；不描述常驻 QA/生产环境（本项目为本地/内网个人工具，无常驻独立测试或生产集群）
@@ -19,7 +19,7 @@
 | 桌面端集成 | 无 | 纯浏览器 Web 应用，不做 Electron/Tauri |
 | 前端/全栈框架 | React `19.3.1` + Vite `7.3.8` + TypeScript `5.9.3` | 单页工作台（无多级路由，不引入前端路由库）；状态用 React 内置 `useReducer` + Context + 纯 TS 控制器 |
 | 后端实现 | FastAPI `0.168.4` + Uvicorn `0.58.0`（`watchfiles` 重载） | 仅做 URL 安全抓取、文件解包与编码归一化、图片安全下载与受控临时资源提供、静态产物托管；Turndown 转换在前端执行 |
-| UI 方案 | Radix UI Primitives + Tailwind CSS `4.3.5`（`@tailwindcss/vite`）+ `lucide-react` + CodeMirror 6（懒加载） | 无头组件自组样式，贴合 PRD 6.2 现代开发者工具浅色基调；图标、字体与样式全部本地打包，禁外部 CDN；设计 token 在步骤 5A 固化为样式基线 |
+| UI 方案 | Radix UI Primitives + Tailwind CSS `4.3.5`（`@tailwindcss/vite`）+ `lucide-react` + CodeMirror 6（懒加载） | 无头组件自组样式，贴合 PRD 6.2 现代开发者工具浅色基调；图标、字体与样式全部本地打包，禁外部 CDN；设计 token 已在步骤 5A 原型 `styles.css` 中固化并随 `M1-5A-r3` 验收通过，5B 细化后供 5C 映射 |
 | 数据库类型 | 无持久化数据库（浏览器会话内存 + `localStorage` 白名单偏好 + 服务端短时临时文件） | 用户确认本地/内网个人工具，无账号与历史持久化 |
 | 数据访问 | 不适用（无 ORM/SQL 驱动）；服务端临时资源经内存登记表 `TempResourceRecord` 与受控目录文件 IO 读写 | 禁止按客户端传入路径读盘；`localStorage` 仅存白名单参数/界面偏好 |
 | 测试方案 | 前端 Vitest `5.1.2` + jsdom `31.3.0`（仅测试环境）+ `tsc` + ESLint `10.17.0`；后端 Pytest `9.2.0` + pytest-asyncio `1.5.0` + `httpx` ASGI 传输 + Ruff `0.17.8` + mypy `2.5.0`；真实浏览器用 Chrome DevTools MCP | 不使用已弃用的 Starlette `TestClient` 做 httpx 兼容测试；`jsdom` 严禁打进浏览器生产包；P0 不引入 Playwright/Selenium 无头浏览器 |
@@ -40,12 +40,12 @@
 
 ### 2.1 当前依赖基线与证据入口
 
-> 本节只呈现当前关键基线，不维护依赖变更历史，也不重复全部传递依赖。完整传递依赖图的唯一权威是锁文件。按 `12-project-structure.md` 初始化顺序，工作区 `web/package.json`、`pnpm-lock.yaml` 在步骤 5C 前生成，`server/pyproject.toml`、`uv.lock` 在步骤 5D 前生成；步骤 3 已在系统临时目录用相同精确版本完成锁文件解析、安装、构建、类型检查与漏洞审计。
+> 本节只呈现当前关键基线，不维护依赖变更历史，也不重复全部传递依赖。完整传递依赖图的唯一权威是锁文件。按 `12-project-structure.md` 初始化顺序，工作区 `web/package.json`、`pnpm-lock.yaml` 在步骤 5C 前（`T-007`）生成，`server/pyproject.toml`、`uv.lock` 在步骤 5D 前（`T-022`）生成——截至 2026-12-25 进度巡检均未在工作区生成；步骤 3 曾在系统临时目录用相同精确版本完成锁文件解析、安装、构建、类型检查与漏洞审计（当时临时 lock 文件现已不存在，见下表如实注记）。
 
 | 项目/包 | 当前关键版本 | 权威清单或锁文件 | 最近依赖变更证据 |
 |---------|-------------|-----------------|------------------|
-| 前端应用（计划位于 `web/`） | Node `24.22.3`、pnpm `12.23.0`、React `19.3.1`、Vite `7.3.8`、TS `5.9.3`、Tailwind `4.3.5`、Turndown `7.2.5`、Readability `0.6.0` | 计划为 `web/package.json` 与 `web/pnpm-lock.yaml`（5C 前初始化，含 `minimumReleaseAge: 1440`、零 `minimumReleaseAgeExclude`）；步骤 3 隔离锁文件位于系统临时目录 `$env:TEMP\w2m-arch-spike\fe-candidates\fe-react-tw\pnpm-lock.yaml` | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
-| 后端应用（计划位于 `server/`） | Python `3.13.12`、uv `0.13.5`、FastAPI `0.168.4`、Uvicorn `0.58.0`、httpx `0.29.0`、pydantic-settings `2.16.4` | 计划为 `server/pyproject.toml` 与 `server/uv.lock`（5D 前初始化，不含 spike 专用的 `cryptography`）；步骤 3 精确最终依赖集隔离锁文件位于 `$env:TEMP\w2m-final-lockcheck\uv.lock`（36 个非根包，生产 23 包） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
+| 前端应用（计划位于 `web/`） | Node `24.22.3`、pnpm `12.23.0`、React `19.3.1`、Vite `7.3.8`、TS `5.9.3`、Tailwind `4.3.5`、Turndown `7.2.5`、Readability `0.6.0` | 计划为 `web/package.json` 与 `web/pnpm-lock.yaml`（`T-007` / 5C 前初始化，含 `minimumReleaseAge: 1440`、零 `minimumReleaseAgeExclude`）；步骤 3 隔离锁文件原位于 `$env:TEMP\w2m-arch-spike\fe-candidates\fe-react-tw\pnpm-lock.yaml`（2026-12-25 实测该临时 lock 文件已不存在，精确版本与审计输出见 [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
+| 后端应用（计划位于 `server/`） | Python `3.13.12`、uv `0.13.5`、FastAPI `0.168.4`、Uvicorn `0.58.0`、httpx `0.29.0`、pydantic-settings `2.16.4` | 计划为 `server/pyproject.toml` 与 `server/uv.lock`（`T-022` / 5D 前初始化，不含 spike 专用的 `cryptography`）；步骤 3 隔离 `uv.lock`（36 个非根包、生产 23 包）原位于 `$env:TEMP\w2m-final-lockcheck\uv.lock`（2026-12-25 实测该临时 lock 文件已不存在，5D 按既定精确版本重新生成并过依赖门控） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
 
 ### 2.2 关键直接依赖精确版本（5C/5D 初始化清单须逐项一致）
 
@@ -66,17 +66,17 @@
 
 ## 当前运行版本基线
 
-按 `00-global-rules.md`「环境运行版本」维护。当前处于步骤 3 技术架构阶段，工作区尚无业务源码、未启动任何 Web2MD 服务；下表如实记录本机开发工具链与依赖候选核实状态，不将计划版本冒充在运行服务。
+按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 进度巡检：步骤 1-2、3、4、5A 均已验收通过（5A 基线 `M1-5A-r3`），当前等待用户授权进入步骤 5B；工作区仍无业务源码（`web/` 与 `server/` 为空目录，5A 静态原型位于 `docs/prototype/`），未启动任何 Web2MD 服务（实测 `5180`/`18080` 均无监听进程）；下表如实记录本机检出与工具链核实状态，不将计划版本冒充在运行服务。
 
 | 环境 / 服务 / 批次 | 实际应用版本与状态 | 仓库 / 来源分支 / Tag / Commit | 构建编号 / 制品标识或摘要 | 数据库 / Schema / 已应用迁移 | 生效配置版本 | 核实状态 / 时间 / 依据 |
 |---|---|---|---|---|---|---|
-| 开发 / 本地应用 / 全量 | 未启动（尚无业务源码与运行服务）；本机工具链与候选依赖已在隔离目录实测安装与审计 | `main` 分支 / 无 Tag / `3e5731ffa804f2b86795cc6917942f9bb166f508`（含未提交步骤 3 文档） | 无（未构建业务制品）；隔离候选构建与审计摘要见选型调研文档 | 不适用（无数据库） | 步骤 3 已确认默认配置基线 `M1-3-r2`（尚未在任何业务进程加载） | 已验证 / 2026-12-24T00:45:00+08:00 / 本机命令行实测工具链版本与端口空闲状态、隔离目录 `uv lock` 与 `pnpm` 安装/审计/构建记录（证据汇总见 [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)，核实范围仅限本机工具链与隔离候选依赖，非运行中的应用服务） |
+| 开发 / 本地应用 / 全量 | 未启动（尚无业务源码与运行服务）；5A 静态原型 `M1-5A-r3` 已完成并验收通过（`docs/prototype/index.html` 可直接本地双击打开，非 Web 服务）；本机工具链版本承自 v1.1 基线未变 | `main` 分支 / 无 Tag / 当前 HEAD 为 2026-12-25 进度巡检文档提交（巡检前基线 `f895fc63b92962012b1ea0b74f3a56dddb015b03`，当前提交精确哈希以 `git rev-parse HEAD` 为准；领先 `origin/main` `c9268d3` 2 个提交，未 push） | 无（未构建业务制品）；`docs/prototype/` 为已验收静态原型文件 | 不适用（无数据库） | 步骤 3 配置基线 `M1-3-r2`（尚未在任何业务进程加载）；5A 原型基线 `M1-5A-r3` | 已验证 / 2026-12-25T00:25:00+08:00 / 本机实测 `git rev-parse HEAD`、`git status`、端口 5180/18080 无监听、`web/` 与 `server/` 目录核对；原型验收证据见 [M1-5A-r3](../../plan/project-progress.md#m1-5a-r3) |
 
-**开发检出状态**（按工作区记录）：工作区 `E:\Desktop\Workspace2\Web2MD` 为 Git 工作树（Trae 自建 `.git`，非本流程执行 `git init`），分支 `main`，HEAD 为 `3e5731ffa804f2b86795cc6917942f9bb166f508`（`first commit`），无 Tag；步骤 3 新增/修改的文档、`.gitignore` 与目录骨架处于**未提交工作区改动**状态，未执行任何 `git add`/`git commit`（基线回取依靠验收记录中的文件 SHA256 与 `$env:TEMP\w2m-acceptance-snapshots\M1-3-r2\` 快照）。核实时间：2026-12-24（UTC+8）；来源：`git status --short`、`git rev-parse HEAD` 与文件系统只读核对。检出状态与运行状态分开记录：当前无 Web2MD 进程运行。
+**开发检出状态**（按工作区记录，2026-12-25 进度巡检核对）：工作区 `E:\Desktop\Workspace2\Web2MD` 为 Git 工作树（Trae 自建 `.git`），分支 `main`，无 Tag；巡检前 HEAD 为 `f895fc63b92962012b1ea0b74f3a56dddb015b03`（`docs(M1-5A): 登记步骤5A视觉验收通过并归档验收快照`，提交时间 2026-12-25 00:02:58 +08:00），`origin/main` 为 `c9268d33d3888a753258b9b201499b3a354a94f3`（本地领先 1 个提交，未执行 `git push`）。历史基线链：`3e5731f`（步骤 1-2）→ `4bbe4aa`（步骤 3）→ `0dbe0f5`（步骤 4 与 M1-3-r2 证据入库）→ `c9268d3`（5A 原型与文本证据入库）→ `f895fc6`（5A 验收登记与 accepted-snapshot）。本轮进度巡检前的 `git status` 为干净工作树；巡检文档更新经用户于 2026-12-25 明确授权“提交本轮 13 个文档改动”后，已仅针对该 13 个文档执行本地 `git add` 与 `git commit`（当前 HEAD 即本次巡检文档提交，父提交 `f895fc6`），未执行 `git push`。长期证据回取以 `docs/test/evidence/M1/` 下持久快照与 `manifest.json` 为准（不依赖 `%TEMP%`）。来源：`git rev-parse HEAD`、`git log`、`git status` 与文件系统只读核对。检出状态与运行状态分开记录：当前无 Web2MD 进程运行。
 
 ## 3. 目录与入口
 
-> 下列源码目录为步骤 3 确认的计划落点；步骤 3 仅创建最小目录骨架 `web/`、`server/` 与文档目录，具体业务文件与包清单在对应实现阶段创建。
+> 下列源码目录为步骤 3 确认的计划落点；截至 2026-12-25 进度巡检，`web/` 与 `server/` 仍为空目录（具体业务文件与包清单分别在 `T-007`、`T-022` 创建），已完成的 5A 原型位于 `docs/prototype/`（非生产代码）。
 
 | 项目部分 | 路径 | 备注 |
 |----------|------|------|
@@ -95,7 +95,7 @@
 
 ## 4. 启动与构建命令
 
-> **当前可用性说明**：步骤 3 尚未在工作区初始化 `web/package.json` 与 `server/pyproject.toml`（按 `12-project-structure.md` 在 5C/5D 前初始化），下表为后续阶段的标准执行契约；其中构建、类型检查、测试与审计已在步骤 3 隔离目录用同一依赖版本实测通过。所有命令默认在 Windows PowerShell 7 执行。
+> **当前可用性说明**：截至 2026-12-25 进度巡检（步骤 5A 已通过、5B 待授权），工作区仍未初始化 `web/package.json` 与 `server/pyproject.toml`（分别归任务 `T-007`、`T-022`），下表为后续阶段的标准执行契约；其中构建、类型检查、测试与审计已在步骤 3 隔离环境用同一依赖版本实测通过。所有命令默认在 Windows PowerShell 7 执行。
 
 | 场景 | 命令 | 备注 |
 |------|------|------|
@@ -107,20 +107,20 @@
 | 后端构建与本地运行交付 | 构建：无 Python 编译步骤，先执行前端 `pnpm --dir web build` 产出 `web/dist/`；启动：`Set-Location server; uv run uvicorn app.main:app --host 127.0.0.1 --port 18080` | FastAPI 同源托管 `web/dist`（路径由 `app/main.py` 相对仓库根定位 `web/dist`）并挂载 `/api/v1`；若 `web/dist` 尚未构建，`/api/v1/*` 正常可用，非 `/api` 根路径返回 JSON 提示先执行前端构建（不抛 500） |
 | 自动化测试 | 前端：`pnpm --dir web test`（`vitest run`），类型与静态检查 `pnpm --dir web exec tsc --noEmit` 与 `pnpm --dir web exec eslint .`<br>后端：`uv run --project server --directory server pytest`（先 `Set-Location server` 执行 `uv run pytest` 亦可），`uv run ruff check .`、`uv run mypy app` | 后端测试统一使用 `httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")`；pytest-asyncio 固定 `strict` 模式消警告 |
 | 依赖安全审计 | 前端：`pnpm --dir web audit --registry=https://registry.npmjs.org`<br>后端（生产隔离环境）：`uvx pip-audit==2.10.1 --path <生产环境 site-packages 路径>`（或 `uv export --project server --frozen --no-dev --no-hashes -o <临时文件> req.txt` 后 `uvx pip-audit==2.10.1 -r <临时文件>`，网络下载波动时优先用 `--path` 对已同步环境审计） | 本机 npm 全局 registry 是 `https://registry.npmmirror.com`（无 audit 接口），审计命令显式加 `--registry=https://registry.npmjs.org`，**不修改用户全局源**；`pip-audit` 用 `uvx` 隔离运行，不进项目依赖 |
-| 浏览器验证 | Chrome DevTools MCP（`mcp_Chrome_DevTools_MCP_*` 工具族）访问 `http://127.0.0.1:5180` 或 `http://127.0.0.1:18080` | 本轮步骤 3 已实际使用其新建页、执行脚本与关闭页面工具验证离屏沙箱计算样式与隔离边界；验证结束关闭临时页并停止临时服务 |
+| 浏览器验证 | Chrome DevTools MCP（`mcp_Chrome_DevTools_MCP_*` 工具族）访问 `http://127.0.0.1:5180` 或 `http://127.0.0.1:18080` | 步骤 3 与 5A 已分别使用 Chrome DevTools MCP 隔离上下文（`isolatedContext`，无痕隔离）与独立临时 `user-data-dir` Chrome 完成沙箱、键盘与全流程验证（证据见 `M1-3-r2`、`M1-5A-r3`）；验证结束关闭临时页并清理隔离环境 |
 
 ## 5. 端口与访问地址
 
 | 服务 | 本地地址 | 端口 | 备注 |
 |------|---------|------|------|
-| 前端 | `http://127.0.0.1:5180` | `5180` | 开发服务器固定端口，`strictPort: true`，占用即报错停止，禁止自动递增；已实测步骤 3 期间该端口空闲 |
-| 后端 API | `http://127.0.0.1:18080`（接口前缀 `http://127.0.0.1:18080/api/v1`，健康检查 `http://127.0.0.1:18080/api/v1/health`） | `18080` | 固定端口；`--port 18080` 显式指定；步骤 3 已实测该端口空闲（健康检查接口待 5D 实现后验证） |
+| 前端 | `http://127.0.0.1:5180` | `5180` | 开发服务器固定端口，`strictPort: true`，占用即报错停止，禁止自动递增；已实测步骤 3 与 2026-12-25 巡检期间该端口均无监听进程 |
+| 后端 API | `http://127.0.0.1:18080`（接口前缀 `http://127.0.0.1:18080/api/v1`，健康检查 `http://127.0.0.1:18080/api/v1/health`） | `18080` | 固定端口；`--port 18080` 显式指定；2026-12-25 巡检实测该端口仍无监听进程（健康检查接口待 5D 实现后验证） |
 | 本地运行交付（同源入口） | `http://127.0.0.1:18080` | `18080` | 与后端 API 同端口同源：FastAPI 托管 `web/dist`，前端默认请求同源相对 `/api/v1/*`（无需跨域）；`http://localhost:18080` 亦可解析到本机但文档与代理统一使用 `127.0.0.1` |
 | 一体化全栈 | `-` | `-` | 分离式项目，无独立一体化端口 |
 | 数据库 | `-` | `-` | 无数据库 |
 | Redis/缓存 | `-` | `-` | 无 Redis |
 
-- **端口占用红线**：本机 `5173` 与 `8000` 已被其他项目（本机现有 LLMRouter 进程）监听，Web2MD **固定使用 `5180` 与 `18080`**，不占用、不 kill 上述其他项目进程；若 `5180`/`18080` 被占用，先识别监听 PID 与归属，属于本项目残留实例时核实后停止并重启，不属于本项目时停止启动并报告用户，严禁自动换端口。
+- **端口占用红线**：本机 `5173` 与 `8000` 在 2026-12-24 步骤 3 实测时曾被其他项目（LLMRouter 进程）监听（2026-12-25 00:08 复测当时已无监听，属对方服务动态状态），Web2MD **固定使用 `5180` 与 `18080`**，不占用、不 kill 上述其他项目进程；若 `5180`/`18080` 被占用，先识别监听 PID 与归属，属于本项目残留实例时核实后停止并重启，不属于本项目时停止启动并报告用户，严禁自动换端口。
 
 ## 6. 数据库与中间件
 
@@ -186,9 +186,9 @@
 |------|------|------|
 | 创建时 Skill | `fullstack-general` | 项目立项与步骤 1-2 PRD 即由 `fullstack-general` 驱动创建 `project-progress.md`、`project-rules.md` 与 `prd.md` |
 | 创建时版本 | `general-1.71.8` | 与当前项目 `project-rules.md`、`project-progress.md` 记录版本一致 |
-| 最近接续 Skill | `fullstack-general` | 步骤 3 技术架构（含跨上下文窗口续接）继续使用同一 Skill |
-| 最近接续版本 | `general-1.71.8` | 2026-12-24 步骤 3 执行时通过 `Skill` 工具加载并核对 `SKILL.md` |
-| 切换记录 | 无 | 自项目创建以来未切换主流程 Skill，无迁移记录；`.trae/rules/prj.md` 固化每次调用要求 |
+| 最近接续 Skill | `fullstack-general` | 步骤 3、4、5A 及 2026-12-25 进度巡检均继续使用同一 Skill（每轮经 `Skill` 工具调用） |
+| 最近接续版本 | `general-1.72.0` | 2026-12-25 进度巡检经 `Skill` 工具加载并核对本机 `SKILL.md` `metadata.version`；项目创建至 5A 验收的历史基线版本 `general-1.71.8` 保留于「创建时版本」与历史验收记录 |
+| 切换记录 | 2026-12-25：`fullstack-general` `general-1.71.8` → `general-1.72.0`（同一 Skill 原位升级接续，中间经 `general-1.71.9`，非切换主流程 Skill） | 已核对 `CHANGELOG.md` 1.71.9 与 1.72.0 条目：沿用原目录、分卷、任务编号与证据格式，无需批量迁移；已按 1.71.9 临时证据警告规则清理现行 STEP「证据落点」否定句中的临时路径反引号字面（保留持久目录与禁用临时目录语义），按 1.72.0 `--verify-snapshots` 配对语法补入不可变快照核验项；未改动不可变快照、历史验收结论、PRD 与契约；`.trae/rules/prj.md` 继续固化每次调用要求 |
 
 ## 11. AI Coding 工具链环境
 
@@ -200,7 +200,7 @@
 | 终端工具 | PowerShell 7（`7.6.11`，默认终端，路径 `C:\Program Files\PowerShell\7\pwsh.exe`） | 系统另带 Windows PowerShell 5.1；注意默认编码差异，写文件统一显式 UTF-8（无 BOM） |
 | 命令行工具 | `rg`、`fd`、`git`、`python`、`node`、`npm`、`pnpm`、`uv`/`uvx`、`pip`、`pwsh` 可用；`jq` 不可用；`pip-audit` 经 `uvx` 可用 | 详见下方“常用命令行工具”表 |
 | 可用插件 | `chrome-devtools`（Chrome DevTools MCP 一键封装与调试/性能技能）、`code-review-report-plugin`（代码差异审查报告）、`trae-capabilities`（插件检索与推荐）、`deep-research-assistant`（深度检索研究）、`computer-use`（桌面操作）、`office-plugin`（办公文档）、`frontend-design`（前端设计辅助） | 插件能力按需调用，不为本阶段文档工作额外安装插件；本项目用户侧可见插件以会话实际加载清单为准 |
-| 可用 Skill | 主流程：`fullstack-general`（`general-1.71.8`）；浏览器/调试相关：`TRAE-browseruse`、`trae-remote-official:chrome-devtools:chrome-devtools`、`trae-remote-official:chrome-devtools:chrome-performance`、`trae-remote-official:code-review-report-plugin:review-code-report`、`TRAE-debugger`、`TRAE-code-review`、`TRAE-security-review`、`deep-research`、`skill-creator` | 完整可用 Skill 以每轮系统注入的 `<available_skills>` 清单为准；其中 `fullstack-general` 为本轮已实际加载调用的主流程 Skill |
+| 可用 Skill | 主流程：`fullstack-general`（当前加载 `general-1.72.0`；项目创建与 1-5A 基线 `general-1.71.8`）；浏览器/调试相关：`TRAE-browseruse`、`trae-remote-official:chrome-devtools:chrome-devtools`、`trae-remote-official:chrome-devtools:chrome-performance`、`trae-remote-official:code-review-report-plugin:review-code-report`、`TRAE-debugger`、`TRAE-code-review`、`TRAE-security-review`、`deep-research`、`skill-creator` | 完整可用 Skill 以每轮系统注入的 `<available_skills>` 清单为准；其中 `fullstack-general` 为本轮已实际加载调用的主流程 Skill |
 | MCP 服务 | `Chrome DevTools MCP`（工具前缀 `mcp_Chrome_DevTools_MCP_*` 与 `mcp_plugin_chrome-devtools_chrome-devtools_*`：新建/导航/关闭页面、快照、执行脚本、点击/填表/按键、控制台与网络请求检查、截图、性能 trace）；`trae-capabilities`（`search_plugins`、`suggest_plugins` 插件发现） | `Chrome DevTools MCP` 在步骤 3 沙箱实测中已实际调用成功（新建页、`evaluate_script`、关闭页）；另有系统进程运行的 MCP 服务（如 memory、pandoc）属于宿主进程环境，本项目非必需不主动依赖 |
 | 其他 Agent 能力 | `Agent` 子代理（`Explore`/`general-purpose`/`Plan`/`browser_use`/`computer_use`），`Shell` 命令执行，文件读写与 `Grep`/`Glob`，`ToolSearch` 延迟加载工具（如 `WebSearch`、`WebFetch`、`Exec` V8 JS 沙箱、`StopCommand`、`TaskOutput`），桌面控制（`computer_use` 工具） | 项目 `multi_agent: false`，不使用子代理并行开发业务代码；本轮外部版本核验实际使用 `npm view` 与 Python `urllib` 请求 PyPI JSON（未依赖 `WebSearch`） |
 
