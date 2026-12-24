@@ -317,8 +317,9 @@ PRD 6.2 视觉基调与 NFR 3.3 可访问性 → `docs/prototype/tokens.html` �
 - **验收摘要**：
   - 提交修订：`M1-5A-r3`（承接 `M1-5A-r2` 待验收期间用户的进一步美化指令，在 5A 内完成的第三轮修订提交）
   - 固定基线：冻结 PRD v0.7（SHA256 `5d0668b3…0480` 未变）、`tech-arch.md` v1.1、`api-contract.md` v1.1、技能基线 `general-1.71.8` 与本地 Git 提交基线 `0dbe0f56b6665746da62675c4ec79bdd8a60fcd6`。
-  - 范围与产出：仅修改 `docs/prototype/`（styles.css / index.html / tokens.html / index.md / design-spec.md）、STEP-5A 记录与 `project-progress.md`，证据存于 `docs/test/evidence/M1/M1-5A-r3/`；未进入 5B、未写 `web/` 生产代码、未执行任何 Git 提交。
+  - 范围与产出：修订 `docs/prototype/`（styles.css / index.html / tokens.html / index.md / design-spec.md）、STEP-5A 记录与 `project-progress.md`，证据存于 `docs/test/evidence/M1/M1-5A-r3/`；未进入 5B、未写 `web/` 生产代码。Git：5A 证据与原型由 `c9268d3` 本地入库（测试截图 PNG 按 `.gitignore` 排除不入库），验收登记另行本地提交，未执行 `git push`。
   - 关键证据：对比度 22/22 ≥4.5:1（最低 5.91:1）；PRD 6.3 原文流程 1～5 自动化 **76/76 断言两轮连续通过**；MCP 隔离上下文真实 `press_key` Escape 键盘交叉验证通过且 console 0 error/warn；4 视口空态 + 12 项状态/样张共 16 项全部零横向溢出；15 张截图逐张走查。
   - 未验证与风险：原型用模拟数据演示（未接真实后端抓取与 Turndown、导出模拟不写盘）；12 类完整状态矩阵的字段级契约与 `zod` 细化归 5B 范围。
+  - 结论：`M1-5A-r3` 于 2026-12-24 23:55（UTC+8）经用户 L3 视觉验收**通过**，步骤 5A 标记已完成/已通过（`M1-5A-r1` 未通过与 `M1-5A-r2` 被取代记录保留备查）；验收通过同轮授权检查并提交 evidence 文本文件（文本证据入库提交 `c9268d3`，测试截图 PNG 按 `.gitignore` 排除）。
   - 正式验收记录链接：[project-progress.md 中 M1-5A-r3](../../project-progress.md#m1-5a-r3)
 - **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、进度 [project-progress.md](../../project-progress.md)；本轮为验收反馈修订（非独立 CHG），未新建 Bug 单。

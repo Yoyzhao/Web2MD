@@ -44,3 +44,6 @@ Thumbs.db
 
 # 验收证据中的测试截图 PNG（体积大且可由 verification 脚本重新生成；文本类报告/JSON/manifest/快照仍入库）
 docs/test/evidence/**/*.png
+
+# IDE HTML 分享产物（由 docs/prototype 随时重新打包，不入库）
+.trae-html-share-packages/

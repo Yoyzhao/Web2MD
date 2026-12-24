@@ -1,0 +1,110 @@
+{
+  "environment": "Chrome headless=new 独立临时 user-data-dir（无插件无缓存隔离），file:// 本地加载，CDP 执行",
+  "viewport": "1440x900",
+  "defaults": {
+    "inputTabIsUrl": true,
+    "contentModeIsSmart": true,
+    "imageModeIsOnline": true,
+    "metadataIsFrontmatter": true,
+    "onlyInScopeChecked": true,
+    "syncScrollUnchecked": true,
+    "markRemovedChecked": true,
+    "welcome4ShowcaseCardsShown": true,
+    "compareHiddenBeforeLoad": true,
+    "fontSizeAndInputHeightEnlarged": true,
+    "noHorizontalOverflowAt1440": true,
+    "metrics": {
+      "mainBtnFs": 15,
+      "mdFs": 14,
+      "urlInpH": 44
+    }
+  },
+  "flow1_urlMainChain": {
+    "loadingChangesMainBtnToCancel": true,
+    "loadingStatusTextShownBelowInput": true,
+    "previewSandboxIsStrictlyEmptyWhenOnlyScope": true,
+    "clickCancelRestoresMainButton": true,
+    "clickCancelShowsCancelNotice": true,
+    "autoConvertsAfterFetchToRightMarkdown": true,
+    "funnelHasFiveStructureCountsIncludingCode": true,
+    "clickExportMainOpensConfirmDialog": true,
+    "privateUrlBlockedWithRedErrorAlert": true,
+    "errorAlertHasSwitchToFileButton": true,
+    "errorKeepsLastSuccessfulResult": true
+  },
+  "flow2_pointFineTune": {
+    "enterPointShowsCompleteOriginalWeb": true,
+    "defaultSubModeIsInclude": true,
+    "noIframeEverContainsForbiddenScriptsFlag": true,
+    "grainUpDownButtonsRespond": true,
+    "selectBodyContainerWritesIncludeSelectorAndBadge": true,
+    "rightOutputsOnlyLockedContainer": true,
+    "excludeInternalPromoRemovesFromMarkdown": true,
+    "excludeChipShownWithCloseBtn": true,
+    "undoLastRestoresExcludedBlock": true,
+    "chipCloseRestoresExcludedBlock": true,
+    "sessionCurrentCandidateBeforeClick": "<p>在将技术网页转换为 Markdown 时，最影响可用性的往往不是转换本身，而是侧栏链接、订阅弹窗与重复副本混入正文，造成内容缺失或冗余重复。</p>",
+    "sameDocAsCached": true,
+    "grainHoverTagBeforeClick": "p · 68 字",
+    "grainActualSelectorAfterClick": "#sim-article > p",
+    "grainMoveThenClickLocksHoveredBlock": true,
+    "resetAllClearsPickAndLockKeepsCustomCss": true,
+    "escExitsAndRestoresOnlyInScope": true
+  },
+  "flow3_localFile": {
+    "entryViaFailureNoticeJumpToFileTab": true,
+    "dragIntoWindowShowsFullPageOverlayText": true,
+    "dropHidesOverlayAndShowsFileCardAndRefreshes": true,
+    "clickDropZoneTriggersRealFileInput": true
+  },
+  "flow4_paramTuning": {
+    "drawerOpensAndFormWidthMax560": true,
+    "changingTurndownParamRefreshesMarkdownLocally": true,
+    "presetAutoMarkedCustom": true,
+    "drawerShowsAppliedIndicator": true,
+    "headingStyleSetextApplied": true,
+    "keepImagesOffRemovesImageTokensAndUpdatesFunnel": true,
+    "linkStyleControlsLinkReferenceDisabled": true,
+    "customCssSelectorIgnoresBlockLocally": true,
+    "invalidCustomCssHighlightsInputError": true,
+    "dirtyParamChangeOpensConfirmAndBlocks": true,
+    "dirtyCancelRollsBackParamControlAndEdit": true,
+    "dirtyConfirmRecomputesAndKeepsTempBackup": true,
+    "escClosesDrawerAndRestoresFocusToTrigger": true
+  },
+  "backendOfflineFallback": {
+    "offlineShowsRedDotBannerAndNotice": true,
+    "urlFetchBlockedWithOfflineNotice": true,
+    "pasteHtmlStillConvertsWhenBackendOffline": true,
+    "localImageDownloadBlockedWhenOffline": true,
+    "reconnectRestoresOnline": true
+  },
+  "flow5_offlineImageExport": {
+    "switchingLocalShowsProgressCapsuleAndCancelBtn": true,
+    "mainExportButtonChangesToZipLabel": true,
+    "readyImagesImmediatelyMappedToLocalPathInMarkdown": true,
+    "renderPreviewShowsLocalImagesAndOnlineFallbackCards": true,
+    "cancelShowsExactContractNoticeText": true,
+    "cancelNoticeHasRetryContinueButton": true,
+    "downloadActuallyStopsAfterCancel": true,
+    "retryContinueResumesDownloadProgress": true,
+    "failuresDialogOpensWithRetryAndRemoveButtons": true,
+    "removeFailuresRequiresInlineConfirmation": true,
+    "removedFailureImagesRemovedFromMarkdownTokens": true,
+    "retryRemainingFailuresExecutes": true,
+    "exportDuringDownloadOpensChoiceDialog": true,
+    "exportZipConfirmDialogShown": true,
+    "confirmExportClosesDialogAndShowsSuccessAlert": true
+  },
+  "securityAndSandbox": {
+    "noIframeHasForbiddenScriptFlag": true,
+    "htmlSourceHasNoForbiddenScriptLiteral": true,
+    "rightPreviewSandboxIsStrictlyEmpty": true
+  },
+  "summary": {
+    "totalBooleanAssertions": 76,
+    "passedBooleanAssertions": 76,
+    "failedPaths": [],
+    "allPass": true
+  }
+}
