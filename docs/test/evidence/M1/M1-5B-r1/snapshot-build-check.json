@@ -1,0 +1,10 @@
+{
+  "builtAt": "2026-12-25 01:06:12",
+  "submittedAt": "2026-12-25 01:05（UTC+8）",
+  "fileCount": 23,
+  "tripleHashMatchedCount": 23,
+  "mismatches": [],
+  "manifestPathRepoRelative": "docs/test/evidence/M1/M1-5B-r1/submission-snapshot/manifest.json",
+  "manifestSha256": "082972ea4538dd9243f7f5784848f8db59dae8b3b72e8c0c34b5bb239592ea78",
+  "allPass": true
+}

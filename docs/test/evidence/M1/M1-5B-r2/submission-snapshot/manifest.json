@@ -1,0 +1,134 @@
+{
+  "recordId": "M1-5B-r2",
+  "milestone": "M1",
+  "stage": "5B",
+  "statusAtSubmission": "待验收 + 待结论",
+  "submittedAt": "2026-12-25 10:10（UTC+8）",
+  "supersedesSubmission": "M1-5B-r1（待验收期间用户要求只读复核发现 R-1～R-6，确认全修后按「待验收提交失效」于 2026-12-25 09:53 失效并原样保留其记录与快照；本提交完成修复与新验证后重新提交，不覆盖 r1 快照）",
+  "baseline": {
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "localGitCommitBaseline": "cd1573b58377280c30f734f49f1b215177afc2be",
+    "gitCommitExecutedInStage5B": false,
+    "skillVersionCreatedBaseline": "general-1.71.8",
+    "skillVersionExecuting": "general-1.72.0",
+    "apiContractBaseline": "第 1～5 节与数据字典 166 行保持 v1.1 零改动（v1.1 CRLF 归一 SHA256 33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1，与 git show HEAD 逐行相等）；第 6 节为 v1.2 提交候选（M1-5B-r2 复核修订版），用户验收通过后生效"
+  },
+  "snapshotDirRepoRelative": "docs/test/evidence/M1/M1-5B-r2/submission-snapshot",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "20fdea0b812b544a1c0b00255bcbda25adc3021842e4104654c2645633a8f74b",
+      "sizeBytes": 1107
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "4d29ff31b22aa24fe356a22e50f7791d3f4b0b407e222ee086c7be05cf8db4e7",
+      "sizeBytes": 44795
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "98c47b786c55ccfd0329b9e5b63994e92a619985f1f77c1ac637efd1a5d4fcd2",
+      "sizeBytes": 261717
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5B.md",
+      "sha256": "7a6d4ed7d33e02393da0f96068df4786e94515060dbaa4c4698d10d232717ca2",
+      "sizeBytes": 47625
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "sizeBytes": 190944
+    },
+    {
+      "path": "docs/prototype/app.js",
+      "sha256": "97ce37822445d67bd95e3ce945e27de21525c69ad6abc1badd029785ce4e82c2",
+      "sizeBytes": 177292
+    },
+    {
+      "path": "docs/prototype/design-spec.md",
+      "sha256": "f7fc840fd1fce181f08c3c8c3799d6bd00d682f14f223791a7f1c888772a9f53",
+      "sizeBytes": 127349
+    },
+    {
+      "path": "docs/prototype/index.html",
+      "sha256": "0048cc4237dc81c085d973a1bc53c428ff43cac22d9318f2dae35016eedb8ec5",
+      "sizeBytes": 56861
+    },
+    {
+      "path": "docs/prototype/index.md",
+      "sha256": "028ddd4bf38e810674baf9f61ac9ff98ca8c4285e2a984fa7811d104631a1218",
+      "sizeBytes": 13205
+    },
+    {
+      "path": "docs/prototype/styles.css",
+      "sha256": "0e970f9f24fbefa37271c38c8dc596dc9d61f29c38e25d9f5f4a508a68e5d5cd",
+      "sizeBytes": 60742
+    },
+    {
+      "path": "docs/prototype/tokens.html",
+      "sha256": "b6dba37b66d481c119efba359d60b7ce473c8d95220b7bd510ce3f3095f366e4",
+      "sizeBytes": 13198
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "sha256": "37ba53530c363a92f3fb7ef4a2b559f35b65ba4dffcfca83a679dee038710d42",
+      "sizeBytes": 15420
+    },
+    {
+      "path": "docs/tech/INDEX.md",
+      "sha256": "bcd6793a2f47feb055777d74f3e18120d82e1cf1b5f02bd5545302f516b5e794",
+      "sizeBytes": 2379
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "sha256": "6853d3d2879a7d2df4822252fbea62418d6d206185ba1c25f64eef6626ea5d1d",
+      "sizeBytes": 209226
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "sha256": "9366e16862f0935215089c82df47576c252d2bd6d2dac57dfa87d225aa603d1d",
+      "sizeBytes": 259786
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/5a-regression-results.json",
+      "sha256": "b23773a770d3bf015e1d4d2933b764988b45decb70e7e8dcc99a95174b39024c",
+      "sizeBytes": 5285
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/keyboard-cross-check.json",
+      "sha256": "eaef5f184f989ea97f8c59796940c91179dc3de35c63f01295af70fbd225b988",
+      "sizeBytes": 4083
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t004-state-matrix-results.json",
+      "sha256": "036f0119080404f301c292f6becd378f47aced7106faf7d9af25cddb548b5e25",
+      "sizeBytes": 14904
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t005-contract-check.json",
+      "sha256": "1466ddeaf8c4e49af51bfba4d25fc561b23ecc45d0b5a73fd6a8dff308ea2306",
+      "sizeBytes": 12556
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t005-contract-check.md",
+      "sha256": "58473d7010f0810434a7ace087f8b17ddc0670018ad1bfeb27f1dabfb987232a",
+      "sizeBytes": 1989
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t006-model-prefs-check.json",
+      "sha256": "d10e5ca7cd100732b566ac87faf14644d8452510af960a16093bfacb8668bde6",
+      "sizeBytes": 8433
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t006-model-prefs-check.md",
+      "sha256": "f2cb115a82d52e441fda26c7766b0325559b20c8f662ccddb670bcc5499d9087",
+      "sizeBytes": 4300
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/viewport-overflow-check.json",
+      "sha256": "41a1e61629e665f84d83d5611278eadd947e4261046c17bafecb3ccf31ae4e36",
+      "sizeBytes": 19665
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "taskId": "T-004",
+  "executedAt": "2026-12-25 00:42:09",
+  "environment": "真实 Chrome headless=new + --incognito + --disable-extensions + 独立临时 user-data-dir（跑完已销毁），CDP 127.0.0.1 随机端口；1440×900",
+  "prototype": "file:///E:/Desktop/Workspace2/Web2MD/docs/prototype/index.html",
+  "matrixReport": {
+    "states": [
+      {
+        "key": "empty",
+        "label": "初始空态",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "initialNotLoaded": true,
+          "welcomeGalleryShown4Cards": true,
+          "compareHiddenNoErrorFrame": true,
+          "noErrorAlertInEmpty": true,
+          "threeInputTabsPresent": true,
+          "recoverViaSampleClickLoads": true
+        },
+        "total": 12,
+        "passed": 12,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "loading",
+        "label": "解析/抓取中",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "loadingFlagTrue": true,
+          "mainBtnIsCancelAndClickable": true,
+          "statusLineLoadingText": true,
+          "explicitUpdatingTextStripVisible": true,
+          "leftUpdatingVeilShown": true,
+          "lastResultMarkdownRetained": true,
+          "leftIframeHeightAtLeast60": true,
+          "clickCancelRestoresButtonAndKeepsResult": true
+        },
+        "total": 14,
+        "passed": 14,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "success-warning",
+        "label": "成功且有警告",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "resultShownNormally": true,
+          "bothWarningCodesShown": true,
+          "sameCodeDedupedAndCounted": true,
+          "warningSummaryBarPresent": true,
+          "expandDetailsWorks": true,
+          "dismissByCloseXWorks": true,
+          "warningHasNoAutoDismissTimer": true
+        },
+        "total": 13,
+        "passed": 13,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "error",
+        "label": "业务错误",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "lastLeftRightResultsKept": true,
+          "errorAlertRoleAndCode": true,
+          "requestIdPresentAndMatchesDataset": true,
+          "hasCopySummaryAndSwitchToFileButtons": true,
+          "errorNoticeNoAutoTimer": true,
+          "copySummaryRunsWithoutError": true,
+          "retryValidUrlRecoversWithNewResult": true
+        },
+        "total": 13,
+        "passed": 13,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "dirty-conflict",
+        "label": "手动修改后重转冲突",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "isDirtyTrueAndBadgeShown": true,
+          "dirtyModalOpen": true,
+          "pendingPointDraftStoredOnlyInMemory": true,
+          "effectiveSelectorsUnchangedBeforeConfirm": true,
+          "manualMarkdownUntouched": true,
+          "pendingHintShownInModalAndBanner": true,
+          "cancelKeepsDirtyAndManualTextAndClearsDraft": true
+        },
+        "total": 13,
+        "passed": 13,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "resource-expired",
+        "label": "临时资源过期",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "resourceExpiredFlagAndInlineBar": true,
+          "previewUsesExpiredPlaceholderNotBrokenImg": true,
+          "markdownHasNoFailedLocalPathDeadLink": true,
+          "expiredNoticeHasReimportButton": true,
+          "recoverReimportRestoresPreviewAndClearsNotice": true
+        },
+        "total": 11,
+        "passed": 11,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "backend-offline",
+        "label": "后端离线",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "offlineBadgeDotBannerAndErrorNotice": true,
+          "localImageBlockedAndStaysOnline": true,
+          "pasteHtmlConvertsWhileOffline": true,
+          "recheckRestoresOnline": true
+        },
+        "total": 10,
+        "passed": 10,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "image-downloading",
+        "label": "图片本地下载中",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "localModeAndDlActive": true,
+          "progressCapsuleShowsDownloadingXYAndCancel": true,
+          "readyMappedLocalAndUnreadyOnline": true,
+          "cancelStopsAndShowsExactContractText": true
+        },
+        "total": 10,
+        "passed": 10,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "image-partial-fail",
+        "label": "图片部分下载失败",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "idleWithAmberFailurePill": true,
+          "failNoticeWithDetailAndRetryButtons": true,
+          "readyLocalAndFailedOnlineZeroDeadPath": true,
+          "failureDialogShows3FailedRows": true
+        },
+        "total": 10,
+        "passed": 10,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "smart-fallback",
+        "label": "智能正文回退全文去噪",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "fallbackWarningTextExact": true,
+          "actionIsViewOriginalButton": true,
+          "resultNotBlocked": true,
+          "viewOriginalActionShowsFullPage": true
+        },
+        "total": 10,
+        "passed": 10,
+        "failed": [],
+        "allPass": true
+      },
+      {
+        "key": "point-selecting",
+        "label": "点选模式开启中",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "pointSelectActiveWithBarAndDefaultInclude": true,
+          "leftSandboxDomReadableNoScripts": true,
+          "undoDisabledWhenExcludeStackEmpty": true,
+          "excludePickAddsStackAndChip": true,
+          "undoEnabledAfterExclude": true,
+          "includePickSetsLockAndNumericUid": false,
+          "escExitsRestoresOnlyInScopeAndCleansListeners": true
+        },
+        "total": 13,
+        "passed": 12,
+        "failed": [
+          "includePickSetsLockAndNumericUid"
+        ],
+        "allPass": false
+      },
+      {
+        "key": "login-wall-truncated",
+        "label": "疑似登录墙/正文截断警告",
+        "checks": {
+          "activatedKeyMatches": true,
+          "switcherButtonAriaPressedTrue": true,
+          "noHorizontalOverflow1440": true,
+          "noForbiddenSandboxLiteralInDom": true,
+          "allIframesNeverAllowScripts": true,
+          "switcherMarkedNotDeliveredIn5C": true,
+          "bothQualityCodesShownAsSeparateDedupedAlerts": true,
+          "bothHaveExactSwitchToFileButton": true,
+          "resultNotBlocked": true,
+          "clickSwitchToFileSwitchesTabAndGuide": true
+        },
+        "total": 10,
+        "passed": 10,
+        "failed": [],
+        "allPass": true
+      }
+    ],
+    "lifecycle": {
+      "undoPopsOnlyLastExcludeKeepsLockAndCustomCss": true,
+      "undoDisabledWhenStackEmpty": true,
+      "chipCloseRemovesOnlyTargetKeepsLockAndCss": true,
+      "redBadgeRestoresItsExcludeRule": true,
+      "lockBadgeCloseClearsOnlyLockKeepsExcludesAndCss": true,
+      "modeSwitchClearsLockKeepsExcludesAndCss": true,
+      "clickingAlreadyActiveModeButtonAlsoClearsLock": true,
+      "resetAllClearsLockAndStackKeepsCustomCss": true,
+      "newInputClearsAllFourSelectorFieldsAndDirty": {
+        "newUrl": true,
+        "newFile": true,
+        "newPasteHtml": true,
+        "newSample": true
+      },
+      "dirtyPointCancelConfirmMatrix": {
+        "pickerInclude_cancelButton": true,
+        "pickerInclude_cancelEsc": true,
+        "pickerInclude_confirm": true,
+        "pickerExclude_cancelButton": true,
+        "pickerExclude_cancelEsc": true,
+        "pickerExclude_confirm": true,
+        "chipClose_cancelButton": true,
+        "chipClose_cancelEsc": true,
+        "chipClose_confirm": true,
+        "pickUndo_cancelButton": true,
+        "pickUndo_cancelEsc": true,
+        "pickUndo_confirm": true,
+        "pickReset_cancelButton": true,
+        "pickReset_cancelEsc": true,
+        "pickReset_confirm": true,
+        "lockBadgeClose_cancelButton": true,
+        "lockBadgeClose_cancelEsc": true,
+        "lockBadgeClose_confirm": true,
+        "redBadgeRestore_cancelButton": true,
+        "redBadgeRestore_cancelEsc": true,
+        "redBadgeRestore_confirm": true
+      },
+      "dirtyParamCancelRollsBackControlAndText": true,
+      "dirtyParamConfirmBacksUpAndRecomputes": true,
+      "dirtyModeSwitchCancelKeepsModeLockAndText": true,
+      "dirtyResetConfirmClearsPointKeepsCustomCssAndBacksUp": true,
+      "resetDefaultPresetLeavesSessionSelectorsUntouched": true,
+      "exitPointSelectClearsPendingDraftModalAndListeners": false
+    },
+    "extras": {
+      "emptyZeroByteFileReturns400KeepsLastResult": true,
+      "multiFileShowsOneFileNoticeAndUsesFirst": true,
+      "badExtensionRejectedAndKeepsResult": true,
+      "plainTextPasteCancelDoesNotConvert": true,
+      "plainTextPasteConfirmConvertsParagraphsWithActionNullWarning": true,
+      "qualityWarning12CodesExactMatch": true,
+      "warningItem9CodesPresent": true,
+      "actionSwitchToFileDispatches": false,
+      "actionViewOriginalDispatches": false,
+      "actionUnlockDispatchesWithDirtyProtection": false,
+      "actionClearInvalidSelectorsOpensDrawerFocusesField": false,
+      "actionNullRendersNoActionButton": true,
+      "warningDedupeByCodeStickyAndClosable": true,
+      "expiredInlineReimportWorksAndNoResourceUrlDeadLinks": true,
+      "rightPreviewStrictlySandboxEmpty": true,
+      "documentInnerHtmlNoForbiddenScriptFlag": true,
+      "noExternalCdnScriptOrStylesheet": true
+    },
+    "notes": [],
+    "labOpenedByClick": true,
+    "summary": {
+      "totalBooleanAssertions": 57,
+      "passedBooleanAssertions": 52,
+      "failedPaths": [
+        "lifecycle.exitPointSelectClearsPendingDraftModalAndListeners",
+        "extras.actionSwitchToFileDispatches",
+        "extras.actionViewOriginalDispatches",
+        "extras.actionUnlockDispatchesWithDirtyProtection",
+        "extras.actionClearInvalidSelectorsOpensDrawerFocusesField"
+      ],
+      "statesPassedCount": 11,
+      "statesTotalCount": 12,
+      "allPass": false
+    }
+  },
+  "nativeCdpKeyboardCrossCheck": {
+    "method": "CDP Input.dispatchKeyEvent rawKeyDown + keyUp（原生输入管线，非 JS KeyboardEvent）",
+    "checks": {
+      "dirtyModalInitiallyOpen": true,
+      "nativeEscClosesDirtyModalRollsBackDraftKeepsManualEdit": true,
+      "secondDirtyParamModalOpen": true,
+      "nativeEscClosesParamDirtyModal": true,
+      "pointSelectActiveBeforeNativeEsc": true,
+      "nativeEscExitsPointSelectRestoresOnlyScopeAndCleans": true,
+      "plainTextModalOpenBeforeNativeEsc": true,
+      "nativeEscClosesPlainTextModalWithoutConverting": false
+    },
+    "allPass": false
+  },
+  "consoleErrors": [],
+  "consoleWarnings": [],
+  "pageExceptions": [],
+  "qualityGates": {
+    "zeroConsoleError": true,
+    "zeroPageException": true,
+    "states12Of12": false,
+    "matrixAllPass": false,
+    "nativeKeyboardAllPass": false
+  },
+  "allPass": false
+}

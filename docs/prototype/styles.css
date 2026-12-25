@@ -928,3 +928,118 @@ svg.icon-sm { width: 14px; height: 14px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ==================== 5B 状态矩阵与原子点选定稿（T-004） ==================== */
+/* 图片下载进度胶囊（5B-r2）：按 PRD P0-9 回到「图片处理」模式控件旁内联显示，恢复 5A 无阴影胶囊样式 */
+
+
+.updating-strip {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  margin-top: 8px; padding: 6px 12px; border-radius: var(--radius-control);
+  background: var(--brand-50); border: 1px solid var(--brand-200);
+  color: var(--brand-800); font-size: 12.5px; font-weight: 600; overflow: hidden;
+}
+.updating-strip[hidden] { display: none !important; }
+.updating-strip::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 34%;
+  background: var(--brand-600); animation: w2m-progress-slide 1.4s ease-in-out infinite;
+}
+.updating-strip-text { position: relative; z-index: 1; }
+@keyframes w2m-progress-slide { 0% { left: -34%; } 100% { left: 100%; } }
+
+.point-draft-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 12px; background: var(--warning-bg); border-bottom: 1px solid var(--warning-border);
+  color: var(--text-warning); font-size: 12.5px; font-weight: 600;
+}
+.point-draft-banner[hidden] { display: none !important; }
+
+.point-draft-note {
+  margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-control);
+  background: var(--warning-bg); border: 1px solid var(--warning-border);
+  color: var(--text-warning); font-size: 13px; font-weight: 600; line-height: 1.5;
+}
+.point-draft-note[hidden] { display: none !important; }
+
+.resource-expired-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 12px; background: var(--warning-bg); border-bottom: 1px solid var(--warning-border);
+  color: var(--text-warning); font-size: 12.5px; flex-shrink: 0;
+}
+.resource-expired-bar[hidden] { display: none !important; }
+
+.alert-code {
+  display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(15, 23, 42, 0.12);
+  vertical-align: 1px;
+}
+.alert-count { margin-left: 6px; font-size: 11.5px; font-weight: 600; }
+.alert-detail {
+  margin-top: 6px; padding: 6px 9px; border-radius: var(--radius-control);
+  background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(15, 23, 42, 0.1);
+  font-size: 12px; color: var(--text-body); white-space: pre-wrap; line-height: 1.5;
+}
+.alert-detail[hidden] { display: none !important; }
+.alert-request-id { margin-top: 4px; font-size: 11.5px; color: var(--text-secondary); font-family: var(--font-mono); }
+.alert-actions .btn[data-action="toggle-detail"], .alert-actions .btn[data-action="copy-error-summary"] { font-size: 12px; }
+
+.warning-summary-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 4px 10px; border-radius: var(--radius-control);
+  background: var(--bg-subtle); border: 1px solid var(--border-default);
+  font-size: 12px; color: var(--text-secondary);
+}
+.warning-summary-bar .btn { min-height: 24px; padding: 0 8px; font-size: 12px; }
+.warning-summary-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+#notice-stack.stack-compact { gap: 4px; }
+#notice-stack.stack-compact .alert { padding: 5px 10px; gap: 8px; align-items: center; }
+#notice-stack.stack-compact .alert-icon { width: 16px; height: 16px; margin-top: 0; }
+#notice-stack.stack-compact .alert-body { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 3px; line-height: 1.4; font-size: 12.5px; }
+#notice-stack.stack-compact .alert-title { display: inline; margin-bottom: 0; }
+#notice-stack.stack-compact .alert-actions { display: inline-flex; margin-top: 0; gap: 5px; flex-wrap: nowrap; }
+#notice-stack.stack-compact .alert-actions .btn { min-height: 24px; padding: 0 7px; font-size: 11.5px; }
+#notice-stack.stack-compact .alert-request-id { margin-top: 0; font-size: 11px; }
+#notice-stack.stack-compact .alert-detail { flex-basis: 100%; margin-top: 3px; }
+#notice-stack.stack-compact .alert button.close-x { font-size: 16px; }
+#notice-stack.summary-only .alert { display: none; }
+
+.state-lab { position: fixed; right: 14px; bottom: 12px; z-index: 80; }
+.state-lab-fab {
+  display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px;
+  border-radius: var(--radius-pill); border: 1px solid #334155;
+  background: var(--bg-dark-tag); color: #FFFFFF; font-size: 12px; font-weight: 600;
+  cursor: pointer; box-shadow: var(--shadow-overlay); font-family: var(--font-ui, inherit);
+}
+.state-lab-fab:hover { background: #334155; }
+.state-lab-dot { width: 7px; height: 7px; border-radius: 50%; background: #818CF8; flex-shrink: 0; }
+.state-lab-fab.has-active .state-lab-dot { background: #FBBF24; }
+.state-lab-panel {
+  position: absolute; right: 0; bottom: 38px; width: 364px;
+  background: var(--bg-panel); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel); box-shadow: var(--shadow-overlay); overflow: hidden;
+}
+.state-lab-panel[hidden] { display: none !important; }
+.state-lab-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; border-bottom: 1px solid var(--border-default); font-size: 13px;
+}
+.state-lab-tag {
+  margin-left: 8px; font-size: 11px; color: var(--brand-700);
+  background: var(--brand-50); border: 1px solid var(--brand-200);
+  padding: 1px 6px; border-radius: 4px; font-weight: 500;
+}
+.state-lab-note { margin: 0; padding: 8px 12px 0; font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
+.state-lab-note code { font-family: var(--font-mono); color: var(--brand-700); }
+.state-lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 12px; }
+.state-lab-item {
+  text-align: left; font-size: 12px; padding: 7px 9px; border-radius: var(--radius-control);
+  border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-body);
+  cursor: pointer; white-space: nowrap;
+}
+.state-lab-item:hover { border-color: var(--brand-500); background: var(--brand-50); }
+.state-lab-item[aria-pressed="true"] {
+  border-color: var(--brand-600); background: var(--brand-50);
+  color: var(--brand-700); font-weight: 700;
+}
+.state-lab-foot { padding: 0 12px 10px; display: flex; justify-content: flex-end; }

@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-25 10:12:12",
+  "checks": {
+    "r2SnapshotTripleMatch23of23": true,
+    "r1SnapshotFilesUntouched": true,
+    "r1TopLevelReportsIdenticalToR1Snapshot": true,
+    "gitHeadStillCd1573bNoGitCommit": true,
+    "noWebServerPackageInitChanges": true,
+    "prdFrozenShaExact": true,
+    "techArchLinesEqualGitHead": true,
+    "apiSections1to5AndDictEqualGitHead607Lines": true,
+    "noDuplicateDateTypoInActiveDocs": true,
+    "t004ToolRecordHonest": true,
+    "noDraftMetaTextResidue": true,
+    "stage5BAtGatePendingConclusion": true,
+    "taskPool6Done46Todo0Dev": true,
+    "r1OriginalConclusionKeptAndInvalidationLogged": true,
+    "r2ConclusionLineSinglePending": true,
+    "prototypeSecurityRedLinesClean": true,
+    "officialVerifySnapshotsExit0And15PairsMatched": true
+  },
+  "metrics": {
+    "r2TripleMatched": 23,
+    "r1SnapshotMatchedCount": 23,
+    "r1SnapshotManifestCount": 23,
+    "gitHead": "cd1573b58377280c30f734f49f1b215177afc2be",
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "taskStatusCounts": {
+      "已完成": 6,
+      "待开发": 46,
+      "开发中": 0
+    }
+  },
+  "allPass": true
+}

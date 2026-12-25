@@ -1,0 +1,91 @@
+{
+  "taskId": "T-004",
+  "submissionId": "M1-5B-r2",
+  "executedAt": "2026-12-25",
+  "primaryMethod": "Chrome DevTools MCP（插件命名空间 mcp_plugin_chrome-devtools_chrome-devtools_*）真实键盘 press_key",
+  "browserIsolation": "MCP new_page 显式指定 isolatedContext=\"w2m-5b-r2-incognito\"（独立隔离浏览器上下文，等价无痕隔离，非用户日常配置、无插件干扰）；resize_page 设置 1440×900 实测 innerWidth=1440/innerHeight=900；测试结束后 close_page(pageId=4) 关闭本测试页，其他既有页面未触碰",
+  "mcpSteps": [
+    {
+      "step": 1,
+      "setup": "evaluate_script 调用 ProtoApp.applyStateDemo('dirty-conflict')",
+      "beforeKey": {
+        "innerW": 1440,
+        "innerH": 900,
+        "modalOpen": true,
+        "draft": { "includeSelector": "", "includeTargetUid": null, "pickedExcludeStack": [".promo-card"] },
+        "isDirty": true,
+        "excludeUnchangedBefore": "[]"
+      },
+      "keyPressedViaMcp": "Escape",
+      "afterKey": {
+        "modalClosed": true,
+        "draftCleared": true,
+        "pendingActionCleared": true,
+        "isDirtyKept": true,
+        "excludeUnchanged": true,
+        "mdLen": 1098,
+        "mdContainsOriginalManualPhrase": true,
+        "focusNotInModal": true
+      },
+      "pass": true,
+      "conclusion": "dirty 点选冲突弹窗在真实 Esc 按键下取消回滚：暂存草稿清空、已生效选择器不变、手改 Markdown（1098 字符）与 isDirty=true 原样保留"
+    },
+    {
+      "step": 2,
+      "setup": "evaluate_script 调用 ProtoApp.applyStateDemo('point-selecting')，初始 session.currentCandidate 为 P 标签",
+      "beforeKey": { "pointActive": true, "candTagName": "P", "onlyInScopeBefore": true },
+      "keyPressedViaMcp": "ArrowUp",
+      "afterKey": {
+        "afterArrowUpTag": "ARTICLE#sim-article",
+        "candIsSimArticle": true,
+        "pointStillActive": true
+      },
+      "pass": true,
+      "conclusion": "点选激活时真实键盘 ↑ 将候选粒度从 P 扩大到父容器 ARTICLE#sim-article 且点选保持开启"
+    },
+    {
+      "step": 3,
+      "keyPressedViaMcp": "Escape",
+      "afterKey": {
+        "exited": true,
+        "pickerBarHidden": true,
+        "onlyInScopeRestored": true,
+        "cleanupsLen": 0,
+        "draftNull": true,
+        "sandboxLeft": ""
+      },
+      "pass": true,
+      "conclusion": "点选激活时真实 Esc 退出点选，恢复进入前 onlyInScope=true，清理监听（pickerCleanups 长度为 0）、隐藏操作栏、清空草稿并还原沙箱为 ''"
+    },
+    {
+      "step": 4,
+      "setup": "在 #paste-input 输入无标签纯文本并点击 #btn-parse-paste，确认 #modal-plain-text 已打开（pendingPlainText 非空）",
+      "beforeKey": { "plainModalOpen": true, "pendingPlainTextNonNull": true, "mdLenBefore": 1071 },
+      "keyPressedViaMcp": "Escape",
+      "afterKey": {
+        "plainModalClosed": true,
+        "pendingPlainTextCleared": true,
+        "notConvertedPlain": true,
+        "noPlainWarningNotice": true,
+        "rightPreviewSandbox": ""
+      },
+      "pass": true,
+      "conclusion": "纯文本确认弹窗真实 Esc 取消：关闭弹窗、清空 pendingPlainText、不执行转换也不产生 PLAIN_TEXT_PASTE 警告"
+    }
+  ],
+  "r2AdditionalMcpDomCheck": {
+    "context": "同一 MCP 隔离页 pageId=4 内 applyStateDemo('image-downloading') 后读取",
+    "pillHiddenFalseAndInsideImageModeTbCell": true,
+    "pillPositionNotFixedAndNoBoxShadow": true,
+    "mainExportButtonLabelIsPrdExact": true,
+    "mainExportButtonLabelActual": "导出离线包 .zip",
+    "r2CapsuleBesideControlNoShadowAndPrdLabel": true,
+    "pass": true
+  },
+  "additionalNativeInputCrossCheck": {
+    "file": "t004-state-matrix-results.json",
+    "method": "独立隔离 Chrome（--incognito + 独立临时 user-data-dir）中通过 CDP Input.dispatchKeyEvent 发送原生按键（覆盖 dirty 点选 Esc、二次参数 dirty Esc、点选 Esc、纯文本 Esc 共 12 项布尔断言）",
+    "allPass": true
+  },
+  "allPass": true
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light only">
-  <title>Web2MD · 网页转 Markdown 工作台（M1-5A-r3 原型）</title>
+  <title>Web2MD · 网页转 Markdown 工作台（M1-5B 原型 · 基于 5A 已验收基线细化）</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -202,6 +202,10 @@
         </div>
       </div>
 
+      <div class="updating-strip" id="updating-strip" hidden role="status">
+        <span class="updating-strip-bar" aria-hidden="true"></span>
+        <span class="updating-strip-text">更新中… 正在解析/抓取并转换新输入，下方保留上一次成功的左右栏结果（尚未替换）</span>
+      </div>
       <div id="notice-stack" aria-live="polite"></div>
     </section>
 
@@ -349,8 +353,13 @@
               <button class="btn btn-ghost btn-sm" id="btn-pick-reset" type="button">全部重置</button>
               <button class="btn btn-primary btn-sm" id="btn-pick-done" type="button">完成</button>
             </div>
+            <div class="point-draft-banner" id="point-draft-banner" hidden role="status"></div>
 
             <div class="pane-body">
+              <div class="resource-expired-bar" id="resource-expired-bar" hidden role="status">
+                <span>临时资源已过期：预览图片以占位提示替代（不写入本地死链）；导出时会自动执行存活终检。</span>
+                <button class="btn btn-sm btn-secondary" id="btn-expired-reimport-inline" type="button">重新导入原文件</button>
+              </div>
               <div class="preview-host" id="left-preview-host">
                 <iframe class="preview-iframe" id="left-preview-iframe" sandbox="" title="左栏网页预览（禁脚本沙箱）"></iframe>
                 <!-- 三色标记层（每次独立刷新此层，不影响捕获层） -->
@@ -525,6 +534,7 @@
       <div class="dialog-body">
         <p id="dirty-desc-text">你手动修改过右栏 Markdown。重算类操作会先备份当前文本为本次会话临时副本再重转。</p>
         <div class="code-preview-box mono" id="dirty-preview-box"></div>
+        <div class="point-draft-note" id="dirty-pending-point-note" hidden>点选变更已暂存：待确认后应用，取消保持原样（已生效选择器与右栏 Markdown 保持不变）。</div>
       </div>
       <div class="dialog-footer">
         <button class="btn btn-ghost" data-close-modal="modal-dirty" type="button">取消（保留编辑）</button>
@@ -613,6 +623,52 @@
       </div>
       <div class="dialog-footer"><button class="btn btn-primary" data-close-modal="modal-help" type="button">知道了</button></div>
     </div>
+  </div>
+
+  <!-- ⑥ 粘贴纯文本确认 -->
+  <div class="modal-backdrop" id="modal-plain-text" hidden>
+    <div class="proto-modal" role="dialog" aria-modal="true" aria-labelledby="plain-text-title">
+      <div class="dialog-header"><h3 id="plain-text-title">粘贴内容未包含 HTML 标签</h3><span class="badge badge-warning">PLAIN_TEXT_PASTE</span></div>
+      <div class="dialog-body">
+        <p id="plain-text-desc">检测到粘贴内容不含 HTML 标签。可直接按纯文本段落转换（换行分段），或取消后重新粘贴完整网页源码。</p>
+        <div class="code-preview-box mono" id="plain-text-preview"></div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn btn-ghost" data-close-modal="modal-plain-text" type="button">取消</button>
+        <button class="btn btn-primary" id="btn-plain-text-confirm" type="button">仍按纯文本段落转换</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5B 状态演示切换器（原型调试工具，5C 不交付；fixed 定位不占工具条预算） -->
+  <div class="state-lab" id="state-lab">
+    <div class="state-lab-panel" id="state-lab-panel" hidden role="region" aria-label="5B 状态演示切换器">
+      <div class="state-lab-head">
+        <div><strong>5B 状态演示切换器</strong><span class="state-lab-tag">原型调试专用 · 5C 不交付</span></div>
+        <button class="btn btn-ghost btn-sm" id="btn-state-lab-close" type="button" aria-label="收起状态预览面板">×</button>
+      </div>
+      <p class="state-lab-note">覆盖 PRD 6.4 全部 12 类状态；切换时先重置为干净演示现场再进入目标状态，不发真实网络请求。当前：<code id="state-lab-current">未指定</code></p>
+      <div class="state-lab-grid">
+        <button type="button" class="state-lab-item" data-state-key="empty" aria-pressed="false">01 初始空态</button>
+        <button type="button" class="state-lab-item" data-state-key="loading" aria-pressed="false">02 解析/抓取中</button>
+        <button type="button" class="state-lab-item" data-state-key="success-warning" aria-pressed="false">03 成功且有警告</button>
+        <button type="button" class="state-lab-item" data-state-key="error" aria-pressed="false">04 业务错误</button>
+        <button type="button" class="state-lab-item" data-state-key="dirty-conflict" aria-pressed="false">05 手改重转冲突</button>
+        <button type="button" class="state-lab-item" data-state-key="resource-expired" aria-pressed="false">06 临时资源过期</button>
+        <button type="button" class="state-lab-item" data-state-key="backend-offline" aria-pressed="false">07 后端离线</button>
+        <button type="button" class="state-lab-item" data-state-key="image-downloading" aria-pressed="false">08 图片下载中</button>
+        <button type="button" class="state-lab-item" data-state-key="image-partial-fail" aria-pressed="false">09 图片部分失败</button>
+        <button type="button" class="state-lab-item" data-state-key="smart-fallback" aria-pressed="false">10 智能回退去噪</button>
+        <button type="button" class="state-lab-item" data-state-key="point-selecting" aria-pressed="false">11 点选模式开启</button>
+        <button type="button" class="state-lab-item" data-state-key="login-wall-truncated" aria-pressed="false">12 登录墙/截断警告</button>
+      </div>
+      <div class="state-lab-foot">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-state-lab-reset">恢复干净对比态（清除演示）</button>
+      </div>
+    </div>
+    <button class="state-lab-fab" id="btn-state-lab" type="button" aria-expanded="false" aria-controls="state-lab-panel" title="打开 5B 状态演示切换器（原型调试工具，5C 不交付）">
+      <span class="state-lab-dot" aria-hidden="true"></span><span id="state-lab-fab-text">5B 状态预览</span>
+    </button>
   </div>
 
   <!-- Popover 与 Toast -->

@@ -1,14 +1,15 @@
 # API 契约与数据字典 — Web2MD
 
-- 版本：`v1.1`（步骤 3 评审整改修订基线；接口路径、字段与错误码结构不变，随 `M1-3-r2` 同步生效基线）
-- 日期：2026-12-24
+- 版本：`v1.2`（5B 字段级细化已生效版本：第 1～5 节与数据字典保持 `v1.1` 已验收基线零改动，新增第 6 节已随 `M1-5B-r2` 于 2026-12-25 经用户验收通过正式生效）
+- 日期：2026-12-25
 - 关联需求基线：[PRD v0.7（已定稿冻结）](../prd/prd.md) 第 4 章、第 5 章与 P0-1/P0-2/P0-5/P0-7/P0-9/P0-10
 - 关联文档：[技术架构](tech-arch.md)、[开发环境信息](../info/dev/dev-info.md)、[项目规则](../rules/project-rules.md)
 - 适用范围：Web2MD M1 后端 `/api/v1` 全部 HTTP 接口、统一错误模型、安全响应头、跨域/超时/幂等/取消/兼容约定、前后端共享核心类型与数据字典
 - 文档生命周期状态：活跃
-- 生效依据：已于 2026-12-24 随 [M1-3-r2](../plan/project-progress.md#m1-3-r2) 经用户明确验收通过正式生效（全局契约与数据字典基线 v1.1）
+- 生效依据：第 1～5 节与数据字典已于 2026-12-24 随 [M1-3-r2](../plan/project-progress.md#m1-3-r2) 经用户明确验收通过正式生效（全局契约与数据字典基线 v1.1，本版原样保留）；第 6 节字段级细化（v1.2）已随 [M1-5B-r2](../plan/project-progress.md#m1-5b-r2) 于 2026-12-25 经用户原话「验收通过 5B」正式验收通过并正式生效（前一候选 `M1-5B-r1` 经复核失效保留备查）
 - 阶段与验收状态：统一引用 [project-progress.md](../plan/project-progress.md)，本文档不另建验收状态字段
 - 修订说明（2026-12-24）：本轮随架构评审 `M1-3-r2` 更新生效验收锚点与版本号；`P0` 接口路径、HTTP 方法、字段定义与错误码体系未发生语义变更（评审修复集中在浏览器内部流水线规则与预览 `srcdoc` 构造，不涉及后端 API 结构）。
+- 修订说明（2026-12-25，v1.2 提交候选，`M1-5B-r2`）：仅在文末新增第 6 节「5B 字段级契约细化与冻结记录」并更新头部版本/日期/生效说明；第 1～5 节全部规则与表格、数据字典既有 166 行零删改（与 Git `HEAD` 中 v1.1 原件逐行 diff 证明），不改变 `/api/v1`、camelCase、错误封装、`allowPrivate` 单次模型与封闭错误码体系，不触发步骤 3 回退条件。`M1-5B-r1` 提交后按用户要求只读复核发现第 6 节内部模型/示例/措辞修订项（`UiRecoveryAction` 与 `recoveryActions` 承载、`source` 与 `key` 同源、6.2.3 补 3 键、`hasUserInfo` 自包含定义、警告生命周期细则精确化），经用户确认「全修并提 r2」后在第 6 节内完成修订并随 `M1-5B-r2` 提交并已于 2026-12-25 经用户验收通过正式生效；`M1-5B-r1` 已失效、原快照保留备查。
 
 ---
 
@@ -619,3 +620,451 @@
 | TempResourceRecord | state | 登记项生命周期状态（仅存于内存，文件删除后移除键） | `string` | 必填，默认 `"active"` | 状态流转 `active` → `deleting`（先标记阻止新读取与并发重复删除）→ `deleted`（文件与磁盘清理完成后立即从字典移除，后续查询返回 404 `RESOURCE_NOT_FOUND`） | M1（v1.0）/ M1-3-r2 已验收生效（服务端内部） | - |
 
 > **字段名对齐说明**：PRD 第 4.1 节对 `removedRegions` 的概括描述提到“定位路径与原因类别映射”，而 PRD v0.7 Step 0/Step 8/P0-10 已将定位机制修订为 **Step 0 预绑定 `uid` 关联 `sourceDoc`**（不再依赖易漂移的 `nth-of-type` 路径）。因此数据字典中 `RemovedRegion.uid` 为权威定位键，展示用的简短标签摘要仅用于人类可读角标，不参与匹配。手动修改保护字段全链路固定使用 PRD 原标识 `isDirty`。
+
+---
+
+## 6. 5B 字段级契约细化与冻结记录
+
+> **本节定位与效力边界**：本节是 `T-005` 在 v1.1 全局规范内的非破坏性字段级细化（对应 `T-005` 任务卡），已随 **`M1-5B-r2`** 于 **2026-12-25** 经用户明确验收通过**正式生效**（前一候选 `M1-5B-r1` 已按复核失效保留备查，本条验收事实同时登记于 `project-progress.md` `#m1-5b-r2`）。第 1～5 节与数据字典 166 行是本节的上位依据；本节只做编码级映射、校验规则与上游散文歧义统一，**不新增/不删除任何业务错误码、警告码或接口字段，不修改 `/api/v1`、camelCase、`allowPrivate` 或统一错误封装**。第 6.3、6.4 各映射表第一列统一用反引号列出精确 `code`/`action` 键名，供自动脚本与数据字典/第 3 节求集合差集（差集必须为 0）。
+>
+> 下文表格中“保留上次结果”统一指：HTTP 非 2xx 整体错误或请求未成功完成时，**不替换当前已生效的 `SourceDocument`、左栏预览、`ConversionResult.markdown`、`isDirty`、选择器字段与 `manualBackup`**（仅展示常驻错误/警告条与恢复动作；用户手动关闭提示条也不清除旧结果）。
+
+### 6.1 序列化校验方向与前端 `zod` 响应规则
+
+#### 6.1.1 请求与响应校验方向对照
+
+| 方向 | 执行位置与 schema 规则 | 未知字段处理策略 | 校验失败行为与精确提示 |
+|---|---|---|---|
+| HTTP 请求（前端发出 → 后端接收） | 后端 Pydantic v2 `ContractModel`：`extra="forbid"`、`populate_by_name=True`、`alias_generator=to_camel`、`serialize_by_alias=True`；路由 `response_model_by_alias=True` | **严格拒绝未知请求键**（`extra="forbid"`），返回 `422 INVALID_PARAMS`，`details.issues` 为 `{ path: string, message: string }[]`（`path` 为点分 camelCase 路径，如 `items.0.clientKey`、`forcedCharset`，剔除 FastAPI `loc` 首段 `body`） | 前端在 `api/client.ts` 构造请求前用同一字段集组装对象（禁止把 `SessionState` 或 `ConversionSettings` 整体 spread 进请求体）；若仍收到 `422 INVALID_PARAMS` 按 6.3 错误处理并记录 `requestId`，不静默丢字段 |
+| HTTP 响应（后端返回 → 前端接收） | 前端 TypeScript `zod` 响应模型：**使用 `z.object({...})` 默认行为剥离（`strip`）未知响应键，显式禁止在响应 schema 上加 `.strict()`**；但对全部已知必填字段、类型、字面量/枚举、长度与跨字段不变量做严格校验 | **默认 strip 剥离新增可选响应字段**，以支持同 `/api/v1` 内向后端新增带默认值可选响应字段的向前兼容（见 2.6 兼容策略）；已知字段缺失、类型错误或跨字段不变量违反一律判解析失败 | 返回内部客户端错误 `ClientContractError`（非后端错误码，不伪造后端 `error.code`），界面显示**精确统一提示**：「后端响应格式异常或与当前页面版本不一致，请刷新页面重试」，并保留上一次成功结果；同时读取响应头 `X-Request-Id` 附在控制台诊断日志与详情 Popover 中 |
+| 本地存储偏好（`localStorage`，非 HTTP） | `PrefsSchema`（见 `design-spec.md` 第 8 章） | 与 HTTP 响应相反：`PrefsSchema` **使用 `.strict()`**，含多余键即判损坏 | 删除 `web2md:prefs:v1` 键回退默认安全配置并一次性轻提示（不属于 HTTP 接口契约，在此明确区分防止与响应 strip 规则混淆） |
+
+#### 6.1.2 「必填但可为 null」与「可选可省略」严格区分
+
+| 分类 | `zod` 写法（示例） | Pydantic 写法 | 线上 JSON 表现 | 典型字段 |
+|---|---|---|---|---|
+| 键必须存在、值可为 null | `.nullable()`（**禁止**用 `.optional()` 代替） | `str`（可空 `None`）（Pydantic v2 中非 Optional 默认缺省，须显式 `Field(...)` 或 `Field(default=None)` 按模型声明；响应模型字段均声明默认值 `None` 使键序列化输出） | JSON 对象中键存在，值为 `null` 或合法值 | `FetchResponse.title`、`FileParseResponse.title`、`FetchRequest.forcedCharset`、`EmbeddedResource.resolvedUrl`、`ImageDownloadItem.url/dataUri/sourceResourceId`（后端请求侧见 6.1.3） |
+| 响应中 `ready`/`failed` 条件字段 | `.nullable()` 加 `.superRefine` 条件校验（见 6.1.3） | 类型 `str`（可空 `None`） + `model_validator` 或 service 构造保证 | 键恒存在（如 `failed` 时 `fileName: null`），绝不省略键 | `ImageItemResult.fileName/relativePath/mimeType/ext/resourceId/previewUrl/error` |
+| 请求侧选填可省略字段 | `z.string().nullish()` 或 `.nullable().optional()`（仅请求 schema 用） | 带 `default=False` / `default=None` / `default=""` 的可选字段（注意 `allowPrivate` 和 `baseUrl` 请求可省略由后端默认值补齐） | 请求 JSON 可省略该键，也可传 `null`（`allowPrivate` 布尔不允许 `null`，省略即默认 `false`） | `FetchRequest.allowPrivate`、`FetchRequest.forcedCharset`、`ImageDownloadRequest.baseUrl`、`ImageDownloadRequest.allowPrivate`；multipart `forcedCharset` 可不传 |
+| 响应必填非空对象/数组 | `z.object(...)` / `z.array(...)`（`details` 默认 `{}`、`warnings` 默认 `[]` 但响应键须存在） | `dict = Field(default_factory=dict)`、`list = Field(default_factory=list)` | 键恒存在，`details` 不为 `null` | `ErrorBody.error.details`、`WarningItem.details`、`FetchResponse.warnings` |
+
+> 说明：对 `ErrorBody.error.details` 与响应对象，`details` 在响应中键恒存在且不为 `null`（默认 `{}`）；`WarningItem.details` 数据字典为“选填，默认 `{}`”，因此后端响应序列化恒输出 `details` 对象（无附加参数输出 `{}`），前端 `zod` 对 `WarningItem.details` 写成 `z.record(z.string(), z.unknown()).default({})`（兼容解析同时保证输出类型非空）。
+
+#### 6.1.3 `ImageDownloadItem` 条件必填 `.superRefine` 规则（请求构造预检与后端双重校验一致）
+
+前端构造 `ImageDownloadItem` 时按 `sourceType` 执行条件必填（其余关联字段传 `null` 或省略，推荐显式置 `null` 便于阅读；后端忽略非本源非空字段且绝不据此发网络请求，但前端为避免歧义统一写 `null`）：
+
+```ts
+// 请求 schema（仅供前端提交前预检；线上请求键名为 camelCase）
+// 自包含辅助函数：判断 http(s) URL 是否含 userinfo（user:pass@）；无法解析为合法 URL 时保守返回 true 交由后续正则/规则拒绝
+function hasUserInfo(raw: string): boolean {
+  try {
+    const u = new URL(raw);
+    return u.username !== '' || u.password !== '';
+  } catch {
+    return true;
+  }
+}
+
+const ImageDownloadItemSchema = z.object({
+  clientKey: z.string().min(1).max(120),
+  sourceType: z.enum(['url', 'data', 'resource']),
+  url: z.string().max(8192).nullable().optional(),
+  dataUri: z.string().max(14_000_000).nullable().optional(),
+  sourceResourceId: z.string().regex(/^[0-9a-f]{32}$/).nullable().optional(),
+}).superRefine((item, ctx) => {
+  if (item.sourceType === 'url') {
+    if (!item.url) ctx.addIssue({ code: 'custom', path: ['url'], message: 'url 来源必须提供 url' });
+    else if (!/^https?:\/\//i.test(item.url) || hasUserInfo(item.url)) {
+      ctx.addIssue({ code: 'custom', path: ['url'], message: 'url 必须为不含 userinfo 的 http(s) 地址' });
+    }
+  } else if (item.sourceType === 'data') {
+    if (!item.dataUri || !/^data:image\/[a-z0-9.+-]+;base64,/i.test(item.dataUri)) {
+      ctx.addIssue({ code: 'custom', path: ['dataUri'], message: 'data 来源必须提供合法 data:image/...;base64, 数据' });
+    } else if (item.dataUri.length > 14_000_000) {
+      ctx.addIssue({ code: 'custom', path: ['dataUri'], message: 'dataUri 长度超过 14,000,000 字符上限' });
+    }
+  } else if (item.sourceType === 'resource') {
+    if (!item.sourceResourceId || !/^[0-9a-f]{32}$/.test(item.sourceResourceId)) {
+      ctx.addIssue({ code: 'custom', path: ['sourceResourceId'], message: 'resource 来源必须提供 32 位 hex sourceResourceId' });
+    }
+  }
+});
+```
+
+- 前端预检失败属于调用方逻辑问题：正常 UI 已在构造 `ImageAsset` 时保证来源字段有效，若预检拦截则不发送请求并提示「图片项参数不完整，已保留在线链接」。后端对应边界：缺 `url`/`dataUri`/`sourceResourceId` 或字段类型错误返回 **`422 INVALID_PARAMS`**（`details.issues` 指明路径）；`url` 格式非法（非 http/https 合法 URL）返回 **`400 INVALID_URL`**、scheme 非 http/https 返回 **`400 UNSUPPORTED_PROTOCOL`**（与第 3 节语义一致，单项内也可出现在 HTTP 200 的 `items[i].error` 中）；`data:` 实际字节魔数不符或解码失败属于业务下载结果，在 HTTP 200 单项返回 `INVALID_DATA_URI`。
+
+#### 6.1.4 前端 `zod` 跨字段不变量清单（`.superRefine` 强制，违反即报「后端响应格式异常或与当前页面版本不一致，请刷新页面重试」）
+
+1. **`HealthResponse`**：`status === 'ok'`、`apiVersion === 'v1'`、`version` 非空字符串（不匹配 `v1` 主版本时不进入业务调用，提示版本不一致并给刷新按钮）。
+2. **`FetchResponse`**：`baseUrl === finalUrl`；`sourceType === 'url'`；`html.length > 0`；`title === null || title.trim().length > 0`；`charset` 非空字符串；`warnings` 每项 `code` 属于 6.4.1 的 9 个枚举值（若未来后端新增 `WarningItem.code` 枚举值导致 `z.enum` 失败，前端对 `warnings` 数组采用宽容兜底：未知 `code` 在解析时用 `z.preprocess` 保留并映射为通用提示条目或按 2.6 兜底显示通用文案而**不使整次抓取失败**——为严格区分字段拼写错误与枚举新增，`warnings` 元素 schema 用 `code: z.string()` 加运行期白名单分支函数 `isKnownWarningCode(code)` 分发已知文案、未知 `code` 显示「提示：服务端返回未识别警告（code），不影响正文查看」的通用提示，响应核心字段仍全部严格校验！此兜底规则同样适用于 `QualityWarning.code` 的未知值处理与 2.6「枚举新增值显示通用文案而非崩溃」对齐）。
+3. **`FileParseResponse`**：`sourceType` 属于 `html`/`mhtml`/`zip`；`baseUrl === ''` 或为合法 `http(s)` URL（不允许 `null`）；`resourceSetId` 匹配 `^[0-9a-f]{32}$`；`resources` 每项 `resourceId` 32 hex、`refs.length >= 1`、`byteSize` 为整数且 `1 <= byteSize <= 10485760`、`previewUrl === '/api/v1/resources/' + resourceId`（或由 `resourceId` 严格推导一致）、同一 `resourceId` 在数组内不重复。
+4. **`ImageItemResult`（`ImageBatchResponse.items` 元素）**：
+   - `status` 仅为 `'ready'` 或 `'failed'`（后端绝不返回 `'pending'`/`'downloading'`/`'skipped'`）；
+   - `status === 'ready'` 时：`fileName`、`relativePath`、`mimeType`、`ext`、`resourceId`、`previewUrl` 全部为非空 `string`（`fileName` 不含 `/` 或 `\`，`relativePath === 'images/' + fileName`，`resourceId` 匹配 `^[0-9a-f]{32}$`，`previewUrl === '/api/v1/resources/' + resourceId`），`byteSize` 为整数且 `1 <= byteSize <= 10485760`，`error === null`；
+   - `status === 'failed'` 时：`fileName`、`relativePath`、`mimeType`、`ext`、`resourceId`、`previewUrl` 全部为 `null`，`byteSize === 0`，`error` 为非空对象且严格含 `code: string`、`message: string`、`details: Record<string, unknown>`（`details` 非 `null`）。
+5. **`ImageBatchResponse` 与 `ImageBatchSummary` 跨列表不变量**：`items.length` 等于本次请求 `reqItems.length`（1–200）；对任意 `i` 满足 `res.items[i].clientKey === reqItems[i].clientKey`（既核对位置顺序又核对键值，防止并发批次错配）；`summary.total === items.length`；`summary.ready === items.filter(i => i.status === 'ready').length`；`summary.failed === items.filter(i => i.status === 'failed').length`；`summary.ready + summary.failed === summary.total`；`summary.skipped` 为整数且 `0 <= summary.skipped <= summary.failed`（前端核对 `skipped` 不超过实际 `error.code` 为 `BATCH_BYTES_LIMIT_REACHED` 或 `BATCH_DEADLINE_EXCEEDED` 的失败项数，弱一致断言以防展示误读，硬等式以字典定义的 `ready+failed=total` 为准）。所有 `byteSize`、`total`、`ready`、`failed`、`skipped` 一律用 `z.number().int()`。
+
+### 6.2 `ErrorBody` 与前端 `ApiError` 对照及 `requestId` 规范
+
+#### 6.2.1 服务端线上模型与前端运行时异常类严格分离
+
+| 模型 / 属性 | 类型定义 | 必填与空值规则 | 产生位置与说明 |
+|---|---|---|---|
+| `ErrorBody.error` | `object`，**严格四键** `code`、`message`、`details`、`requestId` | 仅非 2xx JSON 错误响应出现；`ErrorBody` 外层只有 `error` 一键 | 后端全局异常处理器统一序列化（含 `RequestValidationError`、`DomainError`、`StarletteHTTPException`、兜底 `Exception`） |
+| `ErrorBody.error.code` | `string` | 必填非空，取自第 3 节 28 个整体错误码或约定客户端兜底码（客户端本地错误不伪造进后端 `ErrorBody`） | 机器可读大写下划线码，前端只按 `code` 分支 |
+| `ErrorBody.error.message` | `string` | 必填非空简体中文说明 | 面向用户可读，不含堆栈、服务器绝对路径、敏感 query 原文 |
+| `ErrorBody.error.details` | `Record<string, unknown>` | 必填，`object`（默认 `{}`，**不得为 `null`**） | 允许键见 6.2.3；绝不放 `traceback` 或本地绝对路径 |
+| `ErrorBody.error.requestId` | `string` | **必填非空 `string`**，必须与同响应 HTTP 头 `X-Request-Id` 完全相等 | 后端中间件生成并注入上下文，异常处理器写入 `error.requestId` 与响应头 `X-Request-Id` |
+| 前端 `ApiError extends Error`：`status` | `number` | 有 HTTP 响应时为真实 HTTP 状态码；无 HTTP 响应（网络层失败/超时/取消）时为 `0` | 前端 `api/client.ts` 构造 |
+| 前端 `ApiError`：`code` | `string` | 必填非空；HTTP 错误取 `error.code`；网络层失败用前端内部标识 `'NETWORK_ERROR'`、超时用 `'CLIENT_TIMEOUT'`、主动取消用 `'CLIENT_ABORTED'`（**仅存在于前端 `ApiError.code`，绝不发往或冒充后端封闭错误码表**） | 前端 `api/client.ts` 区分「服务端业务错误码」与「客户端传输层内部码」 |
+| 前端 `ApiError`：`message` | `string` | 面向用户的中文提示（优先使用 6.3 映射文案 + 关键 `details` 参数，服务端 `message` 作后备） | 前端格式化层 |
+| 前端 `ApiError`：`details` | `Record<string, unknown>` | 默认 `{}`，不为 `null` | 拷贝 `error.details`（并附 `issues`/`upstreamStatus` 等供表单定位） |
+| 前端 `ApiError`：`requestId` | **`string`（可空 `null`）**（见下方 TS 声明） | **可空**：有后端 HTTP 响应且含合法 `error.requestId` 时取该非空字符串（若响应头 `X-Request-Id` 存在也优先核对）；网络连接失败、DNS/TLS 浏览器层失败、客户端超时未收到完整响应、`AbortController.abort()` 主动取消时 **`requestId` 为 `null`** | 前端 `api/client.ts` 捕获区分 |
+
+```ts
+// 前端运行时错误对象精确 TS 类型（与后端 ErrorBody 不是同一个类型）
+export interface ApiErrorShape {
+  status: number;                        // 无 HTTP 响应时为 0
+  code: string;                          // 服务端业务 code，或前端内部码 NETWORK_ERROR / CLIENT_TIMEOUT / CLIENT_ABORTED
+  message: string;
+  details: Record<string, unknown>;      // 默认 {}
+  requestId: string | null;              // 后端已应答错误时为非空 requestId 字符串；网络失败/主动取消/客户端超时为 null
+}
+```
+
+- **主动取消（`AbortError` / `code === 'CLIENT_ABORTED'`）不弹红色错误告警**：URL 抓取取消显示轻提示「已取消本次 URL 抓取（已保留上一次成功的左右栏结果）」；图片下载取消显示 6.7 契约固定文案；文件解析取消静默恢复原按钮态并显示轻提示。主动取消不触发离线健康探测误判（只有真实网络连接失败/超时非主动 abort 才触发 `checkHealth`）。
+
+#### 6.2.2 `X-Request-Id` 跨域暴露与传递核对
+
+- **入站校验与生成**：后端中间件仅接受客户端传入匹配 `^[A-Za-z0-9-]{8,64}$` 的 `X-Request-Id`（前端默认不传，由后端生成 `uuid4().hex` 32 位小写 hex），非法格式重新生成，响应头恒写 `X-Request-Id`。
+- **跨域读取头已就绪（无需 5C 补改）**：本文档 **2.3 节已配置** `CORSMiddleware` 参数 `expose_headers=["X-Request-Id"]`（2026-12-24 `M1-3-r2` 基线原文）。因此 `T-005` 任务卡中「若未配置可在后端 CORS 补 `expose_headers`」的条件**经核实已满足，5D/联调任务直接沿用现有配置即可，不重复修改 CORS 参数**。开发态前端走 Vite `/api` 同源代理（`http://127.0.0.1:5180` 页面 → 同源 `/api/v1`）与交付态 `http://127.0.0.1:18080` 同源访问本身也不存在跨域读头障碍；仅在浏览器绕开代理直接跨端口请求 `http://127.0.0.1:18080` 且 Origin 为白名单 `http://127.0.0.1:5180` 时，依赖已有的 `expose_headers=["X-Request-Id"]` 读取该头。
+- **一致性断言**：前端 `client.ts` 在非 2xx JSON 响应中同时读 `headerRid = res.headers.get('X-Request-Id')` 与 `body.error.requestId`；两者均非空时以 `body.error.requestId` 为准（若不一致记录 `console.warn` 诊断一次，不抛二次异常），若 body 非合法 `ErrorBody`（如反向代理返回 HTML 502）则用 `headerRid` 或 `null` 构造 `ApiError`（`code='INTERNAL_ERROR'` 仅当 HTTP 5xx 代理异常且无业务体时映射为通用「服务暂时不可用」提示并保留上次结果）。
+
+#### 6.2.3 `details` 已知安全键清单与类型约束（覆盖本节全部整体错误 `error.details` 使用键，非封闭拒绝后端新增安全键）
+
+> 口径说明：本表收齐第 6 节全部整体错误码映射与示例中明确写入 `ErrorBody.error.details` 的键（脚本核对使用键集合与下表集合差集为 0）。它与 2.4 节「允许键：…**等**」的开放口径一致：后端可在遵守 2.4 安全边界（不含堆栈、服务器绝对路径、敏感 query 与大段响应正文）的前提下非破坏性新增安全键，前端 `zod` 用 `z.record(z.string(), z.unknown())` 接收并按下方已知键做类型窄化读取；后端新增常用键时应同步补充到本表，避免前后端对键名理解漂移。括号内如 `'connect'`/`'fileBytes'` 等为对应键的**取值示例**而非独立 `details` 键。`WarningItem.details` 与 `QualityWarning.details`（见 6.4）属于警告自带上下文键，不受本表 `error.details` 键集合限制，只需满足 JSON 安全值约束。
+
+| details 键 | 值类型与约束 | 适用错误码或警告 | 前端用途 |
+|---|---|---|---|
+| `upstreamStatus` | 整数（100–599） | `UPSTREAM_HTTP_ERROR`、单项 `NON_IMAGE_CONTENT` 等 | 区分 403 防盗链（提示另存）与 404 已删除 |
+| `upstreamUrlHost` | 字符串（脱敏主机名，不含路径/query） | 图片单项 `error.details` | 失败明细辅助说明来源域 |
+| `redirectCount` | 整数（≥0） | `REDIRECTED`、`REDIRECT_LIMIT_EXCEEDED` | 显示跳转次数 |
+| `phase` | 字符串（取值 `'connect'`、`'total'` 或 `'read'`） | `UPSTREAM_TIMEOUT` | 提示连接阶段或整体超时 |
+| `limit` | 字符串（命中的限额标识名，如 `'htmlBytes'`、`'fileBytes'`、`'jsonBodyBytes'`、`'zipEntries'`、`'zipTotalBytes'`、`'imageBytes'`、`'batchBytes'`、`'batchDeadline'`、`'ttlSeconds'`、`'batchItems'`、`'scheme'`、`'magicWhitelist'`） | `PAYLOAD_TOO_LARGE`、`ZIP_LIMIT_EXCEEDED`、`IMAGE_TOO_LARGE`、`BATCH_ITEMS_EXCEEDED` 等 | 精确提示命中的具体上限（取值字符串只作说明展示，不做反引号独立键解析） |
+| `contentType` | 字符串（MIME 类型字符串，如 `'application/pdf'`，不含完整响应头与参数） | `NON_HTML_RESPONSE` | 展示链接实际返回的非 HTML 类型（未提供时前端回退读取 `details.limit`） |
+| `redirected` | 布尔（可选，省略视为 `false`） | `SSRF_BLOCKED`（图片单项或重定向跳被拦时） | 区分直接请求被拦与重定向目标被拦 |
+| `byteSize` | 整数（字节数，空文件错误固定为 `0`） | `INVALID_PARAMS`（HTTP 400 空文件） | 确认上传文件实测字节为 `0`（结构 `{ reason: 'EMPTY_FILE', byteSize: 0 }`） |
+| `blockedCategory` | 字符串（如 `'loopback'`、`'private'`、`'cgnat'`、`'linkLocal'`、`'multicast'`、`'unspecified'`） | `SSRF_BLOCKED`、`REDIRECT_SSRF_BLOCKED` | 区分可勾选单次授权的环回/私网与恒拒的链路本地/组播 |
+| `issues` | 数组 `[{ path: string, message: string }]`（每项严格含 `path` 与 `message` 两个非空字符串键） | `INVALID_PARAMS`（HTTP 422） | 定位 URL、编码下拉、文件输入或 `items[i]` 字段并高亮 |
+| `reason` | 字符串（场景标识，如 `'EMPTY_FILE'` 或安全策略短码） | `INVALID_PARAMS`（HTTP 400 空文件）及安全类错误 | 精确识别 0 字节空文件分支与策略原因 |
+| `field` / `fileName` | 字符串（`fileName` 仅展示名，不含目录路径） | `UNSUPPORTED_FILE_TYPE`、表单类 `INVALID_PARAMS` | 提示具体哪个字段/文件出错 |
+| `field` / `fileName` | 字符串（`fileName` 仅展示名，不含目录路径） | `UNSUPPORTED_FILE_TYPE`、表单类 `INVALID_PARAMS` | 提示具体哪个字段/文件出错 |
+| `host` / `finalUrl` | 字符串（URL 主机或最终落地 URL） | `SSRF_BLOCKED`、`INVALID_URL`、`REDIRECTED` | 展示目标地址摘要 |
+| `charset` / `used` / `declared` / `from` | 字符串（规范编码名） | `NON_UTF8_CONVERTED`、`CHARSET_FORCED`、`META_CHARSET_MISMATCH` | 显示实际编码与声明编码差异 |
+| `count` / `skippedOversizeCount` / `limitBytes` | 整数（非负） | `LOCAL_RELATIVE_RESOURCE_UNMAPPED`、`MHTML_RESOURCE_UNMAPPED`、`IMAGE_CANDIDATES_TRUNCATED` | 显示未映射/截断数量与上限字节数（见 6.5.2） |
+| `selected` / `candidates` | 字符串或字符串数组（ZIP 包内相对路径） | `ZIP_MAIN_HTML_FALLBACK` | 展示所选主 HTML 与候选数 |
+
+### 6.3 封闭错误码完整映射表（35 个唯一 code = 28 整体 + 7 图片单项补充）
+
+> **铁律（HTTP 状态与业务 code 的关系）**：
+> 1. 前端业务分支**首先按 `error.code`（整体）或 `items[i].error.code`（单项）判定**，但涉及 `INVALID_PARAMS` 等状态分支时**结合 HTTP `status` 与 `details.reason`/`details.issues`**；后端领域异常统一携带 `DomainError(code, http_status, message, details)`，由全局处理器以 `DomainError.http_status` 作为真实 HTTP 状态码输出，**严禁在全局异常处理器中使用「全局 `code → HTTP status` 单值静态字典」覆盖各异常自带的 `http_status`**（否则 `INVALID_PARAMS` 空文件 400 会被错误覆盖成 422）。
+> 2. 下表「默认 HTTP」列是常规出现状态，不限制同一 `code` 在文档已注明场景（如 `SSRF_BLOCKED` 图片单项 HTTP 200、`INVALID_URL` 图片单项 HTTP 200）下的合法载体。
+> 3. 全部错误展示**均保留上一次成功的左右栏结果**（下表「保留上次结果」列逐行写明是=保留，无例外清空）。
+>
+> 一句话口径：**禁止全局 code→status 单值映射**覆盖后端异常自带状态码；前端按 `code`（`INVALID_PARAMS` 等结合 HTTP `status` 与 `details.reason`/`details.issues`）分支。
+
+#### 6.3.1 整体错误码映射表（第 3 节主表全部 28 个 code）
+
+| 错误码 | 默认 HTTP 与场景分支 | 出现位置 | 前端中文提示文案（展示要点） | 保留上次结果 | 可用恢复动作（UiRecoveryAction.key 封闭集合） | 关键 details 键 |
+|---|---|---|---|---|---|---|
+| `INVALID_URL` | 400（URL 为空、畸形 host、非字符串、含 userinfo；图片单项出现在 HTTP 200） | API-2 整体 / API-4 单项 | 「链接格式不正确，请输入完整且不含账号密码的 http/https 地址」（若 `url` 字段非字符串则提示检查地址输入） | 是（单项保留该图在线链接） | `focus-url`（按钮「检查 URL」，聚焦 URL 输入框；单项进入失败明细） | `field` |
+| `UNSUPPORTED_PROTOCOL` | 400（`file:`、`ftp:`、`javascript:`、`data:` 等 scheme；单项 HTTP 200） | API-2 整体 / API-4 单项 | 「仅支持 http/https 链接，不支持本地文件或其他协议」 | 是 | `switch-to-file`（按钮「改用网页文件导入」，切文件 Tab） | `limit`（取值 'scheme'） |
+| `BATCH_EMPTY` | 400（`items` 为空数组；前端正常已禁用空提交） | API-4 整体 | 「没有需要下载的图片，请先开启本地下载或检查图片候选」 | 是 | 无内嵌业务恢复按钮（recoveryActions = []，仅关闭 ×；前端表单层已禁用空提交） | {} |
+| `BATCH_ITEMS_EXCEEDED` | 400（`items.length > 200`；前端正常已截前 200） | API-4 整体 | 「图片数量超过单次 200 张上限，请重试或分批处理」 | 是 | `open-image-help`（按钮「查看图片候选说明」） | `limit`（取值 ''batchItems''） |
+| `ZIP_CORRUPT` | 400 | API-3 整体 | 「压缩包已损坏或不是有效的 ZIP 文件，请重新打包后上传」 | 是 | `reselect-file`（「重新选择文件」）、`expand-save-guide`（「另存指引」） | {} |
+| `ZIP_SLIP_DETECTED` | 400 | API-3 整体 | 「压缩包包含不安全的路径或符号链接条目，已拒绝解压（未写出任何目录外文件）」 | 是 | `reselect-file`（按钮「重新选择文件」；安全提示常驻至手动关闭） | `reason`（安全规则标识） |
+| `ZIP_ENCRYPTED` | 400 | API-3 整体 | 「压缩包已加密，暂不支持密码解压；请解压后重新打包网页文件夹或使用 MHTML」 | 是 | `expand-save-guide`（按钮「展开另存指引」） | {} |
+| `ZIP_LIMIT_EXCEEDED` | 400（条目 >2000 或流式解压累计 >50MB） | API-3 整体 | 「压缩包超过安全上限（条目 ≤2000 个、解压总量 ≤50MB），建议只打包必要网页目录或另存为 MHTML」 | 是 | `expand-save-guide`（「展开另存指引」）、`reselect-file`（「重新选择文件」） | `limit`（取值 'zipEntries' 或 'zipTotalBytes'） |
+| `ZIP_NO_HTML` | 400 | API-3 整体 | 「压缩包内未找到网页 HTML 文件，请确认打包的是浏览器另存的完整网页目录」 | 是 | `reselect-file`（「重新选择文件」）、`expand-save-guide`（「展开另存指引」） | {} |
+| `MHTML_CORRUPT` | 400（非有效 MIME、部件 >5000 或嵌套 >10） | API-3 整体 | 「网页归档文件（MHTML）结构损坏或超出复杂度限制，请重新用浏览器「网页，单个文件」保存」 | 是 | `reselect-file`（「重新选择文件」）、`expand-save-guide`（「展开另存指引」） | {} |
+| `MHTML_NO_HTML` | 400 | API-3 整体 | 「该 MHTML 文件中未找到网页正文（text/html）部件」 | 是 | `reselect-file`（按钮「重新选择文件」） | {} |
+| `INVALID_RESOURCE_ID` | 400（不匹配 `^[0-9a-f]{32}$`） | API-5 整体 / 预览与导出拉取 | 「临时资源引用无效，正在按在线原图/重新导入恢复」 | 是（不改 Markdown 文本） | `reimport-source-file`（按钮「重新导入原文件」）；预览自动用占位或在线源，导出自动走存活终检 | `field` |
+| `SSRF_BLOCKED` | 403 整体；图片单项在 HTTP 200 `items[i].error`（`details.redirected` 可选布尔） | API-2 整体 / API-4 单项 | 整体：「目标地址指向内网或本机，已被安全策略拦截」；若 `blockedCategory` 为 `loopback`/`private`/`cgnat` 追加「如确为本机/内网页面，可勾选「允许抓取内网/本机地址」后重试（链路本地与保留地址不放行）」；若 `blockedCategory` 为 `linkLocal`/`unspecified`/`multicast` 则只写「该特殊地址属于安全恒拒范围，不支持开启内网开关放行」；单项写「内网图片被安全策略拦截，保留在线链接」 | 是（单项该图保留在线 URL） | `switch-to-file`；非恒拒类别加 `focus-private-option`（按钮文案分别为「改用网页文件导入」「检查内网授权设置」，复选框在面板内勾选；恒拒类别不显示内网开关引导）；单项进入失败明细 | `host`、`blockedCategory`、`redirected`（可选） |
+| `REDIRECT_SSRF_BLOCKED` | 403（重定向某一跳被拦截） | API-2 整体 | 「页面跳转目标指向受保护的内网或本机地址，已被拦截」 | 是 | `switch-to-file`（按钮「改用网页文件导入」） | `redirectCount`、`blockedCategory` |
+| `NOT_FOUND` | 404（未匹配 `/api/...` 路由或拼错路径） | 任意 API 路径 | 「接口路径不存在，请确认前后端版本一致（开发联调提示：HTTP 404）」 | 是 | `recheck-health`（按钮「重新检测后端连接」）与刷新页面提示 | {} |
+| `RESOURCE_NOT_FOUND` | 404（合法 32 hex 但登记表不存在：清理、重启或 `state=deleted` 移除） | API-5 / API-4 `sourceType=resource` 单项 | 预览：「临时资源已不存在（可能后端已重启或已清理），请重新导入原文件或重新下载图片」 | 是（不往 Markdown 写新死链） | `reimport-source-file`（按钮「重新导入原文件」）；存在有效在线原图时导出或存活检查可重下 | {} |
+| `RESOURCE_EXPIRED` | 404（已超固定 TTL，默认 1800s 单调时钟，惰性清理后） | API-5 / API-4 `sourceType=resource` 单项 | 预览：「临时资源已过期（超过存活时限），请重新导入原文件或重新下载图片」 | 是（不往 Markdown 写新死链） | `reimport-source-file`（按钮「重新导入原文件」）；导出自动按 originalUrl 重下一次并回退（见 6.7 与 5.6） | `limit`（取值 'ttlSeconds'） |
+| `PAYLOAD_TOO_LARGE` | 413（上传文件 >20MB，或抓取 HTML >10MB，或 JSON 请求体 >25MB；图片单张超 10MB 不在整体抛出而转单项 `IMAGE_TOO_LARGE`） | API-2 / API-3 / API-4 整体 | 「内容大小超过上限（上传文件 ≤20MB / 网页 HTML ≤10MB / 请求体 ≤25MB）」；文件超限建议压缩或另存 MHTML | 是（单项下载上下文中的单张超限见 `IMAGE_TOO_LARGE`） | URL HTML 超限时 `switch-to-file`（「改用网页文件导入」）；文件超限时 `reselect-file`（「重新选择文件」） | `limit`（'fileBytes' / 'htmlBytes' / 'jsonBodyBytes'） |
+| `UNSUPPORTED_FILE_TYPE` | 415（扩展名非允许集或扩展名与真实容器明显不符） | API-3 整体 | 「不支持的文件格式，仅支持 .html、.htm、.mhtml、.mht、.zip 文件」 | 是 | `reselect-file`（按钮「重新选择文件」） | `fileName` |
+| `INVALID_PARAMS` | **400 或 422（双分支，严禁单值映射）**：`details.reason === 'EMPTY_FILE'` 为 **400**（0 字节上传）；其余参数结构/类型/未知键/枚举/`forcedCharset` 非允许值/`clientKey` 重复或超长/`sourceType` 对应必填字段缺失为 **422**（见 6.5.1） | API-2 / API-3 / API-4 整体 | 空文件（400）：「上传的文件为空（0 字节）」；422：「请求参数不符合要求（字段：`details.issues[0].path`）」并附具体 `issues` 第一条 `message`（无 `issues` 时显示通用参数提示与 `requestId`） | 是 | 空文件 400 用 `reselect-file`（「重新选择文件」）；422 用 `focus-invalid-field`（「检查参数」，按 details.issues 高亮对应控件） | `reason`、`byteSize`（400 分支）、`issues`（422 分支） |
+| `ENCODING_DECODE_FAILED` | 422（`forcedCharset` 严格解码失败或全部候选编码严格解码失败） | API-2 / API-3 整体 | 「无法按当前字符编码解码文件/网页，请在字符编码下拉中手动选择 GBK / Big5 / UTF-8 后重试」 | 是 | `focus-charset`（按钮「调整字符编码重试」，聚焦编码下拉）与 `retry-request`（改选后重发请求） | `charset`（尝试的编码） |
+| `INTERNAL_ERROR` | 500（服务端未捕获异常兜底，不回堆栈） | 所有 JSON API 整体 | 「后端处理出现异常（请求编号：`<requestId>`），请重试；若持续出现可改用文件导入」（不展示堆栈） | 是 | `retry-request`（「重试」）与 `switch-to-file`（「改用网页文件导入」）；通用「复制错误摘要」按钮由 severity='error' 固定附带 | {}（后端可附非敏感诊断类别 'reason'） |
+| `UPSTREAM_HTTP_ERROR` | 502 整体；图片单项 HTTP 200 `items[i].error`（先无 Referer、403 再带 `baseUrl` Referer 重试仍失败才返回） | API-2 整体 / API-4 单项 | 按 `details.upstreamStatus` 分支：`403` → 「目标站点拒绝访问（HTTP 403，可能有反爬或防盗链），可尝试浏览器另存为网页文件后导入」；`404` → 「目标页面不存在或已删除（HTTP 404）」；其他非 2xx → 「目标站点返回异常状态（HTTP `<upstreamStatus>`），请稍后重试或改用文件导入」；单项在失败明细显示「HTTP `<upstreamStatus>` 下载失败，已保留在线链接」 | 是（单项保留该图在线 URL） | 整体 403 用 `switch-to-file`（主按钮「改用网页文件导入」）；其他状态用 `retry-request`（「重试」）；图片单项在明细弹窗内重试（弹窗内按钮不属于本表 key） | `upstreamStatus` |
+| `NON_HTML_RESPONSE` | 502（`Content-Type` 为非 HTML 且非空可识别 HTML 声明，嗅探也不符合） | API-2 整体 | 「该链接返回的不是 HTML 网页（返回类型：`<实际 Content-Type 或嗅探类型>`），如需查看请直接下载或改用网页文件导入」 | 是 | `switch-to-file`（按钮「改用网页文件导入」，若目标实为 HTML 被误判可下载本地后导入） | `contentType`（或通用键 'limit'） |
+| `REDIRECT_LIMIT_EXCEEDED` | 502（重定向 >5 跳） | API-2 整体 | 「页面重定向次数超过 5 次上限，已中止抓取」 | 是 | `switch-to-file`（按钮「改用网页文件导入」） | `redirectCount`（值为 6 或中止时跳数） |
+| `DNS_RESOLVE_FAILED` | 502；图片单项 HTTP 200 | API-2 整体 / API-4 单项 | 整体：「无法解析该域名的网络地址（DNS 失败），请检查网址拼写与网络连接」；单项：「图片域名解析失败（DNS），保留在线链接」 | 是（单项保留在线链接） | 整体 `focus-url`（按钮「检查 URL」，聚焦输入框）；单项在失败明细中处理 | `host` |
+| `UPSTREAM_CONNECT_FAILED` | 502；图片单项 HTTP 200 | API-2 整体 / API-4 单项 | 整体：「无法连接到目标服务器，目标可能未开放或拒绝连接」；单项：「图片服务器连接失败，保留在线链接」 | 是（单项保留在线链接） | `retry-request`（「重试」）与 `switch-to-file`（「改用网页文件导入」）；单项在失败明细中处理 | `phase`（值 'connect'） |
+| `UPSTREAM_TIMEOUT` | 504；图片单项 HTTP 200（connect >5s 或单张/总 >15s） | API-2 整体 / API-4 单项 | 整体：「目标站点响应超时，请稍后重试；若该站需登录态或访问缓慢，可改用浏览器另存网页文件导入」；单项：「图片下载超时（超过 15s），已保留在线链接」 | 是（单项保留在线链接） | `retry-request`（「重试」）与 `switch-to-file`（「改用网页文件导入」）；单项在失败明细中处理 | `phase`（'connect'/'total'/'read'） |
+
+> 表内 `details` 补充说明：`NON_HTML_RESPONSE` 的返回类型字符串可放在 `details.contentType`（字符串，仅含 MIME 类型字符如 `application/pdf`，不含完整响应头），若实现沿用 2.4 通用键 `limit` 亦可，前端读 `details.contentType ?? details.limit` 显示；前端解析 `details` 用 `z.record(z.string(), z.unknown())` 并对具体读取键做窄化类型守卫（`typeof d.upstreamStatus === 'number'` 等），不因附加未知安全键报错。
+
+#### 6.3.2 图片单项补充码映射表（7 个补充 code，仅在 HTTP 200 `items[i].error.code` 出现）
+
+> 以下 7 个码**不会作为整批 HTTP 错误抛出**；`items[i].status` 恒为 `'failed'`。此外图片单项 `error.code` 也可能取 6.3.1 中适用于单项的 code（`SSRF_BLOCKED`、`UPSTREAM_HTTP_ERROR`、`UPSTREAM_TIMEOUT`、`DNS_RESOLVE_FAILED`、`UPSTREAM_CONNECT_FAILED`、`INVALID_URL`、`INVALID_RESOURCE_ID`、`RESOURCE_NOT_FOUND`、`RESOURCE_EXPIRED`），其文案与处理见上表「单项」分支与 6.3.3 汇总。整体主表 28 码与补充 7 码互不重叠，合计封闭集合 **35** 个 code。
+
+| 单项 code | HTTP 与单项状态 | 触发含义与边界 | 前端失败明细原因文案（`ImageAsset.errorMessage`） | Markdown 图片引用处理 | 可用恢复动作 | 关键 details 键 |
+|---|---|---|---|---|---|---|
+| `NON_IMAGE_CONTENT` | HTTP 200，`status='failed'` | HTTP 200 但魔数非支持图片（防盗链 HTML 页、文本伪装），绝不按 `.jpg` 落盘 | 「返回非图片内容，可能被防盗链拦截」 | 保留原在线 URL（`originalUrl`），不写本地路径 | 明细内「重试」（意义有限可再试一次）/「切回在线链接」/「移除失败引用」 | `upstreamStatus`（常为 200） |
+| `UNSUPPORTED_IMAGE_FORMAT` | HTTP 200，`status='failed'` | 二进制魔数不在 JPEG/PNG/GIF/WebP/BMP/AVIF/ICO/SVG 白名单内 | 「不支持的图片格式，已保留原链接」 | 保留原在线 URL | 「重试」/「移除失败引用」/关闭明细 | `limit`（`magicWhitelist`） |
+| `IMAGE_TOO_LARGE` | HTTP 200，`status='failed'` | 单张流式累计字节 >10MB（10,485,760 字节）；service 边界将内部大小超限统一翻译为该码 | 「单张图片超过 10 MB 上限，已保留原在线链接」 | 保留原在线 URL（不落半截文件，立即删除 `.part`） | 「重试」（超限仍失败）/「切回在线链接」/「移除失败引用」 | `limit`（`imageBytes`） |
+| `BATCH_BYTES_LIMIT_REACHED` | HTTP 200，`status='failed'` | 单 HTTP 批次累计落盘已达 100MB，本项未开始/未完成下载 | 「本批图片总量达 100MB 上限，已停止下载并保留在线链接」 | 保留原在线 URL | 「重试失败项」（前端重下时可重新分批处理剩余项，受单次任务 100MB 规则与提示约束） | `limit`（`batchBytes`） |
+| `BATCH_DEADLINE_EXCEEDED` | HTTP 200，`status='failed'` | 单批次达到 120s 墙钟 deadline 时本项未完成 | 「图片下载超过本批 120s 时间预算，已保留在线链接」 | 保留原在线 URL | 「重试失败项」（只提交失败子集可缩短完成时间） | `limit`（`batchDeadline`） |
+| `SVG_UNSAFE` | HTTP 200，`status='failed'` | SVG >2MB、含 doctype/entity/script/javascript:/foreignObject 或解析与白名单重序列化失败（fail-closed） | 「SVG 含潜在不安全内容，已拒绝本地保存」 | 保留原在线 URL（不写 `.svg` 文件） | 「查看安全说明」（Popover）/「移除失败引用」 | `reason`（`svgPolicy`） |
+| `INVALID_DATA_URI` | HTTP 200，`status='failed'` | `sourceType='data'` 时 `dataUri` 前缀/base64 非法、解码异常、超 10MB 或魔数不符 | 「内嵌图片数据无效，未能落盘为本地图片」 | 在线模式保持原 `data:` 引用；本地模式提示切在线或检查源页面 | 「切到在线链接模式」/关闭明细 | `reason`（`dataUriFormat`） |
+
+#### 6.3.3 图片单项与汇总硬口径（防实现混淆）
+
+1. **单张大小翻译**：`PAYLOAD_TOO_LARGE`（413）只在**整体 HTTP 层**表示 JSON 请求体超 25MB 或页面抓取 HTML 超 10MB、文件上传超 20MB；在 API-4 单张图片流式读取内部触发 10MB 上限时，service 必须捕获并转换为该图片的 `IMAGE_TOO_LARGE` 单项结果返回 HTTP 200，**绝不把单张大图升级为整批 413**。
+2. **跳过项计数**：`BATCH_BYTES_LIMIT_REACHED` 与 `BATCH_DEADLINE_EXCEEDED` 的单项 `status` 均为 `'failed'`，计入 `summary.failed` 与 `summary.skipped`（`skipped ⊆ failed`），**任何情况下 `ImageItemResult.status` 都不返回 `'skipped'`**。前端子批控制器还须维护跨子批累计已接收 `ready` 字节数（任务级 ≤100MB）：达到 100MB 后不再派发后续子批，尚未提交的图片保持 `pending`/原在线状态并在界面说明「单次任务累计已达 100MB 上限，其余图片保留在线链接」（注意区分：后端 `summary.skipped` 只统计已提交进该 HTTP 批次而被服务端跳过的项，前端未提交项不计入已返回批次的 `summary`）。
+3. **共享单项码文案速查**（当 6.3.1 整体码出现在 `items[i].error` 时，`ImageAsset.errorCode`/`errorMessage` 取值）：
+   - `SSRF_BLOCKED`：「图片地址被内网安全策略拦截」；
+   - `UPSTREAM_HTTP_ERROR`：`'图片下载返回 HTTP ' + details.upstreamStatus`（缺 `upstreamStatus` 时写「图片下载失败（上游非 2xx）」）；
+   - `UPSTREAM_TIMEOUT`：「图片下载超时（超过 15s）」；
+   - `DNS_RESOLVE_FAILED`：「图片域名解析失败」；
+   - `UPSTREAM_CONNECT_FAILED`：「图片服务器连接失败」；
+   - `INVALID_URL` / `UNSUPPORTED_PROTOCOL`：「图片地址格式或协议不受支持」；
+   - `INVALID_RESOURCE_ID` / `RESOURCE_NOT_FOUND` / `RESOURCE_EXPIRED`：「本地临时资源引用无效或已过期，请重新导入原文件」（`resource` 来源本地临时文件过期不会触发远程重下，直接提示重新导入原 ZIP/MHTML；若该资源存在 `resolvedUrl` 即 `originalUrl` 有效 http(s)，存活终检可用 `sourceType='url'` 按 `originalUrl` 重下一次恢复）。
+
+### 6.4 `WarningItem`（9）与 `QualityWarning`（12）完整映射及统一 UI 警告模型
+
+#### 6.4.1 `WarningItem` 9 个 code 映射表（接口非阻断警告，数据字典无 `action` 字段）
+
+> `WarningItem` 线上结构只有 `code`、`message`、`details` 三键（没有 `action` 键）。后端按 5.3 节给出的中文 `message` 输出，前端 UI 优先展示后端 `message`（非空字符串），下表「前端提示标题与兜底文案」用于标题前缀与缺省后备；`WarningItem` 在 UI 统一视图中的 `action` 一律归一化为 `null`（无内嵌契约动作按钮，仅显示「明细」与 `×` 关闭）。
+
+| 警告 code | 来源接口 | 触发条件与 details 键 | 前端提示标题与展示要点 | 级别 / 去重 / 关闭规则 | action 归一值 |
+|---|---|---|---|---|---|
+| `REDIRECTED` | API-2 `/fetch` | 发生重定向；`details.redirectCount`（整数跳数）、`details.finalUrl` | 标题「页面发生重定向」；正文展示后端 `message`（含跳转次数），`finalUrl` 在明细中可见（已更新 `baseUrl === finalUrl`） | `warning`（琥珀）/ 键 `fetch:REDIRECTED` 去重 / 常驻可 `×` 关 | `null` |
+| `NON_UTF8_CONVERTED` | API-2 / API-3 | 检测非 UTF-8 已归一解码；`details.charset` | 标题「非 UTF-8 编码已转换」；正文展示后端 `message`（说明实际解码编码，如 `gb18030`） | `warning` / `fetch:NON_UTF8_CONVERTED` / 常驻可关 | `null` |
+| `CHARSET_FORCED` | API-2 / API-3 | 手动指定编码解码（含 `gbk`→`gb18030`、`gb2312`→`gb18030` 归一后）；`details.charset` | 标题「已按手动指定编码解码」；正文展示后端 `message` 并展示实际 codec 规范名 | `warning` / `fetch:CHARSET_FORCED` / 常驻可关 | `null` |
+| `META_CHARSET_MISMATCH` | API-2 / API-3 | `<meta>` 声明与 HTTP charset 或 BOM 冲突；`details.used`、`details.declared` | 标题「声明编码与实际检测编码不一致」；正文展示后端 `message` 与实际采用编码 | `warning` / `fetch:META_CHARSET_MISMATCH` / 常驻可关 | `null` |
+| `LIKELY_SPA_SHELL` | API-2 | 可见文本 <80 字且无正文图/表特征但 `<script>` ≥5；`details` 可含 `scriptCount`（整数）、`visibleChars`（整数） | 标题「页面疑似前端渲染空壳（SPA Shell）」；正文提示「该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入」（含后端 `message`） | `warning` / `fetch:LIKELY_SPA_SHELL` / 常驻可关 | `null`（纯提示；用户可自行点输入区「网页文件」Tab 导入） |
+| `NO_BASE_URL` | API-3 | 未找到外部原始 http(s) 地址，`baseUrl` 为 `""`；`details` 可含 `{}` | 标题「缺少可用基准 URL」；正文提示「未找到网页原始在线地址，部分相对链接仅在内嵌资源范围内解析，导出后外部链接可能需手动核对」 | `warning` / `file:NO_BASE_URL` / 常驻可关 | `null` |
+| `ZIP_MAIN_HTML_FALLBACK` | API-3 | ZIP 多 HTML 候选回退选定；`details.selected`、`details.candidates` | 标题「ZIP 主 HTML 按候选规则选定」；正文展示后端 `message` 并在明细列出选定入口与候选数量 | `warning` / `file:ZIP_MAIN_HTML_FALLBACK` / 常驻可关 | `null` |
+| `LOCAL_RELATIVE_RESOURCE_UNMAPPED` | API-3 | 本地相对图片未映射到包内资源（缺 `_files`、资源被跳过或超限）；`details.count`、`skippedOversizeCount`、`limitBytes`、`reason`（见 6.5.2） | 标题「部分本地相对图片未随包导入或超过单文件上限」；正文展示「部分本地相对图片未随文件导入（或单张超过 10MB 未登记），建议打包完整 ZIP、另存为 MHTML 或切到在线链接/本地下载重下」，明细列出未映射数量与超限跳过数 | `warning` / `file:LOCAL_RELATIVE_RESOURCE_UNMAPPED` / 常驻可关 | `null` |
+| `MHTML_RESOURCE_UNMAPPED` | API-3 | MHTML `cid:`/`Content-Location` 未命中部件索引；`details.count` | 标题「部分 MHTML 内嵌资源未匹配到引用」；正文展示后端 `message` 与未命中数 | `warning` / `file:MHTML_RESOURCE_UNMAPPED` / 常驻可关 | `null` |
+
+#### 6.4.2 `QualityWarning` 12 个 code 与唯一 `action` 映射表（前端流水线产出）
+
+> 数据字典 `QualityWarning` 三键为 `code`、`message`、`action`。下表「action 值」列与 6.4.3 分发总表严格一一对应，每个 code 唯一确定，前端禁止自行发明按钮文案。
+
+| 警告 code | 触发条件与 details 键（前端流水线生成） | 前端中文提示文案（message 要点，含上表标题） | action 值 | 内嵌按钮文案 |
+|---|---|---|---|---|
+| `LOGIN_WALL_SUSPECTED` | 登录提示特征词命中且有效正文字数偏少；`details.effectiveChars`、`details.loginHintMatched` | 「疑似登录墙（正文有效字数偏少或含登录提示）。当前结果正常展示且不阻断导出，建议改用浏览器另存网页文件导入完整已登录页面」 | `switch-to-file` | `改用网页文件导入` |
+| `TRUNCATED_SUSPECTED` | 末尾段落截断特征/正文异常短于阅读预期；`details.truncatedAtBlock`、`details.lastParagraphIncomplete` | 「疑似正文截断：当前结果仍可正常查看与导出，建议改用浏览器另存网页文件导入完整页面」 | `switch-to-file` | `改用网页文件导入` |
+| `PAGINATION_PARTIAL` | 检测到分页导航链接但只抓到单页；`details.pageLinksCount`（整数）、`details.nextHref`（可选） | 「多页分页仅转换当前页：需要完整多页内容时请改用浏览器另存后导入」 | `switch-to-file` | `改用网页文件导入` |
+| `SMART_FALLBACK` | `contentMode='smart'` 下 Readability/正文启发评分低于阈值，回退全文去噪；`details.fallbackMode`、`details.readabilityScore`（可选数值） | 「未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域」 | `view-original` | `查看完整原网页对照` |
+| `NON_WHITELIST_IFRAMES_REMOVED` | 移除白名单外第三方 `<iframe>`（白名单视频域名按 P0-5 媒体占位规则除外）；`details.removedCount`（整数）或 `count` | 「已移除非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照」 | `null` | 无（仅 `×` 关闭与「明细」） |
+| `LOCK_TARGET_LOST` | 有 `includeSelector` 但在当前 `workDoc` 中未匹配到节点或 `includeTargetUid` 失效；`details.includeSelector`、`details.includeTargetUid`（可 null） | 「锁定的正文选择器在当前页面未命中，本次已回退自动正文提取；可点击按钮清理失效锁定」 | `unlock` | `解除选取锁定` |
+| `INVALID_SELECTOR` | `customCssSelectors` 或点选选择器语法非法（`querySelector` 抛 `SyntaxError`）被安全跳过；`details.selector`（展示用截断摘要）、`details.reason` | 「存在非法 CSS 选择器已安全跳过，不影响其余正文转换。可在高级设置中定位修正规则」 | `clear-invalid-selectors` | `检查选择器规则` |
+| `EXCLUDE_ROOT_SKIPPED` | 排除选择器（尤其手输 CSS 或根级点选）命中 `html`/`body` 根节点或超过防清空阈值被跳过；`details.selector`、`details.matchedCount` | 「排除规则命中根容器或超大范围已安全跳过，以防清空整篇正文。请检查并调整忽略规则」 | `clear-invalid-selectors` | `检查选择器规则` |
+| `IMAGE_CANDIDATES_TRUNCATED` | 候选图片去重后超过 200 张截取前 200；`details.totalCandidates`（整数）、`details.keptCount`（整数，≤200） | 「图片候选数量超过 200 项上限，本次已保留前 200 项，其余保留在线链接」 | `null` | 无（仅 `×` 关闭与「明细」） |
+| `LARGE_HTML_PERFORMANCE` | HTML 字节 >5MB（约 5×1024×1024）触发性能提示；`details.htmlBytes`（整数）、`details.pipelineMs`（数值） | 「文档体积较大（超过 5MB），本地转换耗时可能较长，仍可正常等待与导出」 | `null` | 无（仅 `×` 关闭与「明细」） |
+| `PLAIN_TEXT_PASTE` | 粘贴内容无 HTML 标签元素，用户确认后按换行 `<p>` 段落转换；`details.lineCount`（整数） | 「已按纯文本段落转换（未请求后端服务）。如需保留网页排版请粘贴完整 HTML 或导入网页文件」 | `null` | 无（仅 `×` 关闭与「明细」） |
+| `SELECTION_EMPTY` | 锁定/排除后转换源无有效可见文本节点；`details.includeSelector`（可空）、`details.reason` | 「当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则」 | `null` | 无（仅 `×` 关闭与「明细」） |
+
+#### 6.4.3 `QualityWarning.action` 5 值分发总表（含 `null`）
+
+> 下表第一列 `` `null` `` 表示字段值 **`null`（JSON `null`）**，不是字符串 `"null"`；脚本从数据字典 `QualityWarning.action` 枚举行的反引号值提取集合与下表第一列集合严格相等（5 个）。
+
+| action 枚举值 | 对应按钮文案 | 前端统一分发动作（5C `sessionController` / 原型 `dispatchWarningAction`） | 使用约束 |
+|---|---|---|---|
+| `switch-to-file` | `改用网页文件导入`（固定文案不可改） | 切换输入 Tab 到 `file`，聚焦文件拖拽区，展开「浏览器另存指引」，不立即清空旧结果（等新文件解析成功才替换） | 只用于 `LOGIN_WALL_SUSPECTED`、`TRUNCATED_SUSPECTED`、`PAGINATION_PARTIAL` |
+| `view-original` | `查看完整原网页对照` | 左栏 `leftView='preview'`、`onlyInScope=false`、`markRemoved=true`，刷新预览展示完整原网页与三色标记（沙箱按 `resolvePreviewSandbox` 计算） | 只用于 `SMART_FALLBACK` |
+| `unlock` | `解除选取锁定` | 调 `requestPointCommit({ includeSelector: '', includeTargetUid: null, pickedExcludeStack: 当前栈 })`；若 `isDirty` 先弹覆盖确认（取消保持锁定与手改） | 只用于 `LOCK_TARGET_LOST`；不清 `customCssSelectors` |
+| `clear-invalid-selectors` | `检查选择器规则` | 打开高级设置抽屉，展开手输 CSS 规则分组，滚动并聚焦 `customCssSelectors` 输入框，标红非法项并给出定位提示；同时展示触发跳过的 `details.selector` | 用于 `INVALID_SELECTOR`、`EXCLUDE_ROOT_SKIPPED`；不在未确认下静默删除用户输入的规则 |
+| `null` | 无内嵌动作按钮（只显示关闭 `×` 与可选「明细」） | 不执行动作分发，仅按去重键展示/更新警告条并允许手动关闭 | 用于 `action` 为 `null` 的全部 `QualityWarning` 及全部 `WarningItem`（后者契约本身无 `action` 字段，UI 归一为 `null`） |
+
+#### 6.4.4 统一前端 `UiWarningView` 视图模型字段表（`WarningItem` 与 `QualityWarning` 汇合层）
+
+| 字段 | 类型与约束 | 来源映射（`WarningItem` / `QualityWarning` / HTTP `ApiError`） |
+|---|---|---|
+| `key` | `string` 非空；对契约条目严格为 **`source + ':' + code`**（前缀与 `source` 字段逐字相等，手动纯本地操作反馈轻提示无契约 `code` 时才使用固定业务键且不入 `UiWarningView` 契约列表） | 例：`fetch:NON_UTF8_CONVERTED`、`file:ZIP_MAIN_HTML_FALLBACK`、`quality:SMART_FALLBACK`、`http:UPSTREAM_HTTP_ERROR`、`http:RESOURCE_EXPIRED`；同一 `key` 恒最多 1 条 |
+| `source` | 封闭四值之一：`'fetch'`、`'file'`、`'quality'`、`'http'` | `FetchResponse.warnings` → `'fetch'`；`FileParseResponse.warnings` → `'file'`；`ConversionResult.warnings` → `'quality'`；全部接口整体 HTTP 错误（`ApiError`）及受控临时资源读取错误（`RESOURCE_EXPIRED`/`RESOURCE_NOT_FOUND`/`INVALID_RESOURCE_ID` 触发的资源失效提示）→ `'http'` |
+| `code` | `string` 非空 | 直接取 `WarningItem.code` / `QualityWarning.code` / `error.code` |
+| `severity` | `'warning'` 或 `'error'` 或 `'info'` | `WarningItem`/`QualityWarning` 恒 `'warning'`；接口业务错误 `'error'`；本地取消/恢复轻提示 `'info'` |
+| `title` | `string` 非空（短标题，列表标题位显示） | 按 6.3/6.4 映射表标题生成 |
+| `message` | `string` 非空 | `WarningItem`/`QualityWarning` 优先用契约 `message`（含参数细节），为空时回退映射文案；错误按 6.3 文案规则生成 |
+| `action` | `string / null`（枚举 `'switch-to-file'` / `'view-original'` / `'unlock'` / `'clear-invalid-selectors'` / `null`） | `QualityWarning.action` 原样；`WarningItem` 与全部 `source === 'http'` 条目**恒映射为 `null`**（它们的按钮由下方 `recoveryActions` 承载，保证 `action` 与 `recoveryActions` 互斥） |
+| `recoveryActions` | `UiRecoveryAction[]`（对象数组，默认 `[]`；元素结构冻结见下方 TS 接口，`key` 取自 6.4.5 封闭枚举） | 当 `source === 'http'`（接口错误与临时资源读取错误）时按 6.3.1 表第 6 列指定的 key 列表构造（无按钮分支为 `[]`）；`source === 'quality'` 或 `WarningItem` 条目恒为 `[]`（`QualityWarning` 按钮由 `action` 字段表达） |
+| `requestId` | `string / null`（**可 `null`**） | `ErrorBody.error.requestId` 非空字符串原样填入；网络层失败无响应时为 `null`；普通 `WarningItem`/`QualityWarning` 无 `requestId` 字段时填 `null`（仅在非 `null` 时渲染「requestId」行） |
+| `dismissible` | `boolean` 恒为 `true` | 全部警告与错误均允许用户点 `×` 手动关闭 |
+| `count` | `number` 整数 ≥1（默认 1） | 同 `key` 重复推送时 `count` 加 1（替换更新 `message`/`detailsText`），`count > 1` 时显示「（已合并 N 次）」 |
+
+- **去重与常驻交互细则**：按 `key` 去重更新（替换旧 DOM 节点或原地更新，同键在列表中恒最多 1 条，合并计数 `count` 递增）；`warning`/`error` **常驻不自动消失**，由用户 `×` 关闭或按以下确定的生命周期规则清理：
+  1. **新输入成功替换文档时**（新 URL 抓取成功、新文件解析成功、确认转换新粘贴内容、点击新示例卡片，即 reducer 提交新 `SourceDocument` / 原型 `loadDocument` 执行时）：**移除上一文档遗留的全部带 `code` 的旧通知条目**（涵盖 `fetch`/`file` 旧接口警告、`quality` 旧质量警告与 `http` 旧接口错误/资源过期提示，防止新结果已成功时旧红错条与成功提示同屏并存）；保留与当前全局健康状态仍相符的状态提示（如后端仍离线时的离线提醒与顶部 `#offline-banner` 独立横幅，离线本身未恢复不应被一次粘贴成功抹掉离线状态）以及无 `code` 的纯操作轻提示；随后按新文档 `source.warnings` 与本次 `result.warnings` 生成当前警告列表，新加载结果自身的成功提示（如「已载入示例」「抓取与转换完成」）在其后正常展示。
+  2. **同输入重算成功完成时**（修改 Turndown 参数、切三档、排除或点选提交等触发本地重算）：`source === 'quality'` 的质量警告列表**严格与本次最新 `ConversionResult.warnings` 集合同步**——最新 `result.warnings` 中已不存在的 `code` 立即移除对应 `quality:<code>` 通知（例如切到非智能模式或已手动锁定正文后不再发生智能回退，`SMART_FALLBACK` 即被移除；锁定恢复成功后旧 `LOCK_TARGET_LOST` 移除；非法规则修正后重算不再产生 `INVALID_SELECTOR` 则移除），仍存在的按 `code` 更新文案与计数。`source === 'http'` 的接口错误/资源过期提示**不因普通本地参数微调被悄悄抹掉**（用户可能尚未阅读），保留至用户手动 `×`、执行恢复动作成功或下一次新输入成功。
+- **统一视图渲染规则**：`UiWarningView` 列表条目的内嵌业务按钮 =（当 `action !== null` 时渲染 1 个契约质量动作按钮，按钮 `data-action` 为 `action` 值）∪（`recoveryActions` 数组中的恢复按钮，按钮 `data-recovery-action` 为 `UiRecoveryAction.key`）；`action` 与 `recoveryActions` 约定互斥（`QualityWarning` 只用 `action`，接口错误/HTTP 来源只用 `recoveryActions`），二者均空时只显示「明细」（有 `detailsText` 时）与关闭 `×`。`severity === 'error'` 的条目额外固定渲染通用「复制错误摘要」按钮（复制文本含 `code`、`title`、`message` 与 `requestId`，`requestId` 为 `null` 时如实写 `null`）与关闭 `×`，不占用 `recoveryActions` 业务动作位。≥2 条 `warning`/`error` 时顶部显示紧凑汇总条（`data-role="warning-summary"`，支持「仅看汇总 / 展开警告列表」「展开全部明细」）。
+
+#### 6.4.5 接口错误恢复动作 `UiRecoveryAction` 类型与封闭 key 集合
+
+```ts
+// 接口错误/临时资源错误的恢复按钮动作类型（与 QualityWarning.action 联合类型分离）
+export type UiRecoveryActionKey =
+  | 'switch-to-file'
+  | 'retry-request'
+  | 'focus-url'
+  | 'reselect-file'
+  | 'expand-save-guide'
+  | 'reimport-source-file'
+  | 'recheck-health'
+  | 'focus-invalid-field'
+  | 'focus-charset'
+  | 'focus-private-option'
+  | 'open-image-help';
+
+export interface UiRecoveryAction {
+  key: UiRecoveryActionKey;
+  label: string;          // 非空按钮文案，默认取下表「默认按钮文案」，场景微调时也须保持语义一致
+  primary?: boolean;      // 默认 false（主恢复按钮可设 true，单条通知最多 1 个 primary=true）
+}
+```
+
+> 封闭核对规则：下表第一列反引号值为全部合法的 `UiRecoveryAction.key`（11 个）。6.3.1 表第 6 列（可用恢复动作列）内以反引号标注的 key 并集必须与下表第一列集合**完全相等**（无遗漏、无自创 key；不写反引号的括号内按钮文案仅供人类阅读，脚本只提取反引号 token）。
+
+| 恢复动作 key | 默认按钮文案 | 前端统一分发行为（控制器 / 原型对应动作） |
+|---|---|---|
+| `switch-to-file` | `改用网页文件导入` | 切到 `file` 输入 Tab，聚焦拖拽区并展开「浏览器另存指引」，不立即清空旧结果（等新文件解析成功才替换） |
+| `retry-request` | `重试` | 用上次请求参数重新发起当前失败的接口请求（URL 抓取重发 `POST /fetch`，文件解析需文件仍在内存引用中才可重发，否则提示重新选择文件） |
+| `focus-url` | `检查 URL` | 切回 `url` 输入 Tab，聚焦并选中 `#url-input`（或正式前端对应输入框）供修改后按 Enter/主按钮重试 |
+| `reselect-file` | `重新选择文件` | 切到 `file` 输入 Tab 并聚焦文件拖拽区，由用户点击拖拽区打开系统文件框（不在通知点击中无感自动弹系统对话框） |
+| `expand-save-guide` | `展开另存指引` | 切到 `file` Tab 并展开「浏览器另存指引」折叠说明块 |
+| `reimport-source-file` | `重新导入原文件` | 正式 5C 行为：切到 `file` Tab 聚焦拖拽区并展开另存/重导指引，提示用户重新上传原 ZIP/MHTML 文件以重建 `resourceSetId` 与预览资源；导出恢复仍由导出存活终检自动处理无需先点本按钮。**5B 原型演示特例**：在 `session.resourceExpired=true` 的模拟过期态下点击该按钮直接调用 `recoverExpiredResources()` 演示模拟重新上传完成后的恢复效果（清除占位与提示、恢复预览），非过期态下则走切文件 Tab 引导重传 |
+| `recheck-health` | `重新检测后端连接` | 立即触发一次 `GET /api/v1/health`（2s 超时，不受 5s 周期计时限制），在线后隐藏离线横幅并给恢复轻提示 |
+| `focus-invalid-field` | `检查参数` | 读取 `details.issues[0].path`（如 `forcedCharset`、`items.0.clientKey`），定位并聚焦对应输入控件（URL 框、编码下拉或提示对应图片项），显示首条 `message` |
+| `focus-charset` | `调整字符编码重试` | 切到出错对应的输入面板（URL 面板或文件面板），展开并聚焦字符编码下拉，用户改选后重试 |
+| `focus-private-option` | `检查内网授权设置` | 展开「网络与安全选项」折叠区，聚焦 `allowPrivate` 单次授权复选框（仅非链路本地等恒拒类别时展示该动作） |
+| `open-image-help` | `查看图片候选说明` | 打开图片处理模式说明 Popover（说明 200 项上限与去重规则） |
+
+### 6.5 两处上游契约张力与数值口径统一
+
+#### 6.5.1 张力①：`INVALID_PARAMS` 的 HTTP 400（空文件）与 422（参数结构/校验错误）
+
+- **背景**：第 3 节错误码表默认给 `INVALID_PARAMS` 标 HTTP `422`，5.4 节末尾明确「0 字节空文件采用 400 `INVALID_PARAMS` 并设 `details.reason = 'EMPTY_FILE'`、`message = '上传的文件为空（0 字节）'`」。两处并用时若后端写一个全局 `{ INVALID_PARAMS: 422 }` 字典就会把空文件 400 覆盖成 422。
+- **冻结规则**：后端抛出 `DomainError(code="INVALID_PARAMS", http_status=..., message=..., details=...)` 时**显式传 `http_status`（空文件 `400`，其余 `422`）**，异常处理器**原样使用 `exc.http_status`**，只把 `RequestValidationError`（FastAPI 自动参数校验异常，非 `DomainError`）统一转为 `http_status=422`、`code="INVALID_PARAMS"`。前端分支顺序为：**先看 `code === 'INVALID_PARAMS'`，再看 `details.reason === 'EMPTY_FILE'`（或 `status === 400`）走空文件分支，其余走 422 `details.issues` 分支**。
+
+| 触发场景 | HTTP 状态 | code | details 精确结构 | message 精确文案 | 前端动作 |
+|---|---|---|---|---|---|
+| `POST /api/v1/files/parse` 上传文件流实测字节数为 `0`（`0` 字节空文件，不管扩展名是否 `.html`/`.zip`；**先于解包与格式解析判定**） | **400** | `INVALID_PARAMS` | `{ "reason": "EMPTY_FILE", "byteSize": 0 }`（`details` 为非空对象，含 `reason`） | `上传的文件为空（0 字节）` | 常驻红色错误条「上传的文件为空（0 字节）」，按钮「重新选择文件」，**完整保留上次左右栏结果** |
+| JSON 缺必填字段、字段类型错误、未知多余键（`extra="forbid"`）、`forcedCharset` 不在允许集合、`clientKey` 超长或重复、`sourceType` 对应条件必填字段缺失或长度越界 | **422** | `INVALID_PARAMS` | `{ "issues": [ { "path": "items.0.clientKey", "message": "..." } ] }` | 「请求参数不符合要求」（后端 `message` 含首个字段说明） | 解析 `details.issues` 按 `path` 定位并高亮表单控件，显示首条 `message`，保留上次结果 |
+| `forcedCharset` 在允许集合内但实际字节严格解码失败 | **422** | `ENCODING_DECODE_FAILED`（注意：不是 `INVALID_PARAMS`） | `{ "charset": "<归一后编码名>" }` | 按 6.3.1 编码解码失败文案 | 高亮编码下拉建议改选 GBK/Big5/UTF-8 后重试 |
+
+#### 6.5.2 张力②：`TempResourceRecord.byteSize` 上限 10MB（`10485760` 字节）与 ZIP 包 50MB 上限并存
+
+- **问题背景**：ZIP 上传整体允许压缩后 ≤20MB、解压累计 ≤50MB（≤2000 项），但单个资源落盘登记进 `TempStore` 的单文件硬上限为 10MB（`10485760` 字节，`TempResourceRecord.byteSize` 满足 `>0` 且 `≤10485760`，数据字典 `EmbeddedResource.byteSize` 同样为 `1` 至资源上限）。包内可能出现单个未压缩资源 >10MB 但整包仍合规的情况。
+- **冻结处理流程（确定性、无 500、无新增错误码）**：
+  1. 后端 `file_parse_service` 逐个候选资源处理：先判路径/类型安全与魔数；若单文件字节数 **`> 10485760`**（>10MB），**跳过写入 `TempResourceRecord`、跳过加入 `FileParseResponse.resources`**（不返回它的 `EmbeddedResource`，其对应 `resourceId`/`previewUrl` 不存在），并累加内部计数器 `skippedOversizeCount`；**绝不因此中断整包解析、绝不抛 500 或 `ZIP_LIMIT_EXCEEDED`**（`ZIP_LIMIT_EXCEEDED` 仅在整包解压总字节 >50MB 或条目 >2000 时触发）。
+  2. 图片魔数非图片的资源（如把 `.png` 扩展名的 HTML 文件放进包内）：按 5.4 既有规则跳过按图片登记；`stylesheet`/`font` 非白名单或内容异常按 2.5 安全 MIME 策略处理（不能安全内联加载的不登记为可预览资源）。未登记成功的资源同样不在 `resources[]` 中出现。
+  3. 主 HTML 中未被映射到 `resources[]` 的本地相对图片引用统一合并生成**一条** `WarningItem`（`code = "LOCAL_RELATIVE_RESOURCE_UNMAPPED"`，不重复发多条同码警告；若无任何未映射图片但存在被超限跳过的非图片资源，则不额外发该图片未映射警告，仅通过服务端日志记录跳过数——若需提示也可发同码警告但 `details.count` 仍严格按下方公式）。
+  4. **`details` 精确写死公式**（确保不同工程师实现结果完全一致）：
+     - `details.count`：**主 HTML 中未能匹配到 `FileParseResponse.resources[]` 任意元素 `refs` 的本地相对图片 `<img>` 引用节点总数**（仅统计相对地址 `src`/`data-src` 的 `<img>` DOM 节点，每个未映射 `<img>` 节点计 1，不因多个属性重复累加；不含 `http(s)://` 绝对 URL、`data:` URI 以及已命中的 `cid:` 资源；其中指向因 >10MB 被跳过未登记资源的 `<img>` 节点**包含在内**，因为它们同样未在 `resources[]` 中）。整数，≥0。
+     - `details.skippedOversizeCount`：本包内因单文件字节数 **`> 10485760`** 被跳过登记的资源文件个数（按包内文件计数，与该文件是否被 `<img>` 引用无关，因此 `skippedOversizeCount` 可能大于、等于或小于 `count` 中超限部分，两者不混用）。整数，≥0。
+     - `details.limitBytes`：固定整数 **`10485760`**（10MB 字节上限单一来源常量）。
+     - `details.reason`：若 `skippedOversizeCount > 0` 则固定为 `'SINGLE_RESOURCE_LIMIT_OR_UNMAPPED'`；若 `skippedOversizeCount === 0`（仅普通包内缺失未映射）则固定为 `'RESOURCE_NOT_IN_ARCHIVE'`。两值均已在 6.2.3 的 `reason` 字符串允许范围内。
+     - `message`：非空中文说明，明确写出「有 `count` 处本地相对图片未随包导入或单张超过 10MB 未登记（其中超限跳过资源 `skippedOversizeCount` 个），建议打包完整 ZIP 或另存为 MHTML 后导入，或切换到在线链接」。
+  5. **前后端数值断言**：后端 `EmbeddedResource` 模型 `byte_size: int = Field(ge=1, le=10485760)`（与数据字典 `byteSize` `1` 起一致；5.4 散文 L303 写的“非负字节数”统一明确为**非空正整数**，因为 `TempResourceRecord` 规定 `>0`，空资源文件不登记）；前端 `zod` 对 `EmbeddedResource.byteSize` 写 `z.number().int().min(1).max(10485760)`；`TempResourceRecord.byteSize`（服务端内部）同样 `1..10485760`。用户上传的 **0 字节主文件**已在 6.5.1 提前以 400 拒绝，不会进入资源登记。
+
+### 6.6 五个接口 DTO 字段级 `zod` 与 Pydantic 核对表
+
+> 下表覆盖全部线上接口 DTO（`ErrorBody` 含子键共 5 行）及关键内部共享规则；「可空性」严格区分 `.nullable()` 与 `.optional()`。所有响应 schema 外层不写 `.strict()`（默认 strip 未知键），请求后端 Pydantic `extra="forbid"`。
+
+| 模型 | 字段 | 前端 `zod` 规则（请求构造或响应解析） | 后端 Pydantic / 处理约束 | 可空与默认值规则 |
+|---|---|---|---|---|
+| `HealthResponse` | `status` | `z.literal('ok')` | 常量 `'ok'` | 必填非空 |
+| `HealthResponse` | `version` | `z.string().min(1)`（正则建议 `^\d+\.\d+\.\d+`） | 非空字符串，来自包版本 | 必填 |
+| `HealthResponse` | `apiVersion` | `z.literal('v1')` | 固定 `'v1'` | 必填 |
+| `FetchRequest` | `url` | `z.string().trim().min(1).max(8192)` + http(s) 格式与无 userinfo 校验 | `str`，`min_length=1, max_length=8192`，去空白预检协议/userinfo | 必填（纯空白不可） |
+| `FetchRequest` | `allowPrivate` | `z.boolean().optional()`（前端提交时恒显式传布尔值） | `bool = Field(default=False)` | 选填，默认 `false`，不允许 `null` |
+| `FetchRequest` | `forcedCharset` | `z.enum(['utf-8', 'gbk', 'gb18030', 'big5', 'gb2312']).nullable()`（提交前归一小写）或省略/传 `null` | `str` 可空，默认 `None`，后端小写归一并校验允许值（含别名 `gb2312`） | **键可省略或值为 `null`**（默认 `null` 自动识别） |
+| `FetchResponse` | `html` | `z.string().min(1)` | `str`（UTF-8 解码文本） | 必填非空 |
+| `FetchResponse` | `baseUrl` | `z.string().url()` 且等于 `finalUrl`（superRefine 核对） | `str`，等于最终落地 `final_url` | 必填非空，恒等于 `finalUrl` |
+| `FetchResponse` | `finalUrl` | `z.string().url()`（http/https） | `str`，最终落地 http(s) URL | 必填非空 |
+| `FetchResponse` | `title` | `z.string().min(1).nullable()` | `str`（可空 `None`），trim 后非空才写入否则 `None` | **键必填存在，值为 `string` 或 `null`（`.nullable()`）** |
+| `FetchResponse` | `charset` | `z.string().min(1)`（实际规范 codec 名） | `str`（`codecs.lookup` 规范名或 `'utf-8'`/`'gb18030'`） | 必填非空 |
+| `FetchResponse` | `sourceType` | `z.literal('url')` | 固定 `'url'` | 必填 |
+| `FetchResponse` | `warnings` | `z.array(WarningItemSchema)`（`WarningItemSchema` 见下方说明） | `list[WarningItem]`，默认 `[]` | 必填（键存在，无警告为 `[]`） |
+| `WarningItem`（3 字段规则） | `code`、`message`、`details` | `code: z.string()`（运行期按 9 码白名单分发，未知码显示通用提示不崩溃）；`message: z.string().min(1)`；`details: z.record(z.string(), z.unknown()).default({})` | `code` 限 9 枚举；`message` 非空；`details: dict = Field(default_factory=dict)` 序列化恒输出对象 | `code`/`message` 必填；`details` 输出恒为对象（输入可省默认 `{}`） |
+| `FileParseResponse` | `sourceType` | `z.enum(['html', 'mhtml', 'zip'])` | 枚举 `'html'/'mhtml'/'zip'`（`.htm` 归 `'html'`，`.mht` 归 `'mhtml'`） | 必填 |
+| `FileParseResponse` | `html` | `z.string().min(1)` | `str` UTF-8 主 HTML | 必填 |
+| `FileParseResponse` | `baseUrl` | `z.string()` + refine：`val === ''` 或合法 http(s) URL（拒绝 `null`） | `str = ''`，无法确定外部基准时恒为 `""` | 必填字符串，无基准为 `""`（**不为 `null`**） |
+| `FileParseResponse` | `title` | `z.string().min(1).nullable()` | `str`（可空 `None`） | **键必填存在，`string` 或 `null`（缺失为 `null`）** |
+| `FileParseResponse` | `charset` | `z.string().min(1)` | 实际解码 codec 规范名 | 必填 |
+| `FileParseResponse` | `warnings` | `z.array(WarningItemSchema)` | `list[WarningItem]` 默认 `[]` | 必填（`[]` 非 `null`） |
+| `FileParseResponse` | `resourceSetId` | `z.string().regex(/^[0-9a-f]{32}$/)` | `str` 32 位小写 hex（`uuid4().hex`） | 必填 |
+| `FileParseResponse` | `resources` | `z.array(EmbeddedResourceSchema)`（含 superRefine 唯一性与 previewUrl 推导核对） | `list[EmbeddedResource]` 默认 `[]`；仅含已登记且 `1..10485760` 字节项 | 必填（`[]` 非 `null`） |
+| `EmbeddedResource`（7 字段） | `resourceId`、`kind`、`refs`、`resolvedUrl`、`previewUrl`、`mimeType`、`byteSize` | `resourceId` 32 hex；`kind: z.enum(['image','stylesheet','font','other'])`；`refs: z.array(z.string()).min(1)`；`resolvedUrl: z.string().nullable()`（非空须合法 http(s)）；`previewUrl: z.string().startsWith('/api/v1/resources/')`；`mimeType: z.string().min(1)`；`byteSize: z.number().int().min(1).max(10485760)` | 对应 Pydantic 类型与 `ge=1, le=10485760` 校验；`refs` `min_length=1`；`preview_url` 由 `resource_id` 拼接 | 除 `resolvedUrl` 为**键必填但可 `null`** 外其余均非空；`byteSize` 整数 `1..10485760` |
+| `ImageDownloadItem`（5 字段，请求） | `clientKey`、`sourceType`、`url`、`dataUri`、`sourceResourceId` | 按 6.1.3 代码 schema + `.superRefine` | 对应 `ContractModel(extra="forbid")` 字段长度/正则与条件必填校验（`clientKey` `1..120` 且批内唯一） | `clientKey`/`sourceType` 必填；`url`/`dataUri`/`sourceResourceId` 请求可省略或 `null`，按 `sourceType` 条件必填 |
+| `ImageDownloadRequest` | `items` | `z.array(ImageDownloadItemSchema).min(1).max(200)`（前端去重并先切 10 项子批） | `list[ImageDownloadItem]`（`1..200`；`len==0` 抛 `BATCH_EMPTY`，`>200` 抛 `BATCH_ITEMS_EXCEEDED`） | 必填数组（非空） |
+| `ImageDownloadRequest` | `baseUrl` | `z.string().optional()`（提交默认填当前文档 `baseUrl` 或 `""`） | `str = Field(default="")` | 选填，默认 `""`（空串或合法 http(s)） |
+| `ImageDownloadRequest` | `allowPrivate` | `z.boolean().optional()`（前端默认显式传 `false`） | `bool = Field(default=False)` | 选填，默认 `false`，单次有效 |
+| `ImageBatchResponse`（3 字段） | `batchId`、`items`、`summary` | `batchId` 32 hex；`items: z.array(ImageItemResultSchema)`；`summary: ImageBatchSummarySchema`；外层 `.superRefine` 核对 6.1.4 第 5 条顺序、`clientKey` 对齐与计数恒等式 | 对应 Pydantic 模型与序列化 `response_model_by_alias=True` | 三键均必填非空对象/数组；HTTP 状态 200（允许部分失败） |
+| `ImageBatchSummary`（4 字段） | `total`、`ready`、`failed`、`skipped` | 全部 `z.number().int().min(0)` 并做恒等式校验 | `int` 非负，满足 `total = len(items)`、`ready + failed = total`、`0 <= skipped <= failed` | 均必填整数（`skipped` 键恒存在，不省略） |
+| `ImageItemResult`（11 字段） | `clientKey`、`status`、`fileName`、`relativePath`、`mimeType`、`ext`、`byteSize`、`resourceId`、`previewUrl`、`fromCache`、`error` | `clientKey: z.string().min(1)`；`status: z.enum(['ready','failed'])`；六个条件字符串字段全部 `.nullable()`；`byteSize: z.number().int().min(0).max(10485760)`；`fromCache: z.boolean()`；`error: z.object({ code: z.string(), message: z.string(), details: z.record(z.string(), z.unknown()) }).nullable()`；`.superRefine` 按 6.1.4 第 4 条校验 ready/failed 非空与 null | `clientKey` 原样回传；`status` 仅 `'ready'/'failed'`；条件字段按 `status` 填值或 `None`；`byteSize` `int`（ready ≥1，failed =0）；`fromCache` 默认 `False`；`error` 对象含 `code`/`message`/`details` 三键 | `clientKey`/`status`/`byteSize`/`fromCache` 必填非 null；其余 7 个可空字段**键恒存在但值可为 `null`**（`.nullable()` 不加 `.optional()`） |
+| `ErrorBody`（外层 1 键 + 内部 4 键，共数据字典 5 行） | `error` 及 `error.code`、`error.message`、`error.details`、`error.requestId` | 非 2xx 解析：`z.object({ error: z.object({ code: z.string().min(1), message: z.string().min(1), details: z.record(z.string(), z.unknown()), requestId: z.string().min(1) }) })`（**不用 `.strict()`，多余键 strip**） | 后端异常处理器手工构造 dict 或通过 `ErrorBody` 模型序列化，确保四键齐全、`details` 默认 `{}` 非 `None`、`requestId` 非空 | `error` 必填对象；`code`/`message`/`details`/`requestId` **四键全部必填**，其中 `requestId` 必填非空 `string`（绝不 `null`），`details` 为对象 `{}` 非 `null` |
+
+#### 编码归一、`title`、`baseUrl` 与来源字段统一细则
+
+1. **字符编码标签归一**：前端请求与后端解析统一大小写不敏感（先 `.strip().lower()`）：允许输入 `'utf-8'`、`'gbk'`、`'gb18030'`、`'big5'` 及别名 **`'gb2312'`**。别名映射 `'gb2312'` → `'gb18030'`；`'gbk'` 在 Python 解码层同样用超集 codec **`gb18030`** 执行 `errors='strict'` 解码（`gbk` 与 `gb18030` 输入标签解码行为按 `gb18030` 执行，返回的 `charset` **如实返回 `'gb18030'`**；仅当输入为 `'gb2312'` 别名时也归一为 `'gb18030'` 解码并返回 `'gb18030'`，绝不返回浏览器不认识的标签或伪造未使用的编码名）。`'big5'` 用 Python `'big5'` 解码并返回 `'big5'`，`'utf-8'` 按 5.3 BOM 规则用 `utf-8-sig` 去 BOM 后 `charset` 标 `'utf-8'`。手动 `forcedCharset` 生效时除编码成功外还需注意 `CHARSET_FORCED` 警告的 `details.charset` 与响应 `charset` 一致（即归一后的实际解码编码名，如 `'gb18030'`）。
+2. **`title` 缺失规则**：后端 `<title>` 提取后去首尾空白，若不存在或为空字符串返回 **`null`**（绝不返回空串 `""` 冒充标题）；前端构造 `SourceDocument.title` 与文首 `SourceMeta.title` 时按数据字典优先级回退（`article.title` / `sourceDoc.title` / 首个 `h1` / `fileName` 去扩展名 / `'web2md'`），`SourceMeta.title` 为非空 `string`。
+3. **`baseUrl` 规则**：`FetchResponse.baseUrl === FetchResponse.finalUrl`（恒等，重定向后用最终 URL 做相对地址绝对化基准）；`FileParseResponse.baseUrl` 有合法外部 http(s) URL 时为该 URL，无值为 **`""`**（空字符串，绝不返回 `null` 或伪造本机端口地址）；前端 `SourceDocument.baseUrl` 对 URL 来源取 `FetchResponse.baseUrl`、文件来源取 `FileParseResponse.baseUrl`（或空 `""`）、粘贴 HTML 来源取用户填写的合法 http(s) 基准 URL（未填或不合法时为 `""`）。
+4. **粘贴 `charset` 统一**：`SourceDocument.charset` 对 `sourceType === 'paste'` 及内置 `sample` **统一固定为 `'utf-8'`**（不标 `'paste'` 自定义字符串，对齐数据字典 `统一标 "utf-8"`）。文件/HTML 导入 `SourceDocument.sourceType` 按实际取 `'html'`/`'mhtml'`/`'zip'`，URL 抓取为 `'url'`。
+5. **`ImageSourceRef` 与 `ImageDownloadItem` 的转换映射（前端唯一转换函数 `toImageDownloadItem`）**：`ImageAsset` 内部用 `sourceRef: ImageSourceRef`（`{ type: 'url' / 'data' / 'resource', key: string }`，键名 `key`）+ `originalUrl`；组装 API-4 请求项时显式映射：`clientKey = asset.imageId`；`sourceType = asset.sourceRef.type`；当 `type === 'url'` 时 `url = asset.originalUrl`（非空合法 http(s)，若 `asset.originalUrl` 为空则该项不应提交为 `url` 而应走 `data`/`resource`）、`dataUri = null`、`sourceResourceId = null`；当 `type === 'data'` 时 `dataUri = dataUriStore.get(asset.sourceRef.key)`（旁表取出完整 `data:image/...;base64,...` 字符串，取不到则前端跳过该项提交并保留原引用提示）、`url = null`、`sourceResourceId = null`；当 `type === 'resource'` 时 `sourceResourceId = asset.sourceRef.key`（32 hex `resourceId`）、`url = null`、`dataUri = null`。`baseUrl` 传 `sourceDoc.baseUrl`（`""` 允许），`allowPrivate` 传当次用户勾选值（默认 `false`）。
+6. **multipart 提交**：`POST /api/v1/files/parse` 用浏览器原生 `FormData`：`.append('file', file, file.name)`，仅当用户选了非自动编码时 `.append('forcedCharset', normalizedCharset)`；`fetch` 调用**绝不手动设置 `Content-Type` 请求头**（让浏览器自动生成带正确 `boundary` 的 `multipart/form-data; boundary=...`）。后端形参 `file: UploadFile = File(...)`、`forced_charset: str | None = Form(default=None, alias="forcedCharset")`；`UploadFile` 的 `filename` 仅取 basename/扩展名，忽略客户端伪造的 `C:\...` 路径段（安全解析文件名，只用于扩展名与默认标题参考）。0 字节文件后端流式计数发现总字节为 0 立即按 6.5.1 返回 `400 INVALID_PARAMS` + `details.reason='EMPTY_FILE'`（并删除已创建的空临时文件）。
+
+### 6.7 客户端超时、健康探测、取消竞态与图片子批参数表
+
+| 参数名 / 机制 | 冻结数值与规则 | 适用接口 / 场景 | 到期或触发后行为 |
+|---|---|---|---|
+| 健康检查客户端超时 | **2s**（`AbortSignal.timeout` 或定时器 `abort`） | API-1 `GET /api/v1/health` | 判后端离线（更新 `backendOnline=false`、红点横幅），不弹阻断弹窗 |
+| 页面抓取服务端超时与客户端超时 | 服务端 connect ≤5s、总硬 deadline **≤15s**；客户端超时 **18s** | API-2 `POST /fetch` | 服务端优先返回 504 `UPSTREAM_TIMEOUT`；客户端 18s 未响应触发本地 `CLIENT_TIMEOUT`（`requestId`（`string` 或 `null`） 为 `null`）并保留上次结果，提示「抓取超时，已保留上次结果」 |
+| 文件解析服务端硬预算与客户端超时 | 服务端目标 P95 ≤2s（≤10MB `.html`）/≤3s 常规、硬预算 **30s**；客户端超时 **35s** | API-3 `POST /files/parse` | 超时中止上传并提示「文件解析超时，请尝试更小的文件或重新保存」，保留上次结果；后端 `finally` 清理未完整批次临时目录 |
+| 图片单张超时与单批/客户端超时 | 单张 connect ≤5s、单张总（含一次 Referer 重试）**≤15s**；服务端单批并发默认 **5**（上限 ≤6），批次墙钟 **120s** 硬超时；客户端单批超时 **150s** | API-4 `POST /images/download`（单批 ≤10 项由前端切分） | 单张超时返回 HTTP 200 单项 `UPSTREAM_TIMEOUT`；批次超 120s 未完成项返回 `BATCH_DEADLINE_EXCEEDED`（`status='failed'` 计入 `skipped`）；客户端 150s 未收到子批响应按当前子批失败/取消处理，已完成子批 `ready` 全部保留 |
+| 资源字节读取超时 | 服务端流式目标 ≤2s（≤10MB）；客户端拉取存活终检超时 **15s** | API-5 `GET /resources/{resourceId}` | 超时视为本次拉取失败，触发一次重下或在线回退（不无限重试） |
+| 后端健康探测节奏 | **页面启动探测 1 次 + 每 5s 周期探测（`document.visibilityState === 'hidden'` 或 `document.hidden === true` 时暂停不发请求）+ 用户点击健康徽标「重新检测」+ URL 抓取/文件解析网络层失败后立即触发一次探测** | 全局 `healthController` | 页面重新可见（`visibilitychange` 回到 visible）时立即补探测一次再恢复 5s 计时；连续探测复用单个进行中请求（并发去重，前一个未结束不并发发第二个）；探测离线后首次转在线显示轻提示「后端已重新连接」并隐藏横幅 |
+| 取消与竞态序号守卫（三把独立计数器） | 每类操作维护独立单调递增序号与 `AbortController`：`requestSeq`（URL 抓取/文件解析加载序号）、`computeSeq`（本地转换重算序号，300ms 防抖内只执行最新一次）、`batchSeq`（图片下载任务批次序号） | 全局异步调度 | 每次发起新任务 `seq += 1` 并 `abort()` 上一次未完成的同类 controller（图片下载取消除外，只中止当前批次并保留已提交 `ready` 结果）；响应返回先 `if (seq !== currentSeq) return;` **丢弃过期响应**再写 reducer；加载 `loadDocument` 新文档时也递增 `requestSeq` 与 `batchSeq` 使旧文档回调全部失效 |
+| 加载中按钮与防重复提交 | 抓取/文件解析进行中 `isLoading=true`，主按钮变「取消抓取/取消解析」（点击执行 `abort()` 而不发新请求，键盘 Enter 在加载态不重复触发提交或等效忽略） | API-2 / API-3 | 点击取消后 `isLoading=false`、按钮恢复「解析并转换」、提示已取消并保留上次左右栏；满足「防重复提交 + 提供取消」双要求 |
+| 图片子批切分与跨子批累计限额 | 前端把去重后候选截取前 200 项（超出提示「共 N 张，本次处理前 200 张，其余 M 张保留在线链接」），按顺序切为 **10 项/子批** 串行调用 API-4；任务级累计 `ready` 字节（含缓存返回 `byteSize`）在发起下一子批前检查 | 本地下载批次调度 | 若 `accumulatedReadyBytes >= 104857600`（100MB = 100×1024×1024 字节）或加上下一子批预估会超任务预算，停止派发后续子批并提示剩余项保留在线链接（PRD/4 节“累计 ≤100MB”任务级硬约束由前端跨子批守卫兑现）；每个子批返回立即合并对应 `clientKey` 的 `ImageAsset` 并 token 级更新 `markdown`（不覆盖手改区：`isDirty` 时按图片 token 精准映射规则处理或延后提示，遵循 P0-9 手改保护） |
+| 图片下载取消与重试提示精确文案 | 点击取消：`abort()` 当前子批 controller 并置 `cancelRequested=true` 停止后续子批；已完成子批 `ready` 项保留本地引用，当前子批未完成项保持/恢复原在线 URL | 图片本地下载中取消 | 界面提示**逐字固定文案**：`已取消：成功 X 项已引用本地文件，其余保留在线链接，可点重试继续`（`X` 等于当前 `status === 'ready'` 且未被用户移除的图片数）+「重试继续」按钮（点击只收集未完成/失败子集从断点继续派发子批） |
+| 请求层默认请求头 | JSON 请求 `Content-Type: application/json`（仅在有 JSON body 时设置）与 `Accept: application/json`；API-5 存活终检请求传 `{ cache: 'no-store' }` | `api/client.ts` | 不手动伪造 `Host`/`Origin`；不携带 Cookie 凭证（`credentials: 'omit'` 或默认同源不带跨域凭证，后端 `allow_credentials=False` 匹配） |
+
+#### 安全响应头与缓存断言清单（步骤 6/7/8 契约测试逐项断言）
+
+1. 所有 `/api/v1/*` JSON 响应（含 4xx/5xx 错误 JSON）均带 `Cache-Control: no-store`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`、`X-Request-Id`（匹配 `^[A-Za-z0-9-]{8,64}$`）且 `Content-Type` 含 `application/json`；非 2xx JSON 的 `error.requestId === 响应头 X-Request-Id`。
+2. API-5 成功响应带 `Content-Type`（2.5 白名单 MIME 或 `application/octet-stream`）、`Content-Length`、`Cache-Control: no-store`、`Content-Disposition: inline; filename="<ASCII>"`、`X-Content-Type-Options: nosniff`；请求带 `If-None-Match` 也**不返回 304**（返回 200 全量字节或 404 过期，保证存活终检读到真实字节）。API-5 失败返回 **JSON `ErrorBody`**（400/404），绝不返回 HTML 错误页或纯文本 404。
+3. CORS 响应在非白名单 Origin 请求下**不包含** `Access-Control-Allow-Origin`；在白名单 `http://127.0.0.1:5180` 下精确回显该 Origin（绝不 `*`），`Access-Control-Allow-Credentials` 不为 `true`；预检允许 `GET, POST, OPTIONS`，暴露 `X-Request-Id`。
+4. 静态 `index.html` 带 `Cache-Control: no-cache`（确保刷新拿新入口引用新哈希资源）；带哈希 `/assets/*` 带 `Cache-Control: public, max-age=31536000, immutable`；主文档不设 restrictive `img-src` HTTP CSP（防 `srcdoc` 继承拦截原网页图片），防护依赖沙箱 iframe、srcdoc CSP meta、DOMPurify 与 React 转义（2.5 既定取舍不变）。
+
+### 6.8 旧消费者兼容性、上游散文勘误统一与未变更声明
+
+#### 6.8.1 旧消费者兼容性评估结论（按 `2-tech-arch-rules.md`「旧消费者兼容性」）
+
+- 本项目前后端同仓库内部联发、无外部第三方调用方、无历史独立客户端、后端无数据库持久化（会话与临时资源均在内存/TTL 临时盘，重启即清）、前端文档选择器从不写入 `localStorage`。**因此不存在需要保留的旧字段格式或旧错误码兼容包袱**，按实际影响回归即可。
+- 唯一需防的场景是「浏览器仍开着旧版本页面、后端已重启为新版本」：前端每次响应经 `zod` 边界解析 + `HealthResponse.apiVersion === 'v1'` 核对；若解析失败或版本不符，统一提示精确文案「后端响应格式异常或与当前页面版本不一致，请刷新页面重试」（或健康接口主版本不符时提示「后端主版本与当前页面不一致，请刷新页面」），保留上次结果并引导用户刷新，不静默吞错、不做双格式妥协转换层。
+- 前端本地偏好键固定为 `web2md:prefs:v1`（详见 `design-spec.md` 第 8 章 `PrefsSchema` 白黑名单）：含黑名单键或类型不符时 `.strict()` 校验失败自动删键回默认安全配置，因此本版 `ConversionSettings` 字段表也无需迁移旧存储数据。
+
+#### 6.8.2 上游散文/图示与字面值不一致的统一执行口径（只在本节与 `design-spec.md` 说明，不改第 1～5 节与数据字典原文）
+
+| 编号 | 上游位置与原文表述 | 5B 统一执行口径（实现唯一依据） | 是否改动原行 |
+|---|---|---|---|
+| 1 | 本文档 5.4 第 1、3 条散文写 `sourceRef={ type: "resource", ref: ... }`、`{ type: "data", ref: 内部旁表键 }`（属性名 `ref`） | `ImageAsset.sourceRef` 的 TS 类型 `ImageSourceRef` 键名统一为 **`key`**，精确结构 `{ type: 'url' 或 'data' 或 'resource', key: string }`（与数据字典 `ImageAsset.sourceRef` 第 6 列及 `T-006` 完全一致）。5.4 散文中的 `ref` 仅为早期简写示意，**实现一律用 `key`，禁止用 `ref`**。另注意 `sourceRef` 是前端内部模型字段；调用 API-4 时按 6.6 第 5 条映射为 `sourceType`/`url`/`dataUri`/`sourceResourceId` 发送，不把 `sourceRef` 对象塞进 HTTP JSON | 否（保留第 5.4 节原文不动） |
+| 2 | `tech-arch.md` 8.1 mermaid 类图 `ConversionResult` 只画出 8 个字段（漏 `warnings`）；7.3 第 5 点散文写 `pendingPointCommit`（同节状态机列表写 `pendingPointDraft`） | `ConversionResult` 字段以数据字典为唯一权威共 **9 个字段**（含 `warnings: QualityWarning[]`）；`manualBackup`（`string` 或 `null`） 属于 `SessionState` 顶层而非 `result` 内（详见 `design-spec.md` 第 8 章）。点选暂存草稿字段名统一为 **`pendingPointDraft`**（不用 `pendingPointCommit`） | 否（`tech-arch.md` 本轮不改，交叉说明冻结） |
+| 3 | 本文档 5.4 资源属性说明 L303 写 `byteSize`「非负字节数」；`T-005` 任务卡 L156 提示「若未配置可在 CORS 补 `expose_headers`」 | `EmbeddedResource.byteSize` 与 `TempResourceRecord.byteSize` 因空文件不登记而恒为 **`1..10485760` 正整数**（数据字典权威），前端 `zod` 按 `min(1)` 校验。CORS `expose_headers=["X-Request-Id"]` 在 2.3 节**已经配置**，无需新增 CORS 改动 | 否（保留 5.4 与任务卡原文，在此统一口径） |
+| 4 | `PRD` P0-5 用例 7 文本与 `tech-arch.md` 17.2 记录的说明（上游历史提示） | 属于已验收 PRD v0.7 历史冻结文本笔误记录，`tech-arch.md` 17.2 已登记勘误，不影响本节 HTTP API 字段；本节不改 PRD 任何字符 | 否（仅说明，不重复变更） |
+
+#### 6.8.3 未变更硬边界声明（供自动核对与验收复核）
+
+- 未修改 `/api/v1` 路径前缀、HTTP 方法与五个接口 URL、无登录鉴权、`allowPrivate` 单次有效且默认 `false` 的授权模型（链路本地/未指定/组播恒拒）。
+- 未修改 camelCase 线上键名与 `to_camel`/`alias_generator`/`serialize_by_alias=True` 映射规则、成功响应不套 `data` 包装层、图片批量部分失败返回 HTTP 200 的规则。
+- 未修改统一错误体 `{error:{code,message,details,requestId}}` 结构；封闭业务错误码集合保持 **35 个 code**（28 个整体表主码 + 7 个图片单项补充码，`INVALID_PARAMS` 空文件用 `details.reason='EMPTY_FILE'` 区分而不新增 `EMPTY_FILE` 错误码）。
+- 未修改数据字典 **166 行**字段与含义、第 1～5 节全部规则与表格字符；未修改冻结 `prd.md`（SHA256 保持不变）。本节第 6 节已随 `M1-5B-r2` 于 2026-12-25 经用户验收通过正式生效（与第 1～5 节及数据字典共同构成现行 v1.2 已生效契约）。
+- 请求/响应方向速记（单行汇总便于检索）：后端请求 `extra="forbid"`（严格拒绝未知键，422 `INVALID_PARAMS`）；前端 HTTP 响应 `zod` 默认 `strip`（剥离未知响应键、禁加 `.strict()`，已知字段严格校验，失败提示「后端响应格式异常或与当前页面版本不一致，请刷新页面重试」）；`ErrorBody.error.requestId` 为必填非空 `string`（与 `X-Request-Id` 一致），前端 `ApiError.requestId` 类型为 `requestId: string | null`（网络失败、主动取消、客户端超时时为 `null`）。

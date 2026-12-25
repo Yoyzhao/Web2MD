@@ -1,0 +1,126 @@
+{
+  "revision": "M1-5B-r2",
+  "type": "accepted-snapshot（用户验收通过时持久快照）",
+  "acceptedAt": "2026-12-25 10:18（UTC+8）",
+  "acceptedBy": "用户 L3 业务体验与契约接受验收（原话：验收通过 5B）",
+  "supersedesAcceptedDesignBaseline": "M1-5A-r3（原型/设计基线承接）与 api-contract v1.1 第 6 节候选状态（升级为 v1.2 已生效）",
+  "immutableSubmissionSnapshot": "docs/test/evidence/M1/M1-5B-r2/submission-snapshot/（提交时快照未改动）",
+  "fileCount": 23,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 1107,
+      "sha256": "20fdea0b812b544a1c0b00255bcbda25adc3021842e4104654c2645633a8f74b"
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "bytes": 44795,
+      "sha256": "4d29ff31b22aa24fe356a22e50f7791d3f4b0b407e222ee086c7be05cf8db4e7"
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "bytes": 266921,
+      "sha256": "f325ef7f3b9d66473ea0c80ce565ee729bfd6749602f3028680469c9fe18fc5f"
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5B.md",
+      "bytes": 48071,
+      "sha256": "2f2800c4665fc3e51d315a0340188d141679cb7043c9b9ef8a45c0488b3e0418"
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "bytes": 190944,
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480"
+    },
+    {
+      "path": "docs/prototype/app.js",
+      "bytes": 177292,
+      "sha256": "97ce37822445d67bd95e3ce945e27de21525c69ad6abc1badd029785ce4e82c2"
+    },
+    {
+      "path": "docs/prototype/design-spec.md",
+      "bytes": 127910,
+      "sha256": "dbc4a385deacdce971c77301a9531be8af46f39efc0e97dd1802bbb97ac3b8b9"
+    },
+    {
+      "path": "docs/prototype/index.html",
+      "bytes": 56861,
+      "sha256": "0048cc4237dc81c085d973a1bc53c428ff43cac22d9318f2dae35016eedb8ec5"
+    },
+    {
+      "path": "docs/prototype/index.md",
+      "bytes": 13335,
+      "sha256": "ddbfce0e45d333d77c53f3091261cdccf5f5835a6c095b7d5977120e8bf3470c"
+    },
+    {
+      "path": "docs/prototype/styles.css",
+      "bytes": 60742,
+      "sha256": "0e970f9f24fbefa37271c38c8dc596dc9d61f29c38e25d9f5f4a508a68e5d5cd"
+    },
+    {
+      "path": "docs/prototype/tokens.html",
+      "bytes": 13198,
+      "sha256": "b6dba37b66d481c119efba359d60b7ce473c8d95220b7bd510ce3f3095f366e4"
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "bytes": 15420,
+      "sha256": "37ba53530c363a92f3fb7ef4a2b559f35b65ba4dffcfca83a679dee038710d42"
+    },
+    {
+      "path": "docs/tech/INDEX.md",
+      "bytes": 2350,
+      "sha256": "9bfcddd665b9eeb6572cceb610ff6e5522d2f2e33ffd35f5ad52de57b9af30d3"
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "bytes": 209474,
+      "sha256": "4750fbb685cb4cf12493f55ebfcac3b5733e7345f5b12e567c8f09f94f7a98e6"
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "bytes": 259786,
+      "sha256": "9366e16862f0935215089c82df47576c252d2bd6d2dac57dfa87d225aa603d1d"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/5a-regression-results.json",
+      "bytes": 5285,
+      "sha256": "b23773a770d3bf015e1d4d2933b764988b45decb70e7e8dcc99a95174b39024c"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/keyboard-cross-check.json",
+      "bytes": 4083,
+      "sha256": "eaef5f184f989ea97f8c59796940c91179dc3de35c63f01295af70fbd225b988"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t004-state-matrix-results.json",
+      "bytes": 14904,
+      "sha256": "036f0119080404f301c292f6becd378f47aced7106faf7d9af25cddb548b5e25"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t005-contract-check.json",
+      "bytes": 12556,
+      "sha256": "1466ddeaf8c4e49af51bfba4d25fc561b23ecc45d0b5a73fd6a8dff308ea2306"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t005-contract-check.md",
+      "bytes": 1989,
+      "sha256": "58473d7010f0810434a7ace087f8b17ddc0670018ad1bfeb27f1dabfb987232a"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t006-model-prefs-check.json",
+      "bytes": 8433,
+      "sha256": "d10e5ca7cd100732b566ac87faf14644d8452510af960a16093bfacb8668bde6"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/t006-model-prefs-check.md",
+      "bytes": 4300,
+      "sha256": "f2cb115a82d52e441fda26c7766b0325559b20c8f662ccddb670bcc5499d9087"
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5B-r2/viewport-overflow-check.json",
+      "bytes": 19665,
+      "sha256": "41a1e61629e665f84d83d5611278eadd947e4261046c17bafecb3ccf31ae4e36"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "taskId": "T-006",
+  "executedAt": "2026-12-25 01:02:07",
+  "verificationTableRow1": {
+    "title": "前端核心模型字段集合与数据字典完全一致（另含 manualBackup 归属与 ImageItemResult 核对）",
+    "modelComparisons": {
+      "ConversionResult": {
+        "expectedCountFromDict": 9,
+        "expectedCountConst": 9,
+        "specRowCount": 9,
+        "duplicateInSpec": false,
+        "symmetricDiff": [],
+        "pass": true
+      },
+      "ImageAsset": {
+        "expectedCountFromDict": 12,
+        "expectedCountConst": 12,
+        "specRowCount": 12,
+        "duplicateInSpec": false,
+        "symmetricDiff": [],
+        "pass": true
+      },
+      "RemovedRegion": {
+        "expectedCountFromDict": 4,
+        "expectedCountConst": 4,
+        "specRowCount": 4,
+        "duplicateInSpec": false,
+        "symmetricDiff": [],
+        "pass": true
+      },
+      "FunnelMetrics": {
+        "expectedCountFromDict": 6,
+        "expectedCountConst": 6,
+        "specRowCount": 6,
+        "duplicateInSpec": false,
+        "symmetricDiff": [],
+        "pass": true
+      },
+      "ImageItemResult": {
+        "expectedCountFromDict": 11,
+        "expectedCountConst": 11,
+        "specRowCount": 11,
+        "duplicateInSpec": false,
+        "symmetricDiff": [],
+        "pass": true
+      }
+    },
+    "manualBackupChecks": {
+      "manualBackupInSessionStateTopLevel": true,
+      "manualBackupTypeNullableString": true,
+      "manualBackupNotInConversionResult": true,
+      "manualBackupLifecycleDocumented": true
+    },
+    "pass": true
+  },
+  "verificationTableRow2": {
+    "title": "PrefsSchema 白黑名单与 tech-arch.md 8.3 一致且互斥",
+    "checks": {
+      "archWhitelistCount28": false,
+      "whiteTableRowCount28NoDuplicates": true,
+      "whiteVsTechArch83SymmetricDiffEmpty": false,
+      "whiteVsBlackIntersectionEmpty": true,
+      "allSixNamedBlackInBlackTable": true,
+      "allSixNamedBlackAbsentFromWhite": true,
+      "requiredKeysAllInWhite": true,
+      "strictSchemaInCodeBlock": true,
+      "storageKeyExact": true,
+      "loadPrefsSafeParseAndResetToastText": true,
+      "savePrefsExplicitPickNoSpread": true,
+      "rightViewEnumAndDomMapping": true
+    },
+    "archWhitelistKeysSorted": [
+      "bulletListMarker",
+      "codeBlockStyle",
+      "contentMode",
+      "denoiseFeatureDensity",
+      "denoiseHiddenFloat",
+      "emDelimiter",
+      "headingStyle",
+      "hr",
+      "keepAllTabs",
+      "keepImages",
+      "keepMathLatex",
+      "keepMediaPlaceholders",
+      "leftView",
+      "linkReferenceStyle",
+      "linkStyle",
+      "metadataStyle",
+      "onlyInScope",
+      "preset",
+      "removeEmptyLinks",
+      "rightView",
+      "smartCodeBlock",
+      "splitRatio",
+      "strikethrough",
+      "stripZeroWidth",
+      "strongDelimiter",
+      "tableSafety",
+      "tables",
+      "taskListItems",
+      "true"
+    ],
+    "specWhitelistKeysSorted": [
+      "bulletListMarker",
+      "codeBlockStyle",
+      "contentMode",
+      "denoiseFeatureDensity",
+      "denoiseHiddenFloat",
+      "emDelimiter",
+      "headingStyle",
+      "hr",
+      "keepAllTabs",
+      "keepImages",
+      "keepMathLatex",
+      "keepMediaPlaceholders",
+      "leftView",
+      "linkReferenceStyle",
+      "linkStyle",
+      "metadataStyle",
+      "onlyInScope",
+      "preset",
+      "removeEmptyLinks",
+      "rightView",
+      "smartCodeBlock",
+      "splitRatio",
+      "strikethrough",
+      "stripZeroWidth",
+      "strongDelimiter",
+      "tableSafety",
+      "tables",
+      "taskListItems"
+    ],
+    "specBlacklistIdentifiersSorted": [
+      "activeModal",
+      "allowPrivate",
+      "customCssSelectors",
+      "drawerOpen",
+      "imageMode",
+      "includeSelector",
+      "includeTargetUid",
+      "inputTab",
+      "markRemoved",
+      "pickedExcludeStack",
+      "pointSelectActive",
+      "syncScroll"
+    ],
+    "whiteVsArchSymmetricDiff": [
+      "true"
+    ],
+    "pass": false
+  },
+  "additionalInterfaceFreezeChecks": {
+    "imageSourceRef": {
+      "interfaceHasKeyString": true,
+      "interfaceHasNoRefField": true,
+      "typeUnionHasThreeValues": true,
+      "dataUriStoreMapDeclared": true
+    },
+    "sandboxTruthTableAndRedLine": {
+      "eightCombosPresent": true,
+      "allTruthRowsMatchFormulaAndPrefix": true,
+      "resolvePreviewSandboxSignaturePresent": true,
+      "zeroForbiddenScriptLiteralInWholeDesignSpec": true,
+      "rightPreviewStrictSandboxEmptyDocumented": true,
+      "truthRows": [
+        {
+          "pointSelectActive": false,
+          "onlyInScope": true,
+          "markRemoved": true,
+          "sandbox": "",
+          "keyPrefix": "sandbox-isolated-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": false,
+          "onlyInScope": true,
+          "markRemoved": false,
+          "sandbox": "",
+          "keyPrefix": "sandbox-isolated-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": false,
+          "onlyInScope": false,
+          "markRemoved": true,
+          "sandbox": "allow-same-origin",
+          "keyPrefix": "sandbox-dom-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": false,
+          "onlyInScope": false,
+          "markRemoved": false,
+          "sandbox": "",
+          "keyPrefix": "sandbox-isolated-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": true,
+          "onlyInScope": true,
+          "markRemoved": true,
+          "sandbox": "allow-same-origin",
+          "keyPrefix": "sandbox-dom-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": true,
+          "onlyInScope": true,
+          "markRemoved": false,
+          "sandbox": "allow-same-origin",
+          "keyPrefix": "sandbox-dom-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": true,
+          "onlyInScope": false,
+          "markRemoved": true,
+          "sandbox": "allow-same-origin",
+          "keyPrefix": "sandbox-dom-",
+          "pass": true
+        },
+        {
+          "pointSelectActive": true,
+          "onlyInScope": false,
+          "markRemoved": false,
+          "sandbox": "allow-same-origin",
+          "keyPrefix": "sandbox-dom-",
+          "pass": true
+        }
+      ]
+    },
+    "buildPreviewSrcdoc": {
+      "buildPreviewSrcdocSignature": true,
+      "stepOrderMetaFirstBaseSecond": true,
+      "metaHttpEquivAndOnAttrsRemoved": true,
+      "cspContentExact": true,
+      "anchorAttributesStrippedAndPreserved": true,
+      "previewUrlAbsoluteReplacement": true,
+      "doctypeOuterHtmlSerialize": true
+    },
+    "pickerInterfaces": {
+      "threeSignaturesExactMatchTechArch": true,
+      "overlayBoxInterfaceDefined": true,
+      "pickerOverlayAndOverlayManagerBoundary": true,
+      "cleanupsLifecycleContract": true,
+      "uidNumericStringRule": true,
+      "pendingPointDraftUnifiedName": true
+    },
+    "codeEditorInterface": {
+      "propsInterfaceComplete": true,
+      "languageUnionExact": true,
+      "all5ApprovedDynamicPackagesListed": true,
+      "noUnapprovedDynamicImportOutsideProhibition": true,
+      "lazyLoadedInUseEffectAndDestroyed": true,
+      "noTopLevelStaticImport": true,
+      "controlledSyncAvoidCursorJump": true,
+      "leftHtmlReadOnlyAndRightMarkdownOnChange": true,
+      "renderPreviewNotCodeEditorAndStrictSandbox": true
+    }
+  },
+  "allPass": false,
+  "officialStrict": {
+    "exitCode": 0,
+    "pass": true,
+    "summaryLine": "汇总：0 个错误，0 个警告；校验通过",
+    "stderrTail": "",
+    "stdoutTail": [
+      "[OK] docs/tech/INDEX.md:8: 本地链接: arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md",
+      "[OK] docs/tech/INDEX.md:9: 本地链接: arch/ADR-003-本地交付运行形态与端口约定.md",
+      "[OK] docs/tech/INDEX.md:10: 本地链接: arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md",
+      "[OK] docs/tech/INDEX.md:11: 本地链接: research/tech-stack-selection.md",
+      "汇总：0 个错误，0 个警告；校验通过",
+      "边界：自动通过仅表示可识别结构一致，不证明业务事实、代码事实或真实验收。"
+    ]
+  }
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web2MD · 设计 Token 与组件样张（M1-5A-r3）</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { height: auto; min-height: 100vh; overflow: auto; background: transparent; }
+    .spec-wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 56px; display: flex; flex-direction: column; gap: 22px; }
+    .spec-head h1 { margin: 0 0 6px; font-size: 24px; color: var(--text-primary); }
+    .spec-card { background: var(--bg-panel); border: 1px solid var(--border-default); border-radius: var(--radius-panel); padding: 20px 22px; }
+    .spec-card h2 { margin: 0 0 14px; font-size: 17px; color: var(--text-primary); }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid var(--border-default); border-radius: var(--radius-control); overflow: hidden; background: #fff; }
+    .swatch-color { height: 52px; }
+    .swatch-meta { padding: 8px 10px; font-size: 12px; }
+    .swatch-meta b { display: block; font-size: 12.5px; color: var(--text-primary); }
+    .swatch-meta code { color: var(--text-secondary); font-size: 11.5px; }
+    .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .row:last-child { margin-bottom: 0; }
+    table.spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.spec-table th, table.spec-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border-default); }
+    table.spec-table th { background: var(--bg-subtle); color: var(--text-body); }
+  </style>
+</head>
+<body>
+  <div class="spec-wrap">
+    <div class="spec-head">
+      <span class="badge badge-brand">唯一权威设计入口：index.md · 本页为组件与 Token 样张引用</span>
+      <h1>Web2MD 设计 Token 与基础组件样张（M1-5A-r3 修订版）</h1>
+      <p class="muted">方向：技术图纸 / 精密仪器面板 —— 在 PRD 6.2 浅色 token 约束内，以图纸网格画布、等宽编号眉标（01·）、刻度尺工具条、导出动作区着色、画廊卡悬停强调条与一次性错峰入场动效建立仪器面板质感，对抗泛 AI 审美；阴影仍仅用于抽屉与弹窗。</p>
+    </div>
+
+    <section class="spec-card">
+      <h2>1. 色彩 Token（全部本地 hex 变量，对比度经脚本实测）</h2>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#F6F7F9"></div><div class="swatch-meta"><b>画布背景</b><code>--bg-canvas #F6F7F9</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFFFFF"></div><div class="swatch-meta"><b>面板白</b><code>--bg-panel #FFFFFF</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F8FAFC"></div><div class="swatch-meta"><b>浅灰分区底</b><code>--bg-subtle #F8FAFC</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E5E7EB"></div><div class="swatch-meta"><b>默认边框</b><code>--border-default #E5E7EB</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#0F172A"></div><div class="swatch-meta"><b>主标题文字</b><code>--text-primary #0F172A</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1E293B"></div><div class="swatch-meta"><b>正文文字</b><code>--text-body #1E293B</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#475569"></div><div class="swatch-meta"><b>次要/眉标文字</b><code>--text-secondary #475569</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#4F46E5"></div><div class="swatch-meta"><b>品牌靛蓝</b><code>--brand-600 #4F46E5</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#4338CA"></div><div class="swatch-meta"><b>选中/链接文字</b><code>--text-link #4338CA</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#ECFDF5"></div><div class="swatch-meta"><b>成功浅底</b><code>--success-bg #ECFDF5</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFFBEB"></div><div class="swatch-meta"><b>警告浅底</b><code>--warning-bg #FFFBEB</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FEF2F2"></div><div class="swatch-meta"><b>错误浅底</b><code>--error-bg #FEF2F2</code></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E2E8F0"></div><div class="swatch-meta"><b>浅灰去噪角标底</b><code>--mark-auto-bg #E2E8F0</code></div></div>
+      </div>
+    </section>
+
+    <section class="spec-card">
+      <h2>2. 字体与字号阶梯（整体放大，确保 14px 为工作台基准字号）</h2>
+      <table class="spec-table">
+        <thead><tr><th>层级 token</th><th>字号</th><th>用途</th><th>示例</th></tr></thead>
+        <tbody>
+          <tr><td><code>--fs-2xs</code></td><td>11.5px</td><td>眉标 eyebrow（配加粗 700）</td><td style="font-size:11.5px;font-weight:700;color:#475569;letter-spacing:.03em;">正文范围 · 图片处理</td></tr>
+          <tr><td><code>--fs-xs</code></td><td>12.5px</td><td>辅助说明 / 微型胶囊</td><td style="font-size:12.5px;">支持公开网页链接 · 按 Enter 直接解析</td></tr>
+          <tr><td><code>--fs-sm</code></td><td>13.5px</td><td>标准按钮 / 表单标签</td><td style="font-size:13.5px;font-weight:600;">导出 HTML · 高级设置</td></tr>
+          <tr><td><code>--fs-base</code></td><td>14px</td><td>工作台正文与编辑器基准</td><td style="font-size:14px;">在将技术网页转换为 Markdown 时，正文清晰可读。</td></tr>
+          <tr><td><code>--fs-md</code></td><td>15px</td><td>主输入框 / 主按钮 / 主 Tab</td><td style="font-size:15px;font-weight:600;">解析并转换 · URL 链接</td></tr>
+          <tr><td><code>--fs-lg</code></td><td>16.5px</td><td>抽屉与弹窗标题</td><td style="font-size:16.5px;font-weight:700;">高级设置</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="spec-card">
+      <h2>3. 按钮层级（映射 Radix Slot / 原生 button）</h2>
+      <div class="row">
+        <button class="btn btn-primary btn-lg" type="button">解析并转换（主按钮 44px）</button>
+        <button class="btn btn-primary" type="button">导出 Markdown</button>
+        <button class="btn btn-secondary" type="button">导出 HTML</button>
+        <button class="btn btn-ghost" type="button">使用帮助</button>
+        <button class="btn btn-danger" type="button">移除失败图片引用</button>
+        <button class="btn btn-cancel-loading" type="button">取消抓取</button>
+        <button class="btn btn-primary" type="button" disabled>禁用态</button>
+      </div>
+    </section>
+
+    <section class="spec-card">
+      <h2>4. 分段控件与表单（映射 Radix RadioGroup / Select / Checkbox）</h2>
+      <div class="row">
+        <div class="seg-group" role="radiogroup" aria-label="样例分段">
+          <button class="seg-item" role="radio" aria-checked="true" type="button">智能正文</button>
+          <button class="seg-item" role="radio" aria-checked="false" type="button">全文去噪</button>
+          <button class="seg-item" role="radio" aria-checked="false" type="button">原始全文</button>
+        </div>
+        <select class="field-select toolbar-select" aria-label="样例下拉"><option>Frontmatter</option><option>引用块</option></select>
+        <label class="checkbox-row"><input type="checkbox" checked>仅看转换范围</label>
+        <label class="checkbox-row"><input type="checkbox">同步滚动</label>
+      </div>
+      <div class="row" style="margin-top:14px;">
+        <div class="url-input-wrap" style="max-width:420px;">
+          <input class="field-input field-input-lg" type="text" value="https://example.com/article" aria-label="URL 输入样例">
+        </div>
+        <input class="field-input is-invalid" style="max-width:200px;" type="text" value="div:unclosed{" aria-label="非法 CSS 输入错误态">
+      </div>
+    </section>
+
+    <section class="spec-card">
+      <h2>5. 徽标、Chip 与三色标记角标（实色底保证复杂背景可读）</h2>
+      <div class="row">
+        <span class="badge badge-brand">已锁定选取 article</span>
+        <span class="badge badge-success"><i class="badge-dot"></i>后端已连接</span>
+        <span class="badge badge-warning">已手动修改</span>
+        <span class="badge badge-error">3 项未成功</span>
+        <span class="chip"><span class="chip-text">.promo-card</span><button class="chip-close" type="button" aria-label="删除">×</button></span>
+      </div>
+      <div class="row" style="margin-top:12px;padding:16px;border-radius:8px;background:linear-gradient(90deg,#FEF3C7,#E0E7FF,#DCFCE7);">
+        <span class="mark-badge" style="position:static;">侧栏广告 · 去噪</span>
+        <span class="mark-badge" style="position:static;">手动 CSS 忽略</span>
+        <span class="mark-badge mark-badge-manual" style="position:static;">已排除（点击恢复）</span>
+        <span class="pick-tag">article#post · 518 字</span>
+      </div>
+    </section>
+
+    <section class="spec-card">
+      <h2>6. Alert 状态条（映射语义化 Alert 与 Radix Toast 说明）</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="alert alert-info" role="status"><div class="alert-body"><span class="alert-title">提示信息</span>非遮挡式顶部提示，不遮挡对比内容。</div></div>
+        <div class="alert alert-warning" role="alert"><div class="alert-body"><span class="alert-title">已取消：成功 14 项已引用本地文件，其余保留在线链接，可点重试继续</span><div class="alert-actions"><button class="btn btn-sm btn-secondary" type="button">重试继续</button></div></div></div>
+        <div class="alert alert-error" role="alert"><div class="alert-body"><span class="alert-title">安全拦截：目标为内网或本机回环地址</span>已保留上一次成功结果，可改用本地网页文件导入。<div class="alert-actions"><button class="btn btn-sm btn-secondary" type="button">改用网页文件导入</button></div></div></div>
+      </div>
+    </section>
+
+    <section class="spec-card">
+      <h2>7. r3 仪器化细节样张（等宽编号 · 基准线 · 强调条 · 仪表面读数）</h2>
+      <div class="row">
+        <div class="toolbar-strip" style="border:1px solid var(--border-default);border-radius:6px;max-width:680px;background:var(--bg-subtle);">
+          <div class="tb-cell"><div class="tb-eyebrow">正文范围<span class="tb-eyebrow-hint">眉标自带 01· 等宽序号</span></div><div class="tb-inline"><span class="muted">刻度尺上沿 + 序号眉标</span></div></div>
+          <div class="tb-cell tb-export"><div class="tb-eyebrow">导出结果</div><div class="tb-inline"><button class="btn btn-primary btn-sm" type="button">导出 .md</button></div></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px;">
+        <span class="pane-idx">01</span><span class="pane-title">输入网页</span>
+        <span class="pane-idx">02</span><span class="pane-title">Markdown</span>
+        <span class="sc-tag">去噪与三色对照</span>
+        <span class="sc-cost">~210ms</span>
+        <span class="input-tab" aria-selected="true" role="tab" style="border-color:var(--border-default);background:var(--bg-panel);border-bottom-color:var(--brand-600);">URL 链接</span>
+      </div>
+      <div class="row" style="margin-top:14px;">
+        <div class="funnel-stage"><span class="funnel-label">原始输入</span><div class="funnel-metrics"><span class="fm">字<b>3,284</b></span><span class="fm">图<b>6</b></span></div></div>
+        <span class="funnel-arrow">→</span>
+        <div class="funnel-stage funnel-stage-final"><span class="funnel-label">Markdown</span><div class="funnel-metrics"><span class="fm">字<b>2,917</b></span></div></div>
+        <span class="funnel-cost">耗时 186 ms</span>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="welcome-rule-row" style="animation:none;margin:0;">
+          <span class="welcome-rule-line"></span>
+          <span class="welcome-rule-label">SAMPLES · 04</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-card">
+      <h2>8. Radix 映射速查</h2>
+      <p class="muted">分段控件 → Radix RadioGroup；高级抽屉 → Radix Dialog（modal + 右侧定位）；确认弹窗/帮助弹层 → Radix Dialog；漏斗原因与图例说明 → Radix Popover；按钮/输入/下拉/复选框 → 原生语义元素（或 Radix Slot 封装 Button）。所有抽屉/弹窗使用 display:none ↔ flex 显隐并适配 prefers-reduced-motion，保证焦点进出归还。</p>
+    </section>
+  </div>
+</body>
+</html>

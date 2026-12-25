@@ -1,0 +1,166 @@
+{
+  "executedAt": "2026-12-25 01:08:20",
+  "checks": {
+    "officialScripts": {
+      "docs_strict": {
+        "exitCode": 0,
+        "summaryLine": "汇总：0 个错误，0 个警告；校验通过",
+        "snapshotInfo": "",
+        "mismatchFound": false,
+        "tail": [
+          "[OK] docs/tech/INDEX.md:11: 本地链接: research/tech-stack-selection.md",
+          "汇总：0 个错误，0 个警告；校验通过",
+          "边界：自动通过仅表示可识别结构一致，不证明业务事实、代码事实或真实验收。"
+        ],
+        "stderrTail": ""
+      },
+      "docs_strict_verify_snapshots": {
+        "exitCode": 0,
+        "summaryLine": "汇总：0 个错误，0 个警告；校验通过",
+        "snapshotInfo": "[INFO] docs/plan/project-progress.md:1: 快照核对: 匹配 10 项。仅覆盖明确配对的本地文件，未核验项需人工确认，未验证可恢复性",
+        "mismatchFound": false,
+        "tail": [
+          "[INFO] docs/plan/project-progress.md:1: 快照核对: 匹配 10 项。仅覆盖明确配对的本地文件，未核验项需人工确认，未验证可恢复性",
+          "汇总：0 个错误，0 个警告；校验通过",
+          "边界：自动通过仅表示可识别结构一致，不证明业务事实、代码事实或真实验收。"
+        ],
+        "stderrTail": ""
+      },
+      "project_info": {
+        "exitCode": 0,
+        "summaryLine": "",
+        "snapshotInfo": "",
+        "mismatchFound": false,
+        "tail": [
+          "docs/info/dev/dev-info.md 检查 1 条事实",
+          "核对 1 条事实，0 个错误。仅检查已识别表格的结构与本地文档链接。"
+        ],
+        "stderrTail": ""
+      },
+      "local_secrets": {
+        "exitCode": 0,
+        "summaryLine": "",
+        "snapshotInfo": "",
+        "mismatchFound": false,
+        "tail": [
+          "[OK] docs/secrets/ 已忽略，索引及当前提交无条目（未核对暂存的忽略规则）"
+        ],
+        "stderrTail": ""
+      }
+    },
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "prdUnchanged": true,
+    "submissionSnapshot": {
+      "manifestRecordCount": 23,
+      "actualFilesInSnapshotDir": 24,
+      "expectedFilesIncludingManifest": 24,
+      "statusAtSubmission": "待验收 + 待结论",
+      "allTripleMatch": true,
+      "noExtraFilesInSnapshotDir": true,
+      "progressSnapshotMirrorExact": true,
+      "stepSnapshotMirrorExact": true
+    },
+    "tasksAndStage": {
+      "totalTasks52": true,
+      "completedAreExactlyT001toT006": true,
+      "pendingAreExactly46": true,
+      "noTaskInDevelopment": true,
+      "otherTasksMapEmpty": true,
+      "stepVerificationRows7AllRequiredPassed": true,
+      "stepNoForbiddenStatusLines": true,
+      "stage5BRowPendingAndAwaiting": true,
+      "m1_5b_r1AnchorOnce": true,
+      "dispatchFormalLinks5B": true,
+      "completedCount": 6,
+      "pendingCount": 46
+    },
+    "gitAndBoundary": {
+      "webDirEmpty": true,
+      "serverDirEmpty": true,
+      "gitHeadUnchangedSinceBefore5B": true,
+      "gitHeadValue": "cd1573b58377280c30f734f49f1b215177afc2be",
+      "historyEvidenceFilesNotModified": true,
+      "histModifiedList": [],
+      "keyTextEvidenceAndManifestNotGitignored": true,
+      "ignoredAmongCheckedOnlyPngExpected": true,
+      "noPycacheInRepoDocs": true,
+      "activeDocsNoLinksIntoSnapshotProgressOrStep": true,
+      "activeDocsNoPngMarkdownLinks": true
+    },
+    "contractBaselineDiffFinal": {
+      "currentBodySha256": "8f648162b162f22307991134bfa488550677529060e16296fbc98846a5706c21",
+      "v11OriginalBodySha256Recorded": "8f648162b162f22307991134bfa488550677529060e16296fbc98846a5706c21",
+      "v11FullFileSha256Recorded": "33157a2327ce478431c3fec1ae1d70382d73a61359a42f06322faeb1829cfee1",
+      "v11BodyLinesRecorded": 607,
+      "bodyLinesV12": 607,
+      "bodyIdentical": true,
+      "t005ReportRecordedBodyShaMatches": true,
+      "apiContractMatchesSubmissionSnapshotByteForByte": true,
+      "firstAuditDirectLineDiffAgainstTempBackupWasTrue": true
+    }
+  },
+  "gitStatusShortFull": [
+    " M docs/plan/project-progress.md",
+    " M docs/plan/tasks/M1/STEP-5B.md",
+    " M docs/prototype/app.js",
+    " M docs/prototype/design-spec.md",
+    " M docs/prototype/index.html",
+    " M docs/prototype/index.md",
+    " M docs/prototype/styles.css",
+    " M docs/tech/INDEX.md",
+    " M docs/tech/api-contract.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/5a-regression-results.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/final-audit-5b-first-run.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/final-audit-5b.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/final-audit-5b.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/keyboard-cross-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/snapshot-build-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/.gitignore",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/info/dev/dev-info.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/plan/project-progress.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/plan/tasks/M1/STEP-5B.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prd/prd.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prototype/app.js",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prototype/design-spec.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prototype/index.html",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prototype/index.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prototype/styles.css",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/prototype/tokens.html",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/rules/project-rules.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/tech/INDEX.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/tech/api-contract.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/tech/tech-arch.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/5a-regression-results.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/keyboard-cross-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/t004-state-matrix-results.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/t005-contract-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/t005-contract-check.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/t006-model-prefs-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/t006-model-prefs-check.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/docs/test/evidence/M1/M1-5B-r1/viewport-overflow-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/submission-snapshot/manifest.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t004-state-matrix-first-run.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t004-state-matrix-results.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t005-contract-check-first-run.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t005-contract-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t005-contract-check.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/t006-model-prefs-check-first-run.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t006-model-prefs-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/t006-model-prefs-check.md",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/build_submission_snapshot.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/cdp_runner_5b.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/check_t005_contract.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/check_t006_models_prefs.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/clean_sec6_pipes.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/final_audit_5b.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/regression_5a_flows.js",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/run_5a_regression.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/run_t004_cdp.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/run_t004_screenshots.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/screenshot_cdp.py",
+    "?? docs/test/evidence/M1/M1-5B-r1/verification/t004_state_matrix_test.js",
+    "?? docs/test/evidence/M1/M1-5B-r1/viewport-overflow-check.json",
+    "?? docs/test/evidence/M1/M1-5B-r1/viewport-overflow-first-run.json"
+  ],
+  "allPass": true
+}
