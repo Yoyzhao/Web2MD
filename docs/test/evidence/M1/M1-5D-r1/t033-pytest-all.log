@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\Desktop\Workspace2\Web2MD\server
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 133 items
+
+tests\test_charset_sniff.py ........                                     [  6%]
+tests\test_config_logging_schemas.py ....................                [ 21%]
+tests\test_fetch_api.py .......                                          [ 26%]
+tests\test_pinned_http_security.py .......                               [ 31%]
+tests\test_smoke.py ..                                                   [ 33%]
+tests\test_temp_store.py ....................                            [ 48%]
+tests\test_url_guard_ip_policy.py ...................................... [ 76%]
+...............................                                          [100%]
+
+============================= 133 passed in 7.28s =============================
+

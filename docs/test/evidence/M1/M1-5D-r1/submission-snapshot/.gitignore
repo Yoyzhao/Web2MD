@@ -1,0 +1,49 @@
+# 本地敏感私密区（禁止入库与分发）
+/docs/secrets/
+
+# 环境变量与本地配置（仅 .env.example 可入库）
+.env
+.env.local
+.env.*.local
+.env.dev
+.env.prd
+!.env.example
+
+# 前端依赖与构建产物
+**/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
+
+# Python 虚拟环境与缓存
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 测试、类型与 lint 缓存/产物
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+**/.artifacts/
+
+# 日志与系统临时文件
+*.log
+# 例外：持久验收证据目录中的正式回归与终检日志属于验收证据，允许入库（普通运行 *.log 仍忽略）
+!docs/test/evidence/**/*.log
+logs/
+data/app_logs/
+Thumbs.db
+.DS_Store
+
+# 浏览器验证临时截图（不入库）
+.screenshots/
+
+# 验收证据中的测试截图 PNG（体积大且可由 verification 脚本重新生成；文本类报告/JSON/manifest/快照仍入库）
+docs/test/evidence/**/*.png
+
+# IDE HTML 分享产物（由 docs/prototype 随时重新打包，不入库）
+.trae-html-share-packages/

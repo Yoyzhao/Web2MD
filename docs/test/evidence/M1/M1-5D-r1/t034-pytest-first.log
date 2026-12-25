@@ -1,0 +1,95 @@
+..........FF..F.                                                         [100%]
+================================== FAILURES ===================================
+_________ test_zip_forged_file_size_and_real_stream_over_50mb_aborted _________
+
+    def test_zip_forged_file_size_and_real_stream_over_50mb_aborted() -> None:
+        # 52MB 全零高压缩比数据：压缩包本身仅几十 KB，真实解压流超 50MB
+        raw_zip = make_zip_bytes({"big.bin": b"\x00" * (52 * 1024 * 1024)})
+        assert len(raw_zip) < 1024 * 1024
+        with zipfile.ZipFile(io.BytesIO(raw_zip), "r") as zf:
+            real_info = zf.getinfo("big.bin")
+            fake_info = copy.copy(real_info)
+            fake_info.file_size = 10  # 伪造自报大小仅 10 字节
+            sink = _DiscardingSink()
+            with pytest.raises(DomainError) as ei:
+                copy_zip_entry_stream(zf, fake_info, sink, max_bytes=ZIP_MAX_UNCOMPRESSED_BYTES)
+>           assert ei.value.code == "ZIP_LIMIT_EXCEEDED" and ei.value.http_status == 400
+E           AssertionError: assert ('ZIP_SLIP_DETECTED' == 'ZIP_LIMIT_EXCEEDED'
+E             
+E             - ZIP_LIMIT_EXCEEDED
+E             + ZIP_SLIP_DETECTED)
+
+tests\test_archive_domain.py:107: AssertionError
+___________ test_zip_entry_count_limit_and_no_html_and_crc_corrupt ____________
+
+    def test_zip_entry_count_limit_and_no_html_and_crc_corrupt() -> None:
+        check_zip_entry_count(ZIP_MAX_ENTRIES)
+        with pytest.raises(DomainError) as ec:
+            check_zip_entry_count(ZIP_MAX_ENTRIES + 1)
+        assert ec.value.code == "ZIP_LIMIT_EXCEEDED" and ec.value.http_status == 400
+        assert ec.value.details.get("limit") == "zipEntries"
+    
+        with pytest.raises(DomainError) as eno:
+            select_main_html([], "empty")
+        assert eno.value.code == "ZIP_NO_HTML" and eno.value.http_status == 400
+    
+        # CRC 破坏（STORED 无压缩直接改数据区一字节）
+        content = b"0123456789abcdef" * 256
+        bad_zip = bytearray(make_zip_bytes({"index.html": content}, compression=zipfile.ZIP_STORED))
+        pos = bytes(bad_zip).find(content[:16])
+        assert pos > 0
+        bad_zip[pos + 3] ^= 0xFF
+        with zipfile.ZipFile(io.BytesIO(bytes(bad_zip)), "r") as zf:
+            with pytest.raises(DomainError) as ecrc:
+                copy_zip_entry_stream(zf, zf.getinfo("index.html"), io.BytesIO())
+>           assert ecrc.value.code == "ZIP_CORRUPT" and ecrc.value.http_status == 400
+E           AssertionError: assert ('ZIP_SLIP_DETECTED' == 'ZIP_CORRUPT'
+E             
+E             - ZIP_CORRUPT
+E             + ZIP_SLIP_DETECTED)
+
+tests\test_archive_domain.py:140: AssertionError
+_________ test_mhtml_qp_base64_decode_alias_index_and_unmapped_count __________
+
+    def test_mhtml_qp_base64_decode_alias_index_and_unmapped_count() -> None:
+>       raw = build_related_mhtml()
+              ^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_archive_domain.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\test_archive_domain.py:216: in build_related_mhtml
+    css_part.set_content(css_bytes.decode("ascii"), maintype="text", subtype="css", cte="quoted-printable")
+C:\Program Files\Python313\Lib\email\message.py:1215: in set_content
+    super().set_content(*args, **kw)
+C:\Program Files\Python313\Lib\email\message.py:1145: in set_content
+    content_manager.set_content(self, *args, **kw)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <email.contentmanager.ContentManager object at 0x00000272E9AD27B0>
+msg = <email.message.EmailMessage object at 0x00000272E9B9D940>
+obj = 'body { color: #333; }\n', args = ()
+kw = {'maintype': 'text', 'subtype': 'css', 'cte': 'quoted-printable'}
+
+    def set_content(self, msg, obj, *args, **kw):
+        if msg.get_content_maintype() == 'multipart':
+            # XXX: is this error a good idea or not?  We can remove it later,
+            # but we can't add it later, so do it for now.
+            raise TypeError("set_content not valid on multipart")
+        handler = self._find_set_handler(msg, obj)
+        msg.clear_content()
+>       handler(msg, obj, *args, **kw)
+E       TypeError: set_text_content() got an unexpected keyword argument 'maintype'
+
+C:\Program Files\Python313\Lib\email\contentmanager.py:38: TypeError
+=========================== short test summary info ===========================
+FAILED tests/test_archive_domain.py::test_zip_forged_file_size_and_real_stream_over_50mb_aborted - AssertionError: assert ('ZIP_SLIP_DETECTED' == 'ZIP_LIMIT_EXCEEDED'
+  
+  - ZIP_LIMIT_EXCEEDED
+  + ZIP_SLIP_DETECTED)
+FAILED tests/test_archive_domain.py::test_zip_entry_count_limit_and_no_html_and_crc_corrupt - AssertionError: assert ('ZIP_SLIP_DETECTED' == 'ZIP_CORRUPT'
+  
+  - ZIP_CORRUPT
+  + ZIP_SLIP_DETECTED)
+FAILED tests/test_archive_domain.py::test_mhtml_qp_base64_decode_alias_index_and_unmapped_count - TypeError: set_text_content() got an unexpected keyword argument 'maintype'
+3 failed, 13 passed in 1.39s
+

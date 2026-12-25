@@ -1,0 +1,19 @@
+{
+  "taskId": "T-034",
+  "verifiedAt": "2026-12-25T09:54:26.745Z",
+  "allPassed": true,
+  "deliverables": [
+    "server/app/domain/archive_rules.py",
+    "server/app/domain/mhtml_parser.py",
+    "server/tests/test_archive_domain.py"
+  ],
+  "gates": {
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "pytestTotalPassed": 149,
+    "pytestNewPassed": 16,
+    "deprecationWarningsAsErrors": true
+  },
+  "summary": "archive_rules 与 mhtml_parser 为无 FastAPI、无临时目录编排副作用的纯规则模块：Zip Slip（含反斜杠、UNC、盘符、ADS 冒号）与 S_ISLNK 符号链接拒为 ZIP_SLIP_DETECTED(400)，flag_bits 加密拒为 ZIP_ENCRYPTED(400)，条目>2000 与 256KB 块流式真实字节 >50MB（不信 file_size、超限块不落盘）拒为 ZIP_LIMIT_EXCEEDED(400)，CRC/BadZipFile 归 ZIP_CORRUPT(400)，无 HTML 归 ZIP_NO_HTML(400)；主 HTML 三级优先级与相对路径字典序兜底；MHTML 非 multipart 抛 MHTML_CORRUPT(400)，部件>5000/深度>10 抛 MHTML_CORRUPT，无 text/html 抛 MHTML_NO_HTML，QP/base64 正确解码，Content-Location 原始/urljoin/URL 解码与 Content-ID 去尖括号/cid: 多别名索引命中一致，未命中 cid/相对引用计数精确；ruff/mypy strict/全后端 pytest 149/149 exit 0。"
+}

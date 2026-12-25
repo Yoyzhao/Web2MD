@@ -1,0 +1,21 @@
+{
+  "taskId": "T-035",
+  "verifiedAt": "2026-12-25T09:59:09.678Z",
+  "allPassed": true,
+  "deliverables": [
+    "server/app/services/file_parse_service.py",
+    "server/app/api/files.py",
+    "server/app/api/deps.py",
+    "server/app/api/router.py",
+    "server/tests/test_files_api.py"
+  ],
+  "gates": {
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "pytestTotalPassed": 155,
+    "pytestNewPassed": 6,
+    "deprecationWarningsAsErrors": true
+  },
+  "summary": "API-3 /files/parse 上线：上传流式 ≤20MB（不信自报大小，413 PAYLOAD_TOO_LARGE）、0 字节显式 400 INVALID_PARAMS details={reason:EMPTY_FILE,byteSize:0}（handler 原样使用 exc.http_status，不被 422 覆盖）、非法 forcedCharset/多余或重复表单字段 422 INVALID_PARAMS、非允许扩展名与 %PDF- 改名 .zip 415 UNSUPPORTED_FILE_TYPE；baseUrl 格式差异优先级（.html: canonical>og>saved comment；.zip: saved comment>canonical>og；.mhtml: Content-Location 或回退）与空值 NO_BASE_URL；ZIP 主 HTML 三级优先级与 ZIP_MAIN_HTML_FALLBACK、EmbeddedResource 7 字段 refs/resolvedUrl/previewUrl、6.5.2 单资源 >10MB 跳过不 500 与未映射节点/超限计数公式、伪图跳过；所有失败与取消经 except BaseException 调 delete_set 整批清理零残留。注：内嵌 SVG 的严格清洗将在 T-036 image_guard 就绪后统一接入（当前 SVG 不按位图登记）。"
+}

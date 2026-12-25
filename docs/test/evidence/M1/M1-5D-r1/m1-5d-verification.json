@@ -1,0 +1,80 @@
+{
+  "recordId": "M1-5D-r1",
+  "stage": "5D",
+  "verifiedAt": "2026-12-25 18:32:21（UTC+8）",
+  "allPassed": true,
+  "scope": "5D 整阶段首次提交验收：覆盖全部 12 个 5D 任务（T-022～T-026 URL 抓取段 5 个 + T-033～T-039 临时资源/文件解析/图片安全与下载/API-5/SPA 托管与总装/收口 7 个）",
+  "taskIds": [
+    "T-022",
+    "T-023",
+    "T-024",
+    "T-025",
+    "T-026",
+    "T-033",
+    "T-034",
+    "T-035",
+    "T-036",
+    "T-037",
+    "T-038",
+    "T-039"
+  ],
+  "gates": {
+    "ruffCheckExit": 0,
+    "mypyAppStrictExit": 0,
+    "pytestExit": 0,
+    "pytestPassedCount": 192,
+    "deprecationWarningsAsErrors": true,
+    "uvSyncFrozenExit": 0,
+    "pyprojectAndLockUnchanged": true,
+    "pipAuditAllExit": 0,
+    "pipAuditProdExit": 0,
+    "cryptographyPresent": false
+  },
+  "structureCheck": {
+    "moduleCount": 35,
+    "dependencyViolations": [],
+    "importCycles": [],
+    "passed": true,
+    "notes": "domain 无 fastapi/httpx/services/api 依赖；services 无 fastapi/api 依赖；schemas 不依赖 services/domain/api；内部模块依赖图零环；无全局 code->status 字典字符串。"
+  },
+  "realPortSmoke": {
+    "allPassed": true,
+    "healthMs": 20.95,
+    "workingSetMB": 58.48,
+    "port18080ReleasedAfterSmoke": true,
+    "residualSpawnMainCount": 0
+  },
+  "frontend5CRegression": {
+    "webSrcUnchanged": true,
+    "tscExit": 0,
+    "eslintExit": 0,
+    "vitestExit": 0,
+    "vitestPassedExpected": 178
+  },
+  "taskReportIndex": [
+    "t-022-verification.json",
+    "t-023-verification.json",
+    "t-024-verification.json",
+    "t-025-verification.json",
+    "t-026-verification.json",
+    "t-033-verification.json",
+    "t-034-verification.json",
+    "t-035-verification.json",
+    "t-036-verification.json",
+    "t-037-verification.json",
+    "t-038-verification.json",
+    "t-039-verification.json",
+    "t039-gates-summary.json",
+    "t039-real-port-smoke.json",
+    "t039-structure-and-frontend-regression.json",
+    "structure-check-5d.json"
+  ],
+  "remainingRisksAndUnverified": [
+    "5D 阶段 L3 业务与基线接受尚待用户给出明确结论（当前待验收 + 待结论，不代签）。",
+    "后端文件解析/图片下载/资源读取接口虽已实现并经真实进程冒烟验证，但与前端完整页面的跨端真实联调属未启动的步骤 6（需 5D L3 通过且获用户明确授权）。",
+    "后端 18080 按 T-039 验证表要求「停止后无 spawn_main 残留且 18080 释放」在冒烟后已干净停止未常驻监听；前端 5180 仍在线，完整试用全链路前需先按第 4 节命令启动后端。",
+    "Windows 无头脚本子进程会话下 uvicorn 0.58 --reload 的 CTRL_C_EVENT 对非进程组 spawn 子进程不投递，watchfiles 能捕获变更触发 Reloading 但 worker 热替换在进程内挂起；正式交付为非 --reload 单进程（ADR-003）不受影响。",
+    "PRD 全部 71 个 Given/When/Then 业务场景、H-18 基准集与北极星/性能/容量/专项安全测试属步骤 8（T-045～T-050）范围，未在 5D 阶段执行。",
+    "本轮 5D 新代码与验收文档尚未执行 Git 提交/推送（用户此前「提交并推送」仅覆盖上一检查点 1f86184，未授权本轮 Git 写操作）。"
+  ]
+}

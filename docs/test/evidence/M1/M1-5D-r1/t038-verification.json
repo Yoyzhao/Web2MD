@@ -1,0 +1,21 @@
+{
+  "taskId": "T-038",
+  "verifiedAt": "2026-12-25T10:09:16.782Z",
+  "allPassed": true,
+  "deliverables": [
+    "server/app/api/resources.py",
+    "server/app/api/router.py",
+    "server/app/main.py",
+    "server/app/api/health.py",
+    "server/tests/test_app_assembly.py"
+  ],
+  "gates": {
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "pytestTotalPassed": 192,
+    "pytestNewPassed": 4,
+    "deprecationWarningsAsErrors": true
+  },
+  "summary": "5D 应用总装完成：OpenAPI paths 精确 5 个契约接口（health/fetch/files/parse/images/download/resources/{resourceId}）；health 200 三字段 version 与 pyproject 一致（0.1.0）≤200ms 且 no-store；API-5 5 步读取、忽略 ?path 查询参数、安全 MIME 白名单（HTML/非白名单强制 application/octet-stream + nosniff）、Content-Length/Disposition 安全名/no-store/无 304（If-None-Match:* 仍实读 200），前端 ZIP 解析与 API-4 产物的 previewUrl 经 API-5 HTTP 拉取字节完全一致；SecurityAndLimitMiddleware 注入 X-Request-Id 上下文、nosniff、Referrer-Policy: no-referrer、非 API 页 X-Frame-Options: SAMEORIGIN、API no-store（错误四键 requestId 与响应头一致），25MB JSON Content-Length 预检与流式 receive 计数超限均 413 PAYLOAD_TOO_LARGE；精确 CORS 白名单 http://127.0.0.1:5180（无 *、无凭证，allow_headers 含 Content-Type/Accept/X-Request-Id，expose_headers X-Request-Id）；SpaMount/SpaStaticFiles 对 /api 及反斜杠变体一律回 JSON 404 NOT_FOUND 不回 HTML、assets immutable、index.html/SPA 回退 no-cache、无 restrictive img-src CSP、web/dist 未构建时返回 JSON 构建提示（覆写 check_config 避免 Starlette 1.11 抛 RuntimeError）且不遮蔽 create_app 后动态添加的 API 路由；lifespan 启动 setup_logging(temp_dir/_logs)、TempStore、startup_sweep 与 60s 后台清理，退出取消并 await 任务 + store.close() 无残留；CORS allow_headers 在契约 Content-Type/Accept 基础上非破坏性纳入 X-Request-Id（与 T-038 任务卡一致，api-contract 冻结文件未改）。全后端 192/192 通过。"
+}

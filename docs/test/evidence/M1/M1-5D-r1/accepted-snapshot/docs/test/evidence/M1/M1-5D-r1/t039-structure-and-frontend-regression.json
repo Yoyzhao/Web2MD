@@ -1,0 +1,20 @@
+{
+  "structureCheck": {
+    "moduleCount": 35,
+    "dependencyViolations": [],
+    "importCycles": [],
+    "passed": true,
+    "notes": "domain 无 fastapi/httpx/services/api 依赖；services 无 fastapi/api 依赖；schemas 不依赖 services/domain/api；内部模块依赖图零环；无全局 code->status 字典字符串。"
+  },
+  "frontendRegression": {
+    "webSrcOrLockfileGitDiffVsHead": "",
+    "webUntrackedFiles": "",
+    "exits": {
+      "tsc": 0,
+      "eslint": 0,
+      "vitest": 0
+    },
+    "passed": true
+  },
+  "allPassed": true
+}

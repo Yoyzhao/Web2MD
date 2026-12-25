@@ -1,0 +1,21 @@
+{
+  "taskId": "T-037",
+  "verifiedAt": "2026-12-25T10:04:56.309Z",
+  "allPassed": true,
+  "deliverables": [
+    "server/app/services/image_service.py",
+    "server/app/api/images.py",
+    "server/app/api/router.py",
+    "server/app/api/errors.py（API-4 items 空/超 200 专用 400 码映射）",
+    "server/tests/test_images_api.py"
+  ],
+  "gates": {
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "pytestTotalPassed": 188,
+    "pytestNewPassed": 9,
+    "deprecationWarningsAsErrors": true
+  },
+  "summary": "API-4 /images/download 全量实现：items 空 400 BATCH_EMPTY、>200 400 BATCH_ITEMS_EXCEEDED（DTO 自身仍保持 T-023 严格校验语义不变），clientKey 重复/超长/缺必填/多余键 422 INVALID_PARAMS；url/data/resource 三分支（url 先查缓存重查当次协议/IP 策略、miss 走 pinned_http.safe_get_stream 共享 15s 预算与 403 Referer 单次重试；data 严格前缀+validate=True 解码、resource 读本地登记记录，data/resource 忽略 url 字段零外网）；统一魔数/HTML/文本假图/SVG 白名单清洗，落盘名 img-NNN-sha8.ext 由魔数扩展决定；信号量 5（≤6）叠加全局 20，锁内精确累计落盘字节 ≤100MB 与批次 deadline，超限分别记 IMAGE_TOO_LARGE（PAYLOAD_TOO_LARGE 翻译）/BATCH_BYTES_LIMIT_REACHED/BATCH_DEADLINE_EXCEEDED 并计 skipped；asyncio 任务索引槽位保序，11 字段与 3 键 summary 恒等式全过；取消不吞原样传播且无 .part 残留；缓存命中复制到新 batchId 目录新 resourceId 独立 TTL（fromCache=true）。测试全部使用本地 127.0.0.1 服务与 IP 字面量，零公网依赖。API-5 HTTP 拉取字节的端到端核对在 T-038 路由上线后补充验证（本任务已用 TempStore 底层逐字节核对）。"
+}

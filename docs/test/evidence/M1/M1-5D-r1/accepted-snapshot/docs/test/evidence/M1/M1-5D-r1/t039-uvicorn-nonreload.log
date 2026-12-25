@@ -1,0 +1,18 @@
+INFO:     Started server process [15964]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35563 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35564 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52780 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "GET /api/v1/nope HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52781 - "GET / HTTP/1.1" 200 OK
+{"timestamp": "2026-12-25T18:28:12.450+08:00", "level": "INFO", "requestId": "ef881aa5710b45df9880a05865b8b5ff", "operation": "httpx", "durationMs": null, "status": null, "bytesIn": null, "bytesOut": null, "errorCode": null, "target": null}
+INFO:     127.0.0.1:52781 - "POST /api/v1/fetch HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "POST /api/v1/fetch HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:52781 - "POST /api/v1/files/parse HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "GET /api/v1/resources/9039ac48158144829c3c3635a6f9f114 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "POST /api/v1/images/download HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "GET /api/v1/resources/a9fdcf99079348e6ba6feef973b1f921 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52781 - "POST /api/v1/files/parse HTTP/1.1" 400 Bad Request

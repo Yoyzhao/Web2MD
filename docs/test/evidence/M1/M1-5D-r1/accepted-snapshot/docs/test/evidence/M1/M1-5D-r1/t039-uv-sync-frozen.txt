@@ -1,0 +1,3 @@
+Checked 36 packages in 1ms
+
+[exitCode=0]

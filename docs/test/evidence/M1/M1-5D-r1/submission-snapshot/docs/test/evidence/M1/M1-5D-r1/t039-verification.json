@@ -1,0 +1,92 @@
+{
+  "taskId": "T-039",
+  "verifiedAt": "2026-12-25 18:32:21（UTC+8）",
+  "allPassed": true,
+  "deliverables": [
+    "server/.env.example",
+    "server/.env.dev（本地忽略）",
+    "server/app/core/config.py（空 temp_dir 安全回退默认）",
+    "docs/info/dev/dev-info.md（事实同步）"
+  ],
+  "gates": {
+    "dotenvCheckPassed": true,
+    "uvSyncFrozenExit": 0,
+    "pyprojectUnchanged": true,
+    "uvLockUnchanged": true,
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "depsCheckPassed": true,
+    "pipAuditAllExit": 0,
+    "prodNoDevSyncExit": 0,
+    "pipAuditProdExit": 0,
+    "prodTempEnvCleaned": true,
+    "allPassed": true
+  },
+  "dotenvCheck": {
+    "exampleKeys": [
+      "W2M_HOST",
+      "W2M_PORT",
+      "W2M_TRUSTED_PROXY_URL",
+      "W2M_TEMP_DIR",
+      "W2M_TEMP_TTL_MINUTES",
+      "W2M_IMAGE_CONCURRENCY",
+      "W2M_LOG_LEVEL"
+    ],
+    "devKeys": [
+      "W2M_HOST",
+      "W2M_PORT",
+      "W2M_TRUSTED_PROXY_URL",
+      "W2M_TEMP_DIR",
+      "W2M_TEMP_TTL_MINUTES",
+      "W2M_IMAGE_CONCURRENCY",
+      "W2M_LOG_LEVEL"
+    ],
+    "keysExactAndEqual": true,
+    "exampleIgnored": false,
+    "devIgnored": true,
+    "settingsFromEnvDev": {
+      "envDevTempDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\web2md",
+      "blankFallbackTempDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\web2md",
+      "equal": true,
+      "name": "web2md"
+    },
+    "noCredentialStrings": true,
+    "passed": true
+  },
+  "realPortSmokeHighlights": {
+    "listenAddress": "127.0.0.1",
+    "singleServerProcessNoChildServer": true,
+    "healthMs": 20.95,
+    "workingSetMB": 58.48,
+    "privateMB": 46.79,
+    "allFiveApisLiveOnRealPort": true,
+    "headlessReloadWatchEventCaptured": true,
+    "headlessReloadWorkerHotRestartCompleted": false,
+    "cleanStopNoSpawnMainResidualAndPortReleased": true
+  },
+  "structureAndFrontendRegression": {
+    "structureCheck": {
+      "moduleCount": 35,
+      "dependencyViolations": [],
+      "importCycles": [],
+      "passed": true,
+      "notes": "domain 无 fastapi/httpx/services/api 依赖；services 无 fastapi/api 依赖；schemas 不依赖 services/domain/api；内部模块依赖图零环；无全局 code->status 字典字符串。"
+    },
+    "frontendRegression": {
+      "webSrcOrLockfileGitDiffVsHead": "",
+      "webUntrackedFiles": "",
+      "exits": {
+        "tsc": 0,
+        "eslint": 0,
+        "vitest": 0
+      },
+      "passed": true
+    },
+    "allPassed": true
+  },
+  "notes": [
+    "T-039 验证表全部必验项实测通过：dotenv 键一致与忽略规则、ruff/mypy strict/pytest(192/192, 0 弃用警告)/uv sync --frozen/pip-audit(全量与生产) 全 exit 0，真实 127.0.0.1:18080 冒烟健康/安全头/JSON 404/SPA XFO/内存 ≤150MB/无 spawn_main 残留/18080 释放全部达标。",
+    "诚实披露的已识别环境边界：在无头非交互测试会话中以脚本子进程启动 uvicorn 0.58 --reload 时，watchfiles 能捕获文件变更并打印 Reloading...（watchfiles 生效），但 Windows CTRL_C_EVENT 对非进程组 multiprocessing spawn 子进程不被投递，导致 uvicorn restart 的 process.join 等待挂起，未观察到该无头会话中的 worker 热替换完成。正式交付形态为非 --reload 单进程（ADR-003），不受影响；该会话进程树经精确 PID 停止后 0 残留、18080 干净释放。"
+  ]
+}

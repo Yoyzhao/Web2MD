@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\Desktop\Workspace2\Web2MD\server
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 192 items
+
+tests\test_app_assembly.py ....                                          [  2%]
+tests\test_archive_domain.py ................                            [ 10%]
+tests\test_charset_sniff.py ........                                     [ 14%]
+tests\test_config_logging_schemas.py ....................                [ 25%]
+tests\test_fetch_api.py .......                                          [ 28%]
+tests\test_files_api.py .......                                          [ 32%]
+tests\test_image_guard.py .......................                        [ 44%]
+tests\test_images_api.py .........                                       [ 48%]
+tests\test_pinned_http_security.py .......                               [ 52%]
+tests\test_smoke.py ..                                                   [ 53%]
+tests\test_temp_store.py ....................                            [ 64%]
+tests\test_url_guard_ip_policy.py ...................................... [ 83%]
+...............................                                          [100%]
+
+============================ 192 passed in 20.72s =============================
+
+[exitCode=0]

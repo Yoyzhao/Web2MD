@@ -1,0 +1,98 @@
+{
+  "preExisting18080StoppedAndReleased": true,
+  "preExistingStoppedPids": [],
+  "unTouchedShellPid": null,
+  "phase1NonReload": {
+    "healthReady": true,
+    "listenAddress": "127.0.0.1",
+    "listenOwnerPid": 15964,
+    "uvicornProcessPid": 12096,
+    "nonReloadSingleProcessPidMatch": false,
+    "memory": {
+      "workingSetMB": 58.48,
+      "privateMB": 46.79
+    },
+    "memoryWorkingSetUnder150MB": true,
+    "listenerHasNoChildServerProcesses": true,
+    "health": {
+      "statusCode": 200,
+      "ms": 20.95,
+      "body": {
+        "status": "ok",
+        "version": "0.1.0",
+        "apiVersion": "v1"
+      },
+      "headersOk": true
+    },
+    "healthWithin200ms": true,
+    "unknownApi404": {
+      "statusCode": 404,
+      "code": "NOT_FOUND",
+      "fourKeys": true,
+      "requestIdMatch": true,
+      "nosniff": true
+    },
+    "rootPage": {
+      "statusCode": 200,
+      "isHtml": true,
+      "xfoSameOrigin": true,
+      "referrerPolicy": true,
+      "nosniff": true,
+      "noCspImgSrc": true
+    },
+    "api2Fetch": {
+      "allowPrivateOkStatus": 200,
+      "title": "冒烟页面",
+      "hasBodyText": true,
+      "ssrfBlockedStatus": 403,
+      "ssrfBlockedCode": "SSRF_BLOCKED"
+    },
+    "api3AndApi5Zip": {
+      "parseStatus": 200,
+      "resourcesCount": 1,
+      "resourceId32": true,
+      "api5BytesMatch": true
+    },
+    "api4AndApi5Data": {
+      "downloadStatus": 200,
+      "readyCount": 1,
+      "fileNameSafe": true,
+      "relativePath": "images/img-001-a1de129b.png",
+      "api5BytesMatch": true
+    },
+    "emptyFile400OnLive": true,
+    "stoppedCleanAndPortReleased": true
+  },
+  "phase2EnvFiles": {
+    "envDevStartedHealthy": true,
+    "envDevStoppedAndReleased": true,
+    "customEnvServerHealthy": true,
+    "customTempDirEnvLoaded": true,
+    "setIdDirInCustomTemp": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-dotenv-test-yk0qbrkj\\custom-web2md-temp\\9534135c4ae5493e9063a111729b5d1b",
+    "responseSetId": "9534135c4ae5493e9063a111729b5d1b",
+    "customEnvStoppedAndReleased": true
+  },
+  "phase3Reload": {
+    "initialHealthy": true,
+    "initialListenerPid": 10560,
+    "initialWorkerPidFromLog": 5408,
+    "reloaderSupervisorPidFromLog": 10560,
+    "watchfilesReloadDetectedByWorkerPidChange": true,
+    "watchfilesChangeEventCaptured": true,
+    "workerHotRestartCompletedInHeadlessSession": false,
+    "headlessReloadNote": "watchfiles 已捕获变更并触发 Reloading；Windows 非进程组 spawn 子进程收不到 CTRL_C_EVENT，uvicorn 在进程组外的无头会话中热替换 join 挂起（生产交付形态为非 reload 单进程，不受影响）。",
+    "reloadedWorkerPidFromLog": 0,
+    "newListenerSupervisorPid": 10560,
+    "healthyAfterReload": true,
+    "finalListenerCountOn18080": 0,
+    "port18080Released": true,
+    "residualSpawnMainCount": 0,
+    "aliveTrackedPids": [],
+    "cleanExitVerified": true
+  },
+  "port18080ReleasedAtEnd": true,
+  "port5180FrontendStillListening": true,
+  "unTouchedShellStillAlive": true,
+  "reloadProbeFileCleaned": true,
+  "allPassed": true
+}

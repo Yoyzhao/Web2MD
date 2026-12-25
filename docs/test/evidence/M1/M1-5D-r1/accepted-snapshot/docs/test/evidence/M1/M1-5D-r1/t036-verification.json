@@ -1,0 +1,20 @@
+{
+  "taskId": "T-036",
+  "verifiedAt": "2026-12-25T10:01:28.215Z",
+  "allPassed": true,
+  "deliverables": [
+    "server/app/domain/image_guard.py",
+    "server/tests/test_image_guard.py",
+    "server/app/services/file_parse_service.py（内嵌图片接入 image_guard）",
+    "server/tests/test_files_api.py（补内嵌 SVG 用例）"
+  ],
+  "gates": {
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "pytestTotalPassed": 179,
+    "pytestUnitPassed": 23,
+    "deprecationWarningsAsErrors": true
+  },
+  "summary": "image_guard 纯规则模块零网络/零磁盘/无 Pillow：8 类格式魔数识别（JPEG/PNG/GIF/WebP/BMP/AVIF 主品牌与兼容品牌/ICO 与 SVG 特征分流）及 HTML 伪图识别（含 UTF-8/UTF-16 BOM 与 NUL 间隔）；sanitize_svg_strict 大小 ≤2MB 预检 + doctype/entity/script/javascript:/foreignobject 小写预检 + defusedxml fromstring(forbid_dtd=True, forbid_entities=True, forbid_external=True)（签名经 inspect 实测）+ 标签/属性白名单新树重建重序列化（非原树直接输出），11 类恶意 SVG（script/onload/javascript: 明文与数字实体混淆/foreignObject/XXE file:///win.ini/外部 fill url()/style url()/xhtml 命名空间 script/animate/javascript）与超限/非 SVG 根全抛 SVG_UNSAFE，安全 SVG 输出干净 XML。已同步接入 file_parse_service 内嵌图片分支（内嵌 SVG 清洗后以 image/svg+xml 登记，恶意 SVG 跳过并警告），全后端 179/179 通过。"
+}

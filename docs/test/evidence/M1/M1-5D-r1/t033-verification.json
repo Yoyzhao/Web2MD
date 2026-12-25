@@ -1,0 +1,24 @@
+{
+  "taskId": "T-033",
+  "verifiedAt": "2026-12-25T09:49:58.657Z",
+  "allPassed": true,
+  "deliverables": [
+    "server/app/services/temp_store.py",
+    "server/tests/test_temp_store.py"
+  ],
+  "gates": {
+    "ruffExit": 0,
+    "mypyExit": 0,
+    "pytestExit": 0,
+    "pytestTotalPassed": 133,
+    "pytestNewPassed": 20,
+    "deprecationWarningsAsErrors": true
+  },
+  "evidenceFiles": [
+    "t033-ruff-all.log",
+    "t033-mypy-all.log",
+    "t033-pytest-all.log",
+    "t033-pytest.log"
+  ],
+  "summary": "TempStore 12 字段对齐数据字典（无 setId/status/明文 sourceUrl）、4 值 OriginKind、.part 原子改名与失败清理、5 步 get_readable_record、monotonic 固定 TTL（墙钟回拨免疫）、startup_sweep 仅清 32hex 目录与顶层 .part、close 幂等清理后台任务与自有目录、缓存命中先重查当次协议/IP 策略（失败抛 SSRF_BLOCKED/INVALID_URL）且复制到新批次独立 TTL；单测 20/20、全后端 pytest 133/133、ruff、mypy strict 全 exit 0。"
+}

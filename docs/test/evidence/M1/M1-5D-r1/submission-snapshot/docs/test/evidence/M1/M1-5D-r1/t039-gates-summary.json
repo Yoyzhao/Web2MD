@@ -1,0 +1,15 @@
+{
+  "dotenvCheckPassed": true,
+  "uvSyncFrozenExit": 0,
+  "pyprojectUnchanged": true,
+  "uvLockUnchanged": true,
+  "ruffExit": 0,
+  "mypyExit": 0,
+  "pytestExit": 0,
+  "depsCheckPassed": true,
+  "pipAuditAllExit": 0,
+  "prodNoDevSyncExit": 0,
+  "pipAuditProdExit": 0,
+  "prodTempEnvCleaned": true,
+  "allPassed": true
+}

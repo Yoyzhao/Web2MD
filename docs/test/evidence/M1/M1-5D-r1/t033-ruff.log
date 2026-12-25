@@ -1,0 +1,128 @@
+E501 Line too long (123 > 120)
+   --> app\services\temp_store.py:108:105
+    |
+106 |         )
+107 |     except OSError as exc:
+108 |         raise DomainError("DNS_RESOLVE_FAILED", 502, "无法解析该域名的网络地址（DNS 失败）", {"phase": "connect"}) from exc
+    |                                                                                                                         ^^^
+109 |     out: list[str] = []
+110 |     for info in infos:
+    |
+
+E501 Line too long (125 > 120)
+   --> app\services\temp_store.py:207:111
+    |
+205 |             ok = OriginKind(origin_kind)
+206 |         except ValueError as exc:
+207 |             raise DomainError("INVALID_PARAMS", 422, "originKind 不在允许的 4 个枚举值内", {"reason": "originKind"}) from exc
+    |                                                                                                                         ^^^^^
+208 |         if not isinstance(data, (bytes, bytearray)):
+209 |             raise DomainError("INVALID_PARAMS", 422, "资源内容必须为字节流", {"reason": "bytePayload"})
+    |
+
+ASYNC230 Async functions should not open files with blocking methods like `open`
+   --> app\services\temp_store.py:224:18
+    |
+223 |         try:
+224 |             with open(part_path, "wb") as fh:
+    |                  ^^^^
+225 |                 for offset in range(0, len(raw), STREAM_CHUNK_BYTES):
+226 |                     fh.write(raw[offset : offset + STREAM_CHUNK_BYTES])
+    |
+
+ASYNC240 Async functions should not perform blocking pathlib.Path operations
+   --> app\services\temp_store.py:283:25
+    |
+281 |                     {"limit": "ttlSeconds"},
+282 |                 )
+283 |             candidate = Path(rec.abs_path).resolve()
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+284 |             if not candidate.is_relative_to(self._root.resolve()):
+285 |                 self._purge_record_sync(rec)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\test_temp_store.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import asyncio
+ 4 | | import dataclasses
+ 5 | | import hashlib
+ 6 | | import os
+ 7 | | import time
+ 8 | | import uuid
+ 9 | | from collections.abc import AsyncIterator, Sequence
+10 | | from pathlib import Path
+11 | |
+12 | | import pytest
+13 | | import pytest_asyncio
+14 | |
+15 | | from app.core.config import Settings
+16 | | from app.core.constants import IMAGE_SINGLE_MAX_BYTES
+17 | | from app.domain.errors import DomainError
+18 | | from app.schemas.common import to_camel
+19 | | from app.services.temp_store import CachedImageHit, OriginKind, TempResourceRecord, TempStore
+   | |_____________________________________________________________________________________________^
+20 |
+21 |   # 仅测试内读取登记表只读快照（断言清理计数），不修改内部状态
+   |
+help: Organize imports
+   |
+20 |
+21 +
+22 | # 仅测试内读取登记表只读快照（断言清理计数），不修改内部状态
+   |
+
+F401 [*] `asyncio` imported but unused
+ --> tests\test_temp_store.py:3:8
+  |
+1 | from __future__ import annotations
+2 |
+3 | import asyncio
+  |        ^^^^^^^
+4 | import dataclasses
+5 | import hashlib
+  |
+help: Remove unused import: `asyncio`
+  |
+2 |
+  - import asyncio
+3 | import dataclasses
+  |
+
+S105 Possible hardcoded password assigned to: "secret_query_url"
+  --> tests\test_temp_store.py:86:24
+   |
+84 | @pytest.mark.asyncio
+85 | async def test_save_bytes_sha256_no_plaintext_query_and_origin_kinds(store: TempStore) -> None:
+86 |     secret_query_url = "https://Example.COM/pic.png?token=super-secret-query-value-12345"
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     for ok_kind in OriginKind:
+88 |         rec = await store.save_bytes(
+   |
+
+ASYNC240 Async functions should not perform blocking pathlib.Path operations
+   --> tests\test_temp_store.py:103:20
+    |
+101 |         assert rec.abs_path.name == rec.file_name and rec.abs_path.parent.name == rec.resource_set_id
+102 |         assert rec.abs_path.is_file()
+103 |         assert not Path(str(rec.abs_path) + ".part").exists()
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+104 |         dumped = repr(rec.__dict__)
+105 |         assert "super-secret-query-value-12345" not in dumped
+    |
+
+E501 Line too long (122 > 120)
+   --> tests\test_temp_store.py:351:121
+    |
+350 |         # query 不同不得命中缓存
+351 |         assert await st.find_cached_image("http://internal.example:8080/cover.png?w=400&q=90", allow_private=True) is None
+    |                                                                                                                         ^^
+352 |
+353 |         # 5) 复制到新批次：独立 resourceId、新目录、TTL 独立起算
+    |
+
+Found 9 errors.
+[*] 2 fixable with `--fix`.
+

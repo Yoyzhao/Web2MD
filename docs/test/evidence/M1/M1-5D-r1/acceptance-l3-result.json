@@ -1,0 +1,26 @@
+{
+  "verifiedAt": "2026-12-25 19:40:57（UTC+8）",
+  "submissionSnapshotUnchanged": true,
+  "subCheckErrors": [],
+  "acceptedSnapshotLiveAndManifestMatch": true,
+  "accLiveMismatch": 0,
+  "changedSinceSubmissionCount": 3,
+  "changedFiles": [
+    "docs/info/dev/dev-info.md",
+    "docs/plan/project-progress.md",
+    "docs/plan/tasks/M1/STEP-5D.md"
+  ],
+  "changedFilesOnlyExpectedStatusDocs": true,
+  "unchangedSinceSubmissionCount": 95,
+  "serverCodeAndTestsUnchangedSinceSubmission": true,
+  "fiveDTaskStatusCompleted": 12,
+  "totalTaskRows": 52,
+  "completedTasks": 39,
+  "pendingTasks": 13,
+  "devTasks": 0,
+  "stageOverviewAllPassedUpTo5D": true,
+  "historicalAcceptedSnapshotsIntact": true,
+  "conclusionLine": "- **结论 / 用户反馈 / 通过时间**：已通过 / 用户明确原话「验收通过 5D，并提交」，确认 5D 后端实现整阶段（M1-5D-r1，含 T-022～T-026、T-033～T-039 共 12 个任务、全部 5 个契约接口与 SPA 同源托管）及已披露边界（步骤 6 跨端整合与步骤 8 专项测试留待后续阶段、Windows 无头 --reload 热替换边界）验收通过 / 2026-12-25 19:40（UTC+8）",
+  "prdSha256Unchanged": true,
+  "allPassed": true
+}

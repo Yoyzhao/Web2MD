@@ -1,0 +1,62 @@
+E501 Line too long (123 > 120)
+  --> app\domain\archive_rules.py:16:121
+   |
+14 | DRIVE_RE = re.compile(r"^[A-Za-z]:")
+15 | HEX_RE = re.compile(r"[^0-9a-f]")
+16 | SAFE_EXT_ALLOWED = {"png", "jpg", "jpeg", "gif", "webp", "bmp", "avif", "ico", "svg", "css", "woff", "woff2", "ttf", "otf"}
+   |                                                                                                                         ^^^
+
+E501 Line too long (122 > 120)
+   --> app\domain\mhtml_parser.py:161:121
+    |
+159 |                 and sp_base.path
+160 |             ):
+161 |                 base_dir = posixpath.dirname(sp_base.path) if not sp_base.path.endswith("/") else sp_base.path.rstrip("/")
+    |                                                                                                                         ^^
+162 |                 rel = posixpath.relpath(sp_cl.path or "/", base_dir or "/")
+163 |                 add(rel)
+    |
+
+E501 Line too long (135 > 120)
+  --> tests\test_archive_domain.py:26:109
+   |
+24 | from app.domain.mhtml_parser import parse_mhtml_parts
+25 |
+26 | _TEXT_HTML = "<!DOCTYPE html><html><head><title>主页面标题</title></head><body><p>中文正文内容</p><img src='img/中.png'></body></html>"
+   |                                                                                                                         ^^^^^^^^^^^^^^^
+
+E501 Line too long (365 > 120)
+   --> tests\test_archive_domain.py:198:110
+    |
+197 | …
+198 | … 测试行软换行测试</p><img src='cid:img1'><img src='img/%E4%B8%AD.png'><img src='cid:photo2'><img src='cid:missing-cid'><img src='missing_dir/missing.png'><img src='https://cdn.ext.test/online.png'><a href='about.html'>关于</a></body></html>".encode()
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+199 | …
+200 | …
+    |
+
+UP031 Use format specifiers instead of percent format
+   --> tests\test_archive_domain.py:284:9
+    |
+282 |     # 部件数 >5000：直接拼接原始 MIME 字节确保高效构造
+283 |     parts_blocks = [
+284 |         "--b\r\nContent-Type: image/png\r\nContent-ID: <i%d>\r\nContent-Transfer-Encoding: base64\r\n\r\nAAAA\r\n" % i
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+285 |         for i in range(5001)
+286 |     ]
+    |
+help: Replace with format specifiers
+
+E501 Line too long (133 > 120)
+   --> tests\test_archive_domain.py:288:121
+    |
+286 |     ]
+287 |     html_hdr = b"--b\r\nContent-Type: text/html\r\n\r\n<html><body>ok</body></html>\r\n"
+288 |     huge_raw = b"Content-Type: multipart/related; boundary=b\r\nMIME-Version: 1.0\r\n\r\n" + html_hdr + "".join(parts_blocks).encode(
+    |                                                                                                                         ^^^^^^^^^^^^^
+289 |         "ascii"
+290 |     ) + b"--b--\r\n"
+    |
+
+Found 8 errors (2 fixed, 6 remaining).
+

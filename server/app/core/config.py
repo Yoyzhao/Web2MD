@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     image_concurrency: Annotated[int, Field(ge=1, le=6)] = 5
 
+    @field_validator("temp_dir", mode="before")
+    @classmethod
+    def _default_temp_dir_when_blank(cls, value: object) -> object:
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return Path(tempfile.gettempdir()) / "web2md"
+        return value
+
     @field_validator("log_level")
     @classmethod
     def _normalize_log_level(cls, value: str) -> str:

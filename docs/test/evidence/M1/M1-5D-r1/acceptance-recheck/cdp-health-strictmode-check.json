@@ -1,0 +1,26 @@
+{
+  "healthRequestsCount": 2,
+  "healthRequests": [
+    {
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "wallTime": 1798198226.102756,
+      "initiatorType": "script",
+      "result": "net::ERR_ABORTED",
+      "canceled": true
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "wallTime": 1798198231.116846,
+      "initiatorType": "script",
+      "result": "finished",
+      "status": 200,
+      "mimeType": "application/json"
+    }
+  ],
+  "badge": {
+    "label": "后端已连接",
+    "online": "true",
+    "title": "Web2MD · 网页转 Markdown 工作台"
+  },
+  "consoleErrorsWarnings": []
+}

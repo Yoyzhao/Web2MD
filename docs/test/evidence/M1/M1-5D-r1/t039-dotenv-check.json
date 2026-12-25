@@ -1,0 +1,31 @@
+{
+  "exampleKeys": [
+    "W2M_HOST",
+    "W2M_PORT",
+    "W2M_TRUSTED_PROXY_URL",
+    "W2M_TEMP_DIR",
+    "W2M_TEMP_TTL_MINUTES",
+    "W2M_IMAGE_CONCURRENCY",
+    "W2M_LOG_LEVEL"
+  ],
+  "devKeys": [
+    "W2M_HOST",
+    "W2M_PORT",
+    "W2M_TRUSTED_PROXY_URL",
+    "W2M_TEMP_DIR",
+    "W2M_TEMP_TTL_MINUTES",
+    "W2M_IMAGE_CONCURRENCY",
+    "W2M_LOG_LEVEL"
+  ],
+  "keysExactAndEqual": true,
+  "exampleIgnored": false,
+  "devIgnored": true,
+  "settingsFromEnvDev": {
+    "envDevTempDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\web2md",
+    "blankFallbackTempDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\web2md",
+    "equal": true,
+    "name": "web2md"
+  },
+  "noCredentialStrings": true,
+  "passed": true
+}

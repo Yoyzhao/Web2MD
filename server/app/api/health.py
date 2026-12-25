@@ -4,7 +4,7 @@ import tomllib
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
 from app.schemas.health import HealthResponse
 
@@ -28,7 +28,8 @@ router = APIRouter(tags=["health"])
 
 
 @router.get("/health", response_model=HealthResponse, response_model_by_alias=True)
-async def health_check() -> HealthResponse:
+async def health_check(response: Response) -> HealthResponse:
+    response.headers["Cache-Control"] = "no-store"
     return HealthResponse(status="ok", version=get_app_version(), api_version="v1")
 
 

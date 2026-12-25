@@ -1,0 +1,8 @@
+{
+  "installedCount": 36,
+  "lockPackageNamesCount": 37,
+  "cryptographyPresent": false,
+  "pillowPresent": false,
+  "unexpectedNotInLock": [],
+  "passed": true
+}

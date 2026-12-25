@@ -1,0 +1,607 @@
+{
+  "recheckAt": "2026-12-25 19:26:18 (UTC+8)",
+  "triggerUserCommand": "检查验收5D",
+  "commandClassification": "25-quick-commands.md 指令二（功能闭环验证/自动验收），非用户本人 L3 已通过声明；不改变 M1-5D-r1 的 L3 状态",
+  "closedLoopConclusion": "已闭环",
+  "l1TechnicalAcceptance": "通过",
+  "l2FunctionalAcceptance": "通过",
+  "l3BusinessAcceptance": "待用户本人明确确认（未代签，M1-5D-r1 保持 待验收 + 待结论）",
+  "allPassed": true,
+  "summaryByDimension": {
+    "任务维度": {
+      "total": 4,
+      "passed": 4
+    },
+    "全局维度": {
+      "total": 7,
+      "passed": 7
+    },
+    "用户要求维度": {
+      "total": 26,
+      "passed": 26
+    }
+  },
+  "totalChecks": 37,
+  "passedChecks": 37,
+  "gaps": [],
+  "checks": [
+    {
+      "id": "T1-1",
+      "dimension": "任务维度",
+      "layer": "L1",
+      "item": "5D 12 个任务状态一致性",
+      "step": "核对 progress 总表 M1/5D 任务行",
+      "expected": "12 个任务全部为 已完成",
+      "passed": true,
+      "actual": {
+        "total": 12,
+        "notDone": []
+      }
+    },
+    {
+      "id": "T1-2",
+      "dimension": "任务维度",
+      "layer": "L1",
+      "item": "STEP-5D 验证行证据可回溯",
+      "step": "核对 12 个任务验证表结果非「未验证」且本地证据链接文件存在",
+      "expected": "0 未验证行，0 失效证据链接",
+      "passed": true,
+      "actual": {
+        "verificationRowsChecked": 35,
+        "unfilled": [],
+        "missingEvidence": []
+      }
+    },
+    {
+      "id": "T1-3",
+      "dimension": "任务维度",
+      "layer": "L1",
+      "item": "M1-5D-r1 不可变提交快照完整性及代码未漂移",
+      "step": "核对快照内文件哈希等于 manifest 且当前 server/ 文件与提交快照零漂移",
+      "expected": "快照损坏 0、server/ 源码漂移 0",
+      "passed": true,
+      "actual": {
+        "snapshotFiles": 98,
+        "snapshotCorrupt": [],
+        "serverDriftSinceSubmission": []
+      }
+    },
+    {
+      "id": "T1-4",
+      "dimension": "任务维度",
+      "layer": "L1",
+      "item": "L3 验收状态未代签",
+      "step": "核对阶段概览 5D 状态",
+      "expected": "保持 待验收 | 待结论",
+      "passed": true,
+      "actual": {
+        "overviewIsPendingAndPending": true
+      }
+    },
+    {
+      "id": "G-1",
+      "dimension": "全局维度",
+      "layer": "L1",
+      "item": "冻结基线与依赖锁文件零改动",
+      "step": "git diff 核对 PRD/契约/原型/pyproject/锁文件 + PRD SHA256",
+      "expected": "零 git diff 且 PRD SHA256 匹配冻结值",
+      "passed": true,
+      "actual": {
+        "diff": "",
+        "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480"
+      }
+    },
+    {
+      "id": "L1-1",
+      "dimension": "全局维度",
+      "layer": "L1",
+      "item": "后端 Ruff 静态检查",
+      "step": "在 server/ 运行 ruff check .",
+      "expected": "exit 0",
+      "passed": true,
+      "actual": [
+        "All checks passed!"
+      ]
+    },
+    {
+      "id": "L1-2",
+      "dimension": "全局维度",
+      "layer": "L1",
+      "item": "后端 mypy strict 类型检查",
+      "step": "在 server/ 运行 mypy app",
+      "expected": "exit 0",
+      "passed": true,
+      "actual": [
+        "Success: no issues found in 35 source files"
+      ]
+    },
+    {
+      "id": "L1-3",
+      "dimension": "全局维度",
+      "layer": "L1",
+      "item": "后端全量 pytest（弃用警告视为错误）",
+      "step": "运行 pytest -W error::DeprecationWarning -q",
+      "expected": "exit 0 且 ≥192 passed（覆盖本轮全部新增与既有测试）",
+      "passed": true,
+      "actual": [
+        "........................................................................ [ 37%]",
+        "........................................................................ [ 75%]",
+        "................................................                         [100%]",
+        "192 passed in 21.18s"
+      ]
+    },
+    {
+      "id": "L1-4",
+      "dimension": "全局维度",
+      "layer": "L1",
+      "item": "后端模块依赖方向与结构检查",
+      "step": "AST 核对 domain/services/schemas 边界、全局 code→status 字典与 import 环",
+      "expected": "0 越界导入、0 全局映射字典、0 循环依赖",
+      "passed": true,
+      "actual": {
+        "violations": [],
+        "cycles": [],
+        "modulesChecked": 35
+      }
+    },
+    {
+      "id": "G-2",
+      "dimension": "全局维度",
+      "layer": "L1",
+      "item": "已验收 5C 前端零改动与回归",
+      "step": "web/src git diff + tsc + eslint + vitest run",
+      "expected": "web/src 零改动，tsc/eslint/vitest 全 exit 0",
+      "passed": true,
+      "actual": {
+        "webSrcDiff": "",
+        "tscExit": 0,
+        "eslintExit": 0,
+        "vitestExit": 0,
+        "vitestTail": [
+          "\u001b[90mstderr\u001b[2m | src/api/api.test.ts\u001b[2m > \u001b[22m\u001b[2mT-017 API 协议适配层\u001b[2m > \u001b[22m\u001b[2mfetchByUrl/fileApi/imageApi 请求格式正确（strict camelCase、FormData 字段与不手动设 Content-Type、batch clientKey 不符抛契约错）",
+          "\u001b[22m\u001b[39m[w2m] 响应跨字段一致性核对失败 {",
+          "  requestId: \u001b[1mnull\u001b[22m,",
+          "  error: \u001b[32m'Error: 第 0 项 clientKey 不一致：期望 key-1，实际 key-2'\u001b[39m",
+          "}"
+        ]
+      }
+    },
+    {
+      "id": "L2-1",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-1 健康检查与安全响应头/精确 CORS",
+      "step": "GET 18080 /api/v1/health 带 Origin 头",
+      "expected": "200、status/version/apiVersion 三字段、≤200ms、nosniff/no-referrer/no-store/X-Request-Id 与精确 ACAO",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "ms": 22.86,
+        "body": {
+          "status": "ok",
+          "version": "0.1.0",
+          "apiVersion": "v1"
+        },
+        "acao": "http://127.0.0.1:5180"
+      }
+    },
+    {
+      "id": "L2-2",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "CORS 白名单拒绝非可信来源与预检通过",
+      "step": "GET 带 evil Origin + OPTIONS 预检",
+      "expected": "evil Origin 不返回其 ACAO；5180 预检 2xx 且 ACAO=5180",
+      "passed": true,
+      "actual": {
+        "evilAcao": null,
+        "preflightStatus": 200,
+        "preflightAcao": "http://127.0.0.1:5180"
+      }
+    },
+    {
+      "id": "L2-3",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-2 真实抓取页面（显式内网授权）",
+      "step": "POST /api/v1/fetch allowPrivate=true",
+      "expected": "200、sourceType=url、title 与中文正文正确、baseUrl/finalUrl 合法",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "title": "本地验收页面",
+        "charset": "utf-8",
+        "baseUrl": "http://127.0.0.1:38845/page"
+      }
+    },
+    {
+      "id": "L2-4",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-2 强制 GBK 编码解码",
+      "step": "POST /api/v1/fetch forcedCharset=gbk",
+      "expected": "200 且 GBK 中文字符正确无乱码",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "charset": "gb18030",
+        "hasText": true
+      }
+    },
+    {
+      "id": "L2-5",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-2 默认 SSRF 内网拦截",
+      "step": "POST /api/v1/fetch allowPrivate=false 访问环回",
+      "expected": "403 SSRF_BLOCKED，四键错误体且 requestId 与响应头一致",
+      "passed": true,
+      "actual": {
+        "status": 403,
+        "code": "SSRF_BLOCKED",
+        "requestIdMatch": true,
+        "structureOk": true
+      }
+    },
+    {
+      "id": "L2-6",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-2 非 http 协议拒绝",
+      "step": "POST file:// URL",
+      "expected": "4xx 符合 error 包装契约且无堆栈泄露",
+      "passed": true,
+      "actual": {
+        "status": 400,
+        "code": "UNSUPPORTED_PROTOCOL"
+      }
+    },
+    {
+      "id": "L2-7",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 HTML 解析与 NO_BASE_URL 规则",
+      "step": "上传无 canonical 的 HTML",
+      "expected": "200、sourceType=html、baseUrl='' 且 warnings 含 NO_BASE_URL",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "baseUrl": "",
+        "warnings": [
+          "NO_BASE_URL"
+        ]
+      }
+    },
+    {
+      "id": "L2-8",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 HTML canonical baseUrl 优先级",
+      "step": "上传含 canonical 的 HTML",
+      "expected": "baseUrl 取自 canonical",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "baseUrl": "https://blog.example.org/post/1"
+      }
+    },
+    {
+      "id": "L2-9",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 ZIP 内嵌图片映射与 API-5 字节级读取",
+      "step": "上传含 PNG 的 ZIP → GET previewUrl（含 If-None-Match: *）",
+      "expected": "200、EmbeddedResource 恰 7 键、API-5 字节完全一致、安全响应头齐全且永不 304",
+      "passed": true,
+      "actual": {
+        "parseStatus": 200,
+        "resourcesCount": 1,
+        "resourceKeysOk": true,
+        "api5": {
+          "status": 200,
+          "bytesMatch": true,
+          "ifNoneMatchStatus": 200,
+          "contentType": "image/png"
+        }
+      }
+    },
+    {
+      "id": "L2-10",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 MHTML 解析与 cid: 图片映射",
+      "step": "上传含 base64 Content-ID 图片的 MHTML",
+      "expected": "200、sourceType=mhtml、图片成功映射且 API-5 字节一致",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "mappedImages": 1,
+        "bytesMatch": true
+      }
+    },
+    {
+      "id": "L2-11",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 0 字节文件精确返回 400 EMPTY_FILE",
+      "step": "上传空文件",
+      "expected": "HTTP 400（非 422）、INVALID_PARAMS、details.reason=EMPTY_FILE",
+      "passed": true,
+      "actual": {
+        "status": 400,
+        "code": "INVALID_PARAMS",
+        "details": {
+          "reason": "EMPTY_FILE",
+          "byteSize": 0
+        }
+      }
+    },
+    {
+      "id": "L2-12",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 Zip Slip 拦截",
+      "step": "上传含 ../evil.html 的 ZIP",
+      "expected": "HTTP 400 且 ZIP 安全错误码、无文件写穿",
+      "passed": true,
+      "actual": {
+        "status": 400,
+        "code": "ZIP_SLIP_DETECTED"
+      }
+    },
+    {
+      "id": "L2-13",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 多余表单字段拒绝",
+      "step": "multipart 额外传 baseUrl 字段",
+      "expected": "422 INVALID_PARAMS",
+      "passed": true,
+      "actual": {
+        "status": 422,
+        "code": "INVALID_PARAMS"
+      }
+    },
+    {
+      "id": "L2-14",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 非法 forcedCharset 拒绝",
+      "step": "forcedCharset 非枚举值",
+      "expected": "422 INVALID_PARAMS",
+      "passed": true,
+      "actual": {
+        "status": 422,
+        "code": "INVALID_PARAMS"
+      }
+    },
+    {
+      "id": "L2-15",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-3 单文件 >20MB 硬限额",
+      "step": "上传约 21MB 的 HTML 文件",
+      "expected": "HTTP 413 PAYLOAD_TOO_LARGE",
+      "passed": true,
+      "actual": {
+        "status": 413,
+        "code": "PAYLOAD_TOO_LARGE",
+        "details": {
+          "limit": "fileBytes"
+        }
+      }
+    },
+    {
+      "id": "L2-16",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 data: 下载与 11 字段/summary 契约",
+      "step": "POST sourceType=data",
+      "expected": "200 ready、恰 11 键、relativePath=images/<fileName>、summary 恒等、API-5 字节一致",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "summary": {
+          "total": 1,
+          "ready": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        "fileName": "img-001-57ca2ef3.png",
+        "bytesMatch": true
+      }
+    },
+    {
+      "id": "L2-17",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 并发下载结果顺序与请求严格一致",
+      "step": "提交慢/快/中三张图（完成顺序必然 2→3→1）",
+      "expected": "HTTP 200、items 顺序严格 [ord-1-slow, ord-2-fast, ord-3-mid]、全部 ready 且 fileName 去重",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "clientKeysInResponse": [
+          "ord-1-slow",
+          "ord-2-fast",
+          "ord-3-mid"
+        ],
+        "allReady": true
+      }
+    },
+    {
+      "id": "L2-18",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 图片通道同样执行 SSRF 拦截且支持部分失败",
+      "step": "allowPrivate=false 下同批提交内网图与 data 图",
+      "expected": "HTTP 200；内网图 failed 且 error.code 为 SSRF 类、data 图 ready、summary 计数一致",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "ssrfItemError": {
+          "code": "SSRF_BLOCKED",
+          "message": "目标地址指向内网或本机，已被安全策略拦截",
+          "details": {
+            "host": "127.0.0.1",
+            "blockedCategory": "loopback"
+          }
+        },
+        "summary": {
+          "total": 2,
+          "ready": 1,
+          "failed": 1,
+          "skipped": 0
+        }
+      }
+    },
+    {
+      "id": "L2-19",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 恶意 SVG 与伪装图片拒绝保存",
+      "step": "提交带 script 的 SVG 与 HTML 假 PNG",
+      "expected": "HTTP 200，两项均 status=failed、error 非空、不落盘返回 resourceId",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "itemErrorCodes": [
+          "SVG_UNSAFE",
+          "NON_IMAGE_CONTENT"
+        ]
+      }
+    },
+    {
+      "id": "L2-20",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 相同 URL 缓存命中复制（fromCache=true）",
+      "step": "相同 URL 连续下载两次",
+      "expected": "第二次 fromCache=true、resourceId 独立（新批次目录）且内容字节一致",
+      "passed": true,
+      "actual": {
+        "firstFromCache": false,
+        "secondFromCache": true,
+        "independentResourceId": true
+      }
+    },
+    {
+      "id": "L2-21",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 resource 类型零外网复用内嵌资源",
+      "step": "sourceType=resource 传 sourceResourceId（附带干扰 url 字段）",
+      "expected": "200 ready、字节与原内嵌资源一致、不受干扰 url 影响",
+      "passed": true,
+      "actual": {
+        "status": 200,
+        "bytesMatch": true
+      }
+    },
+    {
+      "id": "L2-22",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-4 批次边界与参数校验精确映射",
+      "step": "items=[]、201 项、重复 clientKey",
+      "expected": "分别 HTTP 400 BATCH_EMPTY、400 BATCH_ITEMS_EXCEEDED、422 INVALID_PARAMS",
+      "passed": true,
+      "actual": {
+        "empty": [
+          400,
+          "BATCH_EMPTY"
+        ],
+        "over201": [
+          400,
+          "BATCH_ITEMS_EXCEEDED"
+        ],
+        "dupKey": [
+          422,
+          "INVALID_PARAMS"
+        ]
+      }
+    },
+    {
+      "id": "L2-23",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "API-5 非法 ID 与不存在 ID 区分",
+      "step": "请求非 32hex ID 与不存在 32hex ID",
+      "expected": "分别 HTTP 400 INVALID_RESOURCE_ID 与 404 RESOURCE_NOT_FOUND（统一 JSON 错误）",
+      "passed": true,
+      "actual": {
+        "invalid": [
+          400,
+          "INVALID_RESOURCE_ID"
+        ],
+        "missing": [
+          404,
+          "RESOURCE_NOT_FOUND"
+        ]
+      }
+    },
+    {
+      "id": "L2-24",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "同源 SPA 托管、静态缓存策略与 /api JSON 隔离",
+      "step": "GET /、/assets/*.js、SPA 深链、未知 /api",
+      "expected": "/ 200 HTML 含 XFO SAMEORIGIN 与 no-cache；assets immutable；深链回退 HTML；未知 API 返回 JSON 404 NOT_FOUND",
+      "passed": true,
+      "actual": {
+        "rootStatus": 200,
+        "assetFound": true,
+        "assetCacheControl": "public, max-age=31536000, immutable",
+        "spaFallback": 200,
+        "unknownApi": "NOT_FOUND"
+      }
+    },
+    {
+      "id": "L2-25",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "前端 5180 开发代理 → 18080 全接口链路",
+      "step": "通过 http://127.0.0.1:5180/api/v1/* 调 health、fetch、files/parse、resources",
+      "expected": "代理全通、状态与响应正常、上传解析与资源拉取字节一致",
+      "passed": true,
+      "actual": {
+        "health": 200,
+        "fetch": 200,
+        "parse": 200,
+        "api5ViaProxyBytesMatch": true
+      }
+    },
+    {
+      "id": "G-3",
+      "dimension": "全局维度",
+      "layer": "L2",
+      "item": "复用既有后端服务未误重启未误杀",
+      "step": "验收前后比对 18080 监听 PID",
+      "expected": "前后 PID 完全一致且实例持续健康",
+      "passed": true,
+      "actual": {
+        "beforePid": "2864",
+        "afterPid": "2864"
+      }
+    },
+    {
+      "id": "L2-26",
+      "dimension": "用户要求维度",
+      "layer": "L2",
+      "item": "无痕浏览器访问 5180 工作台并连接后端",
+      "step": "Chrome --headless=new --incognito 加载 http://127.0.0.1:5180",
+      "expected": "工作台 DOM 渲染且健康徽标显示「后端已连接」",
+      "passed": true,
+      "actual": {
+        "domLength": 119305,
+        "hasRoot": true,
+        "badgeConnected": true
+      }
+    }
+  ],
+  "backendLeftRunning": "复用用户原有 127.0.0.1:18080 --reload 后端实例，验收全程未停止、未重启该实例，保持在线供用户 L3 试用",
+  "scopeBoundaries": [
+    "步骤 6 的前后端整合任务（T-040～T-042）尚未启动；本次已实测 5180 代理与页面健康徽标连通，以及后端 5 接口符合冻结契约。",
+    "PRD 全部 71 个业务场景、H-18 基准集与性能/压力/专项安全测试属步骤 8 范围。"
+  ]
+}

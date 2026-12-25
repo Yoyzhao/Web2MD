@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-12-25 18:32:21（UTC+8）",
+  "threeWaySnapshotHashesMatch": true,
+  "threeWayMismatches": [],
+  "mirroredFileCount": 98,
+  "fiveDTaskIds": [
+    "T-022",
+    "T-023",
+    "T-024",
+    "T-025",
+    "T-026",
+    "T-033",
+    "T-034",
+    "T-035",
+    "T-036",
+    "T-037",
+    "T-038",
+    "T-039"
+  ],
+  "fiveCTasksCompletedCountUnchanged": 21,
+  "fiveDTasksCompletedCount": 12,
+  "taskStatusFailures": [],
+  "stepUnfilledVerificationCells": [],
+  "taskTotals": {
+    "completed": 39,
+    "pending": 13,
+    "inProgress": 0
+  },
+  "m15CR1SubmissionSnapshotIntact": true,
+  "m15CSnapDetail": {
+    "ok": true,
+    "fileCount": 52,
+    "mismatches": 0
+  },
+  "m13R3SubmissionSnapshotIntact": true,
+  "m13R3SnapDetail": {
+    "ok": true,
+    "fileCount": 23,
+    "mismatches": 0
+  },
+  "prdSha256Unchanged": true,
+  "protectedFilesZeroGitDiff": true,
+  "protectedFilesDiffList": "",
+  "allSubmissionChecksPassed": true
+}

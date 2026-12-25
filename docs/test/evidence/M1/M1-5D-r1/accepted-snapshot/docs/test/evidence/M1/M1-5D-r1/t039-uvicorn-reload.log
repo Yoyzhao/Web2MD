@@ -1,0 +1,15 @@
+INFO:     Will watch for changes in these directories: ['E:\\Desktop\\Workspace2\\Web2MD\\server\\app']
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+INFO:     Started reloader process [10560] using WatchFiles
+INFO:     Started server process [5408]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:47646 - "GET /api/v1/health HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'app\_t039_reload_probe.py'. Reloading...
+ INFO:     127.0.0.1:47647 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39974 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44440 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44441 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:1470 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57348 - "GET /api/v1/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47993 - "GET /api/v1/health HTTP/1.1" 200 OK

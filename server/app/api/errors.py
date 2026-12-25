@@ -82,6 +82,28 @@ async def handle_domain_error(request: Request, exc: DomainError) -> JSONRespons
 
 
 async def handle_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # 仅对 API-4 的 items 列表长度边界按契约映射为专用 400 码（其余结构/类型/枚举错仍为 422 INVALID_PARAMS）
+    for err in exc.errors():
+        loc = tuple(err.get("loc", ()))
+        err_type = str(err.get("type", ""))
+        inp = err.get("input")
+        if loc and loc[-1] == "items" and isinstance(inp, list):
+            if err_type == "too_short" and len(inp) == 0:
+                return make_error_json_response(
+                    request,
+                    status_code=400,
+                    code="BATCH_EMPTY",
+                    message="没有需要下载的图片",
+                    details={},
+                )
+            if err_type == "too_long" and len(inp) > 200:
+                return make_error_json_response(
+                    request,
+                    status_code=400,
+                    code="BATCH_ITEMS_EXCEEDED",
+                    message="图片数量超过单次 200 张上限，请重试或分批处理",
+                    details={"limit": "batchItems"},
+                )
     return make_error_json_response(
         request,
         status_code=422,
