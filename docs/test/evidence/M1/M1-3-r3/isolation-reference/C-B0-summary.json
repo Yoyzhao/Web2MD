@@ -1,0 +1,185 @@
+{
+  "name": "C-B0",
+  "nodeVersion": "v24.22.3",
+  "dir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-deps-upgrade-research\\C-B0",
+  "steps": {
+    "install": 0,
+    "frozenInstall": 0,
+    "audit": 0,
+    "tsc": 0,
+    "eslint": 0,
+    "vitest": 0,
+    "build": 0,
+    "viteBuildOnly": 0,
+    "browserDev": 0,
+    "browserPreview": 0
+  },
+  "timingsMs": {
+    "tsc": 3993,
+    "eslint": 4277,
+    "vitest": 9708,
+    "build": 7869,
+    "viteBuildOnly": 3840,
+    "browserDev": 5623,
+    "browserPreview": 4440
+  },
+  "resolved": {
+    "@radix-ui/react-popover": "1.4.1",
+    "turndown": "7.2.5",
+    "react": "19.3.1",
+    "lucide-react": "1.94.0",
+    "eslint": "10.17.0",
+    "jsdom": "31.3.0",
+    "dompurify": "3.5.2",
+    "turndown-plugin-gfm": "1.0.2",
+    "@types/react": "19.3.4",
+    "tailwindcss": "4.3.5",
+    "@types/node": "24.19.5",
+    "@codemirror/commands": "6.11.2",
+    "@mozilla/readability": "0.6.0",
+    "@codemirror/lang-markdown": "6.5.3",
+    "yaml": "2.9.1",
+    "@codemirror/state": "6.7.6",
+    "zod": "4.6.7",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.77.0",
+    "@codemirror/view": "6.44.4",
+    "@types/turndown": "5.0.6",
+    "@radix-ui/react-radio-group": "1.5.6",
+    "@vitejs/plugin-react": "5.2.0",
+    "@types/react-dom": "19.3.0",
+    "@radix-ui/react-tooltip": "1.5.1",
+    "@radix-ui/react-select": "2.5.1",
+    "fflate": "0.8.4",
+    "@radix-ui/react-checkbox": "1.4.6",
+    "@radix-ui/react-dialog": "1.3.6",
+    "vite": "7.3.8",
+    "vitest": "5.1.2",
+    "@codemirror/lang-html": "6.4.12",
+    "react-dom": "19.3.1",
+    "@tailwindcss/vite": "4.3.5",
+    "markdown-it": "15.2.0",
+    "typescript": "5.9.3"
+  },
+  "viteInternalBuildMs": 3070,
+  "dist": {
+    "exists": true,
+    "files": [
+      {
+        "rel": ".vite/manifest.json",
+        "size": 3155,
+        "gzip": 436
+      },
+      {
+        "rel": "assets/dist-BLzd2_yx.js",
+        "size": 29278,
+        "gzip": 9643
+      },
+      {
+        "rel": "assets/dist-BN4M01s-.js",
+        "size": 208282,
+        "gzip": 67640
+      },
+      {
+        "rel": "assets/dist-DGh6nmsd.js",
+        "size": 45579,
+        "gzip": 15764
+      },
+      {
+        "rel": "assets/dist-hkfFb9ry.js",
+        "size": 49684,
+        "gzip": 16676
+      },
+      {
+        "rel": "assets/index-Bx8YsgW8.js",
+        "size": 176847,
+        "gzip": 68995
+      },
+      {
+        "rel": "assets/index-B_lKv3nY.js",
+        "size": 793147,
+        "gzip": 261936
+      },
+      {
+        "rel": "assets/index-DJ2B3itq.css",
+        "size": 25376,
+        "gzip": 5889
+      },
+      {
+        "rel": "assets/index-zYRihO2B.js",
+        "size": 50133,
+        "gzip": 17422
+      },
+      {
+        "rel": "index.html",
+        "size": 438,
+        "gzip": 323
+      }
+    ],
+    "totalBytes": 1381919,
+    "totalGzip": 464724,
+    "manifestEntries": 7,
+    "entryRawBytes": 818523,
+    "entryGzipBytes": 267825,
+    "dynamicChunkCount": 5,
+    "dynamicGzipBytes": 178718,
+    "htmlExternalRefs": [],
+    "jsdomInBundle": true
+  },
+  "vitestPassed": 0,
+  "browserDev": {
+    "mode": "dev",
+    "checks": {
+      "serverUp": true,
+      "mounted": true,
+      "healthConnected": true,
+      "pasteTabClicked": true,
+      "pasteMarkdown": {
+        "ok": true,
+        "text": "---\ntitle: \"深测文章Zeta\"\ncreated: \"2026-12-25\"\n---\n\n\n# 深测主标题Zeta\n\n\n这是用于验证真实浏览器本地转换链路的第一段正文，包含足够多的文字以确保正文提取器将其识别为有效内容块而不会被误判为空壳。\n\n\n第二段正文继续补充实际技术细节，例如流水线顺序、样式表保留、基准地址注入以及任务列表勾选状态必须完整保留。\n\n\n第三段正文确保总字数充分超过阈值，并附带相对链接以便验证基准 URL 是否正确改写为原站绝对地址。\n\n\n```python\ndef compute():\n    return 42\n```\n\n\n-   已完成事项甲\n-   待办事项乙\n\n\n参考文档请见 [相对文档链接](https://deep-probe.example.org/blog/post/rel-doc)。"
+      },
+      "hasH1": true,
+      "hasCheckbox": false,
+      "hasAbsLink": false,
+      "hasCode": true,
+      "noAdText": true,
+      "switchModeWorks": true,
+      "uncaughtExceptionsZero": true,
+      "consoleErrorsFilteredZero": true
+    },
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": [
+      "network: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "allPassed": false,
+    "filteredConsoleErrors": []
+  },
+  "browserPreview": {
+    "mode": "preview",
+    "checks": {
+      "serverUp": true,
+      "mounted": true,
+      "pasteTabClicked": true,
+      "pasteMarkdown": {
+        "ok": true,
+        "text": "---\ntitle: \"深测文章Zeta\"\ncreated: \"2026-12-25\"\n---\n\n\n# 深测主标题Zeta\n\n\n这是用于验证真实浏览器本地转换链路的第一段正文，包含足够多的文字以确保正文提取器将其识别为有效内容块而不会被误判为空壳。\n\n\n第二段正文继续补充实际技术细节，例如流水线顺序、样式表保留、基准地址注入以及任务列表勾选状态必须完整保留。\n\n\n第三段正文确保总字数充分超过阈值，并附带相对链接以便验证基准 URL 是否正确改写为原站绝对地址。\n\n\n```python\ndef compute():\n    return 42\n```\n\n\n-   已完成事项甲\n-   待办事项乙\n\n\n参考文档请见 [相对文档链接](https://deep-probe.example.org/blog/post/rel-doc)。"
+      },
+      "hasH1": true,
+      "hasCheckbox": false,
+      "hasAbsLink": false,
+      "hasCode": true,
+      "noAdText": true,
+      "switchModeWorks": true,
+      "uncaughtExceptionsZero": true,
+      "consoleErrorsFilteredZero": true
+    },
+    "exceptions": [],
+    "consoleErrors": [],
+    "logErrors": [
+      "network: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "allPassed": false,
+    "filteredConsoleErrors": []
+  }
+}

@@ -6,15 +6,16 @@
 
 | 交付线 / 版本 | 能试什么、从哪里进入 | 预期结果 | 已知限制 / 待决定事项 | 下一验收节点 | 依据 / 更新时间 |
 |---|---|---|---|---|---|
-| M1 / v1.0.0（URL 切片开发窗口已完成，停在窗口终点） | URL 最小工作台壳开发服务当前正在运行，可直接打开 `http://127.0.0.1:5180` 试用 URL 抓取→去噪→左右对比（后端健康检查 `http://127.0.0.1:18080/api/v1/health` 实测 200）；启停命令见 [dev-info.md](../info/dev/dev-info.md) 第 4～5 节（复用既有进程，勿重复启动）。已验收静态原型仍可双击预览：[index.html](../prototype/index.html)（含 5B 全 12 态交互演示，非生产代码） | 授权窗口 `T-007`～`T-021`（前端）→ `T-022`～`T-025`（后端 URL 段）→ `T-026`（真实链路早期验证）已全部完成（累计 `26/52` 任务已完成）；达成「URL 切片早期真实链路验证已完成（开发期检查点）」（无痕隔离 Chrome 断言 20/20；2026-12-25 巡检复跑前端 Vitest 147/147、后端 Pytest 113/113、tsc/eslint/ruff/mypy 全 exit 0） | 5C 与 5D 阶段验收均为 `进行中 + 未提交`（未做整阶段验收、不代签 L3）；当前页面为 URL 最小壳，完整输入/工具栏/导出/点选/三色覆盖归 `T-027`～`T-032`（`T-027` 仍为 `待开发`），文件/图片/资源接口与 SPA 同源托管归 `T-033`～`T-038`（故 `18080` 根路径 `/` 当前返回 JSON 404）；窗口成果已提交 `b0f3d4a` 并推送至 `origin/main`（巡检前 `HEAD` 与 `origin/main` 一致，`0/0`） | 停在窗口终点等待用户决定：是否授权继续 5C 剩余 `T-027`～`T-032`，完成后提交 5C 整阶段验收（`M1-5C-r1`） | 用户授权「提交Git，授权进入实现阶段，从 T-007 启动」（2026-12-25 10:24）与「检查复核并提交」（窗口入库 `b0f3d4a`）；2026-12-25 12:56 进度巡检实测 Git、端口、健康接口与全量单测 |
+| M1 / v1.0.0（URL 切片窗口已收官；步骤 3 工具链修订 `M1-3-r3` 待用户 L3 验收） | URL 最小工作台壳开发服务当前正在运行，可直接打开 `http://127.0.0.1:5180` 试用 URL 抓取→去噪→左右对比（前端 `5180` 已实跑 **Vite `8.4.6` on Node `24.22.3`**，经代理访问后端健康检查 `18080/api/v1/health` 200）；启停与 Node 24 pnpm 调用命令见 [dev-info.md](../info/dev/dev-info.md) 第 4～5 节（复用既有进程，勿重复启动）。已验收静态原型仍可双击预览：[index.html](../prototype/index.html)（含 5B 全 12 态交互演示，非生产代码） | 授权窗口 `T-007`～`T-026` 已全部完成（累计 `26/52` 任务已完成），达成「URL 切片早期真实链路验证已完成（开发期检查点）」；本轮前端构建工具链升级 Vite 8.4.6 候选已通过全量重验（Node 24 下 tsc/eslint/Vitest 147/147/vite build、ESLint 负向拦截、后端 pytest 113/113/ruff/mypy 全 exit 0，无痕浏览器 dev/preview/5180 输出 Markdown 与 Vite 7 基线逐字节一致） | **步骤 3 当前修订 `M1-3-r3` 处于 `待验收 + 待结论`（不代签 L3）**；已验收历史基线 `M1-3-r2` 与不可变快照保留。5C 与 5D 阶段验收均为 `进行中 + 未提交`；`T-027`～`T-032` 未授权启动（`T-027` 仍为 `待开发`），`T-033`～`T-038` 未启动（`18080` 根路径 `/` 返回 JSON 404）；本轮改动已获授权提交并推送 `origin/main`（检查点提交非验收通过） | 先等待用户对 [M1-3-r3](#m1-3-r3) 给出 L3 验收结论（「验收通过 M1-3-r3」或修改意见）；通过后再由用户决定是否授权继续 5C 剩余 `T-027`～`T-032` | 用户 2026-12-25 原话「检查升级项目组件，最好使用最新的组件和新特性，比如vite 8」+ AskUserQuestion 三项选择（Vite 8 组合、engines 收紧、验证通过后本地提交并推送）；`2026-12-25 13:44` 实测 |
 
-**Agent 接手**：先读 `docs/rules/project-rules.md` 与本页，再读唯一权威设计入口 [index.md](../prototype/index.md)、[design-spec.md](../prototype/design-spec.md)、[api-contract.md](../tech/api-contract.md)、[dev-info.md](../info/dev/dev-info.md)。前置步骤 1-2、3、4、5A、5B（`M1-5B-r2`）均已验收通过，生效基线为 PRD v0.7、`tech-arch` v1.1、`api-contract` **v1.2** 与原型设计 **`M1-5B-r2`**。用户已于 `2026-12-25 10:24` 授权「提交Git，授权进入实现阶段，从 T-007 启动」既定 **URL 切片开发期实现窗口**（`T-007`～`T-021` 前端 15 个任务 → `T-022`～`T-025` 后端 URL 段 4 个任务 → `T-026` URL 主链路早期真实链路验证）。截至 2026-12-25 进度巡检：`T-007`～`T-026` **已全部完成**，`T-026` 达成「**URL 切片早期真实链路验证已完成（开发期检查点）**」（无痕隔离 Chrome 断言 20/20 通过），已按约定**停在窗口终点**，`T-027` 保持 `待开发`；`5C` 与 `5D` 阶段验收状态均保持 **`进行中 + 未提交`**（这里的“未提交”指未提交阶段验收，非 Git 未 commit；不提前做整阶段验收、不代签 L3）。Git 事实：`dc4dbd4`（5B 基线）与 `b0f3d4a`（窗口成果，经用户指令「检查复核并提交」于 12:51:14 提交）均已推送至 `origin/main`（`origin/main` reflog 显示 `2026-12-25 12:52:22 +0800 update by push`），巡检前本地 `HEAD` 与 `origin/main` 均为 `b0f3d4acc99dfa5c2e8cc642f8c4d4fd84ae601a`（领先/落后 `0/0`）。运行环境：`5180`（Vite dev）与 `18080`（uvicorn `--reload`）当前均有本项目开发服务在监听运行。本次巡检文档修正已经用户 2026-12-25 13:04 明确指令「完善更新后提交推送」授权执行 Git 提交并推送至 `origin/main`（随本次文档提交入库，精确哈希以 `git rev-parse HEAD` 实测为准，推送后本地 `HEAD` 与 `origin/main` 一致）；未经用户后续明确指示仍不自动进入 5C 剩余 `T-027`～`T-032`、不提交阶段验收，后续新增代码或文档改动的 Git 提交/推送亦须另行明确授权。`multi_agent: false` 单 Agent 串行，浏览器验证一律用无痕隔离环境（`isolatedContext` 或 `--incognito` + 独立临时 `user-data-dir`）。
+**Agent 接手**：先读 `docs/rules/project-rules.md` 与本页，再读唯一权威设计入口 [index.md](../prototype/index.md)、[design-spec.md](../prototype/design-spec.md)、[api-contract.md](../tech/api-contract.md)、[dev-info.md](../info/dev/dev-info.md)。前置步骤 1-2、4、5A（`M1-5A-r3`）、5B（`M1-5B-r2`）均已验收通过；步骤 3 **已验收历史基线为 `M1-3-r2`**（PRD v0.7 冻结、`tech-arch` v1.1、`api-contract` 第 1～5 节承 v1.1 且第 6 节随 `M1-5B-r2` 升至 **v1.2**、原型 **`M1-5B-r2`**）。**本轮进行中的步骤 3 修订为 [M1-3-r3](#m1-3-r3)**（前端构建工具链 Vite `8.4.6` 等，状态 `待验收 + 待结论`，用户 L3 验收通过前不视为步骤 3 新基线生效、不代签）。既定 **URL 切片开发期实现窗口**（`T-007`～`T-026`）已全部完成并停在窗口终点，`T-027` 保持 `待开发`；本轮仅重验工具链任务 `T-007`（曾按门控由 `已完成` 退回 `开发中`，重验通过后恢复 `已完成`），其余任务状态与任务总数 `52` 不变；`5C` 与 `5D` 阶段验收状态均保持 **`进行中 + 未提交`**（指未提交阶段验收，非 Git 未 commit）。Git 事实：历史提交 `dc4dbd4`、`b0f3d4a`、`10917f33118265ca9d1aba691bf3a3f58ced8562` 均已推送 `origin/main`；本轮升级改动经用户明确授权「验证通过后本地提交并推送」，在验证通过后执行本地 `commit` 并 `push origin main`（非 force，精确哈希以 `git rev-parse HEAD` 实测为准，推送后 `HEAD == origin/main`、`0/0`，属工作区检查点而非 L3 验收）。运行环境：`5180` 实跑 **Vite `8.4.6`**（Node `v24.22.3`，PID `37192` 启动于 `13:33:50`）与 `18080`（uvicorn `--reload`）均在监听运行（瞬态 PID 复用前重新核验）。后续启动 5C 剩余 `T-027`～`T-032` 或提交 5C/5D 整阶段验收仍须用户另行明确授权；本轮已授权 Git 提交推送完成后，后续新增改动的 Git 写操作亦须另行授权。`multi_agent: false` 单 Agent 串行，浏览器验证一律用无痕隔离环境（`isolatedContext` 或 `--incognito` + 独立临时 `user-data-dir`）。
 
 ## 待办与下一步总览
 
 | 类型 | 编号 | 一句话 | 对下一步的影响 | 链接 |
 |---|---|---|---|---|
-| 任务 | T-026 | URL 切片开发窗口已完成（T-007～T-026 全部完成；URL 切片早期真实链路验证已完成（开发期检查点）），当前停在授权窗口终点等待用户决定 | 窗口已收官停止执行，不自动进入 T-027（T-027 仍为 `待开发`）；5C/5D 阶段验收保持 `进行中 + 未提交`；窗口成果已提交 `b0f3d4a` 并推送同步至 `origin/main`，本次巡检文档修正亦经用户授权「完善更新后提交推送」入库推送。后续是否授权继续 5C 剩余 T-027～T-032 由用户决定 | [详情](#t-026-调度) |
+| 阶段验收 | M1-3-r3 | 步骤 3 前端构建工具链升级（Vite `8.4.6` + plugin-react `6.4.0` + lucide `1.96.0` + markdown-it `15.2.1`，`engines.node >=22.22.2`，TS `5.9.3` 保持）已提交验收，当前 `待验收 + 待结论` | 等待用户 L3 明确结论；通过前步骤 3 已验收基线仍为 `M1-3-r2`，ADR-005 保持 `提议`；不代签、不自动启动 `T-027` | [M1-3-r3](#m1-3-r3) |
+| 任务 | T-026 | URL 切片开发窗口已完成（T-007～T-026 全部完成；URL 切片早期真实链路验证已完成（开发期检查点）），当前停在授权窗口终点 | 窗口已收官停止执行，不自动进入 T-027（T-027 仍为 `待开发`）；5C/5D 阶段验收保持 `进行中 + 未提交`；本轮工具链升级已通过全量回归（147/147 前端单测、113/113 后端单测、浏览器输出与 Vite 7 基线一致）。后续是否授权继续 5C 剩余 T-027～T-032 由用户在 `M1-3-r3` 验收后另行决定 | [详情](#t-026-调度) |
 
 ---
 
@@ -25,28 +26,28 @@
 | 项目拓扑 | 分离式（前端 TypeScript + 浏览器内 Turndown；后端 Python 轻量 API 负责 URL 抓取与本地网页文件解析） |
 | 开始日期 | 2026-12-23（UTC+8） |
 | 预计结束 | 待定（不预设无依据日历日期，按任务依赖顺序与阶段验收门控推进） |
-| 交付基线 | 首轮开发中；当前已验收生效基线：PRD v0.7、技术架构 v1.1、`api-contract.md` v1.2（第 1～5 节与数据字典承 v1.1 原文、第 6 节随 `M1-5B-r2` 生效）与原型设计基线 `M1-5B-r2` |
-| 最后更新 | 2026-12-25 13:04（UTC+8） |
+| 交付基线 | 首轮开发中；当前已验收生效基线：PRD v0.7、技术架构 v1.1（`M1-3-r2`；前端构建工具链 `v1.2` 修订候选随 `M1-3-r3` 待验收，通过后更新）、`api-contract.md` v1.2（第 1～5 节与数据字典承 v1.1 原文、第 6 节随 `M1-5B-r2` 生效）与原型设计基线 `M1-5B-r2` |
+| 最后更新 | 2026-12-25 13:44（UTC+8） |
 
 ## 里程碑概览
 
-- [ ] **M1** Web2MD 核心转换与对比导出工具 — 候选版本：v1.0.0（步骤 3 已验收确认基线）；预计完成日期：待定
+- [ ] **M1** Web2MD 核心转换与对比导出工具 — 候选版本：v1.0.0（步骤 3 原基线 `M1-3-r2` 已验收确认，构建工具链修订 `M1-3-r3` 待验收）；预计完成日期：待定
 
 ## 阶段推进概览
 
 | 阶段/切片 | 名称 | 状态 | 验收状态 | 当前修订或依据 |
 |----------|------|------|---------|----------------|
 | 1-2 | PRD | 已完成 | 已通过 | [M1-1-2-r7](#m1-1-2-r7)（PRD v0.7 定稿冻结，2026-12-23 用户明确“验收通过，进入步骤3”） |
-| 3 | 技术架构 | 已完成 | 已通过 | [M1-3-r2](#m1-3-r2)（2026-12-24 14:04 用户明确“验收通过，确认四项推荐”） |
-| 4 | 任务拆解 | 已完成 | 已通过 | [M1-4-r2](#m1-4-r2)（2026-12-24 18:38 验收通过） |
-| 5A | 前端原型 | 已完成 | 已通过 | [M1-5A-r3](#m1-5a-r3)（2026-12-24 23:55 用户视觉验收通过：技术图纸/仪器面板方向美化，交互 76/76 两轮连续通过、对比度 22/22、16 项零溢出；唯一权威入口 `docs/prototype/index.md`，accepted-snapshot 与持久证据归档于 `docs/test/evidence/M1/M1-5A-r3/`） |
-| 5B | 前端细化/契约 | 已完成 | 已通过 | [M1-5B-r2](#m1-5b-r2)（2026-12-25 10:18 用户明确原话「验收通过 5B」：`M1-5B-r1` 经复核失效后由 r2 修复 R-1～R-6 并验收通过；设计基线与契约 v1.2 第 6 节正式生效，验收快照 `docs/test/evidence/M1/M1-5B-r2/accepted-snapshot/`） |
-| 5C | 前端实现 | 进行中 | 未提交 | URL 切片开发窗口内 5C 前段 T-007～T-021 已全部完成，T-026 已验证「URL 切片早期真实链路验证已完成（开发期检查点）」；5C 剩余 T-027～T-032 未启动（T-027 仍为 `待开发`），5C 保持 `进行中 + 未提交`，待剩余任务完成后才整阶段验收 |
-| 5D | 后端实现 | 进行中 | 未提交 | URL 切片开发窗口内 5D URL 段 T-022～T-025 已全部完成，T-026 URL 切片早期真实链路验证已完成（开发期检查点）；5D 剩余 T-033～T-039 未启动，5D 保持 `进行中 + 未提交`，不合并 5C/5D 验收、不代签 L3 |
-| 6 | 整合 | 待启动 | 未提交 | |
-| 7 | 联调 | 待启动 | 未提交 | |
-| 8 | 测试 | 待启动 | 未提交 | |
-| 9 | 部署 | 待启动 | 未提交 | |
+| 3 | 技术架构 | 待验收 | 待结论 | [M1-3-r3](#m1-3-r3)（2026-12-25 前端构建工具链升级至 Vite 8.4.6 等修订候选提交，当前 `待验收 + 待结论`；已验收历史修订 [M1-3-r2](#m1-3-r2) 于 2026-12-24 14:04 经用户「验收通过，确认四项推荐」通过，其结论与快照原样保留作历史依据，不代签新修订） |
+| 4 | 任务拆解 | 已完成 | 已通过 | [M1-4-r2](#m1-4-r2)（2026-12-24 18:38 验收通过）；本轮仅升级既有依赖精确版本，任务总数 52、各任务范围、验收点与依赖图均不变，确认不受影响，保留原已通过结论 |
+| 5A | 前端原型 | 已完成 | 已通过 | [M1-5A-r3](#m1-5a-r3)（2026-12-24 23:55 用户视觉验收通过：技术图纸/仪器面板方向美化，交互 76/76 两轮连续通过、对比度 22/22、16 项零溢出；唯一权威入口 `docs/prototype/index.md`，accepted-snapshot 与持久证据归档于 `docs/test/evidence/M1/M1-5A-r3/`）；5A 为纯静态 HTML/CSS/JS 原型，不经 Vite 构建，本轮前端构建工具链升级不影响其交付物与运行方式，保留原已通过结论 |
+| 5B | 前端细化/契约 | 已完成 | 已通过 | [M1-5B-r2](#m1-5b-r2)（2026-12-25 10:18 用户明确原话「验收通过 5B」：`M1-5B-r1` 经复核失效后由 r2 修复 R-1～R-6 并验收通过；设计基线与契约 v1.2 第 6 节正式生效，验收快照 `docs/test/evidence/M1/M1-5B-r2/accepted-snapshot/`）；5B 原型同为不经 Vite 的纯静态资产，API 契约 v1.2 字段与交互规则本轮零改动，确认不受影响，保留原已通过结论 |
+| 5C | 前端实现 | 进行中 | 未提交 | URL 切片开发窗口内 5C 前段 T-007～T-021 已完成，T-026 已验证「URL 切片早期真实链路验证已完成（开发期检查点）」；本轮工具链升级中 `T-007` 经退回 `开发中` 重验后恢复 `已完成`，其余前端任务经 Vitest 147/147 与无痕浏览器回归验证未受影响；5C 剩余 T-027～T-032 未启动（T-027 仍为 `待开发`），5C 保持 `进行中 + 未提交` |
+| 5D | 后端实现 | 进行中 | 未提交 | URL 切片开发窗口内 5D URL 段 T-022～T-025 已全部完成，T-026 URL 切片早期真实链路验证已完成（开发期检查点）；后端依赖与代码本轮零改动，复跑 pytest 113/113、ruff、mypy 全 exit 0，确认前端工具链升级不影响 5D；5D 剩余 T-033～T-039 未启动，5D 保持 `进行中 + 未提交`，不合并 5C/5D 验收、不代签 L3 |
+| 6 | 整合 | 待启动 | 未提交 | 尚未启动（原无已通过结论可失效）；其准入前置依赖步骤 3 等上游阶段通过，`M1-3-r3` 验收通过前不满足步骤 3 最新基线前置 |
+| 7 | 联调 | 待启动 | 未提交 | 尚未启动，准入依赖步骤 6 与上游阶段验收结论 |
+| 8 | 测试 | 待启动 | 未提交 | 尚未启动，准入依赖步骤 6/7 与上游阶段验收结论 |
+| 9 | 部署 | 待启动 | 未提交 | 尚未启动，准入依赖步骤 8 与上游阶段验收结论 |
 
 ## 阶段/切片验收记录
 
@@ -211,6 +212,51 @@
   - `docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md`：`b641bc721e039304e6c8bd9040f7d494d7b761f1d6b5c2d2d068754d75c7a86d`
   - `docs/rules/project-rules.md`：`5fea8337626d8d372d72d00a5de5d46632d23a961962cb148bb75ecd1b5f5193`
   - `.gitignore`：`fed878aed4eab9daffd109918055093162d99033d38fc99778b392289c8ce295`
+
+<a id="m1-3-r3"></a>
+### M1-3-r3
+
+- **里程碑/交付版本 / 技术阶段**：M1 / v1.0.0 / 步骤 3（技术架构——前端构建工具链与配套依赖精确版本修订；属已验收阶段在 M1 未交付里程碑内的构建工具链变更回退重验）
+- **提交时间 / 范围**：2026-12-25 13:44（UTC+8） / 步骤 3 前端构建工具链子集修订候选（关联变更 `CHG-20261225-01`、任务 `T-007` 重验）：① `vite` `7.3.8`→`8.4.6`、`@vitejs/plugin-react` `5.2.0`→`6.4.0`（均 `devDependencies`）、`lucide-react` `1.94.0`→`1.96.0`（`dependencies`）、`markdown-it` `15.2.0`→`15.2.1`（`dependencies`），全部精确版本不带 `^`/`~`；② `web/package.json` `engines.node` `>=22.0.0`→`>=22.22.2`；③ 同步架构 3.1 节/ADR 索引/头部生效说明（标记为 `v1.2` 提交候选）、新建 ADR-005（`提议`）与 ADR-001 文末关联注记、新建 `功能变更.md` 与本论调研记录、更新 `INDEX.md`、`project-rules.md`、`dev-info.md`（v1.4）、`STEP-5C.md` T-007 卡与快照/progress。**严格不变项**：冻结 PRD v0.7 与 SHA256、`api-contract.md` v1.2 与数据字典、Step 0–8 流水线与去噪/导出/沙箱规则、22 项生产 + 14 项开发依赖分组（`tailwindcss` 仍在 dev）、`typescript@5.9.3`、`pnpm-workspace.yaml`（`minimumReleaseAge: 1440`、零豁免、`allowBuilds: { esbuild: true }`）、`vite.config.ts`/`tsconfig.json`/`eslint.config.mjs`、后端 `pyproject.toml` 与 `uv.lock` 与源码、任务总数 52 与全部任务范围/验收点/依赖图。本次未启动 `T-027`，未写新功能代码。
+- **基线与验收材料**：
+  - [docs/prd/prd.md](../prd/prd.md)：PRD v0.7（定稿冻结，本轮零改动，SHA256 与 `M1-1-2-r7` 完全一致），SHA256：`5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480`
+  - [docs/tech/tech-arch.md](../tech/tech-arch.md)：`v1.2` 提交候选（前端构建工具链 Vite 8 修订；用户 L3 通过前已验收基线仍为 `M1-3-r2` 的 v1.1），SHA256：`274e7bd002769b86810b2a43f3ff17b416f729d9d7291c6e8c6acc1c8d5bef18`
+  - [docs/tech/api-contract.md](../tech/api-contract.md)：`v1.2`（本轮零修改，接口与数据字典字段不变），SHA256：`4750fbb685cb4cf12493f55ebfcac3b5733e7345f5b12e567c8f09f94f7a98e6`
+  - [docs/tech/arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md](../tech/arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md)：ADR-005（状态 `提议`，用户 L3 验收通过后转 `已接受`），SHA256：`382118fa3f7536715078b191548c68603a10eb6cebbf56b497cf1ad168118b1c`
+  - [docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md](../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md)：ADR-001（状态 `已接受` 不变，仅在文末追加部分取代待生效关联注记，历史正文零改动），SHA256：`68263899b49b1305f1a9c0b047a9391407894f73c18dc2eb37c5e2a5c0541fe8`
+  - [docs/tech/功能变更.md](../tech/功能变更.md)：新建功能变更记录，`CHG-20261225-01`（变更决策 `已确认`，执行进度引用 progress），SHA256：`4762c5951d056c04fb82692f5ede3ee75d37944cf6470a41b24793bd22250fa5`
+  - [docs/tech/research/vite8-toolchain-upgrade-research.md](../tech/research/vite8-toolchain-upgrade-research.md)：新建本轮候选权威调研与依赖变更门控记录（含候选矩阵、包龄、锁图、性能、安全审计、浏览器与回滚全字段），SHA256：`f4c747f9ac51f48a6637c7274bef60568bb646e9c9cf784bc71a37a136fae167`
+  - [docs/tech/research/tech-stack-selection.md](../tech/research/tech-stack-selection.md)：在 `M1-3-r2` 历史记录文首增补指向本轮 Vite 8 调研记录的指针（历史包龄表格不改写），SHA256：`6a046f5b0af8c88a0fe21cf30a9f5c830a22463bc3e92f2044b211e12a2e5db9`
+  - [docs/tech/INDEX.md](../tech/INDEX.md)：tech 索引同步登记新 CHG、ADR-005 与新调研文档（全部 tech 域文档零漏登），SHA256：`1839d6cabe5cf83f7ecc1687c46018051bd2120e3fe24789e2bae85e66fae374`
+  - [docs/rules/project-rules.md](../rules/project-rules.md)：第 3 节同步前端精确版本与候选待验收说明（明确生效以 `M1-3-r3` 验收为准），SHA256：`03c33cae852e58898bf3564c309d3899adfb875a580ae07028f6b223cc5f4d30`
+  - [docs/info/dev/dev-info.md](../info/dev/dev-info.md)：`v1.4`（版本清单、`engines.node`、Node/pnpm 多版本与 corepack 命令、`5180` 重启后实跑 Vite 8 事实），SHA256：`b91ee7f1832328558e38ec141c9f91d64caa700c874609de88b71b9a77a51433`
+  - [docs/plan/tasks/M1/STEP-5C.md](tasks/M1/STEP-5C.md)：T-007 卡内精确版本文字与验证表 3 行回填本轮重验证据，文末补工具链重验记录（5C 验收未提交），SHA256：`63675d785ef302008a4d8e9f746952b6036c4120a69f2eac67afdb020940a620`
+  - [web/package.json](../../web/package.json)：前端包清单：4 项精确版本升级 + `engines.node >=22.22.2`（22+14 分组、`typescript@5.9.3` 不变），SHA256：`eea4b175866d23e0b36f1ce5248d828fa59034cf792c737e44916265af045542`
+  - [web/pnpm-lock.yaml](../../web/pnpm-lock.yaml)：重生成的前端锁文件（项目包条目 368→321，`rolldown@1.6.0`，24h 冷静期零豁免），SHA256：`a4c74b1a25cb2774b6a21dbf1a0d83bbe9be301fe3476d8dae027edc7ab54fab`
+  - [web/pnpm-workspace.yaml](../../web/pnpm-workspace.yaml)：供应链冷静期与构建授权配置（与 Git `HEAD` 零差异核对：`minimumReleaseAge: 1440`、`allowBuilds: { esbuild: true }`），SHA256：`6e16f16183b597a244afe5210c178ee6e9b9e13bcc953d2f9caaca8ea8e998dd`
+  - 前置已验收历史基线：步骤 3 原修订 [M1-3-r2](#m1-3-r2)（`2026-12-24 14:04` 用户明确「验收通过，确认四项推荐」），其历史结论、`submission-snapshot/` 与 `accepted-snapshot/` 原样保留；本轮回退前的 Git 仓库基准提交为 `10917f33118265ca9d1aba691bf3a3f58ced8562`（升级前 `HEAD` 与 `origin/main` 一致）。**不可变提交快照目录**：`docs/test/evidence/M1/M1-3-r3/submission-snapshot/`（按仓库相对路径镜像上述全部材料、`web/` 三件套与本轮定稿验证 JSON，另含写入本记录后的 `project-progress.md` 快照副本）；[manifest.json](../test/evidence/M1/M1-3-r3/submission-snapshot/manifest.json) 记录每个镜像文件的 `path`、`sha256` 与 `sizeBytes`。快照内进度副本路径以代码给出（避免递归加载为活动进度分卷）：`docs/test/evidence/M1/M1-3-r3/submission-snapshot/docs/plan/project-progress.md`。
+- **验证证据**：综合断言报告 [t007-r3-verification.json](../test/evidence/M1/M1-3-r3/t007-r3-verification.json) SHA-256=1fddbbf50f6239ba628e585505e5834012afa7290d3f866001f073cbb9950fd3；门控结构化结果 [gate-results.json](../test/evidence/M1/M1-3-r3/gate-results.json) SHA-256=30b7baa66202a32bab03e914732d8468e4e659d684f3472218402c27d64b7fc0
+- **验证详情补充**（全部脚本、原始日志与 JSON 持久归档于 `docs/test/evidence/M1/M1-3-r3/`，完整方法与数据见 [vite8-toolchain-upgrade-research.md](../tech/research/vite8-toolchain-upgrade-research.md) 第 5～6 节）：
+  - **Node 24 运行口径实证**：本机 `D:\.nodejs\pnpm.exe` 独立二进制固定用同目录 Node `v22.14.0` 运行并注入子进程 PATH（实测外层 PATH 前置 Node 24 后 `pnpm --dir web exec node -v` 仍为 `v22.14.0`，缺 `createZstdDecompress` 会致 Vitest 的 undici 崩溃）。本轮所有前端门控统一以 `D:\nvm\v24.22.3\node.exe` 驱动 corepack `pnpm@12.23.0`（缓存离线可用），实测子进程 `v24.22.3 ... zstd=function`（`gates/pnpm-via-node24-exec-node.log`）。另实证 Agent Shell `CI=true` 下 `pnpm install` 默认强制 frozen，故重生成锁文件显式执行一次 `install --no-frozen-lockfile`，随后恢复 `--frozen-lockfile` 复核。
+  - **隔离候选与性能基线**：同机同输入隔离实测 `C-B0`（Vite `7.3.8`）对比 `C-B3`（Vite `8.4.6` 组合）：内部构建 `3,070 ms`（`built in 3.20s`）→ `495 ms`（区间 331～495 ms，约 6.2～9.6 倍提速），`tsc + vite build` 总耗时 `7,869 ms → 5,473 ms`。Vite `8.4.6` 安装时（`13:27`）包龄 24.20h、lucide `1.96.0` 47.21h、markdown-it `15.2.1` 49.67h 均满 24h 冷静期。原始隔离汇总镜像于 [C-B0-summary.json](../test/evidence/M1/M1-3-r3/isolation-reference/C-B0-summary.json) 与 [C-B3-summary.json](../test/evidence/M1/M1-3-r3/isolation-reference/C-B3-summary.json)。
+  - **工作区全量门控（`run_gates.ps1` 可复跑，`gate-results.json` 11/11 exit 0）**：`install --frozen-lockfile` exit 0（含 `✓ Lockfile passes supply-chain policies` 24h 冷静期策略校验）、官方源 `audit --registry=https://registry.npmjs.org` exit 0 输出 `No known vulnerabilities found`（覆盖完整解析依赖图）、`typecheck`（tsc strict）exit 0、`eslint .` exit 0、`vitest run` 18 文件 **147/147** exit 0、`build`（`tsc && vite build`）exit 0（Vite 内部 `built in 346ms`，单独 `vite build` 344ms / 进程总耗时 713ms）；后端 `uv run --locked pytest` **113 passed**、`ruff check .` 与 `mypy app` 全 exit 0。注：门控脚本首跑因脚本内仓库根相对路径多写一级 `..` 未在正确目录运行而失败，首跑记录原样保留于 `docs/test/evidence/M1/M1-3-r3/gate-results-first-run-scriptpath-bug.json`（验证脚本路径笔误，非产品/依赖失败），修正后 11/11 通过。
+  - **T-007 供应链与静态边界复验**：`verify_t007_r3.py` 断言 22+14 键集与精确版本逐项相等、无 `^`/`~`、`engines.node >=22.22.2`、TS `5.9.3`、`pnpm-workspace.yaml`/`vite.config.ts`/`tsconfig.json`/`eslint.config.mjs` 对 `HEAD` 零差异、零豁免、`esbuild` 构建授权不变（`esbuild@0.28.2` 为 Vite 8 optional peer 仍在锁图），锁项目包 368→321、babel 条目 23→0、rolldown `1.6.0`。负向 ESLint 探针（`src/core` import `react` 与 JSX `dangerouslySetInnerHTML`）均 exit 1 被 `no-restricted-imports` / `no-restricted-syntax` 拦截，探针文件测后删除（见 [t007-negative-eslint.log](../test/evidence/M1/M1-3-r3/t007-negative-eslint.log)）。
+  - **产物与分包**：`web/dist` `.vite/manifest.json` 7 条目、动态懒加载分包 **5 个**不变、HTML 外部 CDN 引用 **0**、未打包 jsdom 构造器（粗匹配 `JSDOM` 仅命中 Readability 内部属性 `__JSDOMParser__`）；首屏入口 JS+CSS gzip `258,753 B`（较基线 `267,825 B` 少 `9,072 B`，约为 800 KB 预算的 31.6%，见 [dist-stats.json](../test/evidence/M1/M1-3-r3/dist-stats.json)）。入口 >500 kB chunk 告警在 Vite 7 基线同样存在，保持 `vite.config.ts` 零改动。
+  - **真实浏览器无痕隔离验证（`--headless=new --incognito` + 独立临时 `user-data-dir` + `--disable-extensions` + 禁外网 `host-resolver-rules`）**：隔离动态端口 dev（代理至运行中 18080 显示「后端已连接」）、preview（Vite 8 构建产物）及运行中的 `http://127.0.0.1:5180` 三处实测：挂载、粘贴转换 H1/代码块/去广告/相对链接绝对化、三档切换、0 未捕获异常与 0 console error 核心断言全过，且三处输出的 Markdown（369 字符，SHA256 `71c9ae100c4948d2894207eadcb78f825335a550936d69b9819ac8d17bea0b87`）与 Vite 7.3.8 隔离基线 `C-B0` **逐字节一致**（证据：[browser-dev.json](../test/evidence/M1/M1-3-r3/browser-dev.json)、[browser-preview.json](../test/evidence/M1/M1-3-r3/browser-preview.json)、[browser-running-5180.json](../test/evidence/M1/M1-3-r3/browser-running-5180.json)）。
+  - **5180 运行版本实测（「环境运行版本」规则，不用磁盘版本冒充进程版本）**：原 PID `24988` 热加载后 `/@vite/client` source map 内 `client.mjs` 长度约 33.9KB，仍与 Vite 7.3.8（33,862B）一致（服务端内核未换）。按规则 9 核实进程链（`34988→5380→11588→2996→24988` 均属本工作区 dev，保留用户终端外壳 PID `7736`）停旧后，经 `Win32_Process.Create` 以 `D:\nvm\v24.22.3\node.exe` 直接运行 `vite.js --host 127.0.0.1 --port 5180 --strictPort` 启动新实例（PID `37192`，启动于 `13:33:50`，跨 Shell 调用存活已复验，5180 仅 1 个监听实例）。新进程 `/@vite/client` source map 首行 import 明确指向 `.pnpm/vite@8.4.6_.../env.mjs` 且与 Vite `8.4.6` 磁盘 `client.mjs` 仅差标准 define/import 重写，证实内存实跑 Vite `8.4.6`（见 [dev-server-5180-status.json](../test/evidence/M1/M1-3-r3/dev-server-5180-status.json)）。后端 `18080`（PID `34240`）未触碰。
+- **受影响与未受影响分支核对（用户已确认轻量回退编排）**：
+  - 被改阶段（步骤 3）：原 `已完成 + 已通过` 在实施期回退为 `进行中 + 未提交`，完成重验与快照后于本次提交转为 `待验收 + 待结论`；历史 `M1-3-r2` 结论与快照不改写。
+  - 受影响任务：`T-007` 按 `已完成 → 开发中 → 已完成` 流转（重验原因与证据见 `T-007 调度` 与 `STEP-5C.md` T-007 卡）；`T-008`～`T-021` 源码不声明构建版本且在 Vite 8 下 tsc/eslint/Vitest 147/147 与浏览器输出均一致，保留任务级 `已完成`，最终统一由 5C 整阶段验收覆盖。
+  - 保留结论的分支：步骤 4（任务总数 52、范围、验收点、依赖图不变）、5A/5B（纯静态 HTML/CSS/JS 原型，不经 Vite 构建，API 契约 v1.2 字段零改动）保留 `已完成 + 已通过` 并在「阶段推进概览」注明不受影响依据；5D 后端依赖/代码零改动（pytest 113/113、ruff、mypy 全过）且本就 `进行中 + 未提交`，保持原状。
+  - 未提交/未启动的下游：5C/5D 保持 `进行中 + 未提交`（本就未做阶段验收）；步骤 6～9 本就 `待启动 + 未提交`（无已通过结论可失效），其阶段准入仍要求步骤 3 等前置验收通过，故 `M1-3-r3` 通过前自然阻断进入步骤 6 及以后。
+- **任务核对**：`T-007` 验证表 3 行必验全部通过并在 `STEP-5C.md` 回填本轮证据链接；任务总表 `T-007` 恢复为 `已完成`，`T-001`～`T-026` 仍累计 **26/52 已完成**（50%），`T-027`～`T-052` 仍为 `待开发`（`T-027` 未启动）；步骤 4 任务拆解基线不变。
+- **剩余风险与未验证项**：① 本提交及 ADR-005 尚未经用户 L3 验收，正式生效前步骤 3 已验收基线仍为 `M1-3-r2`；② 探针 `hasCheckbox` 在 Vite 7 基线与 Vite 8 下同为 false（普通列表文本输出，两者逐字节一致），属既有流水线行为，具体环节根因未在本轮定位，按仅建议域记录待后续单独核查，未在本轮改转换代码；③ 入口 chunk >500 kB 构建警告为基线既有现象，未改分包策略；④ 本机 `D:\.nodejs\pnpm.exe` 绑定 Node 22.14 的命令入口风险需持续按 `dev-info.md` 第 4/11 节规避；⑤ PRD 全量 71 个 Given/When/Then 场景、H-18 基准集与步骤 8 性能/安全整版测试未在本轮执行，留待后续授权阶段。
+- **请用户判断**（仅 L3 业务与基线接受判断，L1/L2 客观检查已由 Agent 独立全部完成）：
+  1. **是否确认 Vite 8 前端构建工具链修订正式成为步骤 3 生效基线**：即 `vite@8.4.6`（Rolldown `1.6.0` / OXC minify）+ `@vitejs/plugin-react@6.4.0` + `lucide-react@1.96.0` + `markdown-it@15.2.1`、`engines.node >=22.22.2`，TS 保持 `5.9.3`、22+14 分组与 24h 冷静期零豁免不变（已在 `http://127.0.0.1:5180` 实跑 Vite 8 供直接试用）。
+  2. **是否确认 ADR-005 生效与 ADR-001 部分取代关系**：`M1-3-r3` 通过后，ADR-005 由 `提议` 转 `已接受`，仅取代 ADR-001 中 Vite 7 构建工具链及 `lucide-react 1.94.0`/`markdown-it 15.2.0` 版本子项；ADR-001 其余 React/Radix/Tailwind/Turndown/CodeMirror/FastAPI/无数据库/本地打包决策继续 `已接受` 有效，`tech-arch.md` `v1.2` 同步生效。
+  3. **验收结论回复方式**：确认通过请明确回复「验收通过 M1-3-r3」（或「验收通过步骤 3」并指明 r3）；若有修改意见请说明。通过后 Agent 仅同步生效状态文字（ADR-005 状态、ADR-001/`tech-arch.md`/`INDEX.md` 生效标注）并另存 `accepted-snapshot/`，不改不可变 `submission-snapshot/` 与本次配对哈希；**验收通过本身不包含启动 `T-027`～`T-032` 的授权**，后续是否继续 5C 剩余任务由您另行决定。本轮本地 Git 提交与推送属您已授权的工作区检查点操作，不代表 L3 验收通过。
+- **结论 / 用户反馈 / 通过时间**：待结论 / 无 / 无
+- **提交事件**：2026-12-25 13:44（UTC+8）按用户 2026-12-25 明确的 Vite 8 升级组合、engines 收紧与门控编排授权，将步骤 3 由 `已完成 + 已通过`（`M1-3-r2`）按回退规则转为 `进行中 + 未提交` 实施，`T-007` 退回 `开发中` 重验；完成全量门控、浏览器与后端回归、5180 运行版本替换核实、文档同步与不可变提交快照三方 SHA256 核对后，首次提交修订 `M1-3-r3` 验收，步骤 3 当前修订转为 `待验收 + 待结论`，`T-007` 恢复 `已完成`（关联历史已通过记录 [M1-3-r2](#m1-3-r2)，原结论与快照保留不改写）。冻结 PRD v0.7 哈希未变（`5d0668b3…0480`）。停在 `待验收 + 待结论` 门控等待用户 L3 结论，不代签，不自动进入 `T-027`。随后按用户「验证通过后本地提交并推送」授权执行 Git `commit` 与 `git push origin main`（工作区检查点入库，非阶段验收通过）。
 
 ---
 
@@ -541,6 +587,7 @@
 | 2026-12-25 10:24 | 本地 Git 提交 5B 验收基线 + 进入实现阶段（URL 切片开发窗口）从 `T-007` 启动 | 基线 | ① 授权将当前 5B 验收通过基线（含 r1/r2 持久证据与快照，排除 PNG）本地提交 Git（已执行 `dc4dbd4`，**当时未授权也未执行 `git push`**，后续推送情况见下一行与「风险与阻塞」）；② 授权进入实现阶段并从 `T-007` 启动，覆盖既定 URL 切片开发窗口（`T-007`～`T-021` 前端、`T-022`～`T-025` 后端、`T-026` 早期真实链路验证），窗口内 5C/5D 保持 `进行中 + 未提交`；**窗口完成后停止汇报，未授权自动跳过整阶段验收或执行后续 Git 提交/push** | 用户原话：「提交Git，授权进入实现阶段，从 T-007 启动」（原记录误置于「进度快照」事件表内，2026-12-25 巡检归位至本表） |
 | 2026-12-25 12:51～12:52 | URL 切片开发窗口成果 Git 提交与远端推送事实核对 | 基线 | 用户指令「检查复核并提交」授权窗口成果提交入库，已生成提交 `b0f3d4a`（提交说明注明属开发窗口检查点本地提交、非阶段验收提交）；其后于 `2026-12-25 12:52:22 +0800` 发生向 `origin` 的推送，`origin/main` 已更新至 `b0f3d4a`（本地与远端 `0/0`）。此前文档中「未 push、`origin/main` 仍为 `c9268d3`」的描述已过期并据实测修正；该事实**不授予**后续新增改动自动 `git commit`/`git push`、进入 `T-027` 或提交 5C/5D 阶段验收的权限 | 提交说明记录的授权原话「检查复核并提交」+ 巡检实测 `git reflog show origin/main`（`update by push`）与 `git rev-list --left-right --count origin/main...HEAD`（`0 0`） |
 | 2026-12-25 13:04 | 进度巡检文档完善后 Git 提交与推送授权 | 基线 | 授权将本次进度巡检完善后的全部文档改动执行 Git 提交并推送至 `origin`（`main`）；**仅覆盖本次巡检文档入库与推送**，不包含进入 5C 剩余 `T-027`～`T-032`、提交 5C/5D 阶段验收或后续代码改动的 Git 写操作授权 | 用户原话：「完善更新后提交推送」 |
+| 2026-12-25 | 前端构建工具链升级至 Vite 8、engines 收紧与验证通过后提交推送授权 | 变更 | ① 升级组合采纳：Vite `8.4.6`、plugin-react `6.4.0`、lucide-react `1.96.0`、markdown-it `15.2.1`（精确版本，22+14 分组与 24h 冷静期零豁免不变），TS 保持 `5.9.3`；② 附带修正采纳：`engines.node` 收紧为 `>=22.22.2`，`allowBuilds` 保留不动；③ 轻量回退编排采纳：`M1-3-r3` 提交 L3 验收不代签，`T-007` 退回 `开发中` 重验后恢复 `已完成`，5A/5B 与步骤 4 保留已通过并记录不受影响依据，5C/5D 保持 `进行中 + 未提交`；④ 授权全量验证与官方只读检查通过后 `git commit` 并 `git push origin main`（非 force，工作区检查点提交，不代签 L3）；**不包含启动 `T-027` 或写新功能代码授权** | 用户原话「检查升级项目组件，最好使用最新的组件和新特性，比如vite 8」+ 会话 `AskUserQuestion` 三项明确选择（Vite 8 组合推荐项、包含 engines 下限收紧、验证通过后本地提交并推送） |
 
 ---
 
@@ -683,11 +730,11 @@
 
 - **拓扑 / 来源**：分离式 / PRD
 - **影响位置**：前端/原型：`web/index.html`、`web/src/main.tsx`（最小挂载占位）、`web/src/vite-env.d.ts`；服务端/API：`web/vite.config.ts` 开发代理 `/api` → `http://127.0.0.1:18080`（`changeOrigin: false`）；模型/存储/数据：`web/package.json`、`web/pnpm-lock.yaml`（本任务首次生成锁文件）
-- **依赖任务/契约**：步骤 5B 整阶段已验收通过且共享契约已冻结（用户明确授权进入 URL 切片开发窗口）；权威依据 `dev-info.md` 2.2 与 `ADR-001`。
+- **依赖任务/契约**：步骤 5B 整阶段已验收通过且共享契约已冻结（用户明确授权进入 URL 切片开发窗口）；权威依据 `dev-info.md` 2.2（当前 v1.4）、`ADR-001` 及本轮 `CHG-20261225-01` 对应的 [ADR-005](../tech/arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md)（`提议`，随 `M1-3-r3` 待验收）。
 - **顺序/并行条件**：前置：步骤 5B 已整体验收通过（契约 v1.2 冻结）。本任务为 URL 切片开发窗口第 1 个任务；开发窗口期间 5C 与 5D 在 progress 中均保持 `进行中 + 未提交`，分别待各自全部任务完成后才整阶段验收。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-007 章节](tasks/M1/STEP-5C.md#t-007)
-- **预期产出 / 实际产出 / 验证证据**：预期产出：`web/package.json`、`web/pnpm-lock.yaml`、`web/pnpm-workspace.yaml`、`web/vite.config.ts`、`web/tsconfig.json`、`web/eslint.config.mjs`、`web/index.html`、`web/src/main.tsx`（占位）；实际产出：全部已创建（另含 `src/vite-env.d.ts`、`src/types/turndown-plugin-gfm.d.ts`、`src/App.tsx` 占位与 `src/smoke.test.ts`），22+14 精确版本零范围符、`minimumReleaseAge: 1440` 零豁免、`esbuild` 唯一构建授权，`web/pnpm-lock.yaml` 已生成并冻结复装一致；验证证据：官方源 `audit` `No known vulnerabilities found`（exit 0），`tsc`/`eslint`/`build`/`vitest` 全 exit 0，core→react 与 JSX `dangerouslySetInnerHTML` 两条 ESLint 负向拦截实测 exit 1 生效，`dist` 零外部 CDN（报告 [t007-verification.json](../test/evidence/M1/M1-5C-r1/t007-verification.json)、[t007-baseline-deps.json](../test/evidence/M1/M1-5C-r1/t007-baseline-deps.json)，日志在同目录 `t007-*.log`，已回填 `STEP-5C.md` T-007 验证表 3/3 行已通过）
-- **阻塞 / 下一步**：无（T-007 三行必验已于 2026-12-25 10:27 全部通过） / 本任务已完成（改动后续已统一随窗口成果提交 `b0f3d4a` 并同步 `origin/main`）；URL 开发窗口已收官，后续任务待用户授权启动
+- **预期产出 / 实际产出 / 验证证据**：预期产出：`web/package.json`、`web/pnpm-lock.yaml`、`web/pnpm-workspace.yaml`、`web/vite.config.ts`、`web/tsconfig.json`、`web/eslint.config.mjs`、`web/index.html`、`web/src/main.tsx`（占位）；实际产出：全部已创建（另含 `src/vite-env.d.ts`、`src/types/turndown-plugin-gfm.d.ts`、`src/App.tsx` 占位与 `src/smoke.test.ts`），22+14 精确版本零范围符、`minimumReleaseAge: 1440` 零豁免、`esbuild` 唯一构建授权，`web/pnpm-lock.yaml` 已生成并冻结复装一致；验证证据：官方源 `audit` `No known vulnerabilities found`（exit 0），`tsc`/`eslint`/`build`/`vitest` 全 exit 0，core→react 与 JSX `dangerouslySetInnerHTML` 两条 ESLint 负向拦截实测 exit 1 生效，`dist` 零外部 CDN（报告 [t007-verification.json](../test/evidence/M1/M1-5C-r1/t007-verification.json)、[t007-baseline-deps.json](../test/evidence/M1/M1-5C-r1/t007-baseline-deps.json)，日志在同目录 `t007-*.log`，已回填 `STEP-5C.md` T-007 验证表 3/3 行已通过）。**2026-12-25 工具链升级重验（CHG-20261225-01 / M1-3-r3）**：T-007 状态按规则退回 `开发中` 后升级 `vite@8.4.6`、`@vitejs/plugin-react@6.4.0`、`lucide-react@1.96.0`、`markdown-it@15.2.1` 并将 `engines.node` 收紧为 `>=22.22.2`（TS `5.9.3`、22+14 分组、24h 冷静期零豁免与 `allowBuilds` 不变）；在 Node `v24.22.3` 下重跑冻结复装、官方 audit、typecheck、eslint、vitest（147/147）、build、两条 ESLint 负向拦截及无痕浏览器 dev/preview/运行中 5180 验证全部通过，报告 [t007-r3-verification.json](../test/evidence/M1/M1-3-r3/t007-r3-verification.json) 与 [gate-results.json](../test/evidence/M1/M1-3-r3/gate-results.json)，三行必验再次全部通过
+- **阻塞 / 下一步**：无（T-007 三行必验于 2026-12-25 10:27 首次通过，并于 2026-12-25 Vite 8 工具链升级中按 `已完成 → 开发中 → 已完成` 流转重验通过） / 本任务当前为 `已完成`；步骤 3 工具链修订基线 `M1-3-r3` 待用户 L3 验收（不代签）；URL 开发窗口已收官，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-008-调度"></a>
@@ -1260,11 +1307,13 @@
 
 ## 风险与阻塞
 
-- **当前阶段门控**：步骤 1-2、3、4、5A、5B（`M1-5B-r2`）均已验收通过。已获授权的 **URL 切片开发期实现窗口**（`T-007`～`T-021` → `T-022`～`T-025` → `T-026` 早期真实链路验证）**已全部执行完成并停在窗口终点**；窗口内及完成后 5C/5D 阶段验收均保持 `进行中 + 未提交`（不提前做整阶段验收、不代签 L3）。窗口范围外的任务（5C 剩余 `T-027`～`T-032` 起）、自动验收通过/代签阶段验收，以及窗口外新增代码或文档改动的 `git commit`/`git push` 均**未获授权**，须先请示用户（本次巡检文档改动提交并推送已获 13:04「完善更新后提交推送」专项授权，仅限本次文档提交）。
-- **已确认生效的 4 项口径（不再是待确认事项）**：技术栈精确基线（`tailwindcss` 在 `devDependencies`）、PRD 用例 7 URL 测试预期 `https://target-site.com/post/doc`（不改 PRD）、去噪标记/点选沙箱 `allow-same-origin`（无 `allow-scripts`）细化与 `sandbox=""` 预览去 `href`、`raw-full` 用例 1 分模式断言口径（不改 PRD）——均已登记在上方「用户确认记录」，后续步骤 4/5/8 直接遵循。
-- **验收基线可回取性**：`M1-3-r2` 提交时原始文件快照保存在 `docs/test/evidence/M1/M1-3-r2/submission-snapshot/`（不可变，已验证 manifest 哈希一致；更早期 `%TEMP%` 下的 `M1-3-r1` 快照已被清理不可回取，历史记录已如实披露），验收生效后快照在同目录 `accepted-snapshot/`；`M1-4-r2` 快照（`submission-snapshot/` 与 `accepted-snapshot/`）与 `M1-5A-r1`～`r3` 快照均位于 `docs/test/evidence/M1/` 持久目录。上述持久证据已纳入 Git（`M1-3-r2` 与 `M1-4-r2` 随 `0dbe0f5` 入库，5A 原型与文本证据随 `c9268d3`、验收后快照随 `f895fc6` 入库）；2026-12-25 进度巡检复核全部 12 份主 `manifest.json` 共 **234/234** 个快照文件 SHA256 匹配、8 份内嵌镜像 `manifest.json` 均与原版逐字节一致，且官方 `--verify-snapshots` 匹配 15 项通过，不可变快照未被回写。
+- **当前阶段门控**：步骤 1-2、4、5A（`M1-5A-r3`）、5B（`M1-5B-r2`）均已验收通过；步骤 3 已验收历史基线为 `M1-3-r2`，本轮前端 Vite 8 工具链修订候选 **`M1-3-r3` 当前处于 `待验收 + 待结论`**（当前首要推进门控为等待用户给出 L3 验收结论，不代签）。已获授权的 **URL 切片开发期实现窗口**（`T-007`～`T-026`）已全部执行完成并停在窗口终点，5C/5D 阶段验收保持 `进行中 + 未提交`。窗口范围外的任务（5C 剩余 `T-027`～`T-032` 起）与自动验收通过/代签阶段验收均**未获授权**，须先请示用户。本轮升级相关文件改动与 `git commit`/`git push origin main` 已获用户「验证通过后本地提交并推送」专项授权（检查点提交非阶段验收通过；推送后本地与远端 `0/0` 的结果以 `git rev-parse` 实测为准）。
+- **已确认生效的 4 项口径**：PRD 用例 7 URL 测试预期 `https://target-site.com/post/doc`（不改 PRD）、去噪标记/点选沙箱 `allow-same-origin`（无 `allow-scripts`）细化与 `sandbox=""` 预览去 `href`、`raw-full` 用例 1 分模式断言口径（不改 PRD），以及第 1 项中的 React 19/TS 5.9/Radix/Tailwind `4.3.5`（`tailwindcss` 在 `devDependencies`）/FastAPI 等栈选择均已生效继续遵循；第 1 项中 Vite `7.3.8` 版本号子项现由 `M1-3-r3` 候选修订为 `8.4.6`（待 L3 验收通过生效，生效前 `M1-3-r2` 仍为已验收历史基线）。
+- **验收基线可回取性**：`M1-3-r2` 提交时原始文件快照保存在 `docs/test/evidence/M1/M1-3-r2/submission-snapshot/`（不可变；更早期临时目录下的 `M1-3-r1` 快照已被清理不可回取，历史记录已如实披露），其验收生效后快照在同目录 `accepted-snapshot/`；`M1-4-r2`、`M1-5A-r1`～`r3`、`M1-5B-r1`～`r2` 等历史快照均位于 `docs/test/evidence/M1/` 持久目录，本轮零字节改动（`git diff` 对这些已跟踪历史证据目录无修改）。本轮 `M1-3-r3` 新建独立不可变提交快照 `docs/test/evidence/M1/M1-3-r3/submission-snapshot/` 与 `manifest.json`（源文件、快照文件与 manifest 三方 SHA256 一致；验收通过后如需记录生效后状态，另建 `accepted-snapshot/` 而不覆盖 `submission-snapshot/`）。
 - **版本管理与跨机可恢复边界**：
-  - 本地 `main` 提交链为 `c9268d3` → `f895fc6` → `cd1573b` → `dc4dbd4` → `b0f3d4a`。`origin/main` 已于 `2026-12-25 12:52:22 +0800` 经推送更新至 `b0f3d4a`（reflog `update by push`）；巡检前本地 `HEAD` 与 `origin/main` 一致（领先/落后 `0/0`），工作区干净。本次巡检产生的文档修正已获用户 13:04 指令「完善更新后提交推送」授权，随本次巡检文档提交入库并推送至 `origin/main`（该提交精确哈希以 `git rev-parse HEAD` 实测为准，推送后与本地 `HEAD` 一致）。
+  - 本地 `main` 历史提交链含 `c9268d3` → `f895fc6` → `cd1573b` → `dc4dbd4` → `b0f3d4a` → `10917f33118265ca9d1aba691bf3a3f58ced8562`（`10917f3` 已于升级前推送 `origin/main`，升级前 `HEAD == origin/main`、`0/0`）。本轮升级改动经用户授权「验证通过后本地提交并推送」在全部验证与官方只读检查通过后执行本地 `commit` 与 `git push origin main`（非 force；提交精确哈希以 `git rev-parse HEAD` 实测为准，推送后 `HEAD == origin/main`、`0/0`）。该提交为升级工作区检查点，不改变 `M1-3-r3` 的 `待验收 + 待结论` 状态。
+  - **本机 Node/pnpm 多版本环境风险（新实证）**：`D:\.nodejs\pnpm.exe` 独立二进制固定让脚本子进程使用 Node `v22.14.0`（缺 `createZstdDecompress` 导致 Vitest 崩溃），非交互 Shell 默认 `node` 也是 `v22.14.0`。运行前端测试/构建脚本须使用 Node 24 经 corepack 驱动 pnpm（完整命令见 `dev-info.md` 第 4、11 节）；Agent 工具 Shell 的 `CI=true` 使 `pnpm install` 默认冻结锁文件，有意改锁文件须显式 `--no-frozen-lockfile` 一次后复核 `--frozen-lockfile`。
+  - **工具链既有告警与仅建议域观察**：Vite 8 构建仍提示入口 chunk >500 kB（Vite 7 基线同样存在，5 个动态分包不变，`vite.config.ts` 未改，首屏 gzip `258,753 B` 远低于 800 KB 预算）；浏览器冒烟探针的 `hasCheckbox` 字段在 Vite 7.3.8 基线与 Vite 8.4.6 下同为 false（Markdown 均输出普通列表文本而非 `[x]`，两者输出逐字节一致），属既有流水线输出行为、根因未在本轮定位，作为仅建议域线索记录，不擅自扩展改代码。
   - `docs/test/evidence/**/*.png` 按 `.gitignore` 不入库，仅本地磁盘存在（可由各 `verification/` 脚本复跑生成）；现行 `STEP-5A.md` 已将 PNG 引用改为代码路径并优先链接已入库的 JSON/MD 报告，干净克隆中如需核对截图须先复跑截图脚本。
   - `.artifacts/acceptance/M1-3-r2/` 为早期迁移前遗留的本地未跟踪目录（已被 `**/.artifacts/` 忽略），权威归档以 `docs/test/evidence/M1/M1-3-r2/` 为准，本轮未擅自删除。
   - 官方 `check_project_docs.py`（`general-1.72.0`）会递归加载被 Markdown 链接指向的快照内 `project-progress.md`/`STEP-*.md` 并视为活动分卷；故现行文档对快照内部进度副本改用代码路径与 `manifest.json` 引用，不通过篡改不可变快照来消除误报。
@@ -1565,3 +1614,30 @@
 - 官方只读脚本与快照哈希：修正后复跑 `check_project_docs.py --strict` 与 `--strict --verify-snapshots` 均 **exit 0（0 错误 0 警告，`--verify-snapshots` 匹配 15 项）**，`check_project_info.py` 与 `check_local_secrets.py` 均 exit 0；12 份主 `manifest.json` 共 **234/234** 个文件 SHA256 匹配、8 份内嵌镜像 manifest 逐字节一致；8 份修改文档按 CommonMark 代码跨度规则扫描表格列数、链接与锚点 **0 错误**（顺带修复了 `STEP-5C.md` `T-013` 既有验证结果中未转义竖线 `首格仍带 | 前缀` 导致表格多拆一列的格式问题，改为 `\|`，仅修格式不改验证结论）；`git diff --check` exit 0。
 - 巡检现场复跑当前代码门控（2026-12-25 12:56）：前端 `tsc --noEmit`、`eslint .`、`vitest run`（18 文件 **147/147** 通过）全部 exit 0；后端 `ruff check .`、`mypy app`（strict，25 个源文件）、`pytest -q -W error::DeprecationWarning`（**113 passed**）全部 exit 0；`GET http://127.0.0.1:18080/api/v1/health` 返回 `200 {"status":"ok","version":"0.1.0","apiVersion":"v1"}`，`GET http://127.0.0.1:5180/` 返回 `200` HTML。
 - 5C/5D 未提交阶段验收，L3 业务验收未代签；冻结 PRD v0.7 与已验收契约/设计基线未改动；71 个 PRD 业务场景整版测试、H-18 基准集与全链路性能/专项安全测试仍未执行。
+
+### 2026-12-25 13:44 进度快照
+
+**当前进度**：里程碑 M1 共 11 个阶段中 4 个已验收通过（步骤 1-2、4、5A、5B），步骤 3 已验收历史基线 `M1-3-r2` 保留、当前修订 `M1-3-r3`（Vite 8 构建工具链升级候选）已提交验收（`待验收 + 待结论`）；任务池 52 个任务中 `T-001`～`T-026` 共 **26/52 已完成（50%）**，`T-027`～`T-052` 共 **26 个 `待开发`**（0 个开发中）。5C/5D 阶段验收均为 `进行中 + 未提交`，步骤 6～9 均为 `待启动 + 未提交`。
+
+**已完成**：
+- 前端构建工具链升级实施与全量客观验证：`vite@8.4.6`、`@vitejs/plugin-react@6.4.0`、`lucide-react@1.96.0`、`markdown-it@15.2.1` 精确升级，`engines.node` 收紧为 `>=22.22.2`，TS `5.9.3`、22+14 分组、24h 冷静期零豁免与 `allowBuilds` 不变；锁文件重生成（项目包条目 368→321，rolldown `1.6.0`），冻结复装与官方源 audit 0 漏洞通过。
+- 质量与回归门控：Node `24.22.3` 下 tsc、eslint、Vitest 147/147、vite build 全 exit 0（Vite 内部构建 346ms），T-007 两项 ESLint 负向边界拦截 exit 1 生效；后端 pytest 113/113、ruff、mypy 全 exit 0；无痕隔离 Chrome 在隔离 dev/preview 与运行中 `5180` 输出 Markdown 与 Vite 7.3.8 基线逐字节一致。
+- `T-007` 工具链重验（`已完成 → 开发中 → 已完成`）与文档/追溯同步：新建 `CHG-20261225-01`、调研记录 `vite8-toolchain-upgrade-research.md`、`ADR-005`（`提议`），ADR-001 追加只读关联注记，`tech-arch.md` 标记 `v1.2` 候选，同步 `project-rules.md`、`dev-info.md`（v1.4）、`STEP-5C.md` T-007 与 `INDEX.md`；不可变提交快照与 `manifest.json` 三方哈希一致。
+- `5180` 前端运行进程版本替换：原进程热加载后内存仍为 Vite 7 客户端，已核实归属停旧并启动新实例（PID `37192`），实测内存执行 Vite `8.4.6`（Node `v24.22.3`），后端 `18080` 服务持续运行未受影响。
+
+**进行中**：
+- 无正在编码的业务任务（`T-007`～`T-026` 均 `已完成`，`T-027`～`T-052` 均 `待开发`）；步骤 3 修订 `M1-3-r3` 处于 `待验收 + 待结论`，等待用户 L3 验收结论。
+
+**下一步**：
+- 等待用户对 [M1-3-r3](#m1-3-r3) 给出明确 L3 结论：通过（如回复「验收通过 M1-3-r3」）后同步 ADR-005 转 `已接受`、ADR-001 部分取代注记与 `tech-arch.md`/`INDEX.md` 生效文字并另存 `accepted-snapshot/`；若有修改意见按「待验收提交失效」保留本次快照并新建 `M1-3-r4` 修订。
+- 在 `M1-3-r3` 验收结论与后续授权明确前，不启动 `T-027`～`T-032`、不提交 5C/5D 阶段验收；后续 Git 提交推送亦须另行授权（本轮升级检查点提交推送已获专项授权执行）。
+
+**风险与阻塞**：
+- 唯一推进门控为 `M1-3-r3` 的 L3 用户验收（无技术阻塞）；已验收历史基线 `M1-3-r2` 与不可变快照未被改写，可回退路径明确（见调研记录第 7 节）。
+- 本机 `D:\.nodejs\pnpm.exe` 绑定 Node `22.14.0` 的调用陷阱已在 `dev-info.md` 第 4/11 节写明规避命令；`hasCheckbox` 探针差异为基线相同既有行为（仅建议域待后续核查）；>500 kB chunk 警告为基线既有现象。
+
+**关键决策/变更**：
+- 用户明确采纳「Vite 8 组合（TS 5.9.3 保持）」「包含 engines 下限收紧（`>=22.22.2`）」「验证通过后本地提交并推送」，并确认轻量回退编排（仅步骤 3 提交 `M1-3-r3` 待验收、`T-007` 重验，4/5A/5B 保留已通过并记录依据，5C/5D 保持进行中+未提交）；建立 `CHG-20261225-01` 与 `ADR-005`，按只增不改原则保留 `M1-3-r2` 全部历史验收记录与快照。
+
+**验证与验收状态**：
+- 官方只读脚本检查、不可变历史快照零改动核对、PRD 哈希核对与 `--verify-snapshots` 自动哈希配对均在提交前独立执行通过（结果记录于当轮交付汇报与 `docs/test/evidence/M1/M1-3-r3/` 终检输出）；L3 结论保持 `待结论`，未代签。

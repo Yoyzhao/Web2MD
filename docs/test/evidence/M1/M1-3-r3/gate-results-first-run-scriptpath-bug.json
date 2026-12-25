@@ -1,0 +1,96 @@
+{
+  "startedAt": "2026-12-25T13:34:36.2358279+08:00",
+  "node24": "v24.22.3",
+  "gates": {
+    "pnpm-via-node24-exec-node": {
+      "command": "corepack pnpm --dir web exec node -e <version/zstd probe>",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 225,
+      "logFile": "gates/pnpm-via-node24-exec-node.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "install-frozen": {
+      "command": "corepack pnpm --dir web install --frozen-lockfile",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 192,
+      "logFile": "gates/install-frozen.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "pnpm-audit": {
+      "command": "corepack pnpm --dir web audit --registry=https://registry.npmjs.org",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 191,
+      "logFile": "gates/pnpm-audit.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "typecheck": {
+      "command": "pnpm --dir web typecheck (tsc --noEmit -p tsconfig.json)",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 194,
+      "logFile": "gates/typecheck.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "eslint": {
+      "command": "pnpm --dir web lint (eslint .)",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 190,
+      "logFile": "gates/eslint.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "vitest": {
+      "command": "pnpm --dir web test (vitest run)",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 197,
+      "logFile": "gates/vitest.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "build": {
+      "command": "pnpm --dir web build (tsc --noEmit -p tsconfig.json && vite build)",
+      "cwd": "E:\\Desktop\\Workspace2",
+      "exitCode": 1,
+      "durationMs": 198,
+      "logFile": "gates/build.log",
+      "lastLines": "Error:   × canonicalizing the `--dir` argument: web\r\n  ╰─▶ 系统找不到指定的文件。 (os error 2)"
+    },
+    "vite-build-only": {
+      "command": "node24 node_modules/vite/bin/vite.js build",
+      "cwd": "E:\\Desktop\\Workspace2\\web",
+      "exitCode": 1,
+      "durationMs": 179,
+      "logFile": "gates/vite-build-only.log",
+      "lastLines": "at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47 {\r\n  code: 'MODULE_NOT_FOUND',\r\n  requireStack: []\r\n}\r\nNode.js v24.22.3"
+    },
+    "backend-pytest": {
+      "command": "uv run --locked pytest",
+      "cwd": "E:\\Desktop\\Workspace2\\server",
+      "exitCode": 2,
+      "durationMs": 6518,
+      "logFile": "gates/backend-pytest.log",
+      "lastLines": "ERROR server/tests/test_fetch_api.py\r\nERROR server/tests/test_pinned_http_security.py\r\nERROR server/tests/test_smoke.py\r\nERROR server/tests/test_url_guard_ip_policy.py\r\n!!!!!!!!!!!!!!!!!!! Interrupted: 6 errors during collection !!!!!!!!!!!!!!!!!!!\r\n============================== 6 errors in 0.96s =============================="
+    },
+    "backend-ruff": {
+      "command": "uv run --locked ruff check .",
+      "cwd": "E:\\Desktop\\Workspace2\\server",
+      "exitCode": 2,
+      "durationMs": 55,
+      "logFile": "gates/backend-ruff.log",
+      "lastLines": "warning: `--locked` has no effect when used outside of a project\r\nerror: Failed to spawn: ruff\r\n  cause: program not found"
+    },
+    "backend-mypy": {
+      "command": "uv run --locked mypy app",
+      "cwd": "E:\\Desktop\\Workspace2\\server",
+      "exitCode": 2,
+      "durationMs": 51,
+      "logFile": "gates/backend-mypy.log",
+      "lastLines": "warning: `--locked` has no effect when used outside of a project\r\nerror: Failed to spawn: mypy\r\n  cause: program not found"
+    }
+  },
+  "finishedAt": "2026-12-25T13:34:44.5979009+08:00",
+  "allExitZero": false
+}

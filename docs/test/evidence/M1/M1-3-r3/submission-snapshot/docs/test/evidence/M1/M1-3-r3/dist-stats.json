@@ -1,0 +1,64 @@
+{
+  "exists": true,
+  "files": [
+    {
+      "rel": ".vite/manifest.json",
+      "size": 3532,
+      "gzip": 464
+    },
+    {
+      "rel": "assets/dist-BB0D8Y_R.js",
+      "size": 49842,
+      "gzip": 16877
+    },
+    {
+      "rel": "assets/dist-ChEx71pF.js",
+      "size": 45194,
+      "gzip": 15340
+    },
+    {
+      "rel": "assets/dist-CJHuhyAF.js",
+      "size": 174830,
+      "gzip": 67981
+    },
+    {
+      "rel": "assets/dist-CUB9zrjU.js",
+      "size": 49371,
+      "gzip": 16346
+    },
+    {
+      "rel": "assets/dist-Dpqo64fz.js",
+      "size": 28915,
+      "gzip": 9344
+    },
+    {
+      "rel": "assets/dist-TERTFZFx.js",
+      "size": 206975,
+      "gzip": 65973
+    },
+    {
+      "rel": "assets/index-CDNl8Mlb.css",
+      "size": 23950,
+      "gzip": 5887
+    },
+    {
+      "rel": "assets/index-DpT9Pn5p.js",
+      "size": 775427,
+      "gzip": 252866
+    },
+    {
+      "rel": "index.html",
+      "size": 438,
+      "gzip": 322
+    }
+  ],
+  "totalBytes": 1358474,
+  "totalGzip": 451400,
+  "manifestEntries": 7,
+  "entryRawBytes": 799377,
+  "entryGzipBytes": 258753,
+  "dynamicChunkCount": 5,
+  "dynamicGzipBytes": 174984,
+  "htmlExternalRefs": [],
+  "jsdomInBundle": true
+}

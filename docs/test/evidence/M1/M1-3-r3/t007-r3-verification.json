@@ -1,0 +1,102 @@
+{
+  "recordId": "M1-3-r3",
+  "taskId": "T-007",
+  "chgId": "CHG-20261225-01",
+  "allChecksPassed": true,
+  "checks": {
+    "deps_exact_22_match": true,
+    "dev_deps_exact_14_match": true,
+    "no_caret_or_tilde_ranges": true,
+    "engines_node_gte_22_22_2": true,
+    "package_manager_pnpm_12_23_0": true,
+    "forbidden_packages_absent": true,
+    "typescript_kept_5_9_3": true,
+    "pnpm_workspace_unchanged_vs_head": true,
+    "minimum_release_age_1440_no_exclude": true,
+    "allow_builds_only_esbuild_true": true,
+    "web/vite.config.ts_unchanged_vs_head": true,
+    "web/tsconfig.json_unchanged_vs_head": true,
+    "web/eslint.config.mjs_unchanged_vs_head": true,
+    "rolldown_resolved_1_6_0": true,
+    "project_package_count_reduced": true,
+    "lockfile_importers_specifiers_and_versions_match": true,
+    "all_11_gate_commands_exit_zero": true,
+    "vitest_147_passed": true,
+    "negative_eslint_probes_blocked_and_cleaned": true,
+    "official_registry_audit_zero_vulnerabilities": true,
+    "dist_manifest_and_lazy_chunks_present": true,
+    "dist_zero_external_cdn_in_html": true,
+    "jsdom_constructor_not_bundled": true,
+    "entry_gzip_within_800kb_budget_and_smaller_than_baseline": true,
+    "browser_dev_all_non_checkbox_checks_true": true,
+    "browser_dev_markdown_identical_to_vite738_baseline": true,
+    "browser_preview_all_non_checkbox_checks_true": true,
+    "browser_preview_markdown_identical_to_vite738_baseline": true,
+    "running_5180_core_functional_passed": true,
+    "running_5180_markdown_identical_to_vite738_baseline": true,
+    "running_5180_serves_vite_8_4_6": true
+  },
+  "details": {
+    "lockGraph": {
+      "yamlDocumentCountNew": 2,
+      "yamlDocumentCountOld": 2,
+      "projectPackagesCountNew": 321,
+      "projectPackagesCountOld": 368,
+      "projectPackageDelta": -47,
+      "rolldownVersionsResolved": [
+        "1.6.0"
+      ],
+      "esbuildProjectEntriesNew": 1,
+      "esbuildProjectEntriesOld": 1,
+      "babelRelatedProjectEntriesNew": 0,
+      "babelRelatedProjectEntriesOld": 23
+    },
+    "frozenInstallLogTail": [
+      "✓ Lockfile passes supply-chain policies (verified 6m ago)",
+      "Lockfile is up to date, resolution step is skipped",
+      "Done in 121ms using pnpm v12.23.0"
+    ],
+    "dist": {
+      "entryRawBytes": 799377,
+      "entryGzipBytes": 258753,
+      "baselineVite738EntryGzipBytes": 267825,
+      "entryCssGzipBytesSeparate": 5887,
+      "totalGzipBytes": 451400,
+      "baselineVite738TotalGzipBytes": 464724,
+      "dynamicChunkCount": 5,
+      "dynamicGzipBytes": 174984,
+      "htmlExternalRefsCount": 0,
+      "readabilityInternalPropJSDOMParserOnly": true
+    },
+    "browser": {
+      "dev": {
+        "hasCheckboxProbeField": false,
+        "markdownSha256": "71c9ae100c4948d2894207eadcb78f825335a550936d69b9819ac8d17bea0b87",
+        "allOtherChecksTrue": true
+      },
+      "preview": {
+        "hasCheckboxProbeField": false,
+        "markdownSha256": "71c9ae100c4948d2894207eadcb78f825335a550936d69b9819ac8d17bea0b87",
+        "allOtherChecksTrue": true
+      },
+      "running5180": {
+        "coreFunctionalPassed": true,
+        "markdownSha256": "71c9ae100c4948d2894207eadcb78f825335a550936d69b9819ac8d17bea0b87",
+        "markdownIdenticalToVite738Baseline": true,
+        "hasCheckboxSyntaxFalseNote": "探针 HTML 的 checkbox 带 disabled 属性，转换输出为普通列表文本（-   已完成事项甲），与 Vite 7.3.8 基线逐字节一致，非本次升级回归；保留为既有行为观察（仅建议域，不在本轮改代码）。"
+      },
+      "hasCheckboxBaselineExplanation": "Vite 7.3.8 隔离基线 C-B0 同样输出 -   已完成事项甲 / -   待办事项乙 且无 [x]（pasteMarkdown 全文 369 字符、SHA256 相同），证实为既有流水线输出行为而非升级引入回归。"
+    },
+    "nodePnpmFacts": {
+      "directPnpmExePath": "D:\\.nodejs\\pnpm.exe",
+      "directPnpmExeBundledNodeVersion": "v22.14.0",
+      "directPnpmExecNodeUnderNode24Path": "v22.14.0（实测 pnpm --dir web exec node -v 仍为 v22.14.0，缺少 createZstdDecompress）",
+      "corepackPnpmUnderNode24": "D:\\nvm\\v24.22.3\\node.exe D:\\nvm\\v24.22.3\\node_modules\\corepack\\dist\\corepack.js pnpm ... → 子进程 node 为 v24.22.3（zstd=function）"
+    }
+  },
+  "filesSha256": {
+    "web/package.json": "eea4b175866d23e0b36f1ce5248d828fa59034cf792c737e44916265af045542",
+    "web/pnpm-lock.yaml": "a4c74b1a25cb2774b6a21dbf1a0d83bbe9be301fe3476d8dae027edc7ab54fab",
+    "web/pnpm-workspace.yaml": "6e16f16183b597a244afe5210c178ee6e9b9e13bcc953d2f9caaca8ea8e998dd"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "officialChecks": {
+    "docsStrictExit": 0,
+    "docsStrictVerifySnapshotsExit": 0,
+    "matchedSnapshots": 17,
+    "infoExit": 0,
+    "secretsExit": 0
+  },
+  "historicalManifestFilesScanned": 20,
+  "historicalNonStandardSchemaSkipped": 2,
+  "historicalFilesHashMatched": 208,
+  "historicalTrackedGitDiffClean": true,
+  "commonMarkTablesChecked": 85,
+  "commonMarkTableErrors": 0,
+  "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+  "m1_3_r3_statusAtSubmission": "待验收 + 待结论（未代签 L3）"
+}

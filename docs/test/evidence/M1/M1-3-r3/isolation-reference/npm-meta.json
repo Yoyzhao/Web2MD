@@ -1,0 +1,965 @@
+[
+  {
+    "name": "@codemirror/commands",
+    "current": "6.11.2",
+    "latest": "6.11.2",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 4,
+    "distTags": {
+      "latest": "6.11.2"
+    }
+  },
+  {
+    "name": "@codemirror/lang-html",
+    "current": "6.4.12",
+    "latest": "6.4.12",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 9,
+    "distTags": {
+      "latest": "6.4.12"
+    }
+  },
+  {
+    "name": "@codemirror/lang-markdown",
+    "current": "6.5.3",
+    "latest": "6.5.3",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 7,
+    "distTags": {
+      "latest": "6.5.3"
+    }
+  },
+  {
+    "name": "@codemirror/state",
+    "current": "6.7.6",
+    "latest": "6.7.6",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 1,
+    "distTags": {
+      "latest": "6.7.6"
+    }
+  },
+  {
+    "name": "@codemirror/view",
+    "current": "6.44.4",
+    "latest": "6.44.5",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 4,
+    "distTags": {
+      "edit-context": "6.26.4-edit-context.1",
+      "beta": "6.39.0-beta.5",
+      "latest": "6.44.5"
+    }
+  },
+  {
+    "name": "@mozilla/readability",
+    "current": "0.6.0",
+    "latest": "0.6.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": ">=14.0.0"
+    },
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "latest": "0.6.0"
+    }
+  },
+  {
+    "name": "@radix-ui/react-checkbox",
+    "current": "1.4.6",
+    "latest": "1.4.6",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "@types/react": "*",
+      "@types/react-dom": "*"
+    },
+    "depsCount": 8,
+    "distTags": {
+      "latest": "1.4.6",
+      "next": "1.4.7-rc.1798071517449"
+    }
+  },
+  {
+    "name": "@radix-ui/react-dialog",
+    "current": "1.3.6",
+    "latest": "1.3.6",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "@types/react": "*",
+      "@types/react-dom": "*"
+    },
+    "depsCount": 14,
+    "distTags": {
+      "latest": "1.3.6",
+      "next": "1.3.7-rc.1798071517449"
+    }
+  },
+  {
+    "name": "@radix-ui/react-popover",
+    "current": "1.4.1",
+    "latest": "1.4.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "@types/react": "*",
+      "@types/react-dom": "*"
+    },
+    "depsCount": 15,
+    "distTags": {
+      "latest": "1.4.1",
+      "next": "1.5.0-rc.1798071517449"
+    }
+  },
+  {
+    "name": "@radix-ui/react-radio-group",
+    "current": "1.5.6",
+    "latest": "1.5.6",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "@types/react": "*",
+      "@types/react-dom": "*"
+    },
+    "depsCount": 10,
+    "distTags": {
+      "latest": "1.5.6",
+      "next": "1.5.7-rc.1798071517449"
+    }
+  },
+  {
+    "name": "@radix-ui/react-select",
+    "current": "2.5.1",
+    "latest": "2.5.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "@types/react": "*",
+      "@types/react-dom": "*"
+    },
+    "depsCount": 19,
+    "distTags": {
+      "latest": "2.5.1",
+      "next": "2.5.2-rc.1798071517449"
+    }
+  },
+  {
+    "name": "@radix-ui/react-tooltip",
+    "current": "1.5.1",
+    "latest": "1.5.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc",
+      "@types/react": "*",
+      "@types/react-dom": "*"
+    },
+    "depsCount": 14,
+    "distTags": {
+      "latest": "1.5.1",
+      "next": "1.5.2-rc.1798071517449"
+    }
+  },
+  {
+    "name": "dompurify",
+    "current": "3.5.2",
+    "latest": "3.5.2",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 1,
+    "distTags": {
+      "latest": "3.5.2"
+    }
+  },
+  {
+    "name": "fflate",
+    "current": "0.8.4",
+    "latest": "0.8.4",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "latest": "0.8.4"
+    }
+  },
+  {
+    "name": "lucide-react",
+    "current": "1.94.0",
+    "latest": "1.96.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+      "@types/react": "*"
+    },
+    "depsCount": 0,
+    "distTags": {
+      "beta": "0.266.0-beta.0",
+      "dev": "0.554.0-rc.0",
+      "next": "1.3.0",
+      "latest": "1.96.0"
+    }
+  },
+  {
+    "name": "markdown-it",
+    "current": "15.2.0",
+    "latest": "15.2.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 6,
+    "distTags": {
+      "v14-legacy": "14.4.0",
+      "latest": "15.2.1"
+    }
+  },
+  {
+    "name": "react",
+    "current": "19.3.1",
+    "latest": "19.3.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": ">=0.10.0"
+    },
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "beta": "19.0.0-beta-26f2496093-20240514",
+      "rc": "19.0.0-rc.1",
+      "next": "19.3.0-canary-d5736f09-20260507",
+      "latest": "19.3.1",
+      "backport": "19.1.10",
+      "experimental": "0.0.0-experimental-0572957b-20261221",
+      "canary": "19.3.0-canary-0572957b-20261221"
+    }
+  },
+  {
+    "name": "react-dom",
+    "current": "19.3.1",
+    "latest": "19.3.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "react": "^19.3.1"
+    },
+    "depsCount": 1,
+    "distTags": {
+      "beta": "19.0.0-beta-26f2496093-20240514",
+      "rc": "19.0.0-rc.1",
+      "next": "19.3.0-canary-d5736f09-20260507",
+      "latest": "19.3.1",
+      "backport": "19.1.10",
+      "experimental": "0.0.0-experimental-0572957b-20261221",
+      "canary": "19.3.0-canary-0572957b-20261221"
+    }
+  },
+  {
+    "name": "turndown",
+    "current": "7.2.5",
+    "latest": "7.2.5",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "npm": ">=9",
+      "node": ">=18"
+    },
+    "peerDependencies": null,
+    "depsCount": 1,
+    "distTags": {
+      "latest": "7.2.5"
+    }
+  },
+  {
+    "name": "turndown-plugin-gfm",
+    "current": "1.0.2",
+    "latest": "1.0.2",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "latest": "1.0.2"
+    }
+  },
+  {
+    "name": "yaml",
+    "current": "2.9.1",
+    "latest": "2.9.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": ">= 14.6"
+    },
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "next": "3.0.0-2",
+      "latest": "2.9.1"
+    }
+  },
+  {
+    "name": "zod",
+    "current": "4.6.7",
+    "latest": "4.6.7",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "next": "3.25.0-beta.20250519T094321",
+      "alpha": "3.25.68-alpha.11",
+      "beta": "4.1.13-beta.0",
+      "canary": "4.5.0-canary.20260828T171753",
+      "latest": "4.6.7"
+    }
+  },
+  {
+    "name": "@eslint/js",
+    "current": "10.0.1",
+    "latest": "10.0.1",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^20.19.0 || ^22.13.0 || >=24"
+    },
+    "peerDependencies": {
+      "eslint": "^10.0.0"
+    },
+    "depsCount": 0,
+    "distTags": {
+      "next": "10.0.0-rc.0",
+      "latest": "10.0.1",
+      "maintenance": "9.39.5"
+    }
+  },
+  {
+    "name": "@tailwindcss/vite",
+    "current": "4.3.5",
+    "latest": "4.3.5",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "vite": "^5.2.0 || ^6 || ^7 || ^8"
+    },
+    "depsCount": 3,
+    "distTags": {
+      "internal": "0.0.0-internal.b2586d4e",
+      "next": "4.0.0",
+      "latest": "4.3.5",
+      "insiders": "0.0.0-insiders.Xe4b450a"
+    }
+  },
+  {
+    "name": "@types/node",
+    "current": "24.19.5",
+    "latest": "26.6.12",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 1,
+    "distTags": {
+      "ts2.5": "12.12.6",
+      "ts2.3": "12.12.6",
+      "ts2.4": "12.12.6",
+      "ts2.7": "12.12.6",
+      "ts2.6": "12.12.6",
+      "ts2.1": "12.12.6",
+      "ts2.2": "12.12.6",
+      "ts2.0": "12.12.6",
+      "ts2.8": "13.13.4",
+      "ts2.9": "14.0.1",
+      "ts3.0": "14.6.0",
+      "ts3.1": "14.10.1",
+      "ts3.2": "14.14.9",
+      "ts3.3": "14.14.20",
+      "ts3.4": "14.14.31",
+      "ts3.5": "15.6.1",
+      "ts3.6": "16.6.2",
+      "ts3.7": "16.11.7",
+      "ts3.8": "17.0.21",
+      "ts3.9": "17.0.41",
+      "ts4.0": "18.7.14",
+      "ts4.1": "18.11.9",
+      "ts4.2": "18.15.3",
+      "ts4.3": "20.6.0",
+      "ts4.4": "20.6.0",
+      "ts4.5": "20.10.0",
+      "ts4.6": "20.11.25",
+      "ts4.7": "20.14.8",
+      "ts4.8": "22.9.0",
+      "ts4.9": "22.9.3",
+      "ts5.0": "22.13.14",
+      "ts5.1": "24.1.0",
+      "ts5.2": "25.5.0",
+      "ts5.3": "25.9.3",
+      "ts5.4": "25.9.3",
+      "ts5.5": "25.9.3",
+      "ts7.0": "26.6.12",
+      "ts5.8": "26.6.12",
+      "latest": "26.6.12",
+      "ts6.0": "26.6.12",
+      "ts5.6": "26.6.12",
+      "ts5.9": "26.6.12",
+      "ts5.7": "26.6.12",
+      "ts7.1": "26.6.12",
+      "old-version": "22.20.8"
+    }
+  },
+  {
+    "name": "@types/react",
+    "current": "19.3.4",
+    "latest": "19.3.4",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 1,
+    "distTags": {
+      "ts2.0": "15.0.1",
+      "ts2.1": "15.0.20",
+      "ts2.2": "15.0.30",
+      "ts2.3": "16.0.36",
+      "ts2.4": "16.0.36",
+      "ts2.5": "16.0.36",
+      "ts2.7": "16.4.7",
+      "ts2.6": "16.4.7",
+      "ts2.8": "16.9.34",
+      "ts2.9": "16.9.35",
+      "ts3.0": "16.9.46",
+      "ts3.1": "16.9.49",
+      "ts3.2": "16.9.56",
+      "ts3.3": "17.0.0",
+      "ts3.4": "17.0.2",
+      "ts3.5": "17.0.8",
+      "ts3.6": "17.0.19",
+      "ts3.7": "17.0.35",
+      "ts3.8": "17.0.39",
+      "ts3.9": "18.0.12",
+      "ts4.0": "18.0.18",
+      "ts4.1": "18.0.25",
+      "ts4.2": "18.0.28",
+      "ts4.4": "18.2.21",
+      "ts4.3": "18.2.21",
+      "ts4.5": "18.2.39",
+      "ts4.6": "18.2.64",
+      "ts4.7": "18.3.3",
+      "ts4.9": "18.3.12",
+      "ts4.8": "18.3.12",
+      "ts5.0": "19.0.12",
+      "ts5.1": "19.1.9",
+      "ts5.2": "19.2.14",
+      "ts5.5": "19.2.17",
+      "ts5.3": "19.2.17",
+      "ts5.4": "19.2.17",
+      "ts7.1": "19.3.4",
+      "ts5.7": "19.3.4",
+      "latest": "19.3.4",
+      "ts5.9": "19.3.4",
+      "ts7.0": "19.3.4",
+      "ts5.6": "19.3.4",
+      "ts5.8": "19.3.4",
+      "ts6.0": "19.3.4",
+      "old-version": "16.14.72"
+    }
+  },
+  {
+    "name": "@types/react-dom",
+    "current": "19.3.0",
+    "latest": "19.3.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": {
+      "@types/react": "^19.3.0"
+    },
+    "depsCount": 0,
+    "distTags": {
+      "ts2.0": "0.14.20",
+      "ts2.1": "15.5.0",
+      "ts2.2": "15.5.0",
+      "ts2.5": "16.0.3",
+      "ts2.3": "16.0.3",
+      "ts2.4": "16.0.3",
+      "ts2.7": "16.0.6",
+      "ts2.6": "16.0.6",
+      "ts2.8": "16.9.7",
+      "ts3.0": "16.9.8",
+      "ts2.9": "16.9.8",
+      "ts3.1": "16.9.8",
+      "ts3.2": "16.9.9",
+      "ts3.3": "17.0.0",
+      "ts3.4": "17.0.1",
+      "ts3.5": "17.0.5",
+      "ts3.6": "17.0.9",
+      "ts3.8": "17.0.11",
+      "ts3.7": "17.0.11",
+      "ts3.9": "18.0.5",
+      "ts4.0": "18.0.6",
+      "ts4.1": "18.0.9",
+      "ts4.2": "18.0.11",
+      "ts4.4": "18.2.7",
+      "ts4.3": "18.2.7",
+      "ts4.5": "18.2.17",
+      "ts4.6": "18.2.21",
+      "ts4.7": "18.3.0",
+      "ts4.8": "18.3.1",
+      "ts4.9": "18.3.1",
+      "ts5.0": "19.0.4",
+      "ts5.1": "19.1.7",
+      "ts5.2": "19.2.3",
+      "ts5.5": "19.2.3",
+      "ts5.3": "19.2.3",
+      "ts5.4": "19.2.3",
+      "ts5.8": "19.3.0",
+      "ts5.7": "19.3.0",
+      "ts6.0": "19.3.0",
+      "ts5.9": "19.3.0",
+      "ts7.0": "19.3.0",
+      "ts5.6": "19.3.0",
+      "latest": "19.3.0",
+      "ts7.1": "19.3.0"
+    }
+  },
+  {
+    "name": "@types/turndown",
+    "current": "5.0.6",
+    "latest": "5.0.6",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "ts3.2": "5.0.0",
+      "ts2.9": "5.0.0",
+      "ts3.5": "5.0.0",
+      "ts3.4": "5.0.0",
+      "ts3.3": "5.0.0",
+      "ts2.7": "5.0.0",
+      "ts2.8": "5.0.0",
+      "ts3.0": "5.0.0",
+      "ts3.1": "5.0.0",
+      "ts4.0": "5.0.1",
+      "ts3.8": "5.0.1",
+      "ts3.7": "5.0.1",
+      "ts3.9": "5.0.1",
+      "ts3.6": "5.0.1",
+      "ts4.1": "5.0.1",
+      "ts4.2": "5.0.1",
+      "ts4.3": "5.0.2",
+      "ts4.4": "5.0.2",
+      "ts4.6": "5.0.4",
+      "ts4.7": "5.0.4",
+      "ts4.5": "5.0.4",
+      "ts5.0": "5.0.5",
+      "ts5.1": "5.0.5",
+      "ts4.8": "5.0.5",
+      "ts4.9": "5.0.5",
+      "ts5.4": "5.0.6",
+      "latest": "5.0.6",
+      "ts5.3": "5.0.6",
+      "ts5.2": "5.0.6",
+      "ts5.6": "5.0.6",
+      "ts5.9": "5.0.6",
+      "ts5.7": "5.0.6",
+      "ts6.0": "5.0.6",
+      "ts5.8": "5.0.6",
+      "ts7.0": "5.0.6",
+      "ts5.5": "5.0.6",
+      "ts7.1": "5.0.6"
+    }
+  },
+  {
+    "name": "@vitejs/plugin-react",
+    "current": "5.2.0",
+    "latest": "6.4.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peerDependencies": {
+      "vite": "^8.0.0",
+      "oxc-transform-react": ">=0.152.0 <0.165.0",
+      "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0",
+      "babel-plugin-react-compiler": "^1.0.0"
+    },
+    "depsCount": 1,
+    "distTags": {
+      "alpha": "3.0.0-alpha.2",
+      "beta": "6.0.0-beta.0",
+      "latest": "6.4.0"
+    }
+  },
+  {
+    "name": "eslint",
+    "current": "10.17.0",
+    "latest": "10.17.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^20.19.0 || ^22.13.0 || >=24"
+    },
+    "peerDependencies": {
+      "jiti": "*"
+    },
+    "depsCount": 30,
+    "distTags": {
+      "es6jsx": "0.11.0-alpha.0",
+      "next": "10.0.0-rc.2",
+      "maintenance": "9.39.5",
+      "latest": "10.17.0"
+    }
+  },
+  {
+    "name": "jsdom",
+    "current": "31.3.0",
+    "latest": "31.3.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+    },
+    "peerDependencies": {
+      "@napi-rs/canvas": "^1.0.13"
+    },
+    "depsCount": 19,
+    "distTags": {
+      "latest": "31.3.0"
+    }
+  },
+  {
+    "name": "tailwindcss",
+    "current": "4.3.5",
+    "latest": "4.3.5",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 0,
+    "distTags": {
+      "next": "4.0.0",
+      "v3-lts": "3.4.19",
+      "latest": "4.3.5",
+      "insiders": "0.0.0-insiders.Xe4b450a"
+    }
+  },
+  {
+    "name": "typescript",
+    "current": "5.9.3",
+    "latest": "7.1.2",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": ">=16.20.0"
+    },
+    "peerDependencies": null,
+    "depsCount": 21,
+    "distTags": {
+      "dev": "3.9.4",
+      "tag-for-publishing-older-releases": "4.1.6",
+      "insiders": "4.6.2-insiders.20220225",
+      "latest": "7.1.2",
+      "beta": "7.1.0-beta",
+      "rc": "7.1.1-rc",
+      "next": "7.2.0-dev.20261217.1"
+    }
+  },
+  {
+    "name": "typescript-eslint",
+    "current": "8.77.0",
+    "latest": "8.77.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
+    },
+    "peerDependencies": {
+      "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
+      "typescript": ">=4.8.4 <6.1.0"
+    },
+    "depsCount": 4,
+    "distTags": {
+      "rc-v8": "8.0.0-alpha.62",
+      "latest": "8.77.0",
+      "canary": "8.77.1-alpha.14"
+    }
+  },
+  {
+    "name": "vite",
+    "current": "7.3.8",
+    "latest": "8.4.6",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^20.19.0 || >=22.12.0"
+    },
+    "peerDependencies": {
+      "tsx": "^4.8.1",
+      "jiti": ">=1.21.0",
+      "less": "^4.0.0",
+      "sass": "^1.70.0",
+      "yaml": "^2.4.2",
+      "stylus": ">=0.54.8",
+      "terser": "^5.16.0",
+      "esbuild": "^0.27.0 || ^0.28.0",
+      "sugarss": "^5.0.0",
+      "@types/node": "^20.19.0 || >=22.12.0",
+      "sass-embedded": "^1.70.0",
+      "@vitejs/devtools": "^0.7.1 || ^0.8.0 || ^0.9.0"
+    },
+    "depsCount": 5,
+    "distTags": {
+      "alpha": "6.0.0-alpha.24",
+      "previous": "6.4.6",
+      "beta": "8.5.0-beta.0",
+      "latest": "8.4.6"
+    }
+  },
+  {
+    "name": "vitest",
+    "current": "5.1.2",
+    "latest": "5.1.2",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": {
+      "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+    },
+    "peerDependencies": {
+      "vite": "^6.4.0 || ^7.0.0 || ^8.0.0",
+      "jsdom": "*",
+      "happy-dom": "*",
+      "@vitest/ui": "5.1.2",
+      "@types/node": "^22.0.0 || >=24.0.0",
+      "@edge-runtime/vm": "*",
+      "@opentelemetry/api": "^1.9.0",
+      "@vitest/coverage-v8": "5.1.2",
+      "@vitest/browser-preview": "5.1.2",
+      "@vitest/coverage-istanbul": "5.1.2",
+      "@vitest/browser-playwright": "5.1.2",
+      "@vitest/browser-webdriverio": "^5.0.0-beta.5 || >=5.0.0"
+    },
+    "depsCount": 13,
+    "distTags": {
+      "V3": "3.2.7",
+      "rc": "5.0.0-rc.4",
+      "V4": "4.1.12",
+      "latest": "5.1.2",
+      "beta": "5.2.0-beta.3"
+    }
+  },
+  {
+    "name": "@types/markdown-it",
+    "current": null,
+    "latest": "14.2.0",
+    "publishedAt": null,
+    "ageHours": null,
+    "pass24h": false,
+    "deprecated": null,
+    "license": null,
+    "engines": null,
+    "peerDependencies": null,
+    "depsCount": 2,
+    "distTags": {
+      "ts2.1": "0.0.5",
+      "ts2.2": "0.0.5",
+      "ts2.0": "0.0.5",
+      "ts2.3": "0.0.9",
+      "ts2.5": "0.0.9",
+      "ts2.7": "0.0.9",
+      "ts2.6": "0.0.9",
+      "ts2.4": "0.0.9",
+      "ts2.8": "10.0.1",
+      "ts2.9": "10.0.1",
+      "ts3.0": "10.0.2",
+      "ts3.1": "10.0.2",
+      "ts3.2": "10.0.3",
+      "ts3.4": "12.0.1",
+      "ts3.5": "12.0.1",
+      "ts3.3": "12.0.1",
+      "ts3.6": "12.2.0",
+      "ts3.8": "12.2.3",
+      "ts4.1": "12.2.3",
+      "ts4.0": "12.2.3",
+      "ts4.2": "12.2.3",
+      "ts3.9": "12.2.3",
+      "ts3.7": "12.2.3",
+      "ts4.3": "13.0.1",
+      "ts4.4": "13.0.1",
+      "ts4.6": "13.0.7",
+      "ts4.5": "13.0.7",
+      "ts4.7": "14.1.1",
+      "ts5.5": "14.1.2",
+      "ts4.9": "14.1.2",
+      "ts5.4": "14.1.2",
+      "ts5.3": "14.1.2",
+      "ts4.8": "14.1.2",
+      "ts5.0": "14.1.2",
+      "ts5.1": "14.1.2",
+      "ts5.2": "14.1.2",
+      "ts5.8": "14.2.0",
+      "ts6.0": "14.2.0",
+      "ts5.7": "14.2.0",
+      "ts5.9": "14.2.0",
+      "ts5.6": "14.2.0",
+      "latest": "14.2.0",
+      "ts7.0": "14.2.0",
+      "ts7.1": "14.2.0"
+    }
+  }
+]

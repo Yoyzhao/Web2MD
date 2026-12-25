@@ -1,0 +1,27 @@
+{
+  "mode": "preview",
+  "checks": {
+    "serverUp": true,
+    "mounted": true,
+    "pasteTabClicked": true,
+    "pasteMarkdown": {
+      "ok": true,
+      "text": "---\ntitle: \"深测文章Zeta\"\ncreated: \"2026-12-25\"\n---\n\n\n# 深测主标题Zeta\n\n\n这是用于验证真实浏览器本地转换链路的第一段正文，包含足够多的文字以确保正文提取器将其识别为有效内容块而不会被误判为空壳。\n\n\n第二段正文继续补充实际技术细节，例如流水线顺序、样式表保留、基准地址注入以及任务列表勾选状态必须完整保留。\n\n\n第三段正文确保总字数充分超过阈值，并附带相对链接以便验证基准 URL 是否正确改写为原站绝对地址。\n\n\n```python\ndef compute():\n    return 42\n```\n\n\n-   已完成事项甲\n-   待办事项乙\n\n\n参考文档请见 [相对文档链接](https://deep-probe.example.org/blog/post/rel-doc)。"
+    },
+    "hasH1": true,
+    "hasCheckbox": false,
+    "hasAbsLink": true,
+    "hasCode": true,
+    "noAdText": true,
+    "switchModeWorks": true,
+    "uncaughtExceptionsZero": true,
+    "consoleErrorsFilteredZero": true
+  },
+  "exceptions": [],
+  "consoleErrors": [],
+  "logErrors": [
+    "network: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "allPassed": false,
+  "filteredConsoleErrors": []
+}

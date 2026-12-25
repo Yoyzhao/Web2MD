@@ -1,0 +1,5 @@
+[WARN] The store at E:\.pnpm-store\v11 is not used because packages cannot be hard linked from it into this project. Using the store at C:\.pnpm-store\v11 instead. Set storeDir to choose the store.
+✓ Lockfile passes supply-chain policies (verified 569ms ago)
+Lockfile is up to date, resolution step is skipped
+Done in 160ms using pnpm v12.23.0
+

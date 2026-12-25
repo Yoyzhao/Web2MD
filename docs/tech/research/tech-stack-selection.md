@@ -1,9 +1,9 @@
 # 技术选型调研、依赖版本门控与关键架构 Spike 验证记录
 
-- 版本：`v1.1`（步骤 3 评审整改权威调研与依赖评估记录，对应验收修订 `M1-3-r2`）
+- 版本：`v1.1`（步骤 3 评审整改权威调研与依赖评估记录，对应验收修订 `M1-3-r2`；**2026-12-25 增补指针**：前端构建工具链 Vite 8 及 `lucide-react`/`markdown-it` 补丁升级的候选与全量验证记录见 [vite8-toolchain-upgrade-research.md](vite8-toolchain-upgrade-research.md)，属 `CHG-20261225-01` / `M1-3-r3` 提交候选，当前 `待验收 + 待结论`；本文下表保留 2026-12-24 基准时刻包龄的历史事实不改写）
 - 日期：2026-12-24
 - 需求基线：[PRD v0.7（冻结）](../../prd/prd.md)，SHA256 `5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480`
-- 关联产出：[技术架构](../tech-arch.md)、[API 契约与数据字典](../api-contract.md)、[开发环境信息](../../info/dev/dev-info.md)、[ADR-001](../arch/ADR-001-前后端技术栈与本地资源打包选型.md)、[ADR-002](../arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md)、[ADR-003](../arch/ADR-003-本地交付运行形态与端口约定.md)、[ADR-004](../arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md)
+- 关联产出：[技术架构](../tech-arch.md)、[API 契约与数据字典](../api-contract.md)、[开发环境信息](../../info/dev/dev-info.md)、[ADR-001](../arch/ADR-001-前后端技术栈与本地资源打包选型.md)、[ADR-002](../arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md)、[ADR-003](../arch/ADR-003-本地交付运行形态与端口约定.md)、[ADR-004](../arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md)；2026-12-25 工具链升级增补：[ADR-005](../arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md)（`提议`）、[vite8-toolchain-upgrade-research.md](vite8-toolchain-upgrade-research.md)
 - 验收记录引用：[project-progress.md](../../plan/project-progress.md) 的 [M1-3-r2](../../plan/project-progress.md#m1-3-r2)（已于 2026-12-24 14:04 随 `M1-3-r2` 用户验收通过生效；当前阶段与验收状态统一以 `project-progress.md` 为准）
 - 文档生命周期状态：活跃
 - 生效依据：本记录作为步骤 3 选型与依赖版本基线的权威证据文档，已随 `M1-3-r2` 于 2026-12-24 14:04 用户验收通过生效；本记录中的验证证据均区分“已执行（含实测数据）”与“待实现后验证”

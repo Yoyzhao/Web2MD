@@ -1,0 +1,141 @@
+{
+  "recordId": "M1-3-r3",
+  "milestone": "M1",
+  "stage": "3",
+  "statusAtSubmission": "待验收 + 待结论",
+  "submittedAt": "2026-12-25 13:44（UTC+8）",
+  "date": "2026-12-25",
+  "supersedesSubmission": "无（M1-3-r2 为上一轮已验收通过基线，非待验收失效；本轮为已验收阶段工具链子集修订后的首次 r3 提交，M1-3-r2 记录与快照原样保留）",
+  "changeId": "CHG-20261225-01",
+  "adrIds": [
+    "ADR-005（提议）",
+    "ADR-001（部分子项拟被取代，已接受历史记录保留）"
+  ],
+  "baseline": {
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "localGitBaselineCommit": "10917f33118265ca9d1aba691bf3a3f58ced8562",
+    "gitCommitAuthorizedByUser": "验证通过后本地提交并推送（检查点提交，非 L3 验收通过）",
+    "skillVersionCreatedBaseline": "general-1.71.8",
+    "skillVersionExecuting": "general-1.72.0",
+    "apiContractUnchanged": "api-contract.md v1.2 本轮零修改",
+    "acceptedStep3BaselineBeforeSubmission": "M1-3-r2（tech-arch v1.1）在 M1-3-r3 L3 通过前仍为已验收历史基线"
+  },
+  "snapshotDirRepoRelative": "docs/test/evidence/M1/M1-3-r3/submission-snapshot",
+  "files": [
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "b91ee7f1832328558e38ec141c9f91d64caa700c874609de88b71b9a77a51433",
+      "sizeBytes": 56433
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "13de74771f3b88b74a9c54db75cb33a0f3318255311427e293f514c1d5585b5c",
+      "sizeBytes": 315105
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5C.md",
+      "sha256": "63675d785ef302008a4d8e9f746952b6036c4120a69f2eac67afdb020940a620",
+      "sizeBytes": 266520
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "sizeBytes": 190944
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "sha256": "03c33cae852e58898bf3564c309d3899adfb875a580ae07028f6b223cc5f4d30",
+      "sizeBytes": 16767
+    },
+    {
+      "path": "docs/tech/INDEX.md",
+      "sha256": "1839d6cabe5cf83f7ecc1687c46018051bd2120e3fe24789e2bae85e66fae374",
+      "sizeBytes": 3646
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "sha256": "4750fbb685cb4cf12493f55ebfcac3b5733e7345f5b12e567c8f09f94f7a98e6",
+      "sizeBytes": 209474
+    },
+    {
+      "path": "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md",
+      "sha256": "68263899b49b1305f1a9c0b047a9391407894f73c18dc2eb37c5e2a5c0541fe8",
+      "sizeBytes": 15209
+    },
+    {
+      "path": "docs/tech/arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md",
+      "sha256": "382118fa3f7536715078b191548c68603a10eb6cebbf56b497cf1ad168118b1c",
+      "sizeBytes": 11557
+    },
+    {
+      "path": "docs/tech/research/tech-stack-selection.md",
+      "sha256": "6a046f5b0af8c88a0fe21cf30a9f5c830a22463bc3e92f2044b211e12a2e5db9",
+      "sizeBytes": 78260
+    },
+    {
+      "path": "docs/tech/research/vite8-toolchain-upgrade-research.md",
+      "sha256": "f4c747f9ac51f48a6637c7274bef60568bb646e9c9cf784bc71a37a136fae167",
+      "sizeBytes": 28566
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "sha256": "274e7bd002769b86810b2a43f3ff17b416f729d9d7291c6e8c6acc1c8d5bef18",
+      "sizeBytes": 264539
+    },
+    {
+      "path": "docs/tech/功能变更.md",
+      "sha256": "4762c5951d056c04fb82692f5ede3ee75d37944cf6470a41b24793bd22250fa5",
+      "sizeBytes": 5739
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/browser-dev.json",
+      "sha256": "2fecfb345478192b72a5945375671f2eafd2f98291102acc7db12037b81bf091",
+      "sizeBytes": 1412
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/browser-preview.json",
+      "sha256": "f04048b0c43cdedfec23a45958fd004860655d2fb2ef2f9a215c7fc91c370e6b",
+      "sizeBytes": 1387
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/browser-running-5180.json",
+      "sha256": "19c6cb3994eb18dac07ef5341f7470fe3eb85db92f8251e6114fc393cc8ab027",
+      "sizeBytes": 1500
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/dev-server-5180-status.json",
+      "sha256": "2d836da5fe28f7fa9aa9336c61860bffd05999e28dac5f5dde135f5b3d87e753",
+      "sizeBytes": 2045
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/dist-stats.json",
+      "sha256": "cb26a2ed68ba0a5bc60e13fb726e260f1c775983c1f224dabd36df180a38efaf",
+      "sizeBytes": 1257
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/gate-results.json",
+      "sha256": "30b7baa66202a32bab03e914732d8468e4e659d684f3472218402c27d64b7fc0",
+      "sizeBytes": 5438
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-3-r3/t007-r3-verification.json",
+      "sha256": "1fddbbf50f6239ba628e585505e5834012afa7290d3f866001f073cbb9950fd3",
+      "sizeBytes": 4712
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "eea4b175866d23e0b36f1ce5248d828fa59034cf792c737e44916265af045542",
+      "sizeBytes": 1650
+    },
+    {
+      "path": "web/pnpm-lock.yaml",
+      "sha256": "a4c74b1a25cb2774b6a21dbf1a0d83bbe9be301fe3476d8dae027edc7ab54fab",
+      "sizeBytes": 134049
+    },
+    {
+      "path": "web/pnpm-workspace.yaml",
+      "sha256": "6e16f16183b597a244afe5210c178ee6e9b9e13bcc953d2f9caaca8ea8e998dd",
+      "sizeBytes": 56
+    }
+  ]
+}

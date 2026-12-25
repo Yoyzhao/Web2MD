@@ -1,0 +1,271 @@
+$ vitest run
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe[39m
+
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/core/images/images.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m src/state/prefs.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 13 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/state/sessionController.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/state/sessionReducer.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/views/workbenchShell.test.tsx.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/pipeline/step5Step6.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/components/compare/panels.test.tsx.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/render/render.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/pipeline/pipeline.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/api/api.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/turndown/factory.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/pipeline/step3Step4.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/engine.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/pipeline/step0Step2.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/Yoy/AppData/Local/Temp/w2m-deps-upgrade-research/TS7-probe/src/core/metadata/frontmatter.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:94
+ ❯ processTicksAndRejections node:internal/process/task_queues:105:5
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.2_@types+node@24_1fc4aedba7df7489ff31583d9f559fb9/node_modules/vitest/dist/chunks/index.6pLw0FLK.js:6039:5
+
+Caused by: TypeError: Cannot read properties of undefined (reading 'bind')
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/lib/interceptor/decompress.js:78:30
+ ❯ Module._compile node:internal/modules/cjs/loader:1554:14
+ ❯ Object..js node:internal/modules/cjs/loader:1706:10
+ ❯ Module.load node:internal/modules/cjs/loader:1289:32
+ ❯ Function._load node:internal/modules/cjs/loader:1108:12
+ ❯ TracingChannel.traceSync node:diagnostics_channel:322:14
+ ❯ wrapModuleLoad node:internal/modules/cjs/loader:220:24
+ ❯ Module.require node:internal/modules/cjs/loader:1311:12
+ ❯ require node:internal/modules/helpers:136:16
+ ❯ Object.<anonymous> node_modules/.pnpm/undici@8.14.1/node_modules/undici/index.js:56:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m42 passed[39m[22m[90m (42)[39m
+[2m     Errors [22m [1m[31m13 errors[39m[22m
+[2m   Start at [22m 13:10:23
+[2m   Duration [22m 2.37s[2m (transform 53%, import 35%, tests 8%, worker 4%)[22m
+
+[ELIFECYCLE] Test failed. See above for more details.
+

@@ -1,0 +1,11 @@
+=== Probe 1: core imports react (expect exit 1, no-restricted-imports) -> actual exit 1 ===
+E:\Desktop\Workspace2\Web2MD\web\src\core\__t007_boundary_probe__.ts
+  1:1  error  'react' import is restricted from being used. core 纯 TS 核心禁止依赖 React。  no-restricted-imports
+
+✖ 1 problem (1 error, 0 warnings)
+
+=== Probe 2: JSX dangerouslySetInnerHTML (expect exit 1, no-restricted-syntax) -> actual exit 1 ===
+E:\Desktop\Workspace2\Web2MD\web\src\__t007_dshi_probe__.tsx
+  1:37  error  禁止使用 dangerouslySetInnerHTML：Markdown 渲染预览与导出均走 DOMPurify 消毒与沙箱 iframe srcdoc。  no-restricted-syntax
+
+✖ 1 problem (1 error, 0 warnings)

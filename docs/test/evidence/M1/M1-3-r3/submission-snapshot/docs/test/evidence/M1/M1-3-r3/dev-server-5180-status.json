@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-25T13:34:12.311489+08:00",
+  "port": 5180,
+  "listeningPid": 37192,
+  "processCommandLine": "D:\\nvm\\v24.22.3\\node.exe E:\\Desktop\\Workspace2\\Web2MD\\web\\node_modules\\vite\\bin\\vite.js --host 127.0.0.1 --port 5180 --strictPort",
+  "nodeExecutable": "D:\\nvm\\v24.22.3\\node.exe",
+  "nodeVersion": "v24.22.3",
+  "launchMethod": "Win32_Process.Create 直接启动 node.exe 运行 vite.js（脱离工具调用 Job 清理，跨 Shell 调用存活已验证）",
+  "priorProcessNote": "原 PID 24988（12:47:03 启动）经 /@vite/client sourcemap 核验其内存 client.mjs 长度约 33.9KB 仍为 Vite 7.3.8（33,862B），热重载未替换服务端内核；按规则 9 核实进程链归属（34988→5380→11588→2996→24988 均属本工作区 pnpm dev，未触碰终端 pwsh 7736）后停旧并启动新实例（新 PID 37192）。中间一次 Start-Process 子进程在工具调用退出时被 Job 回收，已改用 Win32_Process.Create 并复验存活。",
+  "vitePackageVersionViaFs": "8.4.6",
+  "servedClientSourceLength": 43024,
+  "diskVite846ClientLengthNormalized": 42966,
+  "proxyHealthResponse": {
+    "status": "ok",
+    "version": "0.1.0",
+    "apiVersion": "v1"
+  },
+  "browserSmokeCoreFunctionalPassed": true,
+  "running5180MarkdownSha256": "71c9ae100c4948d2894207eadcb78f825335a550936d69b9819ac8d17bea0b87",
+  "baselineC_B0MarkdownSha256": "71c9ae100c4948d2894207eadcb78f825335a550936d69b9819ac8d17bea0b87",
+  "markdownIdenticalToVite738Baseline": true,
+  "hasCheckboxSyntaxNote": "探针输入含 disabled 属性 checkbox，流水线与 Vite 7.3.8 基线一致输出为普通列表文本（-   已完成事项甲）而非 [x]，Markdown 全文与 Vite 7.3.8 基线逐字节一致，非 Vite 8 回归",
+  "servedClientImportPath": "import \"/node_modules/.pnpm/vite@8.4.6_@types+node@24.1_7d174fa71c2732ab1eaf6bbb522c5f26/node_modules/vite/dist/client/env.mjs\";",
+  "servedClientSameLineCountAsVite846": true,
+  "servedClientDiffOnlyViteDefineAndImportRewrite": true
+}
