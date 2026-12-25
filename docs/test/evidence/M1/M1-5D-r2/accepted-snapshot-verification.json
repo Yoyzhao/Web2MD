@@ -1,0 +1,15 @@
+{
+  "checkedAt": "2026-12-25T21:52:39+08:00",
+  "submissionFilesChecked": 18,
+  "acceptedFilesChecked": 18,
+  "allChecksPassed": true,
+  "submissionManifestSha256Unchanged": "00c6aa93c6bd9aff962141a49ddf9231dfa02e97c62905abfc2b09e6fa43b7cf",
+  "acceptedManifestSha256": "dad02210d3730f1ca787c067bc9aa95f923e73740e6ad97e3ce63b0851605456",
+  "details": {
+    "submissionSnapshotImmutableUnchanged": true,
+    "acceptedSnapshotMatchesWorkingTreeAndManifest": true,
+    "backendCodeIdenticalToSubmissionSnapshot": true,
+    "historicalM1_5D_r1SnapshotsUnchanged": true,
+    "historicalM1_5D_r1Mismatches": []
+  }
+}

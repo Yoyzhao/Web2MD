@@ -1,7 +1,7 @@
 # Project Development Plan
 
 > 本文件为 Web2MD 高层里程碑计划（只保留里程碑与大致功能点）。任务状态、负责人、优先级、依赖与正式验收结论唯一维护在 [project-progress.md](project-progress.md)；阶段内任务方案与验证计划见 `docs/plan/tasks/M1/STEP-<stage>.md` 各阶段入口。
-> 已确认基线：[PRD v0.7（定稿冻结）](../prd/prd.md)、[tech-arch.md](../tech/tech-arch.md) `v1.1`、[api-contract.md](../tech/api-contract.md)（`v1.2` 已生效：第 1～5 节与数据字典承 `v1.1` 零改动，第 6 节随 `M1-5B-r2` 生效）、[dev-info.md](../info/dev/dev-info.md)（现行开发环境记录，技术栈基线 `v1.1`/`M1-3-r2`）与 `ADR-001`～`ADR-004`（已接受）。
+> 已确认基线：[PRD v0.7（定稿冻结）](../prd/prd.md)、[tech-arch.md](../tech/tech-arch.md) `v1.2`（`M1-3-r3` 已验收生效，历史 `M1-3-r2` 保留备查）、[api-contract.md](../tech/api-contract.md)（`v1.2` 已生效：第 1～5 节与数据字典承 `v1.1` 零改动，第 6 节随 `M1-5B-r2` 生效）、[dev-info.md](../info/dev/dev-info.md)（现行开发环境记录 `v1.5`）与 `ADR-001`～`ADR-005`（均已接受，其中 `ADR-001` 的 Vite 7 构建线及相关依赖版本子项由 `ADR-005` 部分取代）。
 
 ## 里程碑
 

@@ -1,0 +1,99 @@
+{
+  "revision": "M1-5D-r2",
+  "milestone": "M1",
+  "stage": "5D",
+  "createdAt": "2026-12-25T20:32:00+08:00",
+  "note": "Immutable submission snapshot for M1-5D-r2 (Bug-001 listen bind fix); do not overwrite.",
+  "files": [
+    {
+      "path": "server/app/core/config.py",
+      "sha256": "1723bb80eb1747c15d3fc561d2331dd9b1f55a1af89c63cbf7e19b0a1f7a591e",
+      "sizeBytes": 3643
+    },
+    {
+      "path": "server/app/__main__.py",
+      "sha256": "c1865891ec321778579f4365c3e36e3273c24b37a4118798933a6077b423c3f1",
+      "sizeBytes": 2837
+    },
+    {
+      "path": "server/.env.example",
+      "sha256": "b47fc2577cd1b5809437dc5645f5ca74b720c3ac40aba2c13e0308e973dd30b3",
+      "sizeBytes": 1659
+    },
+    {
+      "path": "server/tests/test_config_logging_schemas.py",
+      "sha256": "6feaa1a5f4b889e09ca5f2c40ad3a1fb99580184326d7d461179e8be7f7f46ed",
+      "sizeBytes": 17307
+    },
+    {
+      "path": "server/tests/test_startup_bind.py",
+      "sha256": "2579fce7d4275c9b6e00902b02c595242eef8bbc064a6d91be036d4bc5efc03c",
+      "sizeBytes": 12806
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "afc1768928043633564c1aa8fc4606231c2e8d6f98b182ad050164d00de3278e",
+      "sizeBytes": 381671
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5D.md",
+      "sha256": "5137cd5e2a694456db09eef91429a5859b0af93bbb0fa615011870d2f35bf87b",
+      "sizeBytes": 176448
+    },
+    {
+      "path": "docs/plan/project-dev-plan.md",
+      "sha256": "698f9894d48b6f96dffb1da637a02779f8aa1e1cadd115a66761ae6f550e5bf1",
+      "sizeBytes": 10391
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "7b3af14f6a1ad7463c7db1655e631b76ff305c9dce6ca48f3ad50ac57d738619",
+      "sizeBytes": 56990
+    },
+    {
+      "path": "docs/debug/bug-record.md",
+      "sha256": "0cd2432aef9b677f01b5d94bfddb452a8a35055d996aa1013f014da5cfd811a4",
+      "sizeBytes": 7869
+    },
+    {
+      "path": "docs/debug/bug-index.md",
+      "sha256": "aace44808aaa9445daf47601ef141410e47f392708744107ef6e03d6551fdd00",
+      "sizeBytes": 952
+    },
+    {
+      "path": "README.md",
+      "sha256": "963968191356e4e2ab73afcef6b2efd20e1c540339d6759b36d31dea7d1e8cd8",
+      "sizeBytes": 26208
+    },
+    {
+      "path": "docs/deploy/项目部署文档.md",
+      "sha256": "3f322eb45b0e58a079b5d881736c39bc3dfc23b6aa3266333771d1cd7b23c0cb",
+      "sizeBytes": 27149
+    },
+    {
+      "path": "docs/test/README.md",
+      "sha256": "054f15719c1b4eca7db371ba12fcbbed93e4f3edb0ea82b26bf6e531ba2bd94f",
+      "sizeBytes": 12239
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/m1-5d-r2-verification.json",
+      "sha256": "a4d7db250c57306f69e953fdff685987ea1baf8b31d8e76e52237955ef759e64",
+      "sizeBytes": 6648
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/structure-check-5d-r2.json",
+      "sha256": "befe53e0f47a5538fc184d2a4050029ef01ad697340172476bb33d34770007e7",
+      "sizeBytes": 85
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/scripts/run_m1_5d_r2_gates.py",
+      "sha256": "e3b89965fa5017c63cd76cca6422055e33da6c4199ad2448fe7410f38294618d",
+      "sizeBytes": 21267
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/scripts/build_submission_snapshot.py",
+      "sha256": "6e8609c12656e029f409b60cd189aa20e480b552741a4a16db01b870505ae210",
+      "sizeBytes": 2889
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "startedAt": "2026-12-25T20:25:54+08:00",
+  "gateName": "M1-5D-r2 全量质量门控与真实端口冒烟",
+  "checks": {
+    "uvSyncFrozenAndLockUnchanged": {
+      "result": {
+        "name": "01-uv-sync-frozen",
+        "argv": [
+          "C:\\Users\\Yoy\\.local\\bin\\uv.EXE",
+          "sync",
+          "--frozen"
+        ],
+        "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+        "exitCode": 0,
+        "durationMs": 58.7,
+        "log": "docs/test/evidence/M1/M1-5D-r2/logs/01-uv-sync-frozen.log",
+        "tail": "\n--- STDERR ---\nChecked 36 packages in 1ms\n"
+      },
+      "lockUnchanged": true
+    },
+    "ruff": {
+      "name": "02-ruff-check",
+      "argv": [
+        "E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+      "exitCode": 0,
+      "durationMs": 107.4,
+      "log": "docs/test/evidence/M1/M1-5D-r2/logs/02-ruff-check.log",
+      "tail": "All checks passed!\n"
+    },
+    "mypy": {
+      "name": "03-mypy-strict",
+      "argv": [
+        "E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "app"
+      ],
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+      "exitCode": 0,
+      "durationMs": 300.3,
+      "log": "docs/test/evidence/M1/M1-5D-r2/logs/03-mypy-strict.log",
+      "tail": "Success: no issues found in 36 source files\n"
+    },
+    "pytest": {
+      "name": "04-pytest-all",
+      "argv": [
+        "E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-W",
+        "error::DeprecationWarning",
+        "-q"
+      ],
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+      "exitCode": 0,
+      "durationMs": 30603.0,
+      "log": "docs/test/evidence/M1/M1-5D-r2/logs/04-pytest-all.log",
+      "tail": "........................................................................ [ 36%]\n........................................................................ [ 72%]\n......................................................                   [100%]\n198 passed in 30.16s\n"
+    },
+    "structure": {
+      "modulesChecked": 36,
+      "violations": [],
+      "cycles": [],
+      "passed": true
+    },
+    "dotenvKeys": {
+      "exampleKeys": [
+        "W2M_HOST",
+        "W2M_IMAGE_CONCURRENCY",
+        "W2M_LOG_LEVEL",
+        "W2M_PORT",
+        "W2M_TEMP_DIR",
+        "W2M_TEMP_TTL_MINUTES",
+        "W2M_TRUSTED_PROXY_URL"
+      ],
+      "devKeys": [
+        "W2M_HOST",
+        "W2M_IMAGE_CONCURRENCY",
+        "W2M_LOG_LEVEL",
+        "W2M_PORT",
+        "W2M_TEMP_DIR",
+        "W2M_TEMP_TTL_MINUTES",
+        "W2M_TRUSTED_PROXY_URL"
+      ],
+      "devIgnored": true,
+      "exampleNotIgnored": true,
+      "passed": true
+    },
+    "frontendZeroRegression": {
+      "webSrcDiff": "",
+      "webLockDiff": "",
+      "tsc": 0,
+      "eslint": 0,
+      "vitest": 0,
+      "vitestTail": " not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act\n\n\u001b[90mstderr\u001b[2m | src/views/workbench.test.tsx\u001b[2m > \u001b[22m\u001b[2mT-032 MetricsStrip / SplitPane / 工作台完整组装集成\u001b[2m > \u001b[22m\u001b[2m完整工作台导出 .md/.html 回调链路、文件输入面板替换占位与剪贴板复制降级\n\u001b[22m\u001b[39mAn update to WorkbenchView inside a test was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(() => {\n  /* fire events that update state */\n});\n/* assert on the output */\n\nThis ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act\n\n\u001b[90mstderr\u001b[2m | src/api/api.test.ts\u001b[2m > \u001b[22m\u001b[2mT-017 API 协议适配层\u001b[2m > \u001b[22m\u001b[2mfetchByUrl/fileApi/imageApi 请求格式正确（strict camelCase、FormData 字段与不手动设 Content-Type、batch clientKey 不符抛契约错）\n\u001b[22m\u001b[39m[w2m] 响应跨字段一致性核对失败 {\n  requestId: \u001b[1mnull\u001b[22m,\n  error: \u001b[32m'Error: 第 0 项 clientKey 不一致：期望 key-1，实际 key-2'\u001b[39m\n}\n\n",
+      "passed": true
+    },
+    "realPortSmoke": {
+      "port": 13605,
+      "passed": true,
+      "healthy": true,
+      "healthMs": 5.39,
+      "listeningEntries": [
+        [
+          "127.0.0.1",
+          28044
+        ]
+      ],
+      "bindLoopbackOnly": true,
+      "healthJson": {
+        "status": "ok",
+        "version": "0.1.0",
+        "apiVersion": "v1"
+      },
+      "healthHeadersOk": true,
+      "healthLatencyMs": 0.82,
+      "spaOk": true,
+      "fiveApis": {
+        "fetchAllowPrivate200": true,
+        "ssrfBlocked403": true,
+        "zipParseAndResource200": true,
+        "imageDownloadAndResource200": true,
+        "emptyFile400": true
+      },
+      "workingSetMB": 63.61,
+      "workingSetOk": true,
+      "releasedAfterStop": true,
+      "logHasExpectedRunningLine": true,
+      "logHasNoFalseNonLoopbackWarning": true
+    },
+    "port18080ConflictNoAutoIncrement": {
+      "exitCode": 3,
+      "listenerPidsBefore": [
+        2864
+      ],
+      "listenerPidsAfter": [
+        2864
+      ],
+      "port18081Untouched": true,
+      "logTail": "INFO:     Started server process [22732]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\nERROR:    [Errno 10048] error while attempting to bind on address ('127.0.0.1', 18080): [winerror 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。\nINFO:     Waiting for application shutdown.\nINFO:     Application shutdown complete.\n",
+      "existing18080StillHealthy": true,
+      "existing5180StillHealthy": true,
+      "passed": true
+    },
+    "noLeftoverTestProcesses": {
+      "leftoverPids": [],
+      "passed": true
+    }
+  },
+  "baselineListeners": {
+    "18080": [
+      [
+        "127.0.0.1",
+        2864
+      ]
+    ],
+    "5180": [
+      [
+        "127.0.0.1",
+        14008
+      ]
+    ]
+  },
+  "finishedAt": "2026-12-25T20:26:41+08:00",
+  "allChecksPassed": true
+}

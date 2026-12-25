@@ -1,0 +1,101 @@
+{
+  "revision": "M1-5D-r2",
+  "milestone": "M1",
+  "stage": "5D",
+  "acceptedAt": "2026-12-25T21:47:52+08:00",
+  "archivedAt": "2026-12-25T21:52:39+08:00",
+  "userFeedback": "验收通过 M1-5D-r2",
+  "sourceSubmissionManifestSha256": "00c6aa93c6bd9aff962141a49ddf9231dfa02e97c62905abfc2b09e6fa43b7cf",
+  "files": [
+    {
+      "path": "server/app/core/config.py",
+      "sha256": "1723bb80eb1747c15d3fc561d2331dd9b1f55a1af89c63cbf7e19b0a1f7a591e",
+      "sizeBytes": 3643
+    },
+    {
+      "path": "server/app/__main__.py",
+      "sha256": "c1865891ec321778579f4365c3e36e3273c24b37a4118798933a6077b423c3f1",
+      "sizeBytes": 2837
+    },
+    {
+      "path": "server/.env.example",
+      "sha256": "b47fc2577cd1b5809437dc5645f5ca74b720c3ac40aba2c13e0308e973dd30b3",
+      "sizeBytes": 1659
+    },
+    {
+      "path": "server/tests/test_config_logging_schemas.py",
+      "sha256": "6feaa1a5f4b889e09ca5f2c40ad3a1fb99580184326d7d461179e8be7f7f46ed",
+      "sizeBytes": 17307
+    },
+    {
+      "path": "server/tests/test_startup_bind.py",
+      "sha256": "2579fce7d4275c9b6e00902b02c595242eef8bbc064a6d91be036d4bc5efc03c",
+      "sizeBytes": 12806
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "f898cfe5ab12be8d08812d761e93560ec1695486aabc6af4566b78a73e007141",
+      "sizeBytes": 384418
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5D.md",
+      "sha256": "2772d49a35b32f47124d4df69ce22a9c886e69f7a7a1deaff9023687a7c0db5d",
+      "sizeBytes": 178501
+    },
+    {
+      "path": "docs/plan/project-dev-plan.md",
+      "sha256": "698f9894d48b6f96dffb1da637a02779f8aa1e1cadd115a66761ae6f550e5bf1",
+      "sizeBytes": 10391
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "aaece0ba893165a3feec04b2e9b61e4620b432217168be766eb7337d91442a02",
+      "sizeBytes": 56995
+    },
+    {
+      "path": "docs/debug/bug-record.md",
+      "sha256": "810a872911c98144c84a8bfaa1482a723c2c1800154f7464734dd21522e90dcf",
+      "sizeBytes": 8216
+    },
+    {
+      "path": "docs/debug/bug-index.md",
+      "sha256": "aace44808aaa9445daf47601ef141410e47f392708744107ef6e03d6551fdd00",
+      "sizeBytes": 952
+    },
+    {
+      "path": "README.md",
+      "sha256": "963968191356e4e2ab73afcef6b2efd20e1c540339d6759b36d31dea7d1e8cd8",
+      "sizeBytes": 26208
+    },
+    {
+      "path": "docs/deploy/项目部署文档.md",
+      "sha256": "15fe62179f6c0cde484b1699892d70a3ab6c93d882f2b88f618ff99806871fe7",
+      "sizeBytes": 27227
+    },
+    {
+      "path": "docs/test/README.md",
+      "sha256": "d69c72ec654fc7595fce1cbd6b0c8ddac0229fe546d613a14b74224ce2c1d4dd",
+      "sizeBytes": 12383
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/m1-5d-r2-verification.json",
+      "sha256": "a4d7db250c57306f69e953fdff685987ea1baf8b31d8e76e52237955ef759e64",
+      "sizeBytes": 6648
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/structure-check-5d-r2.json",
+      "sha256": "befe53e0f47a5538fc184d2a4050029ef01ad697340172476bb33d34770007e7",
+      "sizeBytes": 85
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/scripts/run_m1_5d_r2_gates.py",
+      "sha256": "e3b89965fa5017c63cd76cca6422055e33da6c4199ad2448fe7410f38294618d",
+      "sizeBytes": 21267
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5D-r2/scripts/build_submission_snapshot.py",
+      "sha256": "6e8609c12656e029f409b60cd189aa20e480b552741a4a16db01b870505ae210",
+      "sizeBytes": 2889
+    }
+  ]
+}

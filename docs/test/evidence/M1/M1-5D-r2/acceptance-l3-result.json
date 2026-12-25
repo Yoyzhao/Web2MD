@@ -1,0 +1,19 @@
+{
+  "revision": "M1-5D-r2",
+  "stage": "5D",
+  "conclusion": "已通过",
+  "userFeedbackOriginal": "验收通过 M1-5D-r2",
+  "acceptedAt": "2026-12-25T21:47:52+08:00",
+  "verifiedAt": "2026-12-25T21:52:39+08:00",
+  "authoritativeRecord": "docs/plan/project-progress.md#m1-5d-r2",
+  "submissionSnapshotManifestSha256": "00c6aa93c6bd9aff962141a49ddf9231dfa02e97c62905abfc2b09e6fa43b7cf",
+  "acceptedSnapshotManifestSha256": "dad02210d3730f1ca787c067bc9aa95f923e73740e6ad97e3ce63b0851605456",
+  "checks": {
+    "submissionSnapshotImmutableUnchanged": true,
+    "acceptedSnapshotMatchesWorkingTreeAndManifest": true,
+    "backendCodeIdenticalToSubmissionSnapshot": true,
+    "historicalM1_5D_r1SnapshotsUnchanged": true,
+    "historicalM1_5D_r1Mismatches": []
+  },
+  "authorizationBoundary": "仅 5D 阶段 L3 验收通过；不包含启动步骤 6、Git add/commit/push 或修改前端健康轮询小瑕疵"
+}

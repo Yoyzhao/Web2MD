@@ -12,7 +12,7 @@ import pytest
 from pydantic import BaseModel, ValidationError
 
 from app.core import constants as C
-from app.core.config import Settings, get_settings
+from app.core.config import Settings, get_settings, warn_non_loopback_host
 from app.core.logging import (
     LOG_FIELDS,
     JsonLogFormatter,
@@ -344,8 +344,14 @@ def test_settings_defaults_env_boundaries_and_lru_cache(
         monkeypatch.setenv("W2M_HOST", bind_all)
         with caplog.at_level(logging.WARNING, logger="app.core.config"):
             s_lan = Settings()
-        assert s_lan.host == bind_all
-        assert any("非回环" in rec.getMessage() or "局域网" in rec.getMessage() for rec in caplog.records)
+            assert s_lan.host == bind_all
+            assert not caplog.records  # Settings 实例化不产生告警副作用，统一由启动入口按实际生效 host 调用
+            warn_non_loopback_host(s_lan.host)
+        assert any("非回环" in rec.getMessage() and "局域网" in rec.getMessage() for rec in caplog.records)
+        caplog.clear()
+        with caplog.at_level(logging.WARNING, logger="app.core.config"):
+            warn_non_loopback_host("127.0.0.1")
+        assert not caplog.records
     finally:
         get_settings.cache_clear()
 
