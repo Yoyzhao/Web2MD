@@ -1,0 +1,60 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=2619.2
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [31m❯[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 230[2mms[22m[39m
+   [31m❯[39m T-012 流水线 Step 7–8 与 runPipeline 串联 [2m(8)[22m
+     [32m✓[39m Step 7 懒加载回填、URL 绝对化、零宽清理与临时标记清理，保留 data-tex 与 data-code-lang[32m 101[2mms[22m[39m
+     [32m✓[39m P0-5 用例 15：锁定 #custom 在 workDoc 同 uid 取节点，公式与代码去行号成果保留且无 uid 残留[32m 21[2mms[22m[39m
+     [32m✓[39m P0-5 用例 12：非法排除选择器与误指向锁定根容器的选择器不报错不删空锁定根[32m 11[2mms[22m[39m
+[31m     [31m×[31m P0-5 用例 13 与 iframe/meta：登录墙、分页、正常短文、截断与外部 iframe 警告准确[39m[32m 39[2mms[22m[39m
+     [32m✓[39m removedRegions 严格符合契约 4 字段、9 枚举与数字 uid 且无祖先嵌套重复，warnings 去重合法[32m 16[2mms[22m[39m
+     [32m✓[39m 正常与异常路径均通过 try/finally 调用 domHost.dispose 销毁离屏句柄，onProgress 按序触发[32m 20[2mms[22m[39m
+[31m     [31m×[31m 挂载文档带唯一 http(s) base 时 sourceDoc.baseURI 正确，转换源链接绝不指向 localhost[39m[32m 19[2mms[22m[39m
+     [32m✓[39m 契约边界自洽：originalCounts/sourceCounts 只属于 PipelineOutput 内部载体，不进入 ConversionResult 字段集[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m6 passed[39m[22m[90m (7)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m54 passed[39m[22m[90m (56)[39m
+[2m   Start at [22m 10:52:05
+[2m   Duration [22m 1.62s[2m (environment 64%, tests 15%, import 14%, transform 6%, worker 1%)[22m
+
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/core/pipeline/pipeline.test.ts[2m > [22mT-012 流水线 Step 7–8 与 runPipeline 串联[2m > [22mP0-5 用例 13 与 iframe/meta：登录墙、分页、正常短文、截断与外部 iframe 警告准确
+[31m[1mAssertionError[22m: expected 103 to be greater than or equal to 500[39m
+[36m [2m❯[22m src/core/pipeline/pipeline.test.ts:[2m164:39[22m[39m
+    [90m162|[39m     const pagHtml = `<html><body><article>${manyParas}<p>第 1 / 共 5 页</…
+    [90m163|[39m     const r2 = await runPipeline(makeInput(pagHtml, { contentMode: 'de…
+    [90m164|[39m     [34mexpect[39m(r2[33m.[39msourceCounts[33m.[39mtextChars)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m500[39m)[33m;[39m
+    [90m   |[39m                                       [31m^[39m
+    [90m165|[39m     const pgW = r2.warnings.find((w) => w.code === 'PAGINATION_PARTIAL…
+    [90m166|[39m     [34mexpect[39m(pgW)[33m.[39m[34mtoBeDefined[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/pipeline/pipeline.test.ts[2m > [22mT-012 流水线 Step 7–8 与 runPipeline 串联[2m > [22m挂载文档带唯一 http(s) base 时 sourceDoc.baseURI 正确，转换源链接绝不指向 localhost
+[31m[1mAssertionError[22m: expected '<div><div id="readability-page-1" cla…' to contain 'href="https://target-site.com/doc"'[39m
+
+Expected: [32m"href="https://target-site.com/doc""[39m
+Received: [31m"<div><div id="readability-page-1" class="page"><article><h1>防污染测试</h1><p>正文内容用于验证base前置注入后相对链接不会被解析到前端开发服务器地址去。正文内容用于验证base前置注入后相对链接不会被解析到前端开发服务器地址去。正文内容用于验证base前置注入后相对链接不会被解析到前端开发服务器地址去。正文内容用于验证base前置注入后相对链接不会被解析到前端开发服务器地址去。</p><p><a href="https://target-site.com/post/doc">文档链接</a>与<img src="https://target-site.com/img/a.png" alt="配图"></p></article></div></div>"[39m
+
+[36m [2m❯[22m src/core/pipeline/pipeline.test.ts:[2m301:37[22m[39m
+    [90m299|[39m       [34mmakeDeps[39m()[33m.[39mdeps[33m,[39m
+    [90m300|[39m     )[33m;[39m
+    [90m301|[39m     expect(out.convertedSourceHtml).toContain('href="https://target-si…
+    [90m   |[39m                                     [31m^[39m
+    [90m302|[39m     expect(out.convertedSourceHtml).toContain('src="https://target-sit…
+    [90m303|[39m     [34mexpect[39m(out[33m.[39mconvertedSourceHtml)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'localhost'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+

@@ -1,0 +1,13 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2230.0
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\api\api.test.ts
+   13:15  error  'FetchRequest' is defined but never used                               @typescript-eslint/no-unused-vars
+  185:5   error  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+E:\Desktop\Workspace2\Web2MD\web\src\api\client.ts
+  391:7  error  The value assigned to 'text' is not used in subsequent statements  no-useless-assignment
+
+✖ 3 problems (3 errors, 0 warnings)
+

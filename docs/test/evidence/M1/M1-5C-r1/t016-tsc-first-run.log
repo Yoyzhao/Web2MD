@@ -1,0 +1,5 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=2650.5
+
+src/core/engine.test.ts(2,32): error TS6133: 'vi' is declared but its value is never read.
+src/core/engine.test.ts(92,41): error TS2367: This comparison appears to be unintentional because the types '"LOGIN_WALL_SUSPECTED" | "TRUNCATED_SUSPECTED" | "PAGINATION_PARTIAL" | "SMART_FALLBACK" | "NON_WHITELIST_IFRAMES_REMOVED" | "LOCK_TARGET_LOST" | "INVALID_SELECTOR" | "EXCLUDE_ROOT_SKIPPED" | "IMAGE_CANDIDATES_TRUNCATED" | "LARGE_HTML_PERFORMANCE" | "PLAIN_TEXT_PASTE" | "SELECTION_EMPTY"' and '"ENCODING_META"' have no overlap.

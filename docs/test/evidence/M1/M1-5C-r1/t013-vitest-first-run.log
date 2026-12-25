@@ -1,0 +1,175 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=3040.6
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 238[2mms[22m[39m
+ [31m❯[39m src/core/turndown/factory.test.ts [2m([22m[2m11 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[32m 189[2mms[22m[39m
+   [31m❯[39m T-013 Turndown 工厂与自定义规则 [2m(11)[22m
+[31m     [31m×[31m P0-4 用例 1：默认输出 GFM 管道表、双波浪删除线、正则匹配任务列表与 python 围栏代码块[39m[32m 47[2mms[22m[39m
+     [32m✓[39m P0-4 用例 2：Turndown 原生参数变更后输出随之改变[32m 18[2mms[22m[39m
+     [32m✓[39m P0-4 用例 3：tables=false 时零表格输出，重开后恢复[32m 8[2mms[22m[39m
+[31m     [31m×[31m P0-4 用例 5 与围栏安全：竖线代码不被表格转义，indented 四空格，内嵌三反引号用四反引号围栏，非法语言过滤[39m[32m 9[2mms[22m[39m
+[31m     [31m×[31m P0-4 用例 6：公式行内/块级与开关降级、单元格换行折叠与单层竖线转义[39m[32m 20[2mms[22m[39m
+     [32m✓[39m 删除线/图片/空链接开关行为与含图片空链接保护[32m 13[2mms[22m[39m
+     [32m✓[39m I2 互斥：普通表管道回读行列矩阵正确、空白文本节点不影响首格管道、align 分隔符正确[32m 21[2mms[22m[39m
+[31m     [31m×[31m I2 复杂表 HTML 互斥回退：含 pre、colspan、rowspan 与嵌套表保留 HTML，回读后 pre 逐字相等[39m[32m 12[2mms[22m[39m
+     [32m✓[39m 无 th 表头的普通表不匹配 w2mTable，落入 GFM keep 回退输出 HTML table 且可回读[32m 12[2mms[22m[39m
+[31m     [31m×[31m 待验证线索闭环：linkStyle=referenced + 含链接复杂表时引用定义不插入 HTML table 内部且可回读[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m 多次实例化无规则污染且生产模块单向依赖静态扫描通过[39m[32m 17[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 173[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 326[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 386[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m7 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[31m6 failed[39m[22m[2m | [22m[1m[32m62 passed[39m[22m[90m (68)[39m
+[2m   Start at [22m 10:59:43
+[2m   Duration [22m 2.03s[2m (environment 65%, tests 17%, import 13%, transform 3%, worker 1%)[22m
+
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 6 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/core/turndown/factory.test.ts[2m > [22mT-013 Turndown 工厂与自定义规则[2m > [22mP0-4 用例 1：默认输出 GFM 管道表、双波浪删除线、正则匹配任务列表与 python 围栏代码块
+[31m[1mAssertionError[22m: expected '| 功能 | 状态 |\n| --- | --- |\n| 导出 | 可用…' not to match /~已废弃~/[39m
+
+[32m- Expected:[39m
+/~已废弃~/
+
+[31m+ Received:[39m
+"| 功能 | 状态 |
+| --- | --- |
+| 导出 | 可用 |
+
+~~已废弃~~与~~旧名~~与~~划线~~
+
+-   [x]  已完成任务
+-   [ ]  待办任务
+
+```python
+def hello():
+    print(\"hi\")
+```"
+
+[36m [2m❯[22m src/core/turndown/factory.test.ts:[2m54:26[22m[39m
+    [90m 52|[39m     [34mexpect[39m(markdown)[33m.[39m[34mtoContain[39m([32m'~~旧名~~'[39m)[33m;[39m
+    [90m 53|[39m     [34mexpect[39m(markdown)[33m.[39m[34mtoContain[39m([32m'~~划线~~'[39m)[33m;[39m
+    [90m 54|[39m     [34mexpect[39m(markdown)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/~已废弃~/[39m)[33m;[39m
+    [90m   |[39m                          [31m^[39m
+    [90m 55|[39m     [34mexpect[39m(markdown)[33m.[39m[34mtoMatch[39m([36m/^-\s+\[[xX]\]/m[39m)[33m;[39m
+    [90m 56|[39m     [34mexpect[39m(markdown)[33m.[39m[34mtoMatch[39m([36m/^-\s+\[ \]/m[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/turndown/factory.test.ts[2m > [22mT-013 Turndown 工厂与自定义规则[2m > [22mP0-4 用例 5 与围栏安全：竖线代码不被表格转义，indented 四空格，内嵌三反引号用四反引号围栏，非法语言过滤
+[31m[1mAssertionError[22m: expected '````markdown\n示例围栏：\n```js\nconsole.l…' to contain '\n````\n'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m-[39m
+[31m+ ````markdown[39m
+[31m+ 示例围栏：[39m
+[31m+ ```js[39m
+[31m+ console.log(1)[39m
+[31m+ ```[39m
+[31m+ 结束[39m
+[32m- ````[39m
+[32m-[39m
+[31m+ ````[39m
+
+[36m [2m❯[22m src/core/turndown/factory.test.ts:[2m128:18[22m[39m
+    [90m126|[39m     [35mconst[39m btMd [33m=[39m [34mconvert[39m(withBackticks)[33m.[39mmarkdown[33m;[39m
+    [90m127|[39m     [34mexpect[39m(btMd)[33m.[39m[34mtoContain[39m([32m'````markdown\n'[39m)[33m;[39m
+    [90m128|[39m     [34mexpect[39m(btMd)[33m.[39m[34mtoContain[39m([32m'\n````\n'[39m)[33m;[39m
+    [90m   |[39m                  [31m^[39m
+    [90m129|[39m     [34mexpect[39m(btMd)[33m.[39m[34mtoContain[39m([32m'```js\nconsole.log(1)\n```'[39m)[33m;[39m
+    [90m130|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/turndown/factory.test.ts[2m > [22mT-013 Turndown 工厂与自定义规则[2m > [22mP0-4 用例 6：公式行内/块级与开关降级、单元格换行折叠与单层竖线转义
+[31m[1mAssertionError[22m: expected '| 列1 | 列2 | 列3 |\n| --- | --- | --- |…' to contain '已转义 \| 保留'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 已转义 \| 保留[39m
+[31m+ | 列1 | 列2 | 列3 |[39m
+[31m+ | --- | --- | --- |[39m
+[31m+ [7m| 第一行<br>第二行 a \| b | [27m已转义 [7m\\[27m\| 保留[7m | <br>段落甲<br>段落乙<br> |[27m[39m
+
+[36m [2m❯[22m src/core/turndown/factory.test.ts:[2m169:20[22m[39m
+    [90m167|[39m     [34mexpect[39m(cellMd)[33m.[39m[34mtoContain[39m([32m'a \\| b'[39m)[33m;[39m
+    [90m168|[39m     [34mexpect[39m(cellMd)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'a \\\\| b'[39m)[33m;[39m
+    [90m169|[39m     [34mexpect[39m(cellMd)[33m.[39m[34mtoContain[39m([32m'已转义 \\| 保留'[39m)[33m;[39m [90m// 已转义 \| 不重复加反斜杠[39m
+    [90m   |[39m                    [31m^[39m
+    [90m170|[39m     [34mexpect[39m(cellMd)[33m.[39m[34mtoContain[39m([32m'<br>'[39m)[33m;[39m
+    [90m171|[39m     [35mconst[39m matrix [33m=[39m [34mreadTableMatrix[39m([34mparseRendered[39m(cellMd))[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/turndown/factory.test.ts[2m > [22mT-013 Turndown 工厂与自定义规则[2m > [22mI2 复杂表 HTML 互斥回退：含 pre、colspan、rowspan 与嵌套表保留 HTML，回读后 pre 逐字相等
+[31m[1mAssertionError[22m: expected 'if a | b:\n    print("x | y")\nnext_l…' to be 'if a | b:\n    print("x | y")\n\nnext…' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  if a | b:[22m
+[2m      print("x | y")[22m
+[32m-[39m
+[2m  next_line()[22m
+
+[36m [2m❯[22m src/core/turndown/factory.test.ts:[2m261:32[22m[39m
+    [90m259|[39m     [34mexpect[39m(preDoc[33m.[39m[34mquerySelectorAll[39m([32m'table'[39m))[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m260|[39m     [35mconst[39m preEl [33m=[39m preDoc[33m.[39m[34mquerySelector[39m([32m'td pre'[39m)[33m;[39m
+    [90m261|[39m     [34mexpect[39m(preEl[33m?.[39mtextContent)[33m.[39m[34mtoBe[39m(preCode)[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m262|[39m
+    [90m263|[39m     const colspanMd = convert('<table><tr><th>标题</th></tr><tr><td cols…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/turndown/factory.test.ts[2m > [22mT-013 Turndown 工厂与自定义规则[2m > [22m待验证线索闭环：linkStyle=referenced + 含链接复杂表时引用定义不插入 HTML table 内部且可回读
+[31m[1mAssertionError[22m: expected '前文引用 [外部资料一][1]。\n\n<table><tbody><tr…' to contain '[2]: https://example.com/ref2'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [7m[2[27m]: https://example.com/ref2[39m
+[31m+ 前文引用 [外部资料一][1]。[39m
+[31m+[39m
+[31m+ <table><tbody><tr><td><pre>code</pre><a href="https://example.com/in-table">表内原生链接</a></td></tr></tbody></table>[39m
+[31m+[39m
+[31m+ 后文引用 [外部资料二][3]。[39m
+[31m+[39m
+[31m+ [1]: https://example.com/ref1[39m
+[31m+ [2]: https://example.com/in-table[39m
+[31m+ [7m[3[27m]: https://example.com/ref2[39m
+
+[36m [2m❯[22m src/core/turndown/factory.test.ts:[2m302:16[22m[39m
+    [90m300|[39m     [34mexpect[39m(insideTable)[33m.[39mnot[33m.[39m[34mtoMatch[39m([36m/\[\d+\]:\s+https?:/[39m)[33m;[39m
+    [90m301|[39m     [34mexpect[39m(md)[33m.[39m[34mtoContain[39m([32m'[1]: https://example.com/ref1'[39m)[33m;[39m
+    [90m302|[39m     [34mexpect[39m(md)[33m.[39m[34mtoContain[39m([32m'[2]: https://example.com/ref2'[39m)[33m;[39m
+    [90m   |[39m                [31m^[39m
+    [90m303|[39m
+    [90m304|[39m     [35mconst[39m doc [33m=[39m [34mparseRendered[39m(md)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/turndown/factory.test.ts[2m > [22mT-013 Turndown 工厂与自定义规则[2m > [22m多次实例化无规则污染且生产模块单向依赖静态扫描通过
+[31m[1mTypeError[22m: The URL must be of scheme file[39m
+[36m [2m❯[22m src/core/turndown/factory.test.ts:[2m340:24[22m[39m
+    [90m338|[39m       if (rel !== 'factory.ts') expect(src).not.toContain('turndown-pl…
+    [90m339|[39m     }
+    [90m340|[39m     const factorySrc = readFileSync(new URL('factory.ts', import.meta.…
+    [90m   |[39m                        [31m^[39m
+    [90m341|[39m     expect(factorySrc).toContain("import { tables, taskListItems } fro…
+    [90m342|[39m     [34mexpect[39m(factorySrc)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'strikethrough }'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯[22m[39m
+

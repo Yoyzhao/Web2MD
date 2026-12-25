@@ -1,0 +1,256 @@
+$ uv run ruff check . (cwd=server)
+exit=1 durationMs=116.1
+
+E501 Line too long (134 > 120)
+  --> app\domain\ip_policy.py:42:121
+   |
+42 | def _in_any(ip: ipaddress.IPv4Address | ipaddress.IPv6Address, nets: Iterable[ipaddress.IPv4Network | ipaddress.IPv6Network]) -> bool:
+   |                                                                                                                         ^^^^^^^^^^^^^^
+43 |     for net in nets:
+44 |         if net.version == ip.version and ip in net:
+   |
+
+E501 Line too long (132 > 120)
+  --> app\domain\ip_policy.py:50:94
+   |
+49 | def classify_blocked_ip(ip_str: str) -> str:
+50 |     """返回 IP 的分类标签：loopback/private/cgnat 为可单次授权类别，linkLocal/unspecified/multicast 等恒拒；全局单播返回 global。"""
+   |                                                                                                                         ^^^^^^^^^^^^
+51 |     ip = _parse_and_unwrap(ip_str)
+52 |     if ip is None:
+   |
+
+E501 Line too long (138 > 120)
+  --> app\domain\ip_policy.py:74:88
+   |
+73 | …
+74 | …广播恒拒；环回/私网/CGNAT 仅 allow_private=True 放行；其余须 is_global。"""
+   |                                                            ^^^^^^^^^^^^^^^^^
+75 | …
+76 | …
+   |
+
+F401 [*] `time` imported but unused
+  --> app\services\pinned_http.py:8:8
+   |
+ 6 | import socket
+ 7 | import ssl
+ 8 | import time
+   |        ^^^^
+ 9 | from collections.abc import Awaitable, Callable, Iterable, Sequence
+10 | from dataclasses import dataclass, field
+   |
+help: Remove unused import: `time`
+  |
+7 | import ssl
+  - import time
+8 | from collections.abc import Awaitable, Callable, Iterable, Sequence
+  |
+
+E501 Line too long (123 > 120)
+  --> app\services\pinned_http.py:91:105
+   |
+89 |         )
+90 |     except socket.gaierror as exc:
+91 |         raise DomainError("DNS_RESOLVE_FAILED", 502, "无法解析该域名的网络地址（DNS 失败）", {"phase": "connect"}) from exc
+   |                                                                                                                         ^^^
+92 |     except OSError as exc:
+93 |         raise DomainError("DNS_RESOLVE_FAILED", 502, "域名地址解析失败", {"phase": "connect"}) from exc
+   |
+
+ASYNC109 Async function definition with a `timeout` parameter
+   --> app\services\pinned_http.py:127:9
+    |
+125 |         host: str,
+126 |         port: int,
+127 |         timeout: float | None = None,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+128 |         local_address: str | None = None,
+129 |         socket_options: Iterable[SOCKET_OPTION] | None = None,
+    |
+help: Use `asyncio.timeout` instead
+
+E501 Line too long (121 > 120)
+   --> app\services\pinned_http.py:162:121
+    |
+160 |         if isinstance(last_exc, httpcore.ConnectTimeout):
+161 |             raise last_exc
+162 |         raise httpcore.ConnectError(f"CONNECT_FAILED:{type(last_exc).__name__ if last_exc else 'unknown'}") from last_exc
+    |                                                                                                                         ^
+163 |
+164 |     async def connect_unix_socket(
+    |
+
+ASYNC109 Async function definition with a `timeout` parameter
+   --> app\services\pinned_http.py:167:9
+    |
+165 |         self,
+166 |         path: str,
+167 |         timeout: float | None = None,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+168 |         socket_options: Iterable[SOCKET_OPTION] | None = None,
+169 |     ) -> AsyncNetworkStream:
+    |
+help: Use `asyncio.timeout` instead
+
+E501 Line too long (127 > 120)
+   --> app\services\pinned_http.py:292:107
+    |
+290 |                         buf.extend(chunk)
+291 |                         if len(buf) > max_bytes:
+292 |                             raise DomainError("PAYLOAD_TOO_LARGE", 413, "上游响应体字节数超过大小上限", {"limit": limit_label})
+    |                                                                                                                         ^^^^^^^
+293 |                     return SafeFetchResult(
+294 |                         status_code=resp.status_code,
+    |
+
+E501 Line too long (127 > 120)
+   --> app\services\pinned_http.py:319:107
+    |
+317 |                         buf.extend(chunk)
+318 |                         if len(buf) > max_bytes:
+319 |                             raise DomainError("PAYLOAD_TOO_LARGE", 413, "上游响应体字节数超过大小上限", {"limit": limit_label})
+    |                                                                                                                         ^^^^^^^
+320 |                     return SafeFetchResult(
+321 |                         status_code=resp.status_code,
+    |
+
+E501 Line too long (138 > 120)
+   --> app\services\pinned_http.py:337:98
+    |
+335 | …
+336 | … 全策略拦截", {"blockedCategory": "private"}) from exc
+337 | … 接到目标服务器，目标可能未开放或拒绝连接", {"phase": "connect"}) from exc
+    |                                                          ^^^^^^^^^^^^^^^^^^
+338 | …
+339 | … 务器连接中断或协议异常", {"phase": "read"}) from exc
+    |
+
+E501 Line too long (132 > 120)
+   --> app\services\pinned_http.py:366:72
+    |
+364 |     if proxy_url:
+365 |         logger.warning(
+366 |             "已启用受信代理模式：域名解析与出口由代理执行，内网目标拦截依赖本地 URL/IP 字面量预检与代理侧策略（代理出口边界已变化）"
+    |                                                                                                                          ^^^^^^^^^^^
+367 |         )
+    |
+
+E501 Line too long (132 > 120)
+   --> app\services\pinned_http.py:409:110
+    |
+407 |                             cat = classify_blocked_ip(validated.host)
+408 |                             code = "REDIRECT_SSRF_BLOCKED" if redirect_count > 0 else "SSRF_BLOCKED"
+409 |                             raise DomainError(code, 403, "目标地址被安全策略拦截", {"host": validated.host, "blockedCategory": cat})
+    |                                                                                                                         ^^^^^^^^^^^^
+410 |                         verified_ips: list[str] = []
+411 |                     else:
+    |
+
+E501 Line too long (121 > 120)
+  --> tests\test_pinned_http_security.py:93:121
+   |
+91 |                 body = b"redirecting"
+92 |             elif path == "/host-info":
+93 |                 body = json.dumps({"host": headers.get("host", ""), "ua": headers.get("user-agent", "")}).encode("utf-8")
+   |                                                                                                                         ^
+94 |                 extra_headers = "Content-Type: application/json; charset=utf-8\r\n"
+95 |             elif path.startswith("/status/"):
+   |
+
+E501 Line too long (134 > 120)
+   --> tests\test_pinned_http_security.py:124:121
+    |
+122 |                 return
+123 |
+124 |             reason = {200: "OK", 302: "Found", 403: "Forbidden", 404: "Not Found", 500: "Internal Server Error"}.get(status, "Status")
+    |                                                                                                                         ^^^^^^^^^^^^^^
+125 |             head = (
+126 |                 f"HTTP/1.1 {status} {reason}\r\n"
+    |
+
+UP041 [*] Replace aliased errors with `TimeoutError`
+   --> tests\test_pinned_http_security.py:134:16
+    |
+132 |             writer.write(head.encode("latin-1") + body)
+133 |             await writer.drain()
+134 |         except (asyncio.TimeoutError, asyncio.IncompleteReadError, ConnectionError, BrokenPipeError):
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+135 |             pass
+136 |         finally:
+    |
+help: Replace with builtin `TimeoutError`
+    |
+133 |             await writer.drain()
+    -         except (asyncio.TimeoutError, asyncio.IncompleteReadError, ConnectionError, BrokenPipeError):
+134 +         except (TimeoutError, asyncio.IncompleteReadError, ConnectionError, BrokenPipeError):
+135 |             pass
+    |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+   --> tests\test_pinned_http_security.py:174:13
+    |
+172 |                   w.close()
+173 |                   await w.wait_closed()
+174 | /             except Exception:
+175 | |                 pass
+    | |____________________^
+176 |
+177 |           t = asyncio.create_task(_close())
+    |
+
+E501 Line too long (122 > 120)
+   --> tests\test_pinned_http_security.py:288:121
+    |
+286 |     # DNS 混合返回恒拒链路本地 + 可放行环回：仅连已验证允许 IP，绝不触碰链路本地
+287 |     mixed_resolver = static_dns({"mix-ips.example": ["169.254.1.1", "127.0.0.1"]})
+288 |     r2 = await safe_get_stream(f"http://mix-ips.example:{http_site.port}/ok", allow_private=True, resolver=mixed_resolver)
+    |                                                                                                                         ^^
+289 |     assert r2.status_code == 200 and http_site.hits == 2
+    |
+
+E501 Line too long (121 > 120)
+   --> tests\test_pinned_http_security.py:294:121
+    |
+292 |     loop_only = static_dns({"local-alias.example": ["127.0.0.1"]})
+293 |     with pytest.raises(DomainError) as ei3:
+294 |         await safe_get_stream(f"http://local-alias.example:{http_site.port}/ok", allow_private=False, resolver=loop_only)
+    |                                                                                                                         ^
+295 |     assert ei3.value.code == "SSRF_BLOCKED"
+296 |     assert http_site.hits == 2
+    |
+
+E501 Line too long (123 > 120)
+   --> tests\test_pinned_http_security.py:300:121
+    |
+299 | @pytest.mark.asyncio
+300 | async def test_redirect_manual_limit_and_redirect_ssrf_targets(http_site: LocalHttpSite, honeypot: HoneypotServer) -> None:
+    |                                                                                                                         ^^^
+301 |     # 恰好 5 跳重定向允许
+302 |     r5 = await safe_get_stream(
+    |
+
+E501 Line too long (122 > 120)
+   --> tests\test_pinned_http_security.py:396:121
+    |
+394 |     reset_global_semaphore_for_tests()
+395 |     slow_url = f"http://127.0.0.1:{http_site.port}/slow-head"
+396 |     results = await asyncio.gather(*(safe_get_stream(slow_url, allow_private=True, total_timeout=8.0) for _ in range(30)))
+    |                                                                                                                         ^^
+397 |     assert all(r.status_code == 200 and r.body == b"slow-head-done" for r in results)
+398 |     assert 5 <= http_site.peak_active <= 20, f"并发瞬时活跃连接峰值 {http_site.peak_active} 未落在 (5, 20] 区间"
+    |
+
+E501 Line too long (137 > 120)
+   --> tests\test_pinned_http_security.py:403:121
+    |
+401 | …
+402 | …
+403 | …t}/big-body", allow_private=True, max_bytes=512 * 1024, total_timeout=8.0)
+    |                                                           ^^^^^^^^^^^^^^^^^
+404 | …lue.http_status == 413
+405 | …
+    |
+
+Found 22 errors.
+[*] 2 fixable with `--fix`.

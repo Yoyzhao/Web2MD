@@ -1,0 +1,210 @@
+{
+  "ErrorBody": [
+    "error"
+  ],
+  "HealthResponse": [
+    "status",
+    "version",
+    "apiVersion"
+  ],
+  "FetchRequest": [
+    "url",
+    "allowPrivate",
+    "forcedCharset"
+  ],
+  "WarningItem": [
+    "code",
+    "message",
+    "details"
+  ],
+  "FetchResponse": [
+    "html",
+    "baseUrl",
+    "finalUrl",
+    "title",
+    "charset",
+    "sourceType",
+    "warnings"
+  ],
+  "EmbeddedResource": [
+    "resourceId",
+    "kind",
+    "refs",
+    "resolvedUrl",
+    "previewUrl",
+    "mimeType",
+    "byteSize"
+  ],
+  "FileParseResponse": [
+    "sourceType",
+    "html",
+    "baseUrl",
+    "title",
+    "charset",
+    "warnings",
+    "resourceSetId",
+    "resources"
+  ],
+  "ImageDownloadItem": [
+    "clientKey",
+    "sourceType",
+    "url",
+    "dataUri",
+    "sourceResourceId"
+  ],
+  "ImageDownloadRequest": [
+    "items",
+    "baseUrl",
+    "allowPrivate"
+  ],
+  "ImageItemResult": [
+    "clientKey",
+    "status",
+    "fileName",
+    "relativePath",
+    "mimeType",
+    "ext",
+    "byteSize",
+    "resourceId",
+    "previewUrl",
+    "fromCache",
+    "error"
+  ],
+  "ImageBatchSummary": [
+    "total",
+    "ready",
+    "failed",
+    "skipped"
+  ],
+  "ImageBatchResponse": [
+    "batchId",
+    "items",
+    "summary"
+  ],
+  "SourceDocument": [
+    "sourceType",
+    "documentId",
+    "inputUrl",
+    "fileName",
+    "baseUrl",
+    "title",
+    "html",
+    "charset",
+    "warnings",
+    "resources",
+    "resourceSetId"
+  ],
+  "ConversionSettings": [
+    "contentMode",
+    "preset",
+    "headingStyle",
+    "bulletListMarker",
+    "codeBlockStyle",
+    "emDelimiter",
+    "strongDelimiter",
+    "linkStyle",
+    "linkReferenceStyle",
+    "hr",
+    "tables",
+    "strikethrough",
+    "taskListItems",
+    "keepImages",
+    "removeEmptyLinks",
+    "keepMathLatex",
+    "smartCodeBlock",
+    "tableSafety",
+    "stripZeroWidth",
+    "keepAllTabs",
+    "keepMediaPlaceholders",
+    "denoiseHiddenFloat",
+    "denoiseFeatureDensity",
+    "metadataStyle",
+    "includeSelector",
+    "includeTargetUid",
+    "pickedExcludeStack",
+    "customCssSelectors"
+  ],
+  "ConversionResult": [
+    "rawBodyMarkdown",
+    "metadataBlock",
+    "metadataLength",
+    "markdown",
+    "isDirty",
+    "metrics",
+    "removedRegions",
+    "sourceMeta",
+    "warnings"
+  ],
+  "FunnelMetrics": [
+    "original",
+    "source",
+    "markdown",
+    "pipelineMs",
+    "turndownMs",
+    "totalMs"
+  ],
+  "StructureCounts": [
+    "images",
+    "tables",
+    "codeBlocks",
+    "headings",
+    "textChars"
+  ],
+  "RemovedRegion": [
+    "uid",
+    "category",
+    "reasonLabel",
+    "excludeSelector"
+  ],
+  "SourceMeta": [
+    "title",
+    "source",
+    "author",
+    "published",
+    "created"
+  ],
+  "QualityWarning": [
+    "code",
+    "message",
+    "action"
+  ],
+  "ImageAsset": [
+    "imageId",
+    "originalUrl",
+    "sourceRef",
+    "localPath",
+    "status",
+    "mimeType",
+    "ext",
+    "byteSize",
+    "resourceId",
+    "previewUrl",
+    "errorCode",
+    "errorMessage"
+  ],
+  "ExportArtifact": [
+    "format",
+    "fileName",
+    "encoding",
+    "bom",
+    "lineEnding",
+    "cssVersion",
+    "imageMode",
+    "imageSummary",
+    "byteSize"
+  ],
+  "TempResourceRecord": [
+    "resourceId",
+    "resourceSetId",
+    "absPath",
+    "fileName",
+    "mimeType",
+    "byteSize",
+    "sha256",
+    "originKind",
+    "sourceUrlHash",
+    "createdMono",
+    "ttlSeconds",
+    "state"
+  ]
+}

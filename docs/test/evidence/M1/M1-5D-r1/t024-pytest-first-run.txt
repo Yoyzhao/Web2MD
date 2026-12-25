@@ -1,0 +1,115 @@
+$ uv run pytest -q -W error::DeprecationWarning (cwd=server)
+exit=1 durationMs=7813.5
+
+......................F................................................. [ 73%]
+..........................                                               [100%]
+================================== FAILURES ===================================
+____________ test_redirect_manual_limit_and_redirect_ssrf_targets _____________
+
+http_site = <test_pinned_http_security.LocalHttpSite object at 0x00000294DB00B9D0>
+honeypot = <test_pinned_http_security.HoneypotServer object at 0x00000294DAE11BD0>
+
+    @pytest.mark.asyncio
+    async def test_redirect_manual_limit_and_redirect_ssrf_targets(http_site: LocalHttpSite, honeypot: HoneypotServer) -> None:
+        # 恰好 5 跳重定向允许
+        r5 = await safe_get_stream(
+            f"http://127.0.0.1:{http_site.port}/chain/5/0",
+            allow_private=True,
+            total_timeout=5.0,
+        )
+        assert r5.status_code == 200 and r5.body == b"end-5" and r5.redirect_count == 5
+    
+        # 第 6 跳重定向超限拒绝
+        with pytest.raises(DomainError) as ei:
+            await safe_get_stream(f"http://127.0.0.1:{http_site.port}/chain/6/0", allow_private=True, total_timeout=5.0)
+        assert ei.value.code == "REDIRECT_LIMIT_EXCEEDED" and ei.value.http_status == 502
+    
+        # 重定向跳到链路本地恒拒地址 → REDIRECT_SSRF_BLOCKED（allow_private=True 也拦截）
+        jump_linklocal = f"http://127.0.0.1:{http_site.port}/jump/" + quote("http://169.254.169.254/meta", safe="")
+        with pytest.raises(DomainError) as ei2:
+            await safe_get_stream(jump_linklocal, allow_private=True, total_timeout=5.0)
+        assert ei2.value.code == "REDIRECT_SSRF_BLOCKED" and ei2.value.http_status == 403
+        assert ei2.value.details.get("redirected") is True and ei2.value.details.get("blockedCategory") == "linkLocal"
+    
+        # 重定向跳到 file: 与 javascript: 与 userinfo → REDIRECT_SSRF_BLOCKED
+        for target in ("file:///etc/passwd", "javascript:alert(1)", "http://u:p@127.0.0.1/x"):
+            ju = f"http://127.0.0.1:{http_site.port}/jump/" + quote(target, safe="")
+            with pytest.raises(DomainError) as ej:
+>               await safe_get_stream(ju, allow_private=True, total_timeout=5.0)
+
+tests\test_pinned_http_security.py:325: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\services\pinned_http.py:442: in safe_get_stream
+    hop_result = await _execute_http_get_once(
+app\services\pinned_http.py:314: in _execute_http_get_once
+    async with client.stream("GET", target_url, headers=req_headers) as resp:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\Python313\Lib\contextlib.py:214: in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:1583: in stream
+    response = await self.send(
+.venv\Lib\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+.venv\Lib\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+.venv\Lib\site-packages\httpx\_client.py:1715: in _send_handling_redirects
+    raise exc
+.venv\Lib\site-packages\httpx\_client.py:1704: in _send_handling_redirects
+    request = self._build_redirect_request(request, response)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:481: in _build_redirect_request
+    url = self._redirect_url(request, response)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_client.py:533: in _redirect_url
+    url = url.copy_with(host=request.url.host)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_urls.py:340: in copy_with
+    return URL(self, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_urls.py:119: in __init__
+    self._uri_reference = url._uri_reference.copy_with(**kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_urlparse.py:198: in copy_with
+    return urlparse("", **defaults)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\httpx\_urlparse.py:327: in urlparse
+    validate_path(path, has_scheme=has_scheme, has_authority=has_authority)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = 'alert(1)', has_scheme = True, has_authority = True
+
+    def validate_path(path: str, has_scheme: bool, has_authority: bool) -> None:
+        """
+        Path validation rules that depend on if the URL contains
+        a scheme or authority component.
+    
+        See https://datatracker.ietf.org/doc/html/rfc3986.html#section-3.3
+        """
+        if has_authority:
+            # If a URI contains an authority component, then the path component
+            # must either be empty or begin with a slash ("/") character."
+            if path and not path.startswith("/"):
+>               raise InvalidURL("For absolute URLs, path must be empty or begin with '/'")
+E               httpx.InvalidURL: For absolute URLs, path must be empty or begin with '/'
+
+.venv\Lib\site-packages\httpx\_urlparse.py:433: InvalidURL
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/5/0 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/5/1 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/5/2 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/5/3 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/5/4 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/5/5 "HTTP/1.1 200 OK"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/6/0 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/6/1 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/6/2 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/6/3 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/6/4 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/chain/6/5 "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/jump/http%3A%2F%2F169.254.169.254%2Fmeta "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/jump/file%3A%2F%2F%2Fetc%2Fpasswd "HTTP/1.1 302 Found"
+INFO     httpx:_client.py:1740 HTTP Request: GET http://127.0.0.1:15529/jump/javascript%3Aalert%281%29 "HTTP/1.1 302 Found"
+=========================== short test summary info ===========================
+FAILED tests/test_pinned_http_security.py::test_redirect_manual_limit_and_redirect_ssrf_targets - httpx.InvalidURL: For absolute URLs, path must be empty or begin with '/'
+1 failed, 97 passed in 7.23s

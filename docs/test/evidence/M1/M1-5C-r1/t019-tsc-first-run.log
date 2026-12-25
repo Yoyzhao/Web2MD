@@ -1,0 +1,17 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=2806.8
+
+src/state/sessionController.test.ts(22,1): error TS6133: 'buildImageAssetsFromMarkdown' is declared but its value is never read.
+src/state/sessionController.ts(130,10): error TS2322: Type '() => string' is not assignable to type 'string'.
+src/state/sessionController.ts(576,23): error TS2349: This expression is not callable.
+  Not all constituents of type 'string | (() => string)' are callable.
+    Type 'string' has no call signatures.
+src/state/sessionController.ts(622,23): error TS2349: This expression is not callable.
+  Not all constituents of type 'string | (() => string)' are callable.
+    Type 'string' has no call signatures.
+src/state/sessionController.ts(1005,21): error TS2349: This expression is not callable.
+  Not all constituents of type 'string | (() => string)' are callable.
+    Type 'string' has no call signatures.
+src/state/sessionController.ts(1036,21): error TS2349: This expression is not callable.
+  Not all constituents of type 'string | (() => string)' are callable.
+    Type 'string' has no call signatures.

@@ -1,0 +1,6 @@
+$ uv run pytest -q -W error::DeprecationWarning (cwd=server)
+exit=0 durationMs=7338.2
+
+........................................................................ [ 73%]
+..........................                                               [100%]
+98 passed in 6.77s

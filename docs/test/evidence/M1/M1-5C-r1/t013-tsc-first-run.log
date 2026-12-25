@@ -1,0 +1,11 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=2317.5
+
+src/core/turndown/factory.ts(40,36): error TS2345: Argument of type '{ filter: string[]; replacement: (content: string) => string; }' is not assignable to parameter of type 'Rule'.
+  Types of property 'filter' are incompatible.
+    Type 'string[]' is not assignable to type 'Filter'.
+      Type 'string[]' is not assignable to type '(keyof HTMLElementTagNameMap)[]'.
+        Type 'string' is not assignable to type 'keyof HTMLElementTagNameMap'.
+src/core/turndown/factory.ts(77,32): error TS2345: Argument of type '{ filter: string; replacement: () => string; }' is not assignable to parameter of type 'Rule'.
+  Types of property 'filter' are incompatible.
+    Type 'string' is not assignable to type 'Filter'.

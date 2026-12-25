@@ -1,0 +1,5 @@
+$ uv run mypy app (cwd=server)
+exit=1 durationMs=315.9
+
+app\_mypy_neg_probe.py:1: error: Function is missing a type annotation  [no-untyped-def]
+Found 1 error in 1 file (checked 2 source files)

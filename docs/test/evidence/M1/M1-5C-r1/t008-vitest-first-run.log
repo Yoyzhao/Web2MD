@@ -1,0 +1,60 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=1755.4
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [31m❯[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 39[2mms[22m[39m
+   [31m❯[39m T-008 数据字典机械比对（字段集合零差集） [2m(3)[22m
+[31m     [31m×[31m zod schema 键集合与数据字典基线逐项对称差为 0[39m[32m 6[2mms[22m[39m
+[31m     [31m×[31m 核心字段计数精确且包含关键字段[39m[32m 1[2mms[22m[39m
+     [32m✓[39m TS 类型编译期约束：严格 9 字段结果与 9 枚举 WarningItemCode[32m 2[2mms[22m[39m
+   [32m✓[39m T-008 请求 strict 与响应 strip 行为 [2m(6)[22m
+     [32m✓[39m 请求 schema 用 .strict() 拒绝未知请求键[32m 5[2mms[22m[39m
+     [32m✓[39m ImageDownloadItem 条件必填 superRefine 与 clientKey 唯一性[32m 1[2mms[22m[39m
+     [32m✓[39m 响应 schema 默认 strip 未知键但严格校验已知必填字段与跨字段不变量[32m 4[2mms[22m[39m
+     [32m✓[39m ImageItemResult ready/failed 条件字段与 ImageBatchResponse 汇总恒等式[32m 5[2mms[22m[39m
+     [32m✓[39m FileParseResponse resources 唯一性与 previewUrl 推导核对[32m 3[2mms[22m[39m
+     [32m✓[39m ErrorBodySchema 拒绝 null requestId / details，剥离多余键保持 error 严格四键[32m 1[2mms[22m[39m
+   [32m✓[39m T-008 PrefsSchema 白黑名单与枚举映射 [2m(3)[22m
+     [32m✓[39m PrefsSchema 白名单恰 28 键，拒绝全部黑名单键[32m 4[2mms[22m[39m
+     [32m✓[39m WarningItem 9 码、QualityWarning 12 码与 action 映射符合契约 6.4[32m 1[2mms[22m[39m
+     [32m✓[39m ImageSourceRef 键名固定 key 且 strict，SourceDocument 11 字段[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 10:33:28
+[2m   Duration [22m 514ms[2m (import 52%, transform 33%, tests 11%, worker 4%)[22m
+
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/types/models.test.ts[2m > [22mT-008 数据字典机械比对（字段集合零差集）[2m > [22mzod schema 键集合与数据字典基线逐项对称差为 0
+[31m[1mError[22m: 无法提取 zod object shape 键集合[39m
+[36m [2m❯[22m shapeKeys src/types/models.test.ts:[2m59:9[22m[39m
+    [90m 57|[39m     cur [33m=[39m next [35mas[39m [35mtypeof[39m cur[33m;[39m
+    [90m 58|[39m   }
+    [90m 59|[39m   [35mthrow[39m [35mnew[39m [33mError[39m([32m'无法提取 zod object shape 键集合'[39m)[33m;[39m
+    [90m   |[39m         [31m^[39m
+    [90m 60|[39m }
+    [90m 61|[39m
+[90m [2m❯[22m src/types/models.test.ts:[2m126:22[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/types/models.test.ts[2m > [22mT-008 数据字典机械比对（字段集合零差集）[2m > [22m核心字段计数精确且包含关键字段
+[31m[1mError[22m: 无法提取 zod object shape 键集合[39m
+[36m [2m❯[22m shapeKeys src/types/models.test.ts:[2m59:9[22m[39m
+    [90m 57|[39m     cur [33m=[39m next [35mas[39m [35mtypeof[39m cur[33m;[39m
+    [90m 58|[39m   }
+    [90m 59|[39m   [35mthrow[39m [35mnew[39m [33mError[39m([32m'无法提取 zod object shape 键集合'[39m)[33m;[39m
+    [90m   |[39m         [31m^[39m
+    [90m 60|[39m }
+    [90m 61|[39m
+[90m [2m❯[22m src/types/models.test.ts:[2m131:12[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+

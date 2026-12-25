@@ -1,0 +1,30 @@
+{
+  "task": "T026-DENOISE",
+  "generatedAt": "2026-12-25T12:26:40+08:00",
+  "cwd": "web",
+  "allPassed": false,
+  "checks": {
+    "tsc": {
+      "exitCode": 0,
+      "durationMs": 3045.4,
+      "log": "t026-denoise-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "durationMs": 2157.4,
+      "log": "t026-denoise-eslint.log"
+    },
+    "vitest": {
+      "exitCode": 1,
+      "durationMs": 4624.1,
+      "log": "t026-denoise-vitest.log"
+    },
+    "build": {
+      "exitCode": 0,
+      "durationMs": 5669.2,
+      "log": "t026-denoise-build.log"
+    }
+  },
+  "vitestSummary": "1 failed | 146 passed (147)",
+  "vitestFilesSummary": "1 failed | 17 passed (18)"
+}

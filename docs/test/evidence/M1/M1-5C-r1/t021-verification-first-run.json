@@ -1,0 +1,30 @@
+{
+  "task": "T021",
+  "generatedAt": "2026-12-25T11:47:36+08:00",
+  "cwd": "web",
+  "allPassed": false,
+  "checks": {
+    "tsc": {
+      "exitCode": 2,
+      "durationMs": 3642.1,
+      "log": "t021-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 1,
+      "durationMs": 2328.6,
+      "log": "t021-eslint.log"
+    },
+    "vitest": {
+      "exitCode": 1,
+      "durationMs": 4698.2,
+      "log": "t021-vitest.log"
+    },
+    "build": {
+      "exitCode": 2,
+      "durationMs": 3427.5,
+      "log": "t021-build.log"
+    }
+  },
+  "vitestSummary": "1 failed | 145 passed (146)",
+  "vitestFilesSummary": "1 failed | 17 passed (18)"
+}

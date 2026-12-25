@@ -1,0 +1,4 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=3642.1
+
+src/views/workbenchShell.test.tsx(11,25): error TS6133: 'WorkbenchView' is declared but its value is never read.

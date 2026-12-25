@@ -1,0 +1,3 @@
+rg scan web/src/core/pipeline (exclude tests)
+rgExit=1 (1 = zero match)
+

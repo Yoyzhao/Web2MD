@@ -1,0 +1,42 @@
+
+=== start_backend at 2026-12-25 12:08:10 ===
+INFO:     Started server process [3504]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+
+=== start_backend at 2026-12-25 12:12:29 ===
+INFO:     Started server process [20312]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+
+=== start_backend at 2026-12-25 12:22:54 ===
+INFO:     Started server process [26276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+
+=== start_backend at 2026-12-25 12:30:40 ===
+INFO:     Started server process [36280]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+
+=== start_backend at 2026-12-25 12:32:18 ===
+INFO:     Started server process [18524]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+
+=== start_backend at 2026-12-25 12:34:35 ===
+INFO:     Started server process [24744]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+
+=== start_backend at 2026-12-25 12:36:36 ===
+INFO:     Started server process [24128]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)

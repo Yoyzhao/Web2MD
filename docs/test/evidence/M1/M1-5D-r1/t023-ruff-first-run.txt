@@ -1,0 +1,157 @@
+$ uv run ruff check . (cwd=server)
+exit=1 durationMs=109.2
+
+E501 Line too long (126 > 120)
+  --> app\core\config.py:50:71
+   |
+48 |         if self.host not in LOOPBACK_HOSTS:
+49 |             logger.warning(
+50 |                 "安全警告：后端绑定非回环地址 %s，局域网其他机器可调用本工具并借内网开关探测内网；请确认防火墙与网络暴露面。",
+   |                                                                                                                         ^^^^^^
+51 |                 self.host,
+52 |             )
+   |
+
+E501 Line too long (130 > 120)
+   --> app\core\logging.py:125:121
+    |
+123 |         target: str | None = None
+124 |         if isinstance(target_raw, str) and target_raw:
+125 |             target = redact_url(target_raw) if "://" in target_raw or target_raw.lower().startswith("data:") else target_raw[:160]
+    |                                                                                                                         ^^^^^^^^^^
+126 |
+127 |         duration_ms = getattr(record, "duration_ms", None)
+    |
+
+S110 `try`-`except`-`pass` detected, consider logging the exception
+   --> app\core\logging.py:154:13
+    |
+152 |               try:
+153 |                   h.close()
+154 | /             except Exception:
+155 | |                 pass
+    | |____________________^
+156 |
+157 |       lvl = getattr(logging, level.upper(), logging.INFO)
+    |
+
+B010 [*] Do not call `setattr` with a constant attribute value. It is not any safer than normal property access.
+   --> app\core\logging.py:164:5
+    |
+162 |     stream_handler.setLevel(lvl)
+163 |     stream_handler.setFormatter(formatter)
+164 |     setattr(stream_handler, "_w2m_managed", True)
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+165 |     root.addHandler(stream_handler)
+    |
+help: Replace `setattr` with assignment
+    |
+163 |     stream_handler.setFormatter(formatter)
+    -     setattr(stream_handler, "_w2m_managed", True)
+164 +     stream_handler._w2m_managed = True
+165 |     root.addHandler(stream_handler)
+    |
+
+B010 [*] Do not call `setattr` with a constant attribute value. It is not any safer than normal property access.
+   --> app\core\logging.py:177:9
+    |
+175 |         file_handler.setLevel(lvl)
+176 |         file_handler.setFormatter(formatter)
+177 |         setattr(file_handler, "_w2m_managed", True)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+178 |         root.addHandler(file_handler)
+    |
+help: Replace `setattr` with assignment
+    |
+176 |         file_handler.setFormatter(formatter)
+    -         setattr(file_handler, "_w2m_managed", True)
+177 +         file_handler._w2m_managed = True
+178 |         root.addHandler(file_handler)
+    |
+
+S101 Use of `assert` detected
+  --> app\schemas\images.py:85:13
+   |
+83 |             if any(s is None or s == "" for s in six):
+84 |                 raise ValueError("ready 时 fileName/relativePath/mimeType/ext/resourceId/previewUrl 均须非空字符串")
+85 |             assert self.file_name is not None
+   |             ^^^^^^
+86 |             assert self.resource_id is not None
+87 |             if "/" in self.file_name or "\\" in self.file_name:
+   |
+
+S101 Use of `assert` detected
+  --> app\schemas\images.py:86:13
+   |
+84 |                 raise ValueError("ready 时 fileName/relativePath/mimeType/ext/resourceId/previewUrl 均须非空字符串")
+85 |             assert self.file_name is not None
+86 |             assert self.resource_id is not None
+   |             ^^^^^^
+87 |             if "/" in self.file_name or "\\" in self.file_name:
+88 |                 raise ValueError("fileName 不能包含目录分隔符")
+   |
+
+E501 Line too long (129 > 120)
+   --> tests\test_config_logging_schemas.py:99:121
+    |
+ 98 | def test_error_body_and_key_models_special_rules() -> None:
+ 99 |     outer_fields = parse_data_dictionary_fields("ErrorBody") - {f for f in parse_data_dictionary_fields("ErrorBody") if "." in f}
+    |                                                                                                                         ^^^^^^^^^
+100 |     assert wire_property_names(ErrorBody) == outer_fields == {"error"}
+101 |     inner_fields = parse_data_dictionary_fields("ErrorBody", "error.")
+    |
+
+E501 Line too long (123 > 120)
+   --> tests\test_config_logging_schemas.py:229:121
+    |
+227 |         ImageDownloadItem.model_validate({"clientKey": "x", "sourceType": "url", "url": "https://u:p@example.com/a.png"})
+228 |     with pytest.raises(ValidationError):
+229 |         ImageDownloadItem.model_validate({"clientKey": "x", "sourceType": "data", "dataUri": "data:text/html;base64,PGI+"})
+    |                                                                                                                         ^^^
+230 |     with pytest.raises(ValidationError):
+231 |         ImageDownloadItem.model_validate({"clientKey": "x", "sourceType": "resource", "sourceResourceId": "not-hex"})
+    |
+
+E501 Line too long (137 > 120)
+   --> tests\test_config_logging_schemas.py:232:121
+    |
+230 | …
+231 | …urceType": "resource", "sourceResourceId": "not-hex"})
+232 | …", "sourceType": "data", "dataUri": "data:image/png;base64,iVBORw0KGgo="})
+    |                                                           ^^^^^^^^^^^^^^^^^
+233 | …
+    |
+
+E501 Line too long (133 > 120)
+   --> tests\test_config_logging_schemas.py:262:121
+    |
+260 |     assert C.ZIP_MAX_ENTRIES == 2000 and C.ZIP_MAX_UNCOMPRESSED_BYTES == 50 * 1024 * 1024
+261 |     assert C.MHTML_MAX_PARTS == 5000 and C.MHTML_MAX_DEPTH == 10
+262 |     assert C.IMAGE_MAX_ITEMS == 200 and C.IMAGE_SINGLE_MAX_BYTES == 10 * 1024 * 1024 and C.IMAGE_BATCH_MAX_BYTES == 100 * 1024 * 1024
+    |                                                                                                                         ^^^^^^^^^^^^^
+263 |     assert C.CLIENT_KEY_MAX_LENGTH == 120 and C.RESOURCE_ID_RE.match("a" * 32)
+264 |     assert len(C.WARNING_ITEM_CODES) == 9 and len(set(C.WARNING_ITEM_CODES)) == 9
+    |
+
+E501 Line too long (131 > 120)
+   --> tests\test_config_logging_schemas.py:286:121
+    |
+286 | def test_settings_defaults_env_boundaries_and_lru_cache(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture) -> None:
+    |                                                                                                                         ^^^^^^^^^^^
+287 |     for k in [k for k in list(os.environ) if k.startswith("W2M_")]:
+288 |         monkeypatch.delenv(k, raising=False)
+    |
+
+E501 Line too long (124 > 120)
+   --> tests\test_config_logging_schemas.py:368:121
+    |
+366 |     obj = json.loads(formatted)
+367 |     assert set(obj.keys()) == set(LOG_FIELDS) == {
+368 |         "timestamp", "level", "requestId", "operation", "durationMs", "status", "bytesIn", "bytesOut", "errorCode", "target"
+    |                                                                                                                         ^^^^
+369 |     }
+370 |     assert obj["requestId"] == "req-" + "1" * 32
+    |
+
+Found 13 errors.
+[*] 2 fixable with `--fix`.

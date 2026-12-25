@@ -1,0 +1,12 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2238.7
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\core\images\markdownTokens.ts
+  115:9  error  The value assigned to 'targetRaw' is not used in subsequent statements       no-useless-assignment
+  116:9  error  The value assigned to 'rawTargetStart' is not used in subsequent statements  no-useless-assignment
+  117:9  error  The value assigned to 'rawTargetEnd' is not used in subsequent statements    no-useless-assignment
+  118:9  error  The value assigned to 'afterTarget' is not used in subsequent statements     no-useless-assignment
+
+✖ 4 problems (4 errors, 0 warnings)
+

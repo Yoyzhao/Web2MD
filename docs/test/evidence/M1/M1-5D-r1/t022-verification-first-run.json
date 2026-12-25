@@ -1,0 +1,61 @@
+{
+  "manifestConfig": {
+    "prodExact8": true,
+    "devExact4": true,
+    "pythonRangeAndNoExtras": true,
+    "ruffConfigExact": true,
+    "mypyStrictConfig": true,
+    "pytestAsyncioStrictConfig": true
+  },
+  "lockfile": {
+    "totalPackageRecords": 37,
+    "nonRootCount": 36,
+    "matchesBaseline36Set": true,
+    "noCryptographyOrHeavyExtra": true
+  },
+  "prodEnvPackages": {
+    "count": 23,
+    "expected23": true,
+    "noForbiddenOrDev": true,
+    "packages": [
+      "annotated-doc",
+      "annotated-types",
+      "anyio",
+      "certifi",
+      "charset-normalizer",
+      "click",
+      "defusedxml",
+      "fastapi",
+      "h11",
+      "httpcore",
+      "httpx",
+      "idna",
+      "opentelemetry-api",
+      "pydantic",
+      "pydantic-core",
+      "pydantic-settings",
+      "python-dotenv",
+      "python-multipart",
+      "starlette",
+      "typing-extensions",
+      "typing-inspection",
+      "uvicorn",
+      "watchfiles"
+    ]
+  },
+  "pipAudit": {
+    "prodExit": 2,
+    "prodClean": false,
+    "allExit": 2,
+    "allClean": false
+  },
+  "prodTempVenvCleaned": true,
+  "mypyNegativeGate": {
+    "untypedFunctionRejectedExitNonZero": true,
+    "negativeExitCode": 1,
+    "afterCleanupMypyExit": 0,
+    "tempFileRemoved": true
+  },
+  "devInstalledPackageCount": 36,
+  "allPassed": false
+}

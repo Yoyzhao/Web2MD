@@ -1,0 +1,84 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=3192.7
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m src/core/images/images.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/render/render.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 225[2mms[22m[39m
+ [32m✓[39m src/core/metadata/frontmatter.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 167[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 266[2mms[22m[39m
+ [32m✓[39m src/core/turndown/factory.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 219[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 302[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+ [31m❯[39m src/core/engine.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 248[2mms[22m[39m
+   [31m❯[39m T-016 转换组合门面 convertSourceDocument [2m(4)[22m
+[31m     [31m×[31m ConversionResult 严格 9 键、metrics 严格 6 键且全部通过数据字典 schema，无 originalCounts 外泄顶层[39m[32m 116[2mms[22m[39m
+     [32m✓[39m P0-6 用例 7 与 P0-9 联动：20 图噪音样本漏斗 20→8→8，rawBodyMarkdown 保持在线 URL，local 模式 markdown 6 张 ready 写 images/[32m 89[2mms[22m[39m
+     [32m✓[39m onPreviewSources 透传带 uid 完整源 HTML 与同源 convertedSourceHtml，支持 domHostFactory 注入与 signal 取消传播[32m 21[2mms[22m[39m
+[31m     [31m×[31m onProgress 阶段回调按流水线顺序触发，resource 类型图片资产 sourceRef 可用于本地映射[39m[32m 19[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m86 passed[39m[22m[90m (88)[39m
+[2m   Start at [22m 11:13:19
+[2m   Duration [22m 2.25s[2m (environment 65%, tests 16%, import 15%, transform 3%, worker 1%)[22m
+
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/core/engine.test.ts[2m > [22mT-016 转换组合门面 convertSourceDocument[2m > [22mConversionResult 严格 9 键、metrics 严格 6 键且全部通过数据字典 schema，无 originalCounts 外泄顶层
+[31m[1mAssertionError[22m: expected '# 门面测试主标题\n\n这是门面端到端测试的正文段落内容，包含足够字数用…' to contain '](https://target-site.com/doc)'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- ](https://target-site.com/doc)[39m
+[31m+ # 门面测试主标题[39m
+[31m+[39m
+[31m+ 这是门面端到端测试的正文段落内容，包含足够字数用于智能正文提取并确保标题与元数据字段测试完整。这是门面端到端测试的正文段落内容，包含足够字数用于智能正文提取并确保标题与元数据字段测试完整。这是门面端到端测试的正文段落内容，包含足够字数用于智能正文提取并确保标题与元数据字段测试完整。[39m
+[31m+[39m
+[31m+ [7m引用 [相对文档[27m](https://target-site.com/[7mpost/[27mdoc)[7m。[27m[39m
+
+[36m [2m❯[22m src/core/engine.test.ts:[2m99:36[22m[39m
+    [90m 97|[39m     [34mexpect[39m(result[33m.[39mmetrics[33m.[39mmarkdown[33m.[39mheadings)[33m.[39m[34mtoBe[39m([34m1[39m)[33m;[39m
+    [90m 98|[39m     [34mexpect[39m(bodyOnly)[33m.[39m[34mtoContain[39m([32m'# 门面测试主标题'[39m)[33m;[39m
+    [90m 99|[39m     expect(result.rawBodyMarkdown).toContain('](https://target-site.co…
+    [90m   |[39m                                    [31m^[39m
+    [90m100|[39m     [34mexpect[39m(result[33m.[39mrawBodyMarkdown)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'127.0.0.1'[39m)[33m;[39m
+    [90m101|[39m     [34mexpect[39m(result[33m.[39mmetrics[33m.[39mtotalMs)[33m.[39m[34mtoBeGreaterThanOrEqual[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/engine.test.ts[2m > [22mT-016 转换组合门面 convertSourceDocument[2m > [22monProgress 阶段回调按流水线顺序触发，resource 类型图片资产 sourceRef 可用于本地映射
+[31m[1mAssertionError[22m: expected '---\ntitle: "示例文章标题"\ncreated: "2026-…' to contain 'images/img-001-res.png'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [7mimages/img-001-res[27m.png[39m
+[31m+ ---[39m
+[31m+ title: "示例文章标题"[39m
+[31m+ created: "2026-12-25"[39m
+[31m+ ---[39m
+[31m+[39m
+[31m+ # 包内图片[39m
+[31m+[39m
+[31m+ 正文内容用于让包内相对图片经流水线保留并进入图片映射测试。正文内容用于让包内相对图片经流水线保留并进入图片映射测试。正文内容用于让包内相对图片经流水线保留并进入图片映射测试。正文内容用于让包内相对图片经流水线保留并进入图片映射测试。[39m
+[31m+[39m
+[31m+ [7m![包内图](pic-local[27m.png[7m)[27m[39m
+
+[36m [2m❯[22m src/core/engine.test.ts:[2m257:31[22m[39m
+    [90m255|[39m     }[33m;[39m
+    [90m256|[39m     const localRes = await convertSourceDocument(src, settings, [ready…
+    [90m257|[39m     [34mexpect[39m(localRes[33m.[39mmarkdown)[33m.[39m[34mtoContain[39m([32m'images/img-001-res.png'[39m)[33m;[39m
+    [90m   |[39m                               [31m^[39m
+    [90m258|[39m   })[33m;[39m
+    [90m259|[39m })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+

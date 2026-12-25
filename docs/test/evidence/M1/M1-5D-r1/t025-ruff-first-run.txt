@@ -1,0 +1,231 @@
+$ uv run ruff check . (cwd=server)
+exit=1 durationMs=113.6
+
+E501 Line too long (149 > 120)
+  --> app\domain\charset_sniff.py:89:105
+   |
+87 | …
+88 | …
+89 | … ) → HTTP header charset → utf-8/gb18030/big5 严格 → charset_normalizer 兜底。"""
+   |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+90 | …
+91 | … 是字节流")
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_charset_sniff.py:25:41
+   |
+23 |     assert d4.text == "繁體中文測試" and d4.charset == "big5" and d4.non_utf8_converted is True
+24 |
+25 |     utf8_bom_forced = b"\xef\xbb\xbf" + "UTF8正文".encode("utf-8")
+   |                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+26 |     d5 = decode_html(utf8_bom_forced, forced_charset="utf-8")
+27 |     assert d5.text == "UTF8正文" and d5.charset == "utf-8" and d5.non_utf8_converted is False
+   |
+help: Remove unnecessary `encoding` argument
+   |
+24 |
+   -     utf8_bom_forced = b"\xef\xbb\xbf" + "UTF8正文".encode("utf-8")
+25 +     utf8_bom_forced = b"\xef\xbb\xbf" + "UTF8正文".encode()
+26 |     d5 = decode_html(utf8_bom_forced, forced_charset="utf-8")
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_charset_sniff.py:43:42
+   |
+42 | def test_level2_bom_utf8_sig_and_utf16_le_be() -> None:
+43 |     d_u8 = decode_html(b"\xef\xbb\xbf" + "<p>带 BOM 的 UTF8</p>".encode("utf-8"))
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     assert d_u8.text == "<p>带 BOM 的 UTF8</p>" and not d_u8.text.startswith("\ufeff")
+45 |     assert d_u8.charset == "utf-8" and d_u8.charset_mode == "bom" and d_u8.non_utf8_converted is False
+   |
+help: Remove unnecessary `encoding` argument
+   |
+42 | def test_level2_bom_utf8_sig_and_utf16_le_be() -> None:
+   -     d_u8 = decode_html(b"\xef\xbb\xbf" + "<p>带 BOM 的 UTF8</p>".encode("utf-8"))
+43 +     d_u8 = decode_html(b"\xef\xbb\xbf" + "<p>带 BOM 的 UTF8</p>".encode())
+44 |     assert d_u8.text == "<p>带 BOM 的 UTF8</p>" and not d_u8.text.startswith("\ufeff")
+   |
+
+E501 Line too long (144 > 120)
+  --> tests\test_charset_sniff.py:69:118
+   |
+67 | … d.non_utf8_converted is True
+68 | …
+69 | … content="text/html; charset=gbk"></head><body>等价标签编码测试</body></html>'
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+70 | …
+71 | …0" and d2.charset_mode == "meta"
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_charset_sniff.py:74:37
+   |
+73 |     assert sniff_meta_charset_label(html_http_equiv.encode("ascii")) == "gbk"
+74 |     assert sniff_meta_charset_label("body text charset=gbk 不应误匹配非 meta".encode("utf-8")) is None
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+75 |
+76 |     # meta 出现在 4096 字节之后不参与嗅探：前 4096 填充 HTML 注释，无 meta/header 时走第 5 级 utf-8/gb18030
+   |
+help: Remove unnecessary `encoding` argument
+   |
+73 |     assert sniff_meta_charset_label(html_http_equiv.encode("ascii")) == "gbk"
+   -     assert sniff_meta_charset_label("body text charset=gbk 不应误匹配非 meta".encode("utf-8")) is None
+74 +     assert sniff_meta_charset_label("body text charset=gbk 不应误匹配非 meta".encode()) is None
+75 |
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_fetch_api.py:60:24
+   |
+59 |               if path == "/article":
+60 |                   body = (
+   |  ________________________^
+61 | |                     "<!DOCTYPE html><html><head><meta charset='utf-8'><title>测试文章主标题</title></head>"
+62 | |                     "<body><article><h1>正文主标题</h1><p>这是需要保留的真实正文段落，附带<a href='./doc'>相对链接</a>。"
+63 | |                     "</p><table><tr><td>单元格A</td><td>单元格B</td></tr></table><pre><code>print(1)</code></pre>"
+64 | |                     "<script>window.__raw_script_kept = 1;</script></article></body></html>"
+65 | |                 ).encode("utf-8")
+   | |_________________________________^
+66 |               elif path == "/no-title":
+67 |                   body = "<!DOCTYPE html><html><head></head><body><p>没有标题的 HTML 正文段落内容足够长</p></body></html>".encode(
+   |
+help: Remove unnecessary `encoding` argument
+   |
+64 |                     "<script>window.__raw_script_kept = 1;</script></article></body></html>"
+   -                 ).encode("utf-8")
+65 +                 ).encode()
+66 |             elif path == "/no-title":
+   |
+
+E501 Line too long (121 > 120)
+  --> tests\test_fetch_api.py:62:95
+   |
+60 |                 body = (
+61 |                     "<!DOCTYPE html><html><head><meta charset='utf-8'><title>测试文章主标题</title></head>"
+62 |                     "<body><article><h1>正文主标题</h1><p>这是需要保留的真实正文段落，附带<a href='./doc'>相对链接</a>。"
+   |                                                                                                                         ^
+63 |                     "</p><table><tr><td>单元格A</td><td>单元格B</td></tr></table><pre><code>print(1)</code></pre>"
+64 |                     "<script>window.__raw_script_kept = 1;</script></article></body></html>"
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_fetch_api.py:67:24
+   |
+65 |                   ).encode("utf-8")
+66 |               elif path == "/no-title":
+67 |                   body = "<!DOCTYPE html><html><head></head><body><p>没有标题的 HTML 正文段落内容足够长</p></body></html>".encode(
+   |  ________________________^
+68 | |                     "utf-8"
+69 | |                 )
+   | |_________________^
+70 |               elif path == "/empty-title":
+71 |                   body = "<html><head><title>   </title></head><body><p>空白标题测试正文</p></body></html>".encode(
+   |
+help: Remove unnecessary `encoding` argument
+   |
+66 |             elif path == "/no-title":
+   -                 body = "<!DOCTYPE html><html><head></head><body><p>没有标题的 HTML 正文段落内容足够长</p></body></html>".encode(
+   -                     "utf-8"
+   -                 )
+67 +                 body = "<!DOCTYPE html><html><head></head><body><p>没有标题的 HTML 正文段落内容足够长</p></body></html>".encode()
+68 |             elif path == "/empty-title":
+   |
+
+E501 Line too long (128 > 120)
+  --> tests\test_fetch_api.py:67:107
+   |
+65 |                 ).encode("utf-8")
+66 |             elif path == "/no-title":
+67 |                 body = "<!DOCTYPE html><html><head></head><body><p>没有标题的 HTML 正文段落内容足够长</p></body></html>".encode(
+   |                                                                                                                         ^^^^^^^^
+68 |                     "utf-8"
+69 |                 )
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_fetch_api.py:71:24
+   |
+69 |                   )
+70 |               elif path == "/empty-title":
+71 |                   body = "<html><head><title>   </title></head><body><p>空白标题测试正文</p></body></html>".encode(
+   |  ________________________^
+72 | |                     "utf-8"
+73 | |                 )
+   | |_________________^
+74 |               elif path == "/gbk":
+75 |                   ctype = "text/html"
+   |
+help: Remove unnecessary `encoding` argument
+   |
+70 |             elif path == "/empty-title":
+   -                 body = "<html><head><title>   </title></head><body><p>空白标题测试正文</p></body></html>".encode(
+   -                     "utf-8"
+   -                 )
+71 +                 body = "<html><head><title>   </title></head><body><p>空白标题测试正文</p></body></html>".encode()
+72 |             elif path == "/gbk":
+   |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> tests\test_fetch_api.py:83:24
+   |
+81 |                   ctype = "text/html; charset=utf-8"
+82 |                   body_text = "你好世界，这是一个测试。"
+83 |                   body = f'<html><head><meta charset="gb2312"></head><body><p>{body_text}</p></body></html>'.encode(
+   |  ________________________^
+84 | |                     "utf-8"
+85 | |                 )
+   | |_________________^
+86 |               elif path == "/pdf":
+87 |                   ctype = "application/pdf"
+   |
+help: Remove unnecessary `encoding` argument
+   |
+82 |                 body_text = "你好世界，这是一个测试。"
+   -                 body = f'<html><head><meta charset="gb2312"></head><body><p>{body_text}</p></body></html>'.encode(
+   -                     "utf-8"
+   -                 )
+83 +                 body = f'<html><head><meta charset="gb2312"></head><body><p>{body_text}</p></body></html>'.encode()
+84 |             elif path == "/pdf":
+   |
+
+UP041 [*] Replace aliased errors with `TimeoutError`
+   --> tests\test_fetch_api.py:123:16
+    |
+121 |             except (ConnectionError, RuntimeError):
+122 |                 return
+123 |         except (asyncio.TimeoutError, asyncio.IncompleteReadError, ConnectionError, ValueError):
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+124 |             try:
+125 |                 writer.close()
+    |
+help: Replace with builtin `TimeoutError`
+    |
+122 |                 return
+    -         except (asyncio.TimeoutError, asyncio.IncompleteReadError, ConnectionError, ValueError):
+123 +         except (TimeoutError, asyncio.IncompleteReadError, ConnectionError, ValueError):
+124 |             try:
+    |
+
+ASYNC240 Async functions should not perform blocking pathlib.Path operations
+   --> tests\test_fetch_api.py:418:16
+    |
+416 |     from pathlib import Path
+417 |
+418 |     svc_path = Path(__file__).resolve().parents[1] / "app" / "services" / "fetch_service.py"
+    |                ^^^^^^^^^^^^^^^^^^^^^^
+419 |     fetch_service_src = svc_path.read_text(encoding="utf-8")
+420 |     assert "fastapi" not in fetch_service_src
+    |
+
+F821 Undefined name `FetchRequest`
+   --> tests\test_fetch_api.py:424:11
+    |
+423 | def test_spa_helper_pure() -> None:
+424 |     req = FetchRequest(url="https://example.com", allow_private=True)
+    |           ^^^^^^^^^^^^
+425 |     assert req.allow_private is True
+    |
+
+Found 14 errors.
+[*] 8 fixable with `--fix`.

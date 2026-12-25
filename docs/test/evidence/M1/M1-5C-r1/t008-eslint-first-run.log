@@ -1,0 +1,15 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=1931.0
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\core\constants.test.ts
+  88:30   error  '_a' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  88:52   error  '_b' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  88:76   error  '_c' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  88:100  error  '_d' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+E:\Desktop\Workspace2\Web2MD\web\src\types\models.test.ts
+  25:3  error  'ConversionSettings' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 5 problems (5 errors, 0 warnings)
+

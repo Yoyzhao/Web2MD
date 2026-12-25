@@ -1,0 +1,4 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=2897.9
+
+src/api/api.test.ts(238,51): error TS6133: 'url' is declared but its value is never read.

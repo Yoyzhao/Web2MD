@@ -1,0 +1,4 @@
+{
+  "ok": false,
+  "error": "Error: Page evaluate exception: \"TypeError: Cannot read properties of null (reading 'nodeType')\\n    at Object.captureBatch (http://127.0.0.1:18970/bundle.js:57:35074)\\n    at <anonymous>:11:27\"\n    at Object.evaluate (file:///C:/Users/Yoy/AppData/Local/Temp/w2m_cdp.mjs:126:19)\n    at async Module.run (file:///C:/Users/Yoy/AppData/Local/Temp/t009-chrome-scenario.mjs:58:16)\n    at async main (file:///C:/Users/Yoy/AppData/Local/Temp/w2m_cdp.mjs:148:18)\n    at async file:///C:/Users/Yoy/AppData/Local/Temp/w2m_cdp.mjs:157:3"
+}

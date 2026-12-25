@@ -40,11 +40,11 @@
 
 ### 2.1 当前依赖基线与证据入口
 
-> 本节只呈现当前关键基线，不维护依赖变更历史，也不重复全部传递依赖。完整传递依赖图的唯一权威是锁文件。按 `12-project-structure.md` 初始化顺序，工作区 `web/package.json`、`pnpm-lock.yaml` 在步骤 5C 前（`T-007`）生成，`server/pyproject.toml`、`uv.lock` 在步骤 5D 前（`T-022`）生成——截至 2026-12-25 进度巡检均未在工作区生成；步骤 3 曾在系统临时目录用相同精确版本完成锁文件解析、安装、构建、类型检查与漏洞审计（当时临时 lock 文件现已不存在，见下表如实注记）。
+> 本节只呈现当前关键基线，不维护依赖变更历史，也不重复全部传递依赖。完整传递依赖图的唯一权威是锁文件。按 `12-project-structure.md` 初始化顺序，工作区 `web/package.json`、`pnpm-lock.yaml` 在步骤 5C 前（`T-007`）生成，`server/pyproject.toml`、`uv.lock` 在步骤 5D 前（`T-022`）生成——截至 2026-12-25 进度巡检均未在工作区生成（**2026-12-25 T-007 与 T-022 已完成更新**：`web/package.json`、`web/pnpm-workspace.yaml` 与 `web/pnpm-lock.yaml` 以及 `server/pyproject.toml`、`server/uv.lock` 均已在工作区生成，分别通过前端 pnpm 0 漏洞审计/冻结复装与后端精确依赖/漏洞审计门控）；步骤 3 曾在系统临时目录用相同精确版本完成锁文件解析、安装、构建、类型检查与漏洞审计（当时临时 lock 文件现已不存在，见下表如实注记）。
 
 | 项目/包 | 当前关键版本 | 权威清单或锁文件 | 最近依赖变更证据 |
 |---------|-------------|-----------------|------------------|
-| 前端应用（计划位于 `web/`） | Node `24.22.3`、pnpm `12.23.0`、React `19.3.1`、Vite `7.3.8`、TS `5.9.3`、Tailwind `4.3.5`、Turndown `7.2.5`、Readability `0.6.0` | 计划为 `web/package.json` 与 `web/pnpm-lock.yaml`（`T-007` / 5C 前初始化，含 `minimumReleaseAge: 1440`、零 `minimumReleaseAgeExclude`）；步骤 3 隔离锁文件原位于 `$env:TEMP\w2m-arch-spike\fe-candidates\fe-react-tw\pnpm-lock.yaml`（2026-12-25 实测该临时 lock 文件已不存在，精确版本与审计输出见 [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
+| 前端应用（计划位于 `web/`） | Node `24.22.3`、pnpm `12.23.0`、React `19.3.1`、Vite `7.3.8`、TS `5.9.3`、Tailwind `4.3.5`、Turndown `7.2.5`、Readability `0.6.0` | 已生成并生效 `web/package.json`、`web/pnpm-workspace.yaml` 与 `web/pnpm-lock.yaml`（`T-007` 创建，含 `minimumReleaseAge: 1440`、零 `minimumReleaseAgeExclude`、`allowBuilds` 仅 `esbuild: true`，`pnpm audit` 官方源 0 已知漏洞、`--frozen-lockfile` 复装通过）；步骤 3 历史参考：步骤 3 隔离锁文件原位于 `$env:TEMP\w2m-arch-spike\fe-candidates\fe-react-tw\pnpm-lock.yaml`（2026-12-25 实测该临时 lock 文件已不存在，精确版本与审计输出见 [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
 | 后端应用（计划位于 `server/`） | Python `3.13.12`、uv `0.13.5`、FastAPI `0.168.4`、Uvicorn `0.58.0`、httpx `0.29.0`、pydantic-settings `2.16.4` | 计划为 `server/pyproject.toml` 与 `server/uv.lock`（`T-022` / 5D 前初始化，不含 spike 专用的 `cryptography`）；步骤 3 隔离 `uv.lock`（36 个非根包、生产 23 包）原位于 `$env:TEMP\w2m-final-lockcheck\uv.lock`（2026-12-25 实测该临时 lock 文件已不存在，5D 按既定精确版本重新生成并过依赖门控） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
 
 ### 2.2 关键直接依赖精确版本（5C/5D 初始化清单须逐项一致）
@@ -66,13 +66,13 @@
 
 ## 当前运行版本基线
 
-按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 进度巡检：步骤 1-2、3、4、5A 均已验收通过（5A 基线 `M1-5A-r3`），当前等待用户授权进入步骤 5B；工作区仍无业务源码（`web/` 与 `server/` 为空目录，5A 静态原型位于 `docs/prototype/`），未启动任何 Web2MD 服务（实测 `5180`/`18080` 均无监听进程）；下表如实记录本机检出与工具链核实状态，不将计划版本冒充在运行服务。
+按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 进入实现窗口时：步骤 1-2、3、4、5A、5B 均已验收通过（5B 基线 `M1-5B-r2`，已本地提交 Git `dc4dbd4`）；当前刚进入 URL 切片开发窗口从 `T-007` 初始化 `web/` 工程，业务服务尚未启动（`5180`/`18080` 均无监听进程）；下表保留基线记录，瞬时检出状态以下方「开发检出状态」最新段落为准。
 
 | 环境 / 服务 / 批次 | 实际应用版本与状态 | 仓库 / 来源分支 / Tag / Commit | 构建编号 / 制品标识或摘要 | 数据库 / Schema / 已应用迁移 | 生效配置版本 | 核实状态 / 时间 / 依据 |
 |---|---|---|---|---|---|---|
 | 开发 / 本地应用 / 全量 | 未启动（尚无业务源码与运行服务）；5A 静态原型 `M1-5A-r3` 已完成并验收通过（`docs/prototype/index.html` 可直接本地双击打开，非 Web 服务）；本机工具链版本承自 v1.1 基线未变 | `main` 分支 / 无 Tag / 当前 HEAD 为 2026-12-25 进度巡检文档提交（巡检前基线 `f895fc63b92962012b1ea0b74f3a56dddb015b03`，当前提交精确哈希以 `git rev-parse HEAD` 为准；领先 `origin/main` `c9268d3` 2 个提交，未 push） | 无（未构建业务制品）；`docs/prototype/` 为已验收静态原型文件 | 不适用（无数据库） | 步骤 3 配置基线 `M1-3-r2`（尚未在任何业务进程加载）；5A 原型基线 `M1-5A-r3` | 已验证 / 2026-12-25T00:25:00+08:00 / 本机实测 `git rev-parse HEAD`、`git status`、端口 5180/18080 无监听、`web/` 与 `server/` 目录核对；原型验收证据见 [M1-5A-r3](../../plan/project-progress.md#m1-5a-r3) |
 
-**开发检出状态**（按工作区记录，2026-12-25 进度巡检核对）：工作区 `E:\Desktop\Workspace2\Web2MD` 为 Git 工作树（Trae 自建 `.git`），分支 `main`，无 Tag；巡检前 HEAD 为 `f895fc63b92962012b1ea0b74f3a56dddb015b03`（`docs(M1-5A): 登记步骤5A视觉验收通过并归档验收快照`，提交时间 2026-12-25 00:02:58 +08:00），`origin/main` 为 `c9268d33d3888a753258b9b201499b3a354a94f3`（本地领先 1 个提交，未执行 `git push`）。历史基线链：`3e5731f`（步骤 1-2）→ `4bbe4aa`（步骤 3）→ `0dbe0f5`（步骤 4 与 M1-3-r2 证据入库）→ `c9268d3`（5A 原型与文本证据入库）→ `f895fc6`（5A 验收登记与 accepted-snapshot）。本轮进度巡检前的 `git status` 为干净工作树；巡检文档更新经用户于 2026-12-25 明确授权“提交本轮 13 个文档改动”后，已仅针对该 13 个文档执行本地 `git add` 与 `git commit`（当前 HEAD 即本次巡检文档提交，父提交 `f895fc6`），未执行 `git push`。长期证据回取以 `docs/test/evidence/M1/` 下持久快照与 `manifest.json` 为准（不依赖 `%TEMP%`）。来源：`git rev-parse HEAD`、`git log`、`git status` 与文件系统只读核对。检出状态与运行状态分开记录：当前无 Web2MD 进程运行。
+**开发检出状态**（按工作区记录，2026-12-25 10:24 更新）：工作区 `E:\Desktop\Workspace2\Web2MD` 为 Git 工作树，分支 `main`，无 Tag。最新本地提交 `dc4dbd4a4d67e02c4e9f2271e6aac4601effc2ba`（`docs(M1-5B): 完成步骤5B细化与契约v1.2定稿并验收通过M1-5B-r2`，用户授权「提交Git」后执行的本地提交，132 个文本/证据文件，PNG 未入库）；父提交链 `c9268d3` → `f895fc6` → `cd1573b` → `dc4dbd4`，`origin/main` 仍为 `c9268d3`，本地领先 3 个提交，**均未 `git push`**（未获 push 授权）。用户已授权进入实现阶段（URL 切片开发窗口）从 `T-007` 启动；窗口 `T-007`～`T-026` 实现与文本/JSON/`.log` 证据经用户 2026-12-25 明确指令「检查复核并提交」本地提交入库（精确提交哈希以 `git rev-parse HEAD` 为准；证据 PNG 与 `.log` 忽略规则按根 `.gitignore` 执行，`node_modules`/虚拟环境/构建产物不入库），**未执行 `git push`**（`origin/main` 仍为 `c9268d3`）；`5C`/`5D` 阶段验收状态仍为 `进行中 + 未提交`（本次 Git 入库属开发窗口检查点提交，非阶段验收提交）。当前无运行中的 Web2MD 服务进程（`5180`/`18080` 均无监听）。长期证据回取以 `docs/test/evidence/M1/` 下持久快照与 `manifest.json` 为准。
 
 ## 3. 目录与入口
 

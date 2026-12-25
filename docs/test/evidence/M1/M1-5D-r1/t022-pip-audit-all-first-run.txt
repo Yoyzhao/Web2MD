@@ -1,0 +1,49 @@
+$ uvx pip-audit==2.10.1 --path e:\Desktop\Workspace2\Web2MD\server\.venv\Lib\site-packages --disable-pip (cwd=server)
+exit=2 durationMs=753.7
+
+
+--- stderr ---
+INFO add_decision: Id::<PubGrubPackage>(0) @ 0a0.dev0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(1) @ 2.10.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(2) @ 0.15.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(3) @ 0.15.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(13) @ 0.15.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(4) @ 11.14.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(5) @ 26.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(6) @ 0.0.35 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(7) @ 32.0.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(8) @ 2.34.2 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(9) @ 15.0.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(10) @ 2.5.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(11) @ 1.2.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(12) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(14) @ 1.2.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(15) @ 4.7.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(18) @ 30.4.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(19) @ 0.17.6 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(20) @ 2.2.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(21) @ 2.4.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(16) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(17) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(32) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(22) @ 26.3.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(23) @ 3.3.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(24) @ 3.5.3 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(25) @ 3.22 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(26) @ 2.8.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(27) @ 2026.11.20 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(28) @ 4.4.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(29) @ 2.21.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(30) @ 5.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(31) @ 0.7.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(33) @ 0.1.2 without checking dependencies    
+usage: pip-audit [-h] [-V] [-l] [-r REQUIREMENT] [--locked] [-f FORMAT]
+                 [-s SERVICE] [--osv-url OSV_URL] [-d] [-S]
+                 [--desc [{on,off,auto}]] [--aliases [{on,off,auto}]]
+                 [--cache-dir CACHE_DIR] [--progress-spinner {on,off}]
+                 [--timeout TIMEOUT] [--path PATH] [-v] [--fix]
+                 [--require-hashes] [--index-url INDEX_URL]
+                 [--extra-index-url URL] [--skip-editable] [--no-deps]
+                 [-o FILE] [--ignore-vuln ID] [--disable-pip]
+                 [project_path]
+pip-audit: error: The --disable-pip flag can only be used with --requirement (-r)

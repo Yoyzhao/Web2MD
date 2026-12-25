@@ -1,0 +1,6 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=3018.2
+
+src/api/api.test.ts(13,15): error TS6196: 'FetchRequest' is declared but never used.
+src/api/api.test.ts(185,5): error TS2774: This condition will always return true since this function is always defined. Did you mean to call it instead?
+src/api/api.test.ts(255,51): error TS6133: 'url' is declared but its value is never read.

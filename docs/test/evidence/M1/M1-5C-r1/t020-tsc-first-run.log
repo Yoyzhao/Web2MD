@@ -1,0 +1,6 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=3361.1
+
+src/components/compare/panels.test.tsx(10,1): error TS6133: 'CodeEditorProps' is declared but its value is never read.
+src/components/compare/panels.test.tsx(195,25): error TS2339: Property 'isDestroyed' does not exist on type 'EditorView'.
+src/components/compare/panels.test.tsx(205,25): error TS2339: Property 'isDestroyed' does not exist on type 'EditorView'.

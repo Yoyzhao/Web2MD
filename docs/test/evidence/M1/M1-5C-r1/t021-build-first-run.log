@@ -1,0 +1,7 @@
+$ pnpm build (cwd=web)
+exit=2 durationMs=3427.5
+
+src/views/workbenchShell.test.tsx(11,25): error TS6133: 'WorkbenchView' is declared but its value is never read.
+
+$ tsc --noEmit -p tsconfig.json && vite build
+[ELIFECYCLE] Command failed with exit code 2.

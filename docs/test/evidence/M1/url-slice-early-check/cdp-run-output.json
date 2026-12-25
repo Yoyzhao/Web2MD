@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "chromePid": 27176,
+  "profileDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-cdp-profile-inamqo",
+  "result": {
+    "allPassed": true,
+    "passedCount": 20,
+    "totalChecks": 20,
+    "failedChecks": [],
+    "publicSummary": [
+      {
+        "label": "Python 官方教程数据结构文档",
+        "result": "200-转换成功",
+        "status": 200,
+        "mdLen": 30280,
+        "paraHitRate": 1,
+        "dupBlocks": 0,
+        "threeTier": {
+          "smart": 30280,
+          "denoisedFull": 32082,
+          "rawFull": 34559,
+          "backSmart": 30280
+        }
+      },
+      {
+        "label": "MDN JavaScript for...of 参考文档",
+        "result": "200-转换成功",
+        "status": 200,
+        "mdLen": 15198,
+        "paraHitRate": 0.833,
+        "dupBlocks": 0,
+        "threeTier": {
+          "smart": 15198,
+          "denoisedFull": 16354,
+          "rawFull": 76462,
+          "backSmart": 15198
+        }
+      },
+      {
+        "label": "HTTPBin 静态文本页（Moby-Dick 节选）",
+        "result": "200-转换成功",
+        "status": 200,
+        "mdLen": 3700,
+        "paraHitRate": 1,
+        "dupBlocks": 0,
+        "threeTier": {
+          "smart": 3700,
+          "denoisedFull": 3700,
+          "rawFull": 3700,
+          "backSmart": 3700
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "pageExceptions": []
+  }
+}

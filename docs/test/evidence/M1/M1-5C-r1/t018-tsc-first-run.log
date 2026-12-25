@@ -1,0 +1,6 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=2987.0
+
+src/state/sessionReducer.test.ts(12,1): error TS6133: 'createDefaultSettings' is declared but its value is never read.
+src/state/sessionReducer.ts(10,3): error TS6196: 'QualityWarningAction' is declared but never used.
+src/state/sessionReducer.ts(12,3): error TS6196: 'UiRecoveryAction' is declared but never used.

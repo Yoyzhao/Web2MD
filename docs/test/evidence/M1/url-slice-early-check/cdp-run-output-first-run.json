@@ -1,0 +1,88 @@
+{
+  "ok": false,
+  "chromePid": 16052,
+  "profileDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-cdp-profile-3ATDGh",
+  "result": {
+    "allPassed": false,
+    "passedCount": 15,
+    "totalChecks": 19,
+    "failedChecks": [
+      {
+        "id": "local-article-e2e-200-and-content",
+        "detail": {
+          "fetchStatus200": true,
+          "markdownLength": 634,
+          "paraRepeatCount": 1,
+          "hasAbsRelativeDocLink": true,
+          "hasAbsImgLink": false,
+          "pollutedLinks": [],
+          "leftPreviewInspect": {
+            "leftSandbox": "",
+            "leftSrcdocLen": 1453,
+            "leftHasSidebarAd": false,
+            "leftHasCorePara": true,
+            "leftAnchorsWithHref": 0,
+            "leftSampleLinks": [
+              "http://127.0.0.1:2021/posts/doc",
+              "http://127.0.0.1:2021/root-doc"
+            ],
+            "fetchRequestsCount": 1,
+            "metricsText": "漏斗：原文 字537/图1/表1 → 转换源 字390/图1/表1 → Markdown 字390/图1/表1（本地耗时 102ms）",
+            "titleText": "01输入网页网页预览HTML 源码点选仅看转换范围"
+          },
+          "previewOrigin": "目标站基准 http://127.0.0.1:2021，未含 127.0.0.1:5180 或 localhost 污染"
+        }
+      },
+      {
+        "id": "gbk-auto-detect-no-mojibake",
+        "detail": {
+          "hasChinese": false,
+          "hasReplacementChar": false,
+          "warnings": [
+            "SSRF_BLOCKED",
+            "NON_HTML_RESPONSE",
+            "UPSTREAM_HTTP_ERROR",
+            "REDIRECT_SSRF_BLOCKED"
+          ]
+        }
+      },
+      {
+        "id": "forced-wrong-charset-keeps-gbk-markdown",
+        "detail": {
+          "markdownPreserved": true
+        }
+      },
+      {
+        "id": "manual-gbk-charset-select-works",
+        "detail": {
+          "value": false
+        }
+      }
+    ],
+    "publicSummary": [
+      {
+        "label": "Python 官方教程数据结构文档",
+        "result": "200-转换成功",
+        "status": 200,
+        "mdLen": 1614,
+        "warnings": []
+      },
+      {
+        "label": "MDN JavaScript for...of 参考文档",
+        "result": "200-转换成功",
+        "status": 200,
+        "mdLen": 1418,
+        "warnings": []
+      },
+      {
+        "label": "HTTPBin 静态文本页（Moby-Dick 节选）",
+        "result": "200-转换成功",
+        "status": 200,
+        "mdLen": 3700,
+        "warnings": []
+      }
+    ],
+    "consoleErrors": [],
+    "pageExceptions": []
+  }
+}

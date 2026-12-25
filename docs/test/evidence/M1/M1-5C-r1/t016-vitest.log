@@ -1,0 +1,24 @@
+$ pnpm exec vitest run (cwd=web)
+exit=0 durationMs=3474.3
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/images/images.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/metadata/frontmatter.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 159[2mms[22m[39m
+ [32m✓[39m src/core/render/render.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+ [32m✓[39m src/core/turndown/factory.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 223[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 283[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 318[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 375[2mms[22m[39m
+ [32m✓[39m src/core/engine.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 294[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m88 passed[39m[22m[90m (88)[39m
+[2m   Start at [22m 11:13:47
+[2m   Duration [22m 2.46s[2m (environment 67%, import 14%, tests 14%, transform 3%, worker 1%)[22m
+

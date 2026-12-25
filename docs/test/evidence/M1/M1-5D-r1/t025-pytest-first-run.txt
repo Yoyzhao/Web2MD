@@ -1,0 +1,35 @@
+$ uv run pytest -q -W error::DeprecationWarning (cwd=server)
+exit=1 durationMs=9424.6
+
+...F..............................F..................................... [ 63%]
+.........................................                                [100%]
+================================== FAILURES ===================================
+___________ test_level3_meta_charset_and_http_equiv_and_4096_window ___________
+
+    def test_level3_meta_charset_and_http_equiv_and_4096_window() -> None:
+        html_gbk = '<html><head><meta charset="gb2312"></head><body>中文元信息正文</body></html>'
+        d = decode_html(html_gbk.encode("gb18030"), header_content_type="text/html")
+        assert "中文元信息正文" in d.text
+        assert d.charset == "gb18030" and d.charset_mode == "meta" and d.non_utf8_converted is True
+    
+        html_http_equiv = '<html><head><meta http-equiv="Content-Type" content="text/html; charset=gbk"></head><body>等价标签编码测试</body></html>'
+        d2 = decode_html(html_http_equiv.encode("gb18030"))
+        assert "等价标签编码测试" in d2.text and d2.charset == "gb18030" and d2.charset_mode == "meta"
+    
+>       assert sniff_meta_charset_label(html_http_equiv.encode("ascii")) == "gbk"
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       UnicodeEncodeError: 'ascii' codec can't encode characters in position 90-97: ordinal not in range(128)
+
+tests\test_charset_sniff.py:73: UnicodeEncodeError
+____________________________ test_spa_helper_pure _____________________________
+
+    def test_spa_helper_pure() -> None:
+>       req = FetchRequest(url="https://example.com", allow_private=True)
+              ^^^^^^^^^^^^
+E       NameError: name 'FetchRequest' is not defined
+
+tests\test_fetch_api.py:424: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_charset_sniff.py::test_level3_meta_charset_and_http_equiv_and_4096_window - UnicodeEncodeError: 'ascii' codec can't encode characters in position 90-97: ordinal not in range(128)
+FAILED tests/test_fetch_api.py::test_spa_helper_pure - NameError: name 'FetchRequest' is not defined
+2 failed, 111 passed in 8.74s

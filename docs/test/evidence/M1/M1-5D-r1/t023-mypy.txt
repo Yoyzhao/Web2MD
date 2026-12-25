@@ -1,0 +1,4 @@
+$ uv run mypy app (cwd=server)
+exit=0 durationMs=500.1
+
+Success: no issues found in 13 source files

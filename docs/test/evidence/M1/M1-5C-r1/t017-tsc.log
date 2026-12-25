@@ -1,0 +1,3 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=0 durationMs=2747.0
+

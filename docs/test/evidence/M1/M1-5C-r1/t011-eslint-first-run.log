@@ -1,0 +1,13 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=1554.4
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\core\pipeline\step5Denoise.ts
+  100:11  error  The value assigned to 'winner' is not used in subsequent statements  no-useless-assignment
+
+E:\Desktop\Workspace2\Web2MD\web\src\core\pipeline\step6Exclude.ts
+  27:9  error  The value assigned to 'matches' is not used in subsequent statements      no-useless-assignment
+  28:9  error  The value assigned to 'rootMatches' is not used in subsequent statements  no-useless-assignment
+
+✖ 3 problems (3 errors, 0 warnings)
+

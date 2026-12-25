@@ -1,0 +1,10 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=1887.4
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\core\pipeline\pipeline.test.ts
+   4:36  error  'makeStyleSnapshot' is defined but never used            @typescript-eslint/no-unused-vars
+  80:37  error  Unexpected joined character sequence in character class  no-misleading-character-class
+
+✖ 2 problems (2 errors, 0 warnings)
+

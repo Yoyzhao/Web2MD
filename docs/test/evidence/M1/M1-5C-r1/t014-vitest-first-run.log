@@ -1,0 +1,110 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=2624.1
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 123[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+ [32m✓[39m src/core/turndown/factory.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 267[2mms[22m[39m
+ [31m❯[39m src/core/render/render.test.ts [2m([22m[2m6 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 139[2mms[22m[39m
+   [31m❯[39m T-014 core/render Markdown 消毒渲染与预览文档构造 [2m(6)[22m
+[31m     [31m×[31m P0-5 用例 16：Frontmatter 剥离、checkbox 任务列表与 StructureCounts 5 键统计准确、属性条无 h1-h6[39m[32m 78[2mms[22m[39m
+[31m     [31m×[31m stripFrontmatter 防误剥分隔线/数组/标量与 yaml 双引号往返，replaceMetadataBlock 只改前缀区间[39m[32m 11[2mms[22m[39m
+[31m     [31m×[31m XSS 消毒与非 checkbox 预删无绕过、hook 无 DOM 结构移除调用且全局零污染[39m[32m 35[2mms[22m[39m
+     [32m✓[39m 沙箱矩阵全部 8 组合真值表精确符合 design-spec 8.4，key 前缀与重建参数正确且无脚本令牌[32m 1[2mms[22m[39m
+[31m     [31m×[31m buildPreviewSrcdoc 无 a[href]、CSP 首位、合法 base 第 2 位、refs 替换为绝对 previewUrl 且 uid 保留[39m[32m 11[2mms[22m[39m
+     [32m✓[39m 左栏预览可读与隔离分支互斥守卫：sandbox 仅两种合法值，code 静态检查 contentDocument 不裸读[32m 1[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 315[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m8 passed[39m[22m[90m (9)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m70 passed[39m[22m[90m (74)[39m
+[2m   Start at [22m 11:06:26
+[2m   Duration [22m 1.73s[2m (environment 65%, tests 16%, import 15%, transform 4%, worker 1%)[22m
+
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/core/render/render.test.ts[2m > [22mT-014 core/render Markdown 消毒渲染与预览文档构造[2m > [22mP0-5 用例 16：Frontmatter 剥离、checkbox 任务列表与 StructureCounts 5 键统计准确、属性条无 h1-h6
+[31m[1mAssertionError[22m: expected null to be '/api/v1/resources/aaaaaaaaaaaaaaaaaaa…' // Object.is equality[39m
+
+[32m- Expected:[39m
+"/api/v1/resources/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m src/core/render/render.test.ts:[2m72:64[22m[39m
+    [90m 70|[39m     [34mexpect[39m(doc[33m.[39m[34mquerySelectorAll[39m([32m'pre'[39m))[33m.[39m[34mtoHaveLength[39m([34m1[39m)[33m;[39m
+    [90m 71|[39m     [34mexpect[39m(doc[33m.[39m[34mquerySelectorAll[39m([32m'img'[39m))[33m.[39m[34mtoHaveLength[39m([34m2[39m)[33m;[39m
+    [90m 72|[39m     expect(doc.querySelectorAll('img')[1].getAttribute('src')).toBe(pr…
+    [90m   |[39m                                                                [31m^[39m
+    [90m 73|[39m
+    [90m 74|[39m     [34mexpect[39m(res[33m.[39mstructureCounts)[33m.[39m[34mtoEqual[39m({
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/render/render.test.ts[2m > [22mT-014 core/render Markdown 消毒渲染与预览文档构造[2m > [22mstripFrontmatter 防误剥分隔线/数组/标量与 yaml 双引号往返，replaceMetadataBlock 只改前缀区间
+[31m[1mAssertionError[22m: expected '---\n"title": "普通标题"\n"created": "202…' to contain 'title:'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- title:[39m
+[31m+ ---[39m
+[31m+ "title": "普通标题"[39m
+[31m+ "created": "2026-12-25"[39m
+[31m+ ---[39m
+[31m+[39m
+[31m+[39m
+
+[36m [2m❯[22m src/core/render/render.test.ts:[2m158:25[22m[39m
+    [90m156|[39m     [34mexpect[39m(sparseBlock)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'author'[39m)[33m;[39m
+    [90m157|[39m     [34mexpect[39m(sparseBlock)[33m.[39mnot[33m.[39m[34mtoContain[39m([32m'source'[39m)[33m;[39m
+    [90m158|[39m     [34mexpect[39m(sparseBlock)[33m.[39m[34mtoContain[39m([32m'title:'[39m)[33m;[39m
+    [90m   |[39m                         [31m^[39m
+    [90m159|[39m     [34mexpect[39m(sparseBlock)[33m.[39m[34mtoContain[39m([32m'created:'[39m)[33m;[39m
+    [90m160|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/render/render.test.ts[2m > [22mT-014 core/render Markdown 消毒渲染与预览文档构造[2m > [22mXSS 消毒与非 checkbox 预删无绕过、hook 无 DOM 结构移除调用且全局零污染
+[31m[1mAssertionError[22m: expected [ <img …(2)></img>, …(2) ] to have a length of 2 but got 3[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 3[39m
+
+[36m [2m❯[22m src/core/render/render.test.ts:[2m238:18[22m[39m
+    [90m236|[39m
+    [90m237|[39m     [35mconst[39m imgs [33m=[39m [33mArray[39m[33m.[39m[35mfrom[39m(doc[33m.[39m[34mquerySelectorAll[39m([32m'img'[39m))[33m;[39m
+    [90m238|[39m     expect(imgs).toHaveLength(2); // https 图 + 安全位图 data 图存活，javascrip…
+    [90m   |[39m                  [31m^[39m
+    [90m239|[39m     expect(imgs.some((i) => (i.getAttribute('src') || '').startsWith('…
+    [90m240|[39m     expect(imgs.some((i) => (i.getAttribute('src') || '').startsWith('…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/core/render/render.test.ts[2m > [22mT-014 core/render Markdown 消毒渲染与预览文档构造[2m > [22mbuildPreviewSrcdoc 无 a[href]、CSP 首位、合法 base 第 2 位、refs 替换为绝对 previewUrl 且 uid 保留
+[31m[1mAssertionError[22m: expected 'BASE' to be 'META' // Object.is equality[39m
+
+Expected: [32m"META"[39m
+Received: [31m"BASE"[39m
+
+[36m [2m❯[22m src/core/render/render.test.ts:[2m340:37[22m[39m
+    [90m338|[39m
+    [90m339|[39m     [90m// CSP 第 1 位、合法 base 第 2 位[39m
+    [90m340|[39m     [34mexpect[39m(headChildren[[34m0[39m][33m.[39mtagName)[33m.[39m[34mtoBe[39m([32m'META'[39m)[33m;[39m
+    [90m   |[39m                                     [31m^[39m
+    [90m341|[39m     expect(headChildren[0].getAttribute('http-equiv')).toBe('Content-S…
+    [90m342|[39m     expect(headChildren[0].getAttribute('content')).toBe("script-src '…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+

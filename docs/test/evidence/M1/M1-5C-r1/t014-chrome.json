@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "chromePid": 15160,
+  "profileDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-cdp-profile-KRyFGt",
+  "result": {
+    "allPassed": true,
+    "checks": {
+      "sandboxExactEmpty": true,
+      "isolatedKeyPrefix": true,
+      "srcdocLinkHrefRemoved": true,
+      "contentDocumentNullBeforeAndAfter": true,
+      "loadCountStayedOneAfterRealClicksAndKeys": true,
+      "zeroNavigationRequestsFromRealPanel": true,
+      "mainWindowUrlUnchanged": true,
+      "noScriptExecutionFromPreview": true,
+      "positiveControlNavigatedProvesTestSensitivity": true,
+      "rightPreviewSandboxAlwaysEmpty": true,
+      "rightPreviewCleanAndNoScript": true
+    },
+    "detail": {
+      "setup": {
+        "sandboxAttr": "",
+        "iframeKeyPrefix": "sandbox-isolated-doc1-h1",
+        "loadCount": 1,
+        "contentDocumentIsNull": true,
+        "rect": {
+          "left": 8,
+          "top": 8,
+          "width": 702,
+          "height": 362
+        },
+        "srcdocHasNoAnchorHref": true,
+        "outerPwnAttr": null
+      },
+      "afterRealInteractions": {
+        "loadCount": 1,
+        "contentDocumentIsNull": true,
+        "locationHref": "http://127.0.0.1:44619/",
+        "pwnAttr": null
+      },
+      "controlResult": {
+        "loadCount": 2,
+        "contentDocumentIsNull": true
+      },
+      "controlNavHits": 1,
+      "navHitsTotal": [
+        {
+          "url": "/target-page?from=control",
+          "time": 1798168075246
+        }
+      ],
+      "rightCheck": {
+        "sandboxAttr": "",
+        "loadCount": 1,
+        "contentDocumentIsNull": true,
+        "htmlHasH1": true,
+        "htmlHasScript": false
+      }
+    },
+    "browser": {
+      "mode": "headless=new --incognito (isolated temp user-data-dir)",
+      "chromePid": 15160,
+      "testServerUrl": "http://127.0.0.1:44619/",
+      "testServerPid": 5856
+    }
+  }
+}

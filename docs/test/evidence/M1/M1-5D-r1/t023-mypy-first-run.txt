@@ -1,0 +1,5 @@
+$ uv run mypy app (cwd=server)
+exit=1 durationMs=1869.9
+
+app\schemas\images.py:102: error: Incompatible types in assignment (expression has type "tuple[str | None, str | None, str | None, str | None, str | None, str | None]", variable has type "list[str | None]")  [assignment]
+Found 1 error in 1 file (checked 13 source files)

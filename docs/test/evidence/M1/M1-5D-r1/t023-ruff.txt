@@ -1,0 +1,4 @@
+$ uv run ruff check . (cwd=server)
+exit=0 durationMs=111.7
+
+All checks passed!

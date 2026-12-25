@@ -1,0 +1,40 @@
+$ uvx pip-audit==2.10.1 --path C:\Users\Yoy\AppData\Local\Temp\w2m-t022-prod-1798170663\Lib\site-packages (cwd=server)
+exit=0 durationMs=7417.0
+
+
+--- stderr ---
+INFO add_decision: Id::<PubGrubPackage>(0) @ 0a0.dev0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(1) @ 2.10.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(2) @ 0.15.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(3) @ 0.15.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(13) @ 0.15.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(4) @ 11.14.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(5) @ 26.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(6) @ 0.0.35 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(7) @ 32.0.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(8) @ 2.34.2 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(9) @ 15.0.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(10) @ 2.5.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(11) @ 1.2.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(12) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(14) @ 1.2.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(15) @ 4.7.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(18) @ 30.4.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(19) @ 0.17.6 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(20) @ 2.2.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(21) @ 2.4.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(16) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(17) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(32) @ 4.16.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(22) @ 26.3.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(23) @ 3.3.4 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(24) @ 3.5.3 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(25) @ 3.22 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(26) @ 2.8.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(27) @ 2026.11.20 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(28) @ 4.4.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(29) @ 2.21.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(30) @ 5.0 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(31) @ 0.7.1 without checking dependencies    
+INFO add_decision: Id::<PubGrubPackage>(33) @ 0.1.2 without checking dependencies    
+No known vulnerabilities found

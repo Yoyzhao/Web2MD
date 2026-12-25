@@ -1,0 +1,10 @@
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32m✓[39m 28 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32m.vite/manifest.json       [39m[1m[2m  0.13 kB[22m[1m[22m[2m │ gzip:  0.11 kB[22m
+[2mdist/[22m[32mindex.html                [39m[1m[2m  0.36 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2mdist/[22m[36massets/index-Cm88mOdD.js  [39m[1m[2m222.85 kB[22m[1m[22m[2m │ gzip: 69.64 kB[22m
+[32m✓ built in 623ms[39m
+$ tsc --noEmit -p tsconfig.json && vite build

@@ -1,0 +1,1 @@
+﻿supervisor PID=33640 backendLauncher=29924 frontendLauncher=36152 started=2026-12-25 12:10:21

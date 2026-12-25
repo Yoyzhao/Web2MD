@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "chromePid": 34744,
+  "profileDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-cdp-profile-hzW8Ae",
+  "result": {
+    "allPassed": false,
+    "checks": {
+      "sandboxExactAllowSameOrigin": true,
+      "viewport1280x800": true,
+      "negativeLeftNotHidden": true,
+      "computedDisplayReadable": true,
+      "scriptBlockedBySandboxAndCsp": true,
+      "disposeRemovesIframe": true,
+      "pipelineClassHiddenDetected": true,
+      "stylesRetainedThroughStep2": false,
+      "mathExtractedOnMountedTree": true,
+      "checkboxKeptScriptRemoved": true,
+      "pipelineIframeDisposed": true
+    },
+    "detail": {
+      "offscreen": {
+        "sandboxAttr": "allow-same-origin",
+        "rectWidth": 1280,
+        "rectHeight": 800,
+        "styleLeft": "-10000px",
+        "computedDisplay": "",
+        "computedVisibility": "",
+        "computedOpacity": "",
+        "innerADisplay": "none",
+        "innerPwnType": "undefined",
+        "outerPwnType": "undefined",
+        "iframesAfterDispose": 0,
+        "handleConnectedAfterDispose": false
+      },
+      "pipeline": {
+        "clsDisplayAtStep1": "none",
+        "styleCountAtStep1": 2,
+        "styleCountAfterStep2": 2,
+        "mathTex": "a+b",
+        "cbCount": 1,
+        "scriptCount": 0,
+        "iframesAfter": 0
+      }
+    },
+    "browser": {
+      "mode": "headless=new --incognito",
+      "profileDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-cdp-profile-hzW8Ae",
+      "chromePid": 34744,
+      "testServerUrl": "http://127.0.0.1:17166/",
+      "testServerPid": 14112
+    }
+  }
+}

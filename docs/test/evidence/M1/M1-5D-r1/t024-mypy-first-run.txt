@@ -1,0 +1,5 @@
+$ uv run mypy app (cwd=server)
+exit=1 durationMs=1269.2
+
+app\services\pinned_http.py:218: error: Unused "type: ignore" comment  [unused-ignore]
+Found 1 error in 1 file (checked 17 source files)

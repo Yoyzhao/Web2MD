@@ -1,0 +1,24 @@
+{
+  "task": "T023",
+  "generatedAt": "2026-12-25T11:54:51+08:00",
+  "cwd": "server",
+  "checks": {
+    "ruff": {
+      "exitCode": 1,
+      "durationMs": 109.2,
+      "file": "t023-ruff.txt"
+    },
+    "mypy": {
+      "exitCode": 1,
+      "durationMs": 1869.9,
+      "file": "t023-mypy.txt"
+    },
+    "pytest": {
+      "exitCode": 1,
+      "durationMs": 1300.6,
+      "file": "t023-pytest.txt"
+    }
+  },
+  "allPassed": false,
+  "pytestSummary": "21 passed in 0.75s"
+}

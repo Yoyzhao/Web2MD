@@ -1,0 +1,345 @@
+[
+  {
+    "requestId": "5460.20",
+    "url": "http://127.0.0.1:5180/src/api/httpAdapter.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344612,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/httpAdapter.ts"
+  },
+  {
+    "requestId": "5460.28",
+    "url": "http://127.0.0.1:5180/src/api/client.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344625,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/client.ts"
+  },
+  {
+    "requestId": "5460.29",
+    "url": "http://127.0.0.1:5180/src/api/health.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344625,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/health.ts"
+  },
+  {
+    "requestId": "5460.30",
+    "url": "http://127.0.0.1:5180/src/api/fetchApi.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344625,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/fetchApi.ts"
+  },
+  {
+    "requestId": "5460.31",
+    "url": "http://127.0.0.1:5180/src/api/fileApi.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344625,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/fileApi.ts"
+  },
+  {
+    "requestId": "5460.32",
+    "url": "http://127.0.0.1:5180/src/api/imageApi.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344626,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/imageApi.ts"
+  },
+  {
+    "requestId": "5460.33",
+    "url": "http://127.0.0.1:5180/src/api/resourceUrl.ts",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344626,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/src/api/resourceUrl.ts"
+  },
+  {
+    "requestId": "5460.76",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173344859,
+    "loadFailed": true,
+    "canceled": true,
+    "errorText": "net::ERR_ABORTED"
+  },
+  {
+    "requestId": "5460.82",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/posts/notes",
+      "allowPrivate": false
+    },
+    "ts": 1798173345667,
+    "status": 403,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.83",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/posts/notes",
+      "allowPrivate": true
+    },
+    "ts": 1798173346745,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.95",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173349860,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.101",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/posts/notes",
+      "allowPrivate": false
+    },
+    "ts": 1798173353075,
+    "status": 403,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.102",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/pdf",
+      "allowPrivate": true
+    },
+    "ts": 1798173354068,
+    "status": 502,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.103",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173354871,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.104",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/upstream403",
+      "allowPrivate": true
+    },
+    "ts": 1798173355031,
+    "status": 502,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.105",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/redir-linklocal",
+      "allowPrivate": true
+    },
+    "ts": 1798173355949,
+    "status": 403,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.106",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/redir-file",
+      "allowPrivate": true
+    },
+    "ts": 1798173356851,
+    "status": 403,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.107",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/gbk/page",
+      "allowPrivate": true
+    },
+    "ts": 1798173357943,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.109",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/gbk/page",
+      "allowPrivate": true,
+      "forcedCharset": "utf-8"
+    },
+    "ts": 1798173359044,
+    "status": 422,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.110",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173359863,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.111",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/gbk/page",
+      "allowPrivate": true,
+      "forcedCharset": "gbk"
+    },
+    "ts": 1798173360055,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.113",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "http://127.0.0.1:7126/slow",
+      "allowPrivate": true
+    },
+    "ts": 1798173360587,
+    "loadFailed": true,
+    "canceled": true,
+    "errorText": "net::ERR_ABORTED"
+  },
+  {
+    "requestId": "5460.114",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173364863,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.115",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "https://docs.python.org/3/tutorial/datastructures.html",
+      "allowPrivate": false
+    },
+    "ts": 1798173365072,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.147",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173369869,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.159",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "allowPrivate": false
+    },
+    "ts": 1798173372581,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.281",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173374868,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.402",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173379866,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.403",
+    "url": "http://127.0.0.1:5180/api/v1/fetch",
+    "method": "POST",
+    "requestBody": {
+      "url": "https://httpbin.org/html",
+      "allowPrivate": false
+    },
+    "ts": 1798173380170,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+  },
+  {
+    "requestId": "5460.408",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173384865,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.409",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173391995,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.410",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173394869,
+    "status": 500,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  },
+  {
+    "requestId": "5460.412",
+    "url": "http://127.0.0.1:5180/api/v1/health",
+    "method": "GET",
+    "requestBody": null,
+    "ts": 1798173399457,
+    "status": 200,
+    "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+  }
+]

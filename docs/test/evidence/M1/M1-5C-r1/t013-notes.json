@@ -1,0 +1,22 @@
+{
+  "task": "T-013",
+  "pendingClueResolution": {
+    "clue": "linkStyle: 'referenced' 与自定义规则返回块级 \\n\\n 组合时引用链接定义 [1]: url 是否会被插入到 HTML <table> 内部中间",
+    "result": "closed-not-reproduced-for-definition-inside-table",
+    "measuredFacts": [
+      "w2mComplexTableHtml 返回 \\n\\n + 干净单行 HTML + \\n\\n；Turndown postProcess 把全部引用链接定义集中追加到文档末尾，<table> 与 </table> 子串内部不含任何 [n]: url 引用定义。",
+      "Turndown 在 replacementForNode 中先执行 process(node) 遍历子节点，再调用自定义 replacement（忽略 _content 返回 outerHTML），因此复杂表内部子树中的 <a href> 会被提前消耗引用编号，在文档末尾产生一条未被引用的多余定义（如 [2]: https://...in-table），但 HTML <table> 中保留的是原生 <a href=\"...\">，不存在 [2] 占位符。",
+      "独立 markdown-it({ html: true }) 回读验证：未引用的 reference definition 被解析器消费不输出到 HTML，正文与表格内全部链接 href 正确，渲染 HTML 中无定义文本泄漏。"
+    ]
+  },
+  "realDefectFixed": {
+    "title": "复杂表 HTML <pre> 内空行导致 markdown-it html_block(type 6) 提前截断并插入 <p> 破坏代码",
+    "evidenceBefore": {
+      "turndownRawPreservedExact": true,
+      "markdownItRenderedBroken": "<table><thead><tr><th>名称</th><th>代码</th></tr></thead><tbody><tr><td>示例</td><td><pre><code>if a | b:\\n    print(\"x | y\")\\n<p>next_line()</code></pre></td></tr></tbody></table></p>"
+    },
+    "rootCause": "CommonMark / markdown-it html_block 规则中 <table> 属 type 6（遇到空行结束块），而非 type 1（仅 <pre> 等标签遇闭合标签结束）；当 HTML <table> 内部的 <pre> 含 \\n\\n 空行时，markdown-it 在空行处结束 html_block，后续代码与闭合标签被当作 Markdown 段落包装，导出单 HTML 与预览结构损坏。",
+    "fix": "tableRules.ts 新增 serializeComplexTableHtml：纯字符串变换将 <pre> 片段内换行 \\n 写为字符引用 &#10;（HTML 解析后 DOM 文本仍逐字相等）并压缩标签间空白换行使整个 <table> 无内部空行，factory.ts w2mComplexTableHtml 使用该序列化函数。",
+    "verifiedAfter": "独立 markdown-it({ html: true }) 回读后 td pre 的 textContent 与原代码（含空行、缩进、竖线）逐字相等，table 内无 <p> 标签"
+  }
+}

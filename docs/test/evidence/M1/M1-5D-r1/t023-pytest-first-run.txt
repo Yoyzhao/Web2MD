@@ -1,0 +1,36 @@
+$ uv run pytest -q -W error::DeprecationWarning (cwd=server)
+exit=1 durationMs=1300.6
+
+..................F...                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_settings_defaults_env_boundaries_and_lru_cache _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002500A7450F0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000002500A68F770>
+
+    def test_settings_defaults_env_boundaries_and_lru_cache(monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture) -> None:
+        for k in [k for k in list(os.environ) if k.startswith("W2M_")]:
+            monkeypatch.delenv(k, raising=False)
+        get_settings.cache_clear()
+        try:
+            s = get_settings()
+            assert s.host == "127.0.0.1" and s.port == 18080 and s.temp_ttl_minutes == 30
+            assert s.image_concurrency == 5 and s.log_level == "INFO" and s.trusted_proxy_url == ""
+            assert s.temp_dir == Path(tempfile.gettempdir()) / "web2md"
+            assert get_settings() is s
+    
+            monkeypatch.setenv("W2M_PORT", "65535")
+            monkeypatch.setenv("W2M_TEMP_TTL_MINUTES", "120")
+            monkeypatch.setenv("W2M_IMAGE_CONCURRENCY", "6")
+            monkeypatch.setenv("W2M_LOG_LEVEL", "debug")
+>           assert get_settings().port == 65535 and get_settings().log_level == "DEBUG"
+E           AssertionError: assert (18080 == 65535)
+E            +  where 18080 = Settings(host='127.0.0.1', port=18080, trusted_proxy_url='', temp_dir=WindowsPath('C:/Users/Yoy/AppData/Local/Temp/web2md'), temp_ttl_minutes=30, log_level='INFO', image_concurrency=5).port
+E            +    where Settings(host='127.0.0.1', port=18080, trusted_proxy_url='', temp_dir=WindowsPath('C:/Users/Yoy/AppData/Local/Temp/web2md'), temp_ttl_minutes=30, log_level='INFO', image_concurrency=5) = get_settings()
+
+tests\test_config_logging_schemas.py:301: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_config_logging_schemas.py::test_settings_defaults_env_boundaries_and_lru_cache - AssertionError: assert (18080 == 65535)
+ +  where 18080 = Settings(host='127.0.0.1', port=18080, trusted_proxy_url='', temp_dir=WindowsPath('C:/Users/Yoy/AppData/Local/Temp/web2md'), temp_ttl_minutes=30, log_level='INFO', image_concurrency=5).port
+ +    where Settings(host='127.0.0.1', port=18080, trusted_proxy_url='', temp_dir=WindowsPath('C:/Users/Yoy/AppData/Local/Temp/web2md'), temp_ttl_minutes=30, log_level='INFO', image_concurrency=5) = get_settings()
+1 failed, 21 passed in 0.75s

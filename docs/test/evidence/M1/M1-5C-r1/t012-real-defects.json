@@ -1,0 +1,31 @@
+{
+  "task": "T-012",
+  "summary": "T-012 真实 Chrome 隔离验证中发现并修复 2 个北极星级真实缺陷（正文配图不缺失、慢图不卡死流水线）",
+  "defects": [
+    {
+      "id": "T012-REAL-1",
+      "title": "未加载完成的 0×0 正文图片及其包裹容器被误判为 ≤2px 追踪像素删除",
+      "discoveredBy": "真实 Chrome 离屏 iframe 跑 runPipeline（smart 模式）",
+      "symptomBefore": "smart 模式 convertedSourceHtml 中 <p><img src=\"https://example.com/img/pic.png\" alt=\"正文配图\"></p> 变成 <p></p>，removedRegions 新增 uid=11 category=hidden（不可见隐藏块或追踪层已移除）",
+      "rootCause": "离屏沙箱中跨域 <img> 网络请求尚未完成时 getBoundingClientRect() 为 0×0，仅包裹未加载图片的容器也是 0×0；Step 5② 原判定 s.width <= 2 && s.height <= 2 把 0×0 全部当追踪块删除。tech-arch Step 4②e 只恢复了 src 字符串，不能消除加载期的 0×0 布局。Step 4 isContentImage 对 0×0 同样误判为非内容图。",
+      "fix": {
+        "files": ["web/src/core/pipeline/step5Denoise.ts", "web/src/core/pipeline/step4Scope.ts"],
+        "change": "新增 isTrackingPixelBox：仅当显式 width/height 声明有效值 ≤2 或渲染正盒宽高均 >0 且 ≤2 时才判追踪块；非 img 还须无文本与媒体子节点。step4Scope isContentImage 对 0×0 快照回退显式 width/height（默认 100），与 isContentImageBySnap 对齐。"
+      },
+      "regressionTests": ["web/src/core/pipeline/pipeline.test.ts 新增防误删回归用例", "t012-chrome-scenario.mjs 挂起图与显式 1×1 像素双向断言"],
+      "verifiedAfter": "单测与真实 Chrome 三档模式全部通过：0×0 挂起图片保留且绝对化，显式 1×1 追踪像素仍被移除"
+    },
+    {
+      "id": "T012-REAL-2",
+      "title": "离屏 iframe 挂载死等 window load，网页含慢图/挂起图时 5 秒超时导致整个转换失败",
+      "discoveredBy": "真实 Chrome 隔离场景向测试页图片请求只发响应头不发响应体（图片永久挂起）",
+      "symptomBefore": "runPipeline reject：Error: 离屏 iframe srcdoc 加载超时（5000ms）（证据见 t012-chrome-mount-timeout-run.json）",
+      "rootCause": "window 的 load 事件等待所有 <img> 子资源下载完成；流水线去噪只需要 DOM 解析完成与样式表就绪，不应等图片下载。另 index.ts 的 waitForExternalStylesheets 未监听 link.sheet 就绪提前返回，固定空等 300ms。",
+      "fix": {
+        "files": ["web/src/core/domHost.ts", "web/src/core/pipeline/index.ts"],
+        "change": "createBrowserIframeDomHost.mount 保留 load 快路径并增加 20ms 轮询 srcdoc contentDocument.readyState 达 interactive/complete 即 resolve（仍过滤初始 about:blank，保留 5s 兜底超时、abort 清理与 sandbox 禁脚本），cleanup 同步 clearInterval。waitForExternalStylesheets 每 20ms 检查 link.sheet 全部加载即提前返回，最长不超过 styleLinkWaitMs(300ms)。"
+      },
+      "verifiedAfter": "真实 Chrome 下挂起图不阻塞转换：三档模式在 1920 与 1200 宽度下单次 runPipeline 实测耗时 24~58ms（远低于 2s 断言上限与 5s 超时），且两宽度输出字符串 100% 一致"
+    }
+  ]
+}

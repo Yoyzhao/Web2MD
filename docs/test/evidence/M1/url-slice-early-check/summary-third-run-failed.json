@@ -1,0 +1,1667 @@
+{
+  "task": "T-026",
+  "generatedAt": "2026-12-25T04:30:42.795Z",
+  "allPassed": false,
+  "passedCount": 16,
+  "totalChecks": 20,
+  "failedCheckIds": [
+    "local-article-e2e-200-and-content",
+    "gbk-auto-detect-no-mojibake",
+    "manual-gbk-charset-select-works",
+    "offline-paste-html-converts-with-zero-backend-calls"
+  ],
+  "chromeIsolation": {
+    "mode": "--headless=new + --incognito + 独立临时 user-data-dir（无痕隔离）",
+    "url": "http://127.0.0.1:5180",
+    "note": "真实 httpAdapter 经 Vite /api 代理发往后端 18080（非 Mock）；Markdown 通过复用页面已加载的 @codemirror/view 模块实例调用 EditorView.findFromDOM(cmEl).state.doc.toString() 读取编辑器当前完整文档（非 DOM 视口行、非 React 双缓冲旧 props）"
+  },
+  "localTestSite": {
+    "baseUrl": "http://127.0.0.1:48000",
+    "totalHits": 18,
+    "hitsByPath": {
+      "/posts/notes": 1,
+      "/img/a.png": 9,
+      "/pdf": 1,
+      "/upstream403": 1,
+      "/redir-linklocal": 1,
+      "/redir-file": 1,
+      "/gbk/page": 3,
+      "/slow": 1
+    },
+    "note": "未授权 /posts/notes 目标命中增量恒为 0；PDF/403/GBK/重定向入口等已授权请求目标命中增量均为 1，证明真实链路非 Mock"
+  },
+  "windowFixesDuringT026": [
+    {
+      "scope": "web/src/components/input/UrlInputPanel.tsx",
+      "issue": "加载态 onFormSubmit 调用 onCancel()：当加载中触发隐式表单提交（输入法/辅助技术/CDP char 消息）会把在途请求误取消，违反 api-contract「键盘 Enter 在加载态不重复触发提交或等效忽略」",
+      "fix": "onFormSubmit 在 isLoading 时仅 preventDefault 并 return（等效忽略）；「取消抓取」按钮 onClick 仍独立执行 onCancel()",
+      "regression": "workbenchShell.test.tsx 增加加载态 keydown Enter 与 form submit 均不调用 submitUrl/cancelCurrentLoad 断言；前端 tsc/eslint/vitest/build 全通过"
+    },
+    {
+      "scope": "web/src/core/pipeline/step5Denoise.ts",
+      "issue": "Step 5④b 高链接密度去噪仅豁免 P/LI 自身，未豁免 H1-H6 标题及标题内行内节点：MDN 等文档站 <h2><a class=heading-anchor>标题全文</a></h2> 链接文本占比 100%，整批标题被误判为高链接密度导航堆删除（实测 MDN 原文主区 20 个标题仅 1 个进入 Markdown）",
+      "fix": "链接密度候选跳过 el.closest(p, h1-h6, [role=heading])（段落/标题整体及其内部行内包裹节点均不按链接堆移除），linkDensityRatio 0.6 / linkDensityMaxChars 200 等冻结阈值常量未改动",
+      "regression": "step5Step6.test.ts 新增自锚点 h2、h3 内嵌 span/a、段内链接保留且真实链接堆仍清除用例"
+    },
+    {
+      "scope": "web/src/components/feedback/AlertStack.tsx",
+      "issue": "本地提示 title 与 message 同文案时界面重复显示两行相同文本",
+      "fix": "item.message !== item.title 时才渲染正文段落"
+    }
+  ],
+  "scriptOnlyCorrectionsNotProductBugs": [
+    "allowPrivate 单次授权（产品安全设计：每次提交/失败/取消后自动复位 false，URL 面板文案明示），首版脚本在失败步骤后未重新勾选即抓内网路径，导致请求体 allowPrivate:false 被后端正常 SSRF_BLOCKED",
+    "首版脚本读 .cm-content .cm-line 只拿到 CodeMirror 视口渲染行；第二版读 __reactFiber$.memoizedProps 受 React 双缓冲 alternate 影响偶发读到上一次渲染 props；最终版直接读 EditorView.state.doc 权威全文（Turndown 将正文下划线转义为 \\_ 属正常 Markdown 语法转义）",
+    "首版脚本按 data-code 匹配页面残留旧错误条（redir-file 匹配到 redir-linklocal 同 requestId 告警）；本版每步先通过 UI「×」关闭旧提示并核对全部错误 requestId 两两不同",
+    "首版脚本 CDP pressKey 对 Enter 额外发送独立 type:char 消息绕过 keydown preventDefault 触发原生表单提交；本版使用真实单 keyDown(text=回车) 并额外压测 form.requestSubmit()"
+  ],
+  "checks": [
+    {
+      "id": "health-green-on-start",
+      "pass": true,
+      "detail": {
+        "elapsedMs": 3,
+        "evidence": true
+      }
+    },
+    {
+      "id": "ssrf-default-blocked-zero-target-hit",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "SSRF_BLOCKED",
+          "role": "alert",
+          "requestId": "30b2e1ec7ebf4212aa9e4f5764ecb51d",
+          "text": "目标地址被安全策略拦截（SSRF）SSRF_BLOCKED目标地址指向内网或本机，已被安全策略拦截。如确为本机/内网页面，可勾选「允许抓取内网/本机地址」后重试（链路本地与保留地址不放行）请求编号：30b2e1ec7ebf4212aa9e4f5764ecb51d（requestId）改用网页文件导入检查内网授权设置复制错误摘要×"
+        },
+        "requestAllowPrivate": false,
+        "fetchHttpStatus": 403,
+        "targetHitsBefore": 0,
+        "targetHitsAfter": 0,
+        "fetchHttpRequestsSentToBackend": 1
+      }
+    },
+    {
+      "id": "local-article-e2e-200-and-content",
+      "pass": false,
+      "detail": {
+        "fetchStatus200": true,
+        "requestBody": {
+          "url": "http://127.0.0.1:48000/posts/notes",
+          "allowPrivate": true
+        },
+        "fullMarkdownLength": 0,
+        "paraRepeatCount": 0,
+        "hasAbsRelativeDocLink": false,
+        "hasAbsImgLink": false,
+        "imageMarkdownLines": [],
+        "endMarkerIncluded": false,
+        "pollutedLinks": [],
+        "leftPreviewInspect": {
+          "leftSandbox": "",
+          "leftSrcdocLen": 1459,
+          "leftHasSidebarAd": false,
+          "leftHasCorePara": true,
+          "leftPreviewHrefs": [
+            "http://127.0.0.1:48000/posts/doc",
+            "http://127.0.0.1:48000/root-doc"
+          ],
+          "leftAllHrefsOnTargetBase": true,
+          "metricsText": "漏斗：原文 字537/图1/表1 → 转换源 字390/图1/表1 → Markdown 字390/图1/表1（本地耗时 88ms）"
+        },
+        "targetBase": "http://127.0.0.1:48000"
+      }
+    },
+    {
+      "id": "right-render-preview-safe-sandbox",
+      "pass": true,
+      "detail": {
+        "sandbox": "",
+        "hasTable": true,
+        "hasPre": true,
+        "hasScript": false,
+        "hasImgAbs": true,
+        "srcdocLen": 3824
+      }
+    },
+    {
+      "id": "content-mode-three-tiers-local-recompute",
+      "pass": true,
+      "detail": {
+        "modeLengths": {
+          "smart": 0,
+          "denoisedFull": 0,
+          "rawFull": 0,
+          "backSmart": 0
+        },
+        "rawContainsAdSentinel": false,
+        "smartBackExactEqual": true,
+        "newFetchRequestsDuringSwitch": 0
+      }
+    },
+    {
+      "id": "ssrf-keeps-previous-markdown-zero-target-hit",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "SSRF_BLOCKED",
+          "role": "alert",
+          "requestId": "5fdb017358d74a8c92ff0a4974a53122",
+          "text": "目标地址被安全策略拦截（SSRF）SSRF_BLOCKED目标地址指向内网或本机，已被安全策略拦截。如确为本机/内网页面，可勾选「允许抓取内网/本机地址」后重试（链路本地与保留地址不放行）请求编号：5fdb017358d74a8c92ff0a4974a53122（requestId）改用网页文件导入检查内网授权设置复制错误摘要×"
+        },
+        "fetchHttpStatus": 403,
+        "markdownPreserved": true,
+        "targetHitsDelta": 0
+      }
+    },
+    {
+      "id": "pdf-non-html-keeps-previous-markdown",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "NON_HTML_RESPONSE",
+          "role": "alert",
+          "requestId": "12ac4870033847869846e1dca2e3e5f2",
+          "text": "链接返回的不是 HTML 网页NON_HTML_RESPONSE该链接返回的不是 HTML 网页（返回类型：application/pdf），如需查看请直接下载或改用网页文件导入请求编号：12ac4870033847869846e1dca2e3e5f2（requestId）改用网页文件导入复制错误摘要×"
+        },
+        "fetchHttpStatus": 502,
+        "targetPdfHitsDelta": 1,
+        "markdownPreserved": true
+      }
+    },
+    {
+      "id": "upstream-403-keeps-previous-markdown",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "UPSTREAM_HTTP_ERROR",
+          "role": "alert",
+          "requestId": "5dadae1b07864545b84e7315298f3510",
+          "text": "目标站点返回异常状态UPSTREAM_HTTP_ERROR目标站点拒绝访问（HTTP 403，可能有反爬或防盗链），可尝试浏览器另存为网页文件后导入请求编号：5dadae1b07864545b84e7315298f3510（requestId）改用网页文件导入复制错误摘要×"
+        },
+        "targetHitsDelta": 1,
+        "markdownPreserved": true
+      }
+    },
+    {
+      "id": "redirect-to-linklocal-blocked-keeps-markdown",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "REDIRECT_SSRF_BLOCKED",
+          "role": "alert",
+          "requestId": "ea482186d3424a7c9d38e071c3c40db5",
+          "text": "目标地址被安全策略拦截（SSRF）REDIRECT_SSRF_BLOCKED页面跳转目标指向受保护的内网/本机地址，已被拦截请求编号：ea482186d3424a7c9d38e071c3c40db5（requestId）改用网页文件导入复制错误摘要×"
+        },
+        "markdownPreserved": true
+      }
+    },
+    {
+      "id": "redirect-to-file-protocol-blocked-keeps-markdown",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "REDIRECT_SSRF_BLOCKED",
+          "role": "alert",
+          "requestId": "6f7005e787ae42a9a14d47d8c0ea634c",
+          "text": "目标地址被安全策略拦截（SSRF）REDIRECT_SSRF_BLOCKED页面跳转目标指向受保护的内网/本机地址，已被拦截请求编号：6f7005e787ae42a9a14d47d8c0ea634c（requestId）改用网页文件导入复制错误摘要×"
+        },
+        "distinctFromPreviousAlert": true,
+        "redirFileEntryHitsDelta": 1,
+        "markdownPreserved": true
+      }
+    },
+    {
+      "id": "gbk-auto-detect-no-mojibake",
+      "pass": false,
+      "detail": {
+        "hasChinese": false,
+        "hasH1": false,
+        "hasSecondPara": false,
+        "hasReplacementChar": false,
+        "hasNonUtf8Warn": true,
+        "mdLength": 0,
+        "targetGbkHitsDelta": 1
+      }
+    },
+    {
+      "id": "forced-wrong-charset-keeps-gbk-markdown",
+      "pass": true,
+      "detail": {
+        "alert": {
+          "code": "ENCODING_DECODE_FAILED",
+          "role": "alert",
+          "requestId": "9d1422620647465288c307de7d31f725",
+          "text": "字符编码解码失败ENCODING_DECODE_FAILED无法按当前字符编码解码文件/网页，请在字符编码下拉中手动选择 GBK / Big5 / UTF-8 后重试请求编号：9d1422620647465288c307de7d31f725（requestId）调整字符编码重试重试复制错误摘要×"
+        },
+        "fetchHttpStatus": 422,
+        "requestBody": {
+          "url": "http://127.0.0.1:48000/gbk/page",
+          "allowPrivate": true,
+          "forcedCharset": "utf-8"
+        },
+        "targetHitsDelta": 1,
+        "markdownPreserved": true
+      }
+    },
+    {
+      "id": "manual-gbk-charset-select-works",
+      "pass": false,
+      "detail": {
+        "ok": false,
+        "requestBody": {
+          "url": "http://127.0.0.1:48000/gbk/page",
+          "allowPrivate": true,
+          "forcedCharset": "gbk"
+        },
+        "fetchHttpStatus": 200
+      }
+    },
+    {
+      "id": "all-error-alerts-have-distinct-nonempty-request-ids",
+      "pass": true,
+      "detail": {
+        "count": 6,
+        "requestIds": [
+          "5fdb017358d74a8c92ff0a4974a53122",
+          "12ac4870033847869846e1dca2e3e5f2",
+          "5dadae1b07864545b84e7315298f3510",
+          "ea482186d3424a7c9d38e071c3c40db5",
+          "6f7005e787ae42a9a14d47d8c0ea634c",
+          "9d1422620647465288c307de7d31f725"
+        ]
+      }
+    },
+    {
+      "id": "slow-loading-button-cancel-and-no-duplicate-enter",
+      "pass": true,
+      "detail": {
+        "stillLoadingAfterEnterAndRequestSubmit": true,
+        "fetchRequestsBefore": 10,
+        "fetchRequestsAfterEnterWhileLoading": 11,
+        "targetSlowHitsBeforeSubmit": 0,
+        "targetSlowHitsAfterInFlight": 1,
+        "targetSlowHitsAfterEnter": 1,
+        "screenshot": "screenshots/08-slow-loading-cancel-btn.png"
+      }
+    },
+    {
+      "id": "cancel-slow-request-restores-input-keeps-markdown",
+      "pass": true,
+      "detail": {
+        "cancelElapsedMs": 7,
+        "cancelledAfterRequestEnteredTarget": true,
+        "networkLoadingFailed": {
+          "loadFailed": true,
+          "canceled": true,
+          "errorText": "net::ERR_ABORTED"
+        },
+        "stillIdleAfter3200msLateTimer": true,
+        "markdownPreserved": true,
+        "lateSlowContentNotInjected": true
+      }
+    },
+    {
+      "id": "public-url-samples-recorded-honestly",
+      "pass": true,
+      "detail": {
+        "successCount": 3,
+        "reports": [
+          {
+            "label": "Python 官方教程数据结构文档",
+            "url": "https://docs.python.org/3/tutorial/datastructures.html",
+            "elapsedMs": 9162,
+            "fetchHttpStatusToFrontend": 200,
+            "requestAllowPrivate": false,
+            "result": "200-转换成功",
+            "finalUrl": "https://docs.python.org/3/tutorial/datastructures.html",
+            "backendReportedCharset": "utf-8",
+            "backendReportedTitle": "5. Data Structures — Python 3.15.3 documentation",
+            "rawFetchedHtmlLength": 110941,
+            "backendFetchWarnings": [],
+            "markdownChangedFromPrevious": false,
+            "markdownLength": 0,
+            "markdownBodyLength": 0,
+            "metricText": "漏斗：原文 字21591/图3/表0 → 转换源 字19992/图0/表0 → Markdown 字19992/图0/表0（本地耗时 474ms）",
+            "paragraphSampleTotal": 71,
+            "paragraphSampledCount": 12,
+            "paragraphHits": 0,
+            "paragraphHitRate": 0,
+            "missedParagraphs": [
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "This chapter describes some things you’ve learned about already in more detail, and adds some new things as we"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Remove the item at the given position in the list, and return it. If no index is specified, a.pop() removes an"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "The list methods make it very easy to use a list as a stack, where the last element added is the first element"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Note how the order of the for and if statements is the same in both these snippets."
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "As we saw in the previous section, the inner list comprehension is evaluated in the context of the for that fo"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Note that the effect is that each element from x is unpacked. This works for arbitrary iterable objects, not j"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Though tuples may seem similar to lists, they are often used in different situations and for different purpose"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Because sets are unordered, iterating over them or printing them can produce the elements in a different order"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Performing list(d) on a dictionary returns a list of all the keys used in the dictionary, in insertion order ("
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "To loop over two or more sequences at the same time, the entries can be paired with the zip() function."
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "The comparison operators in and not in are membership tests that determine whether a value is in (or not in) a"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Note that comparing objects of different types with < or > is legal provided that the objects have appropriate"
+              }
+            ],
+            "rawHeadingCountInMain": 14,
+            "mdHeadingCount": 0,
+            "headingsHitCount": 0,
+            "sampleHeadings": [],
+            "missedHeadings": [
+              "5. Data Structures",
+              "5.1. More on Lists",
+              "5.1.1. Using Lists as Stacks",
+              "5.1.2. Using Lists as Queues",
+              "5.1.3. List Comprehensions",
+              "5.1.4. Nested List Comprehensions",
+              "5.1.5. Unpacking in Lists and List Comprehensions",
+              "5.2. The del statement",
+              "5.3. Tuples and Sequences",
+              "5.4. Sets",
+              "5.5. Dictionaries",
+              "5.6. Looping Techniques",
+              "5.7. More on Conditions",
+              "5.8. Comparing Sequences and Other Types"
+            ],
+            "rawPreCountInMain": 39,
+            "mdFencedCodeBlockCount": 0,
+            "preSamples": [
+              {
+                "hit": false,
+                "preview": ">>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana'] >>"
+              },
+              {
+                "hit": false,
+                "preview": ">>> stack = [3, 4, 5] >>> stack.append(6) >>> stack.append(7) >>> stack [3, 4, 5"
+              },
+              {
+                "hit": false,
+                "preview": ">>> from collections import deque >>> queue = deque([\"Eric\", \"John\", \"Michael\"])"
+              },
+              {
+                "hit": false,
+                "preview": ">>> squares = [] >>> for x in range(10): ... squares.append(x**2) ... >>> square"
+              },
+              {
+                "hit": false,
+                "preview": "squares = list(map(lambda x: x**2, range(10)))"
+              },
+              {
+                "hit": false,
+                "preview": "squares = [x**2 for x in range(10)]"
+              }
+            ],
+            "nonExpectedDuplicateLongBlockCount": 0,
+            "duplicateLongBlocks": [],
+            "rawSourceDuplicateParagraphGroups": 0,
+            "leftPreviewSandbox": "",
+            "leftPreviewLength": 46251,
+            "firstMarkdownBodyPreview": "",
+            "uiWarningCodesAfterThisFetch": [],
+            "threeTierLengths": {
+              "smart": 0,
+              "denoisedFull": 0,
+              "rawFull": 0,
+              "backSmart": 0
+            },
+            "threeTierBackSmartExactEqual": true,
+            "newFetchRequestsDuringThreeTierSwitch": 0,
+            "boundaryNotes": [
+              "标题内 ¶ 永久链接锚点在部分标题中保留为 ¶ 字符或 [¶](...) 自链，属原网页标题结构反映，非正文缺失",
+              "frontmatter 长 source URL 由 YAML 序列化双引号反斜杠折行写出，YAML 解析后仍还原完整 URL",
+              "公开页均为纯 httpx 静态抓取（不执行目标页 JS）；对强 JS 渲染页面需走「网页文件」另存导入（本批 3 页均为静态 HTML 可直接抓取）"
+            ],
+            "screenshot": "screenshots/09-public-1-success.png"
+          },
+          {
+            "label": "MDN JavaScript for...of 参考文档",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+            "elapsedMs": 858,
+            "fetchHttpStatusToFrontend": 200,
+            "requestAllowPrivate": false,
+            "result": "200-转换成功",
+            "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+            "backendReportedCharset": "utf-8",
+            "backendReportedTitle": "for...of - JavaScript | MDN",
+            "rawFetchedHtmlLength": 221728,
+            "backendFetchWarnings": [],
+            "markdownChangedFromPrevious": false,
+            "markdownLength": 0,
+            "markdownBodyLength": 0,
+            "metricText": "漏斗：原文 字20961/图0/表1 → 转换源 字7801/图0/表0 → Markdown 字7801/图0/表0（本地耗时 342ms）",
+            "paragraphSampleTotal": 32,
+            "paragraphSampledCount": 12,
+            "paragraphHits": 0,
+            "paragraphHitRate": 0,
+            "missedParagraphs": [
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "This feature is well established and works across many devices and browser versions. It’s been available acros"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Receives a value from the sequence on each iteration. May be either a declaration with const, let, var, using,"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "A for...of loop operates on the values sourced from an iterable one by one in sequential order. Each operation"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "If the for...of loop exited early (e.g., a break statement is encountered or an error is thrown), the return()"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Variables declared using the using or await using declaration are disposed every time a loop iteration is done"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "This is to avoid syntax ambiguity with the valid code for (async of => {};;), which is a for loop."
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "This is to avoid syntax ambiguity with the valid code for (using of []), before using was introduced."
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Iterating over an object with a [Symbol.iterator]() method that returns a custom iterator:"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Execution of the break statement in the first loop causes it to exit early. The iterator is not finished yet, "
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "The for...in statement iterates over the enumerable string properties of an object, while the for...of stateme"
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "The for...in loop logs only enumerable properties of the iterable object. It doesn't log array elements 3, 5, "
+              },
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "This page was last modified on Oct 30, 2025 by MDN contributors."
+              }
+            ],
+            "rawHeadingCountInMain": 20,
+            "mdHeadingCount": 0,
+            "headingsHitCount": 0,
+            "sampleHeadings": [],
+            "missedHeadings": [
+              "for...of",
+              "Try it",
+              "Syntax",
+              "Description",
+              "Examples",
+              "Iterating over an Array",
+              "Iterating over a string",
+              "Iterating over a TypedArray",
+              "Iterating over a Map",
+              "Iterating over a Set",
+              "Iterating over the arguments object",
+              "Iterating over a NodeList",
+              "Iterating over a user-defined iterable",
+              "Iterating over a generator",
+              "Early exiting",
+              "Difference between for...of and for...in",
+              "Specifications",
+              "Browser compatibility",
+              "See also",
+              "Help improve MDN"
+            ],
+            "rawPreCountInMain": 20,
+            "mdFencedCodeBlockCount": 0,
+            "preSamples": [
+              {
+                "hit": false,
+                "preview": "const array = [\"a\", \"b\", \"c\"]; for (const element of array) { console.log(elemen"
+              },
+              {
+                "hit": false,
+                "preview": "for (variable of iterable) statement"
+              },
+              {
+                "hit": false,
+                "preview": "const iterable = [10, 20, 30]; for (let value of iterable) { value += 1; console"
+              },
+              {
+                "hit": false,
+                "preview": "const resources = [dbConnection1, dbConnection2, dbConnection3]; for (using dbCo"
+              },
+              {
+                "hit": false,
+                "preview": "let async; for (async of [1, 2, 3]); // SyntaxError: The left-hand side of a for"
+              },
+              {
+                "hit": false,
+                "preview": "for (using of of []); // SyntaxError"
+              }
+            ],
+            "nonExpectedDuplicateLongBlockCount": 0,
+            "duplicateLongBlocks": [],
+            "rawSourceDuplicateParagraphGroups": 0,
+            "leftPreviewSandbox": "",
+            "leftPreviewLength": 25466,
+            "firstMarkdownBodyPreview": "",
+            "uiWarningCodesAfterThisFetch": [],
+            "threeTierLengths": {
+              "smart": 0,
+              "denoisedFull": 0,
+              "rawFull": 0,
+              "backSmart": 0
+            },
+            "threeTierBackSmartExactEqual": true,
+            "newFetchRequestsDuringThreeTierSwitch": 0,
+            "boundaryNotes": [
+              "标题内 ¶ 永久链接锚点在部分标题中保留为 ¶ 字符或 [¶](...) 自链，属原网页标题结构反映，非正文缺失",
+              "frontmatter 长 source URL 由 YAML 序列化双引号反斜杠折行写出，YAML 解析后仍还原完整 URL",
+              "公开页均为纯 httpx 静态抓取（不执行目标页 JS）；对强 JS 渲染页面需走「网页文件」另存导入（本批 3 页均为静态 HTML 可直接抓取）"
+            ],
+            "screenshot": "screenshots/09-public-2-success.png"
+          },
+          {
+            "label": "HTTPBin 静态文本页（Moby-Dick 节选）",
+            "url": "https://httpbin.org/html",
+            "elapsedMs": 1297,
+            "fetchHttpStatusToFrontend": 200,
+            "requestAllowPrivate": false,
+            "result": "200-转换成功",
+            "finalUrl": "https://httpbin.org/html",
+            "backendReportedCharset": "utf-8",
+            "backendReportedTitle": null,
+            "rawFetchedHtmlLength": 3739,
+            "backendFetchWarnings": [],
+            "markdownChangedFromPrevious": false,
+            "markdownLength": 0,
+            "markdownBodyLength": 0,
+            "metricText": "漏斗：原文 字2990/图0/表0 → 转换源 字2990/图0/表0 → Markdown 字2990/图0/表0（本地耗时 10ms）",
+            "paragraphSampleTotal": 1,
+            "paragraphSampledCount": 1,
+            "paragraphHits": 0,
+            "paragraphHitRate": 0,
+            "missedParagraphs": [
+              {
+                "hit": false,
+                "hitHead": false,
+                "hitTail": false,
+                "preview": "Availing himself of the mild, summer-cool weather that now reigned in these latitudes, and in preparation for "
+              }
+            ],
+            "rawHeadingCountInMain": 1,
+            "mdHeadingCount": 0,
+            "headingsHitCount": 0,
+            "sampleHeadings": [],
+            "missedHeadings": [
+              "Herman Melville - Moby-Dick"
+            ],
+            "rawPreCountInMain": 0,
+            "mdFencedCodeBlockCount": 0,
+            "preSamples": [],
+            "nonExpectedDuplicateLongBlockCount": 0,
+            "duplicateLongBlocks": [],
+            "rawSourceDuplicateParagraphGroups": 0,
+            "leftPreviewSandbox": "",
+            "leftPreviewLength": 4033,
+            "firstMarkdownBodyPreview": "",
+            "uiWarningCodesAfterThisFetch": [],
+            "threeTierLengths": {
+              "smart": 0,
+              "denoisedFull": 0,
+              "rawFull": 0,
+              "backSmart": 0
+            },
+            "threeTierBackSmartExactEqual": true,
+            "newFetchRequestsDuringThreeTierSwitch": 0,
+            "boundaryNotes": [
+              "标题内 ¶ 永久链接锚点在部分标题中保留为 ¶ 字符或 [¶](...) 自链，属原网页标题结构反映，非正文缺失",
+              "frontmatter 长 source URL 由 YAML 序列化双引号反斜杠折行写出，YAML 解析后仍还原完整 URL",
+              "公开页均为纯 httpx 静态抓取（不执行目标页 JS）；对强 JS 渲染页面需走「网页文件」另存导入（本批 3 页均为静态 HTML 可直接抓取）"
+            ],
+            "screenshot": "screenshots/09-public-3-success.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "backend-stop-auto-poll-red-badge-offline-banner",
+      "pass": true,
+      "detail": {
+        "backendProcessStopped": true,
+        "elapsedToRedMs": 2,
+        "offlineBannerText": "后端未连接：URL 抓取与文件解析暂不可用，粘贴 HTML 转换仍可正常使用重新检测"
+      }
+    },
+    {
+      "id": "offline-paste-html-converts-with-zero-backend-calls",
+      "pass": false,
+      "detail": {
+        "offlinePasteOk": false,
+        "newBackendFetchCalls": 0,
+        "healthStillOfflineDuringLocalPaste": true,
+        "imageLocalRejectedKeptOnline": true,
+        "fullMarkdownLength": 0,
+        "markdownFull": ""
+      }
+    },
+    {
+      "id": "backend-restart-recovers-green",
+      "pass": true,
+      "detail": {
+        "elapsedMs": 165
+      }
+    }
+  ],
+  "publicUrlChecks": [
+    {
+      "label": "Python 官方教程数据结构文档",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html",
+      "elapsedMs": 9162,
+      "fetchHttpStatusToFrontend": 200,
+      "requestAllowPrivate": false,
+      "result": "200-转换成功",
+      "finalUrl": "https://docs.python.org/3/tutorial/datastructures.html",
+      "backendReportedCharset": "utf-8",
+      "backendReportedTitle": "5. Data Structures — Python 3.15.3 documentation",
+      "rawFetchedHtmlLength": 110941,
+      "backendFetchWarnings": [],
+      "markdownChangedFromPrevious": false,
+      "markdownLength": 0,
+      "markdownBodyLength": 0,
+      "metricText": "漏斗：原文 字21591/图3/表0 → 转换源 字19992/图0/表0 → Markdown 字19992/图0/表0（本地耗时 474ms）",
+      "paragraphSampleTotal": 71,
+      "paragraphSampledCount": 12,
+      "paragraphHits": 0,
+      "paragraphHitRate": 0,
+      "missedParagraphs": [
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "This chapter describes some things you’ve learned about already in more detail, and adds some new things as we"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Remove the item at the given position in the list, and return it. If no index is specified, a.pop() removes an"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "The list methods make it very easy to use a list as a stack, where the last element added is the first element"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Note how the order of the for and if statements is the same in both these snippets."
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "As we saw in the previous section, the inner list comprehension is evaluated in the context of the for that fo"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Note that the effect is that each element from x is unpacked. This works for arbitrary iterable objects, not j"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Though tuples may seem similar to lists, they are often used in different situations and for different purpose"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Because sets are unordered, iterating over them or printing them can produce the elements in a different order"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Performing list(d) on a dictionary returns a list of all the keys used in the dictionary, in insertion order ("
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "To loop over two or more sequences at the same time, the entries can be paired with the zip() function."
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "The comparison operators in and not in are membership tests that determine whether a value is in (or not in) a"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Note that comparing objects of different types with < or > is legal provided that the objects have appropriate"
+        }
+      ],
+      "rawHeadingCountInMain": 14,
+      "mdHeadingCount": 0,
+      "headingsHitCount": 0,
+      "sampleHeadings": [],
+      "missedHeadings": [
+        "5. Data Structures",
+        "5.1. More on Lists",
+        "5.1.1. Using Lists as Stacks",
+        "5.1.2. Using Lists as Queues",
+        "5.1.3. List Comprehensions",
+        "5.1.4. Nested List Comprehensions",
+        "5.1.5. Unpacking in Lists and List Comprehensions",
+        "5.2. The del statement",
+        "5.3. Tuples and Sequences",
+        "5.4. Sets",
+        "5.5. Dictionaries",
+        "5.6. Looping Techniques",
+        "5.7. More on Conditions",
+        "5.8. Comparing Sequences and Other Types"
+      ],
+      "rawPreCountInMain": 39,
+      "mdFencedCodeBlockCount": 0,
+      "preSamples": [
+        {
+          "hit": false,
+          "preview": ">>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana'] >>"
+        },
+        {
+          "hit": false,
+          "preview": ">>> stack = [3, 4, 5] >>> stack.append(6) >>> stack.append(7) >>> stack [3, 4, 5"
+        },
+        {
+          "hit": false,
+          "preview": ">>> from collections import deque >>> queue = deque([\"Eric\", \"John\", \"Michael\"])"
+        },
+        {
+          "hit": false,
+          "preview": ">>> squares = [] >>> for x in range(10): ... squares.append(x**2) ... >>> square"
+        },
+        {
+          "hit": false,
+          "preview": "squares = list(map(lambda x: x**2, range(10)))"
+        },
+        {
+          "hit": false,
+          "preview": "squares = [x**2 for x in range(10)]"
+        }
+      ],
+      "nonExpectedDuplicateLongBlockCount": 0,
+      "duplicateLongBlocks": [],
+      "rawSourceDuplicateParagraphGroups": 0,
+      "leftPreviewSandbox": "",
+      "leftPreviewLength": 46251,
+      "firstMarkdownBodyPreview": "",
+      "uiWarningCodesAfterThisFetch": [],
+      "threeTierLengths": {
+        "smart": 0,
+        "denoisedFull": 0,
+        "rawFull": 0,
+        "backSmart": 0
+      },
+      "threeTierBackSmartExactEqual": true,
+      "newFetchRequestsDuringThreeTierSwitch": 0,
+      "boundaryNotes": [
+        "标题内 ¶ 永久链接锚点在部分标题中保留为 ¶ 字符或 [¶](...) 自链，属原网页标题结构反映，非正文缺失",
+        "frontmatter 长 source URL 由 YAML 序列化双引号反斜杠折行写出，YAML 解析后仍还原完整 URL",
+        "公开页均为纯 httpx 静态抓取（不执行目标页 JS）；对强 JS 渲染页面需走「网页文件」另存导入（本批 3 页均为静态 HTML 可直接抓取）"
+      ],
+      "screenshot": "screenshots/09-public-1-success.png"
+    },
+    {
+      "label": "MDN JavaScript for...of 参考文档",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "elapsedMs": 858,
+      "fetchHttpStatusToFrontend": 200,
+      "requestAllowPrivate": false,
+      "result": "200-转换成功",
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+      "backendReportedCharset": "utf-8",
+      "backendReportedTitle": "for...of - JavaScript | MDN",
+      "rawFetchedHtmlLength": 221728,
+      "backendFetchWarnings": [],
+      "markdownChangedFromPrevious": false,
+      "markdownLength": 0,
+      "markdownBodyLength": 0,
+      "metricText": "漏斗：原文 字20961/图0/表1 → 转换源 字7801/图0/表0 → Markdown 字7801/图0/表0（本地耗时 342ms）",
+      "paragraphSampleTotal": 32,
+      "paragraphSampledCount": 12,
+      "paragraphHits": 0,
+      "paragraphHitRate": 0,
+      "missedParagraphs": [
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "This feature is well established and works across many devices and browser versions. It’s been available acros"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Receives a value from the sequence on each iteration. May be either a declaration with const, let, var, using,"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "A for...of loop operates on the values sourced from an iterable one by one in sequential order. Each operation"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "If the for...of loop exited early (e.g., a break statement is encountered or an error is thrown), the return()"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Variables declared using the using or await using declaration are disposed every time a loop iteration is done"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "This is to avoid syntax ambiguity with the valid code for (async of => {};;), which is a for loop."
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "This is to avoid syntax ambiguity with the valid code for (using of []), before using was introduced."
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Iterating over an object with a [Symbol.iterator]() method that returns a custom iterator:"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Execution of the break statement in the first loop causes it to exit early. The iterator is not finished yet, "
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "The for...in statement iterates over the enumerable string properties of an object, while the for...of stateme"
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "The for...in loop logs only enumerable properties of the iterable object. It doesn't log array elements 3, 5, "
+        },
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "This page was last modified on Oct 30, 2025 by MDN contributors."
+        }
+      ],
+      "rawHeadingCountInMain": 20,
+      "mdHeadingCount": 0,
+      "headingsHitCount": 0,
+      "sampleHeadings": [],
+      "missedHeadings": [
+        "for...of",
+        "Try it",
+        "Syntax",
+        "Description",
+        "Examples",
+        "Iterating over an Array",
+        "Iterating over a string",
+        "Iterating over a TypedArray",
+        "Iterating over a Map",
+        "Iterating over a Set",
+        "Iterating over the arguments object",
+        "Iterating over a NodeList",
+        "Iterating over a user-defined iterable",
+        "Iterating over a generator",
+        "Early exiting",
+        "Difference between for...of and for...in",
+        "Specifications",
+        "Browser compatibility",
+        "See also",
+        "Help improve MDN"
+      ],
+      "rawPreCountInMain": 20,
+      "mdFencedCodeBlockCount": 0,
+      "preSamples": [
+        {
+          "hit": false,
+          "preview": "const array = [\"a\", \"b\", \"c\"]; for (const element of array) { console.log(elemen"
+        },
+        {
+          "hit": false,
+          "preview": "for (variable of iterable) statement"
+        },
+        {
+          "hit": false,
+          "preview": "const iterable = [10, 20, 30]; for (let value of iterable) { value += 1; console"
+        },
+        {
+          "hit": false,
+          "preview": "const resources = [dbConnection1, dbConnection2, dbConnection3]; for (using dbCo"
+        },
+        {
+          "hit": false,
+          "preview": "let async; for (async of [1, 2, 3]); // SyntaxError: The left-hand side of a for"
+        },
+        {
+          "hit": false,
+          "preview": "for (using of of []); // SyntaxError"
+        }
+      ],
+      "nonExpectedDuplicateLongBlockCount": 0,
+      "duplicateLongBlocks": [],
+      "rawSourceDuplicateParagraphGroups": 0,
+      "leftPreviewSandbox": "",
+      "leftPreviewLength": 25466,
+      "firstMarkdownBodyPreview": "",
+      "uiWarningCodesAfterThisFetch": [],
+      "threeTierLengths": {
+        "smart": 0,
+        "denoisedFull": 0,
+        "rawFull": 0,
+        "backSmart": 0
+      },
+      "threeTierBackSmartExactEqual": true,
+      "newFetchRequestsDuringThreeTierSwitch": 0,
+      "boundaryNotes": [
+        "标题内 ¶ 永久链接锚点在部分标题中保留为 ¶ 字符或 [¶](...) 自链，属原网页标题结构反映，非正文缺失",
+        "frontmatter 长 source URL 由 YAML 序列化双引号反斜杠折行写出，YAML 解析后仍还原完整 URL",
+        "公开页均为纯 httpx 静态抓取（不执行目标页 JS）；对强 JS 渲染页面需走「网页文件」另存导入（本批 3 页均为静态 HTML 可直接抓取）"
+      ],
+      "screenshot": "screenshots/09-public-2-success.png"
+    },
+    {
+      "label": "HTTPBin 静态文本页（Moby-Dick 节选）",
+      "url": "https://httpbin.org/html",
+      "elapsedMs": 1297,
+      "fetchHttpStatusToFrontend": 200,
+      "requestAllowPrivate": false,
+      "result": "200-转换成功",
+      "finalUrl": "https://httpbin.org/html",
+      "backendReportedCharset": "utf-8",
+      "backendReportedTitle": null,
+      "rawFetchedHtmlLength": 3739,
+      "backendFetchWarnings": [],
+      "markdownChangedFromPrevious": false,
+      "markdownLength": 0,
+      "markdownBodyLength": 0,
+      "metricText": "漏斗：原文 字2990/图0/表0 → 转换源 字2990/图0/表0 → Markdown 字2990/图0/表0（本地耗时 10ms）",
+      "paragraphSampleTotal": 1,
+      "paragraphSampledCount": 1,
+      "paragraphHits": 0,
+      "paragraphHitRate": 0,
+      "missedParagraphs": [
+        {
+          "hit": false,
+          "hitHead": false,
+          "hitTail": false,
+          "preview": "Availing himself of the mild, summer-cool weather that now reigned in these latitudes, and in preparation for "
+        }
+      ],
+      "rawHeadingCountInMain": 1,
+      "mdHeadingCount": 0,
+      "headingsHitCount": 0,
+      "sampleHeadings": [],
+      "missedHeadings": [
+        "Herman Melville - Moby-Dick"
+      ],
+      "rawPreCountInMain": 0,
+      "mdFencedCodeBlockCount": 0,
+      "preSamples": [],
+      "nonExpectedDuplicateLongBlockCount": 0,
+      "duplicateLongBlocks": [],
+      "rawSourceDuplicateParagraphGroups": 0,
+      "leftPreviewSandbox": "",
+      "leftPreviewLength": 4033,
+      "firstMarkdownBodyPreview": "",
+      "uiWarningCodesAfterThisFetch": [],
+      "threeTierLengths": {
+        "smart": 0,
+        "denoisedFull": 0,
+        "rawFull": 0,
+        "backSmart": 0
+      },
+      "threeTierBackSmartExactEqual": true,
+      "newFetchRequestsDuringThreeTierSwitch": 0,
+      "boundaryNotes": [
+        "标题内 ¶ 永久链接锚点在部分标题中保留为 ¶ 字符或 [¶](...) 自链，属原网页标题结构反映，非正文缺失",
+        "frontmatter 长 source URL 由 YAML 序列化双引号反斜杠折行写出，YAML 解析后仍还原完整 URL",
+        "公开页均为纯 httpx 静态抓取（不执行目标页 JS）；对强 JS 渲染页面需走「网页文件」另存导入（本批 3 页均为静态 HTML 可直接抓取）"
+      ],
+      "screenshot": "screenshots/09-public-3-success.png"
+    }
+  ],
+  "networkApiRequests": [
+    {
+      "requestId": "34064.19",
+      "url": "http://127.0.0.1:5180/src/api/httpAdapter.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892777,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/httpAdapter.ts"
+    },
+    {
+      "requestId": "34064.24",
+      "url": "http://127.0.0.1:5180/src/api/health.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892794,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/health.ts"
+    },
+    {
+      "requestId": "34064.25",
+      "url": "http://127.0.0.1:5180/src/api/fetchApi.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892794,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/fetchApi.ts"
+    },
+    {
+      "requestId": "34064.26",
+      "url": "http://127.0.0.1:5180/src/api/fileApi.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892794,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/fileApi.ts"
+    },
+    {
+      "requestId": "34064.27",
+      "url": "http://127.0.0.1:5180/src/api/imageApi.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892794,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/imageApi.ts"
+    },
+    {
+      "requestId": "34064.28",
+      "url": "http://127.0.0.1:5180/src/api/resourceUrl.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892795,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/resourceUrl.ts"
+    },
+    {
+      "requestId": "34064.33",
+      "url": "http://127.0.0.1:5180/src/api/client.ts",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172892795,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/src/api/client.ts"
+    },
+    {
+      "requestId": "34064.76",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172893062,
+      "loadFailed": true,
+      "canceled": true,
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "requestId": "34064.78",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/posts/notes",
+        "allowPrivate": false
+      },
+      "ts": 1798172893847,
+      "status": 403,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.79",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/posts/notes",
+        "allowPrivate": true
+      },
+      "ts": 1798172894928,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.92",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172898070,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.93",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172903076,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.94",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172908063,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.99",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172913076,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.103",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/posts/notes",
+        "allowPrivate": false
+      },
+      "ts": 1798172916127,
+      "status": 403,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.104",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/pdf",
+        "allowPrivate": true
+      },
+      "ts": 1798172917124,
+      "status": 502,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.105",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172918069,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.106",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/upstream403",
+        "allowPrivate": true
+      },
+      "ts": 1798172918106,
+      "status": 502,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.107",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/redir-linklocal",
+        "allowPrivate": true
+      },
+      "ts": 1798172918998,
+      "status": 403,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.108",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/redir-file",
+        "allowPrivate": true
+      },
+      "ts": 1798172919917,
+      "status": 403,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.109",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/gbk/page",
+        "allowPrivate": true
+      },
+      "ts": 1798172921026,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.111",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172923078,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.112",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172928071,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.113",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/gbk/page",
+        "allowPrivate": true,
+        "forcedCharset": "utf-8"
+      },
+      "ts": 1798172932298,
+      "status": 422,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.114",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172933066,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.115",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/gbk/page",
+        "allowPrivate": true,
+        "forcedCharset": "gbk"
+      },
+      "ts": 1798172933321,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.117",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172938076,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.118",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172943065,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.119",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "http://127.0.0.1:48000/slow",
+        "allowPrivate": true
+      },
+      "ts": 1798172944011,
+      "loadFailed": true,
+      "canceled": true,
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "requestId": "34064.120",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172948071,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.121",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "https://docs.python.org/3/tutorial/datastructures.html",
+        "allowPrivate": false
+      },
+      "ts": 1798172948485,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.122",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172953066,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.132",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172958074,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.133",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172963065,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.134",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172968072,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.135",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172973065,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.167",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172978070,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.168",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of",
+        "allowPrivate": false
+      },
+      "ts": 1798172978885,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.226",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172983076,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.227",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172988074,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.228",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172993075,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.349",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798172998063,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.410",
+      "url": "http://127.0.0.1:5180/api/v1/fetch",
+      "method": "POST",
+      "requestBody": {
+        "url": "https://httpbin.org/html",
+        "allowPrivate": false
+      },
+      "ts": 1798173000937,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/fetch"
+    },
+    {
+      "requestId": "34064.412",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173003070,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.413",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173008072,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.414",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173013070,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.416",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173018073,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.419",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173028254,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.420",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173028255,
+      "status": 500,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.422",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173033076,
+      "status": 500,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.423",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173038078,
+      "status": 500,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    },
+    {
+      "requestId": "34064.424",
+      "url": "http://127.0.0.1:5180/api/v1/health",
+      "method": "GET",
+      "requestBody": null,
+      "ts": 1798173042573,
+      "status": 200,
+      "responseUrl": "http://127.0.0.1:5180/api/v1/health"
+    }
+  ],
+  "diagnostics": {
+    "consoleErrors": [],
+    "pageExceptions": [],
+    "screenshots": [
+      "screenshots/01-empty-health-online.png",
+      "screenshots/02-ssrf-blocked.png",
+      "screenshots/03-local-article-success.png",
+      "screenshots/04-local-article-right-preview.png",
+      "screenshots/05-ssrf-error-keeps-markdown.png",
+      "screenshots/06-pdf-error-keeps-markdown.png",
+      "screenshots/07-gbk-success.png",
+      "screenshots/08-slow-loading-cancel-btn.png",
+      "screenshots/09-public-1-success.png",
+      "screenshots/09-public-2-success.png",
+      "screenshots/09-public-3-success.png",
+      "screenshots/10-offline-paste-success.png",
+      "screenshots/11-backend-recovered-green.png"
+    ]
+  }
+}

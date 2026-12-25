@@ -1,0 +1,11 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2071.3
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\api\api.test.ts
+  245:10  error  'url1' is never reassigned. Use 'const' instead   prefer-const
+  245:16  error  'init1' is never reassigned. Use 'const' instead  prefer-const
+
+✖ 2 problems (2 errors, 0 warnings)
+  2 errors and 0 warnings potentially fixable with the `--fix` option.
+

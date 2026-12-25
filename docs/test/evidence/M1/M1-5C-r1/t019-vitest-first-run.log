@@ -1,0 +1,126 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=3937.4
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/api/api.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m src/core/render/render.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 412[2mms[22m[39m
+ [32m✓[39m src/core/metadata/frontmatter.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 458[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 321[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 713[2mms[22m[39m
+ [32m✓[39m src/core/turndown/factory.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 290[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 700[2mms[22m[39m
+ [32m✓[39m src/core/engine.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 606[2mms[22m[39m
+ [32m✓[39m src/state/prefs.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/state/sessionReducer.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 552[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/images/images.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [31m❯[39m src/state/sessionController.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m3 failed[39m[2m)[22m[33m 605[2mms[22m[39m
+   [31m❯[39m sessionController 异步编排（T-019） [2m(12)[22m
+     [32m✓[39m P0-4 用例 2：连续改参 300ms 防抖仅算末次且零新增 /fetch 请求；metadataStyle 0 次 convert 即时替换文首[32m 82[2mms[22m[39m
+     [32m✓[39m dirty 下改参与切三档先弹覆盖确认：取消回滚控件值，确认写 manualBackup 并立即重算[32m 103[2mms[22m[39m
+[31m     [31m×[31m P0-8 用例 2：loading 连点 fetchByUrl 仅 1 次；立即取消 signal.aborted=true、恢复输入并保留上次 Markdown，迟到响应不覆盖[39m[32m 41[2mms[22m[39m
+     [32m✓[39m 竞态守卫：先取消慢 A 再发快 B，B 先完成 A 后完成时 B 不被 A 覆盖；并发重算 computeSeq 守卫同理[32m 16[2mms[22m[39m
+     [32m✓[39m 错误保留旧结果与网络失败自动健康探测：403/502 业务错误不重检，status=0 网络错误触发重检且清空旧错误时机正确[32m 45[2mms[22m[39m
+     [32m✓[39m P0-9 图片子批：30 图按 10/10/10 顺序串行、三种 sourceRef 映射正确且 data 从旁表取真实 dataUri[32m 209[2mms[22m[39m
+     [32m✓[39m 25 图（10/10/5）在第 2 子批取消：第 3 子批不发、第 1 子批 ready 保留、提示逐字精确含 X=10[32m 40[2mms[22m[39m
+     [32m✓[39m 跨子批累计 100MB 任务级预算：首子批 10 张各 10MB 达 100MB 后停止派发剩余子批并保留在线链接[32m 23[2mms[22m[39m
+[31m     [31m×[31m retryFailedImages 只提交 failed 子集；显式移除失败图片引用经确认执行并支持 manualBackup 撤销[39m[32m 19[2mms[22m[39m
+     [32m✓[39m 健康轮询：启动立即 1 次 + 每 5s 一次、document.hidden 暂停、回 visible 补探测、离线转在线提示「后端已重新连接」与 dispose 清理[32m 10[2mms[22m[39m
+[31m     [31m×[31m P0-3 粘贴纯文本：空输入提示、纯文本先确认再转义包 <p> 并带 PLAIN_TEXT_PASTE 警告，后端离线纯本地零 api 调用[39m[32m 7[2mms[22m[39m
+     [32m✓[39m 警告与恢复动作分发：view-original 切完整原网页、switch-to-file 切文件 Tab 并展开另存指引、allowPrivate 不持久化[32m 7[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m15 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m132 passed[39m[22m[90m (135)[39m
+[2m   Start at [22m 11:33:13
+[2m   Duration [22m 2.98s[2m (environment 60%, tests 21%, import 13%, transform 6%, worker 1%)[22m
+
+[2m    Isolate [22m [33m16 workers spawned[39m[2m · ~1.18s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~535ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+[90mstderr[2m | src/api/api.test.ts[2m > [22m[2mT-017 API 协议适配层[2m > [22m[2mfetchByUrl/fileApi/imageApi 请求格式正确（strict camelCase、FormData 字段与不手动设 Content-Type、batch clientKey 不符抛契约错）
+[22m[39m[w2m] 响应跨字段一致性核对失败 {
+  requestId: [1mnull[22m,
+  error: [32m'Error: 第 0 项 clientKey 不一致：期望 key-1，实际 key-2'[39m
+}
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 3 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/state/sessionController.test.ts[2m > [22msessionController 异步编排（T-019）[2m > [22mP0-8 用例 2：loading 连点 fetchByUrl 仅 1 次；立即取消 signal.aborted=true、恢复输入并保留上次 Markdown，迟到响应不覆盖
+[31m[1mAssertionError[22m: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string[39m
+[36m [2m❯[22m src/state/sessionController.test.ts:[2m357:40[22m[39m
+    [90m355|[39m     [35mawait[39m [34mflushAsync[39m([34m10[39m)[33m;[39m
+    [90m356|[39m     [34mexpect[39m(h[33m.[39m[34mgetState[39m()[33m.[39mresult[33m![39m[33m.[39mmarkdown)[33m.[39m[34mtoBe[39m(baselineMarkdown)[33m;[39m
+    [90m357|[39m     [34mexpect[39m(h[33m.[39m[34mgetState[39m()[33m.[39msource[33m![39m[33m.[39mtitle)[33m.[39m[34mtoContain[39m([32m'基线文章'[39m)[33m;[39m
+    [90m   |[39m                                        [31m^[39m
+    [90m358|[39m   })[33m;[39m
+    [90m359|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/state/sessionController.test.ts[2m > [22msessionController 异步编排（T-019）[2m > [22mretryFailedImages 只提交 failed 子集；显式移除失败图片引用经确认执行并支持 manualBackup 撤销
+[31m[1mAssertionError[22m: expected '---\ntitle: "网页标题"\nsource: "https://…' to contain 'https://img.example.com/f-0.png'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [7mhttps://img.example.com/f-0[27m.png[39m
+[31m+ ---[39m
+[31m+ title: "网页标题"[39m
+[31m+ source: "https://example.com/"[39m
+[31m+ created: "2026-12-25"[39m
+[31m+ ---[39m
+[31m+[39m
+[31m+ ![p0](images/img-001-abc123.png)[39m
+[31m+[39m
+[31m+ ![p1](images/img-001-abc123.png)[39m
+[31m+[39m
+[31m+ ![p2](images/img-003-abc123.png)[39m
+[31m+[39m
+[31m+ ![p3](images/img-002-abc123.png)[39m
+[31m+[39m
+[31m+ [7m![p4](images/img-005-abc123[27m.png[7m)[27m[39m
+
+[36m [2m❯[22m src/state/sessionController.test.ts:[2m677:29[22m[39m
+    [90m675|[39m     expect(h.getState().confirmDialog?.type).toBe('remove-failed-image…
+    [90m676|[39m     [35mconst[39m mdBeforeConfirm [33m=[39m h[33m.[39m[34mgetState[39m()[33m.[39mresult[33m![39m[33m.[39mmarkdown[33m;[39m
+    [90m677|[39m     expect(mdBeforeConfirm).toContain('https://img.example.com/f-0.png…
+    [90m   |[39m                             [31m^[39m
+    [90m678|[39m
+    [90m679|[39m     [35mawait[39m h[33m.[39mcontroller[33m.[39m[34mconfirmDirtyReconvert[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/state/sessionController.test.ts[2m > [22msessionController 异步编排（T-019）[2m > [22mP0-3 粘贴纯文本：空输入提示、纯文本先确认再转义包 <p> 并带 PLAIN_TEXT_PASTE 警告，后端离线纯本地零 api 调用
+[31m[1mAssertionError[22m: expected '---\ntitle: "网页标题"\nsource: "https://…' to contain '第一行普通文本'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 第一行普通文本[39m
+[31m+ ---[39m
+[31m+ title: "网页标题"[39m
+[31m+ source: "https://example.com/post/"[39m
+[31m+ created: "2026-12-25"[39m
+[31m+ ---[39m
+[31m+[39m
+[31m+ ## 正文标题[39m
+[31m+[39m
+[31m+ 这是来自 粘贴 的正文内容段落，验证本地转换与手改保护。[39m
+
+[36m [2m❯[22m src/state/sessionController.test.ts:[2m765:32[22m[39m
+    [90m763|[39m     expect(s.result!.warnings.some((w) => w.code === 'PLAIN_TEXT_PASTE…
+    [90m764|[39m     expect(s.warnings.some((w) => w.key === 'quality:PLAIN_TEXT_PASTE'…
+    [90m765|[39m     [34mexpect[39m(s[33m.[39mresult[33m![39m[33m.[39mmarkdown)[33m.[39m[34mtoContain[39m([32m'第一行普通文本'[39m)[33m;[39m
+    [90m   |[39m                                [31m^[39m
+    [90m766|[39m     [34mexpect[39m(s[33m.[39mresult[33m![39m[33m.[39mmarkdown)[33m.[39m[34mtoContain[39m([32m'第二行含'[39m)[33m;[39m
+    [90m767|[39m     [34mexpect[39m(h[33m.[39mapi[33m.[39mfetchByUrl)[33m.[39mnot[33m.[39m[34mtoHaveBeenCalled[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯[22m[39m
+

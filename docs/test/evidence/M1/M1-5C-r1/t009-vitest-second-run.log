@@ -1,0 +1,58 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=2092.9
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [31m❯[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 82[2mms[22m[39m
+   [32m✓[39m T-009 StyleProbe 与 securityHtml [2m(2)[22m
+     [32m✓[39m 快照 Map 探针与回退探针支持按元素注入快照[32m 3[2mms[22m[39m
+     [32m✓[39m CSP meta 位于 head 首位、http-equiv 被中性化、on*/srcdoc 清除且 base/style 保留[32m 18[2mms[22m[39m
+   [32m✓[39m T-009 Step 0 baseUrl 优先级与纯数字字符串 uid [2m(3)[22m
+     [32m✓[39m 显式 baseUrl 优先于 HTML <base>，<base> 居首且两树 uid 集合完全一致[32m 8[2mms[22m[39m
+     [32m✓[39m HTML <base> 优先于来源 URL，javascript: base 被拒，全空不伪造 baseUrl[32m 10[2mms[22m[39m
+     [32m✓[39m signal 取消时 Step 0 不挂载或抛 AbortError[32m 2[2mms[22m[39m
+   [31m❯[39m T-009 Step 1 抢救与 Step 2 清洗（含 checkbox/样式豁免） [2m(2)[22m
+[31m     [31m×[31m 公式/白名单媒体/tabMeta 抢救正确，Step 2 保留 checkbox 与 <style> 且不记 removedRegions[39m[32m 34[2mms[22m[39m
+     [32m✓[39m keepMathLatex=false 时仍删 .katex-html 防叠字且不产 data-tex；keepMediaPlaceholders=false 时媒体移除[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m23 passed[39m[22m[90m (24)[39m
+[2m   Start at [22m 10:37:33
+[2m   Duration [22m 1.12s[2m (environment 56%, import 24%, tests 11%, transform 7%, worker 2%)[22m
+
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/core/pipeline/step0Step2.test.ts[2m > [22mT-009 Step 1 抢救与 Step 2 清洗（含 checkbox/样式豁免）[2m > [22m公式/白名单媒体/tabMeta 抢救正确，Step 2 保留 checkbox 与 <style> 且不记 removedRegions
+[31m[1mAssertionError[22m: expected SVGSVGElement{ …(1) } to be null[39m
+
+[32m- Expected:[39m
+null
+
+[31m+ Received:[39m
+<svg
+  data-w2m-uid="35"
+  height="16"
+  width="16"
+>
+  <circle
+    data-w2m-uid="36"
+    r="2"
+  />
+</svg>
+
+[36m [2m❯[22m src/core/pipeline/step0Step2.test.ts:[2m183:46[22m[39m
+    [90m181|[39m     expect(ctx.workDoc.querySelector('style')?.textContent).toContain(…
+    [90m182|[39m     expect(ctx.workDoc.querySelector('base')?.getAttribute('href')).to…
+    [90m183|[39m     [34mexpect[39m(ctx[33m.[39mworkDoc[33m.[39m[34mquerySelector[39m([32m'svg'[39m))[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m   |[39m                                              [31m^[39m
+    [90m184|[39m     expect(ctx.workDoc.documentElement.innerHTML).not.toContain('secre…
+    [90m185|[39m     [34mexpect[39m(ctx[33m.[39mworkDoc[33m.[39m[34mquerySelector[39m([32m'[onclick]'[39m))[33m.[39m[34mtoBeNull[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+

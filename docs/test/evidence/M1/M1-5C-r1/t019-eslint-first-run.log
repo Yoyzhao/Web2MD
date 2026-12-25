@@ -1,0 +1,21 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2301.4
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\state\sessionController.test.ts
+   22:10   error  'buildImageAssetsFromMarkdown' is defined but never used  @typescript-eslint/no-unused-vars
+  178:31   error  '_signal' is defined but never used                       @typescript-eslint/no-unused-vars
+  179:49   error  '_signal' is defined but never used                       @typescript-eslint/no-unused-vars
+  180:41   error  '_cs' is defined but never used                           @typescript-eslint/no-unused-vars
+  180:61   error  '_signal' is defined but never used                       @typescript-eslint/no-unused-vars
+  181:61   error  '_signal' is defined but never used                       @typescript-eslint/no-unused-vars
+  185:86   error  '_assets' is defined but never used                       @typescript-eslint/no-unused-vars
+  185:104  error  '_mode' is defined but never used                         @typescript-eslint/no-unused-vars
+  185:131  error  '_deps' is defined but never used                         @typescript-eslint/no-unused-vars
+
+E:\Desktop\Workspace2\Web2MD\web\src\state\sessionController.ts
+  328:11  error  'finalWarnings' is never reassigned. Use 'const' instead  prefer-const
+
+✖ 10 problems (10 errors, 0 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

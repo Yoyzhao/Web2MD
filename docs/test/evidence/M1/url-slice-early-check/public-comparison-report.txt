@@ -1,0 +1,42 @@
+T-026 公开网页真实抓取与原文对照记录（自动生成，数据未事后修改）
+生成时间：2026-12-25T04:36:26.861Z
+
+样本：Python 官方教程数据结构文档
+URL：https://docs.python.org/3/tutorial/datastructures.html
+前端收到 HTTP 状态：200，结果：200-转换成功
+原抓取 HTML 长度：110941，后端识别编码：utf-8，后端警告：[]
+漏斗与指标条：漏斗：原文 字21591/图3/表0 → 转换源 字19992/图0/表0 → Markdown 字19992/图0/表0（本地耗时 441ms），完整 Markdown 长度：30280
+正文长段落抽样命中：12/12（原文 main/article 长段落共 71 段），命中率 1
+标题：原文主区 h1-h3 共 14，Markdown 标题 14，原文标题命中 14，未命中：[]
+代码块：原文 main/article pre 共 39，Markdown 围栏代码块 40，代码抽样命中：[{"hit":true,"preview":">>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana'] >>"},{"hit":true,"preview":">>> stack = [3, 4, 5] >>> stack.append(6) >>> stack.append(7) >>> stack [3, 4, 5"},{"hit":true,"preview":">>> from collections import deque >>> queue = deque([\"Eric\", \"John\", \"Michael\"])"},{"hit":true,"preview":">>> squares = [] >>> for x in range(10): ... squares.append(x**2) ... >>> square"},{"hit":true,"preview":"squares = list(map(lambda x: x**2, range(10)))"},{"hit":true,"preview":"squares = [x**2 for x in range(10)]"}]
+非预期正文重复长块数（已剔除代码块单独统计）：0（原文自身重复段落组数：0），明细：[]
+跨章节完全相同示例代码块组：[]
+三档长度（智能正文/全文去噪/原始全文/切回智能正文）：30280/32082/34559/30280，切回精确一致=true，切换新增 /fetch=0
+截图：screenshots/09-public-1-success.png
+
+样本：MDN JavaScript for...of 参考文档
+URL：https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of
+前端收到 HTTP 状态：200，结果：200-转换成功
+原抓取 HTML 长度：221728，后端识别编码：utf-8，后端警告：[]
+漏斗与指标条：漏斗：原文 字20961/图0/表1 → 转换源 字7801/图0/表0 → Markdown 字7801/图0/表0（本地耗时 389ms），完整 Markdown 长度：15198
+正文长段落抽样命中：10/12（原文 main/article 长段落共 32 段），命中率 0.833
+未命中段落预览：[{"hit":false,"hitHead":false,"hitTail":false,"preview":"This feature is well established and works across many devices and browser versions. It’s been available acros"},{"hit":false,"hitHead":false,"hitTail":false,"preview":"This page was last modified on Oct 30, 2025 by MDN contributors."}]
+标题：原文主区 h1-h3 共 20，Markdown 标题 15，原文标题命中 16，未命中：["Specifications","Browser compatibility","See also","Help improve MDN"]
+代码块：原文 main/article pre 共 20，Markdown 围栏代码块 20，代码抽样命中：[{"hit":true,"preview":"const array = [\"a\", \"b\", \"c\"]; for (const element of array) { console.log(elemen"},{"hit":true,"preview":"for (variable of iterable) statement"},{"hit":true,"preview":"const iterable = [10, 20, 30]; for (let value of iterable) { value += 1; console"},{"hit":true,"preview":"const resources = [dbConnection1, dbConnection2, dbConnection3]; for (using dbCo"},{"hit":true,"preview":"let async; for (async of [1, 2, 3]); // SyntaxError: The left-hand side of a for"},{"hit":true,"preview":"for (using of of []); // SyntaxError"}]
+非预期正文重复长块数（已剔除代码块单独统计）：0（原文自身重复段落组数：0），明细：[]
+跨章节完全相同示例代码块组：[]
+三档长度（智能正文/全文去噪/原始全文/切回智能正文）：15198/16354/76462/15198，切回精确一致=true，切换新增 /fetch=0
+截图：screenshots/09-public-2-success.png
+
+样本：HTTPBin 静态文本页（Moby-Dick 节选）
+URL：https://httpbin.org/html
+前端收到 HTTP 状态：200，结果：200-转换成功
+原抓取 HTML 长度：3739，后端识别编码：utf-8，后端警告：[]
+漏斗与指标条：漏斗：原文 字2990/图0/表0 → 转换源 字2990/图0/表0 → Markdown 字2990/图0/表0（本地耗时 11ms），完整 Markdown 长度：3700
+正文长段落抽样命中：1/1（原文 main/article 长段落共 1 段），命中率 1
+标题：原文主区 h1-h3 共 1，Markdown 标题 1，原文标题命中 1，未命中：[]
+代码块：原文 main/article pre 共 0，Markdown 围栏代码块 0，代码抽样命中：[]
+非预期正文重复长块数（已剔除代码块单独统计）：0（原文自身重复段落组数：0），明细：[]
+跨章节完全相同示例代码块组：[]
+三档长度（智能正文/全文去噪/原始全文/切回智能正文）：3700/3700/3700/3700，切回精确一致=true，切换新增 /fetch=0
+截图：screenshots/09-public-3-success.png

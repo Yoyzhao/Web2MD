@@ -1,0 +1,3 @@
+Readability import scan (production):
+web/src\core\pipeline\step4Scope.ts:1:import { Readability } from '@mozilla/readability';
+

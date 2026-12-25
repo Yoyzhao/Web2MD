@@ -1,0 +1,6 @@
+$ uv sync --frozen (cwd=server)
+exit=0 durationMs=44.1
+
+
+--- stderr ---
+Checked 36 packages in 2ms

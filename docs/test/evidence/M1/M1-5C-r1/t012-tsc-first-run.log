@@ -1,0 +1,4 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=2597.9
+
+src/core/pipeline/pipeline.test.ts(4,36): error TS6133: 'makeStyleSnapshot' is declared but its value is never read.

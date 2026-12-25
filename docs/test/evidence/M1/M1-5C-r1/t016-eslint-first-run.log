@@ -1,0 +1,9 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2048.7
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\core\engine.test.ts
+  2:32  error  'vi' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+

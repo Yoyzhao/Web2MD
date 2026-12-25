@@ -1,0 +1,4 @@
+{
+  "ok": false,
+  "error": "Error: Page evaluate exception: \"Error: 离屏 iframe srcdoc 加载超时（5000ms）\\n    at http://127.0.0.1:61714/bundle.js:61:57990\"\n    at Object.evaluate (file:///C:/Users/Yoy/AppData/Local/Temp/w2m_cdp.mjs:126:19)\n    at async Module.run (file:///E:/Desktop/Workspace2/Web2MD/docs/test/evidence/M1/M1-5C-r1/t012-chrome-scenario.mjs:113:19)\n    at async main (file:///C:/Users/Yoy/AppData/Local/Temp/w2m_cdp.mjs:148:18)\n    at async file:///C:/Users/Yoy/AppData/Local/Temp/w2m_cdp.mjs:159:14"
+}

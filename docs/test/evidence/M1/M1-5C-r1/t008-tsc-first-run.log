@@ -1,0 +1,6 @@
+$ pnpm exec tsc --noEmit -p tsconfig.json (cwd=web)
+exit=2 durationMs=1840.2
+
+src/types/models.test.ts(4,3): error TS2305: Module '"./models"' has no exported member 'ConversionResultSchema'.
+src/types/models.test.ts(24,3): error TS2305: Module '"./models"' has no exported member 'ConversionResult'.
+src/types/models.test.ts(25,3): error TS6196: 'ConversionSettings' is declared but never used.

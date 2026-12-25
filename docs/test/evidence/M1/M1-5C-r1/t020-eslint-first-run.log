@@ -1,0 +1,9 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2436.6
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\components\compare\panels.test.tsx
+  10:15  error  'CodeEditorProps' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+

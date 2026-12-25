@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "chromePid": 36776,
+  "profileDir": "C:\\Users\\Yoy\\AppData\\Local\\Temp\\w2m-cdp-profile-lI9gCk",
+  "result": {
+    "allPassed": true,
+    "checks": {
+      "innerWidth1920": true,
+      "innerWidth1200": true,
+      "allModesPassStyleAndViewportChecks": true,
+      "smartAndFullRemovedNonEmpty": true,
+      "noLeftoverIframesAfterNormal": true,
+      "pendingImageDoesNotBlockMountUnder2s": true,
+      "errorPathRejectsAndDisposesIframe": true,
+      "abortPathThrowsAbortErrorAndDisposesIframe": true
+    },
+    "modeChecks": {
+      "smart": {
+        "cssHiddenTextAbsent": true,
+        "sideFloatAbsent": true,
+        "coreTextPresent": true,
+        "noStyleOrLinkTags": true,
+        "imageAbsolutized": true,
+        "pending0x0ImagePreserved": true,
+        "explicit1pxTrackerRemoved": true,
+        "identical1920vs1200": true
+      },
+      "denoised-full": {
+        "cssHiddenTextAbsent": true,
+        "sideFloatAbsent": true,
+        "coreTextPresent": true,
+        "noStyleOrLinkTags": true,
+        "imageAbsolutized": true,
+        "pending0x0ImagePreserved": true,
+        "explicit1pxTrackerRemoved": true,
+        "identical1920vs1200": true
+      },
+      "raw-full": {
+        "cssHiddenTextAbsent": true,
+        "sideFloatAbsent": true,
+        "coreTextPresent": true,
+        "noStyleOrLinkTags": true,
+        "imageAbsolutized": true,
+        "pending0x0ImagePreserved": true,
+        "explicit1pxTrackerRemoved": true,
+        "identical1920vs1200": true
+      }
+    },
+    "timingsMs": {
+      "w1920": {
+        "smart": 56,
+        "denoised-full": 25,
+        "raw-full": 25
+      },
+      "w1200": {
+        "smart": 27,
+        "denoised-full": 24,
+        "raw-full": 25
+      }
+    },
+    "summary": {
+      "smart": {
+        "textChars": 340,
+        "removedCount": 3,
+        "categories": [
+          "scope",
+          "hidden"
+        ]
+      },
+      "denoisedFull": {
+        "textChars": 340,
+        "removedCount": 3,
+        "categories": [
+          "scope",
+          "hidden"
+        ]
+      },
+      "rawFull": {
+        "textChars": 344,
+        "removedCount": 4,
+        "categories": [
+          "hidden",
+          "float",
+          "scope"
+        ]
+      }
+    },
+    "cleanupCheck": {
+      "errCaught": "injected styleProbe failure",
+      "iframesAfterError": 0,
+      "abortErrName": "AbortError",
+      "iframesAfterAbort": 0
+    },
+    "browser": {
+      "mode": "headless=new --incognito (isolated temp user-data-dir)",
+      "chromePid": 36776,
+      "testServerUrl": "http://127.0.0.1:17244/",
+      "testServerPid": 24088,
+      "widthsTested": [
+        1920,
+        1200
+      ]
+    }
+  }
+}

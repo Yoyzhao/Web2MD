@@ -1,0 +1,3 @@
+$ pnpm exec eslint . (cwd=web)
+exit=0 durationMs=2399.7
+

@@ -1,0 +1,133 @@
+$ pnpm exec vitest run (cwd=web)
+exit=1 durationMs=9016.9
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/core/pipeline/step0Step2.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m src/core/turndown/factory.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 253[2mms[22m[39m
+ [32m✓[39m src/api/api.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m src/core/render/render.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step5Step6.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 364[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/step3Step4.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 492[2mms[22m[39m
+ [32m✓[39m src/state/sessionReducer.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 544[2mms[22m[39m
+ [32m✓[39m src/core/pipeline/pipeline.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 616[2mms[22m[39m
+ [32m✓[39m src/core/engine.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 557[2mms[22m[39m
+ [32m✓[39m src/state/sessionController.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 659[2mms[22m[39m
+ [32m✓[39m src/types/models.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m src/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m src/core/images/images.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/state/prefs.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/core/constants.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/core/metadata/frontmatter.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [31m❯[39m src/components/compare/panels.test.tsx [2m([22m[2m5 tests[22m[2m | [22m[31m5 failed[39m[2m)[22m[33m 5377[2mms[22m[39m
+   [31m❯[39m T-020 CodeMirror 懒加载与左右基础面板 [2m(5)[22m
+[31m     [31m×[31m CodeEditor 静态扫描只动态 import 批准的 5 个子包，全局源码零禁入 DOM 属性字面[39m[32m 20[2mms[22m[39m
+[31m     [31m×[31m CodeEditor 懒加载挂载、行号渲染、外部 value 同步不回环、真实文档事务触发 onChange、readOnly Compartment 与卸载 destroy[39m[33m 345[2mms[22m[39m
+[31m     [31m×[31m 左栏 onlyInScope 同源一致、HTML 源码视图、raw-full 无裁剪置灰精确说明与回调分发[39m[33m 5003[2mms[22m[39m
+[31m     [31m×[31m 左栏沙箱 8 组合真值表全对、永不包含脚本权限令牌，sandbox 值变化时 iframe DOM 节点引用更换销毁重建[39m[32m 2[2mms[22m[39m
+[31m     [31m×[31m 右栏手改回调、dirty 徽标与重置可用态、渲染预览永远 sandbox="" 且 Frontmatter 进折叠属性条无 h2 标题、XSS 被消毒[39m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m136 passed[39m[22m[90m (141)[39m
+[2m   Start at [22m 11:38:16
+[2m   Duration [22m 8.00s[2m (environment 49%, tests 35%, import 11%, transform 5%)[22m
+
+[2m    Isolate [22m [33m17 workers spawned[39m[2m · ~1.12s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~609ms faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+
+[90mstderr[2m | src/api/api.test.ts[2m > [22m[2mT-017 API 协议适配层[2m > [22m[2mfetchByUrl/fileApi/imageApi 请求格式正确（strict camelCase、FormData 字段与不手动设 Content-Type、batch clientKey 不符抛契约错）
+[22m[39m[w2m] 响应跨字段一致性核对失败 {
+  requestId: [1mnull[22m,
+  error: [32m'Error: 第 0 项 clientKey 不一致：期望 key-1，实际 key-2'[39m
+}
+
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/components/compare/panels.test.tsx[2m > [22mT-020 CodeMirror 懒加载与左右基础面板[2m > [22mCodeEditor 静态扫描只动态 import 批准的 5 个子包，全局源码零禁入 DOM 属性字面
+[31m[1mAssertionError[22m: expected [ '@codemirror/commands', …(9) ] to deeply equal [ '@codemirror/commands', …(4) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "@codemirror/commands",[22m
+[31m+   "@codemirror/commands",[39m
+[31m+   "@codemirror/lang-html",[39m
+[2m    "@codemirror/lang-html",[22m
+[2m    "@codemirror/lang-markdown",[22m
+[31m+   "@codemirror/lang-markdown",[39m
+[2m    "@codemirror/state",[22m
+[31m+   "@codemirror/state",[39m
+[31m+   "@codemirror/view",[39m
+[2m    "@codemirror/view",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/components/compare/panels.test.tsx:[2m125:24[22m[39m
+    [90m123|[39m
+    [90m124|[39m     const dynImports = Array.from(src.matchAll(/import\(\s*['"]([^'"]+…
+    [90m125|[39m     [34mexpect[39m(dynImports)[33m.[39m[34mtoEqual[39m(
+    [90m   |[39m                        [31m^[39m
+    [90m126|[39m       ['@codemirror/commands', '@codemirror/lang-html', '@codemirror/l…
+    [90m127|[39m     )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/components/compare/panels.test.tsx[2m > [22mT-020 CodeMirror 懒加载与左右基础面板[2m > [22mCodeEditor 懒加载挂载、行号渲染、外部 value 同步不回环、真实文档事务触发 onChange、readOnly Compartment 与卸载 destroy
+[31m[1mAssertionError[22m: expected undefined to be false // Object.is equality[39m
+
+[32m- Expected:[39m
+false
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m src/components/compare/panels.test.tsx:[2m195:38[22m[39m
+    [90m193|[39m     updateNode(item, <CodeEditor value="外部受控更新文本" language="markdown" …
+    [90m194|[39m     await waitFor(() => item.container.querySelector('.cm-content')?.g…
+    [90m195|[39m     [34mexpect[39m(viewInstance[33m.[39misDestroyed)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m196|[39m
+    [90m197|[39m     updateNode(item, <CodeEditor value="外部受控更新文本" language="markdown" …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/components/compare/panels.test.tsx[2m > [22mT-020 CodeMirror 懒加载与左右基础面板[2m > [22m左栏 onlyInScope 同源一致、HTML 源码视图、raw-full 无裁剪置灰精确说明与回调分发
+[31m[1mTestTimeoutError[22m: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m src/components/compare/panels.test.tsx:[2m216:3[22m[39m
+    [90m214|[39m   })[33m;[39m
+    [90m215|[39m
+    [90m216|[39m   it('左栏 onlyInScope 同源一致、HTML 源码视图、raw-full 无裁剪置灰精确说明与回调分发', async ()…
+    [90m   |[39m   [31m^[39m
+    [90m217|[39m     [35mconst[39m onLeftViewChange [33m=[39m vi[33m.[39m[34mfn[39m()[33m;[39m
+    [90m218|[39m     [35mconst[39m onOnlyInScopeChange [33m=[39m vi[33m.[39m[34mfn[39m()[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/components/compare/panels.test.tsx[2m > [22mT-020 CodeMirror 懒加载与左右基础面板[2m > [22m左栏沙箱 8 组合真值表全对、永不包含脚本权限令牌，sandbox 值变化时 iframe DOM 节点引用更换销毁重建
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'getAttribute')[39m
+[36m [2m❯[22m src/components/compare/panels.test.tsx:[2m318:38[22m[39m
+    [90m316|[39m           )[33m;[39m
+    [90m317|[39m           [35mconst[39m iframe [33m=[39m item[33m.[39mcontainer[33m.[39m[34mquerySelector[39m([32m'iframe'[39m)[33m![39m[33m;[39m
+    [90m318|[39m           [35mconst[39m sandboxAttr [33m=[39m iframe[33m.[39m[34mgetAttribute[39m([32m'sandbox'[39m)[33m;[39m
+    [90m   |[39m                                      [31m^[39m
+    [90m319|[39m           const expected = pointSelectActive || (!onlyInScope && markR…
+    [90m320|[39m           [34mexpect[39m(sandboxAttr)[33m.[39m[34mtoBe[39m(expected)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m src/components/compare/panels.test.tsx[2m > [22mT-020 CodeMirror 懒加载与左右基础面板[2m > [22m右栏手改回调、dirty 徽标与重置可用态、渲染预览永远 sandbox="" 且 Frontmatter 进折叠属性条无 h2 标题、XSS 被消毒
+[31m[1mTypeError[22m: Cannot read properties of null (reading 'disabled')[39m
+[36m [2m❯[22m src/components/compare/panels.test.tsx:[2m347:21[22m[39m
+    [90m345|[39m     expect(item.container.querySelector('[data-testid="dirty-badge"]')…
+    [90m346|[39m     const resetBtn = item.container.querySelector('[data-role="reset-m…
+    [90m347|[39m     [34mexpect[39m(resetBtn[33m.[39mdisabled)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                     [31m^[39m
+    [90m348|[39m
+    [90m349|[39m     await waitFor(() => item.container.querySelector('.cm-editor') !==…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+

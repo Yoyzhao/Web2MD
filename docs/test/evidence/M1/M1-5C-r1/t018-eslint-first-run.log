@@ -1,0 +1,16 @@
+$ pnpm exec eslint . (cwd=web)
+exit=1 durationMs=2161.1
+
+
+E:\Desktop\Workspace2\Web2MD\web\src\state\prefs.ts
+  197:7  error  The value assigned to 'raw' is not used in subsequent statements  no-useless-assignment
+
+E:\Desktop\Workspace2\Web2MD\web\src\state\sessionReducer.test.ts
+  12:10  error  'createDefaultSettings' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\Desktop\Workspace2\Web2MD\web\src\state\sessionReducer.ts
+  10:3  error  'QualityWarningAction' is defined but never used  @typescript-eslint/no-unused-vars
+  12:3  error  'UiRecoveryAction' is defined but never used      @typescript-eslint/no-unused-vars
+
+✖ 4 problems (4 errors, 0 warnings)
+

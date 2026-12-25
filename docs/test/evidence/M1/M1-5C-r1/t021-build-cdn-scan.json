@@ -1,0 +1,53 @@
+{
+  "task": "T-021",
+  "allPassed": true,
+  "checks": {
+    "distIndexExists": true,
+    "manifestPath": "dist\\.vite\\manifest.json",
+    "manifestExists": true,
+    "indexExternalScriptTags": [],
+    "indexExternalLinkTags": [],
+    "entryManifestImports": [],
+    "entryManifestDynamicImportsCount": 5,
+    "codemirrorManifestChunks": [
+      {
+        "key": "node_modules/.pnpm/@codemirror+commands@6.11.2/node_modules/@codemirror/commands/dist/index.js",
+        "file": "assets/dist-BLzd2_yx.js",
+        "isEntry": false,
+        "isDynamicEntry": true
+      },
+      {
+        "key": "node_modules/.pnpm/@codemirror+lang-markdown@6.5.3/node_modules/@codemirror/lang-markdown/dist/index.js",
+        "file": "assets/dist-DGh6nmsd.js",
+        "isEntry": false,
+        "isDynamicEntry": true
+      },
+      {
+        "key": "node_modules/.pnpm/@codemirror+state@6.7.6/node_modules/@codemirror/state/dist/index.js",
+        "file": "assets/dist-hkfFb9ry.js",
+        "isEntry": false,
+        "isDynamicEntry": true
+      },
+      {
+        "key": "node_modules/.pnpm/@codemirror+view@6.44.4/node_modules/@codemirror/view/dist/index.js",
+        "file": "assets/dist-BN4M01s-.js",
+        "isEntry": false,
+        "isDynamicEntry": true
+      }
+    ],
+    "jsFileCount": 7,
+    "cssFileCount": 1,
+    "entryJsContainsCodeMirrorLib": false,
+    "codemirrorStaticImportInEntry": false,
+    "codemirrorSplitFromEntry": true,
+    "cssExternalResourceUrls": [],
+    "initialBundleGzip": {
+      "jsFile": "index-CUHZn_t2.js",
+      "jsRawBytes": 793094,
+      "jsGzipBytes": 259712,
+      "cssGzipBytes": 5149,
+      "initialJsPlusCssGzipBytes": 264861,
+      "budget800KBPass": true
+    }
+  }
+}

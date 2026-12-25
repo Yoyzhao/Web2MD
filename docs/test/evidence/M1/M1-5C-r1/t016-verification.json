@@ -1,0 +1,25 @@
+{
+  "task": "T016",
+  "generatedAt": "2026-12-25T11:13:50+08:00",
+  "cwd": "web",
+  "allPassed": true,
+  "checks": {
+    "tsc": {
+      "exitCode": 0,
+      "durationMs": 2767.4,
+      "log": "t016-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "durationMs": 2152.9,
+      "log": "t016-eslint.log"
+    },
+    "vitest": {
+      "exitCode": 0,
+      "durationMs": 3474.3,
+      "log": "t016-vitest.log"
+    }
+  },
+  "vitestSummary": "88 passed (88)",
+  "vitestFilesSummary": "12 passed (12)"
+}
