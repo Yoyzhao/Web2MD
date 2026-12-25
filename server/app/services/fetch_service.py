@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import asyncio
 import html as html_lib
 import logging
 import re
+import time
 from html.parser import HTMLParser
 
 from app.core.config import Settings, get_settings
 from app.core.constants import (
+    BROWSER_RENDER_MIN_BUDGET_S,
+    BROWSER_RENDER_VISIBLE_MIN_CHARS,
     DESKTOP_USER_AGENT,
     FETCH_CONNECT_TIMEOUT_S,
     FETCH_TOTAL_TIMEOUT_S,
@@ -14,9 +18,10 @@ from app.core.constants import (
 )
 from app.domain.charset_sniff import decode_html
 from app.domain.errors import DomainError
+from app.domain.url_guard import validate_http_url
 from app.schemas.common import WarningItem
 from app.schemas.fetch import FetchRequest, FetchResponse
-from app.services import pinned_http
+from app.services import browser_render_service, pinned_http
 
 logger = logging.getLogger(__name__)
 
@@ -107,8 +112,16 @@ def _sniff_body_html_512(raw: bytes) -> bool:
     return "<!doctype html" in sample or "<html" in sample
 
 
+def _validate_render_final_url(url: str) -> str | None:
+    try:
+        return validate_http_url(url).url
+    except DomainError:
+        return None
+
+
 async def fetch_webpage(req: FetchRequest, settings: Settings | None = None) -> FetchResponse:
-    """API-2 URL 抓取用例编排：安全静态抓取 → HTML Content-Type 校验 → 6 级编码解码 → 5 类精确 WarningItem 组装。"""
+    """API-2 URL 抓取用例编排：安全静态抓取 → HTML Content-Type 校验 → 6 级编码解码 → SPA 空壳渲染回退/警告组装。"""
+    started_at = time.monotonic()
     active_settings = settings if settings is not None else get_settings()
 
     fetched = await pinned_http.safe_get_stream(
@@ -193,6 +206,70 @@ async def fetch_webpage(req: FetchRequest, settings: Settings | None = None) -> 
         )
 
     spa_hit, script_count, visible_chars = is_likely_spa_shell(decoded.text)
+    if spa_hit and browser_render_service.is_browser_render_fallback_enabled():
+        budget = browser_render_service.compute_browser_render_budget(time.monotonic() - started_at)
+        if budget >= BROWSER_RENDER_MIN_BUDGET_S:
+            try:
+                rendered = await browser_render_service.render_spa_with_browser(
+                    final_url,
+                    allow_private=req.allow_private,
+                    timeout_s=budget,
+                )
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:  # 浏览器渲染回退为尽力而为兜底，任何非取消异常均退回静态结果
+                safe_msg = re.sub(r"[\x00-\x1f\x7f]+", " ", re.sub(r"https?://\S+", "<url>", str(exc)))[:180]
+                logger.warning(
+                    "spa browser render fallback failed",
+                    extra={
+                        "operation": "spa_browser_render",
+                        "target": final_url,
+                        "errorCode": type(exc).__name__,
+                        "status": safe_msg,
+                    },
+                )
+            else:
+                clean_final = _validate_render_final_url(rendered.final_url)
+                if (
+                    clean_final
+                    and rendered.html
+                    and len(rendered.html.encode("utf-8")) <= HTML_MAX_BYTES
+                    and rendered.visible_chars >= BROWSER_RENDER_VISIBLE_MIN_CHARS
+                    and not is_likely_spa_shell(rendered.html)[0]
+                ):
+                    render_warnings: list[WarningItem] = []
+                    if clean_final != final_url or fetched.redirect_count > 0:
+                        render_warnings.append(
+                            WarningItem(
+                                code="REDIRECTED",
+                                message="页面跳转到了最终落地地址，已使用该地址作为基准",
+                                details={"redirectCount": max(fetched.redirect_count, 1), "finalUrl": clean_final},
+                            )
+                        )
+                    logger.info(
+                        "spa browser render fallback succeeded",
+                        extra={
+                            "operation": "spa_browser_render",
+                            "target": clean_final,
+                            "duration_ms": rendered.elapsed_ms,
+                            "status": "ok",
+                            "bytesOut": len(rendered.html.encode("utf-8")),
+                        },
+                    )
+                    return FetchResponse(
+                        html=rendered.html,
+                        base_url=clean_final,
+                        final_url=clean_final,
+                        title=rendered.title or extract_page_title(rendered.html),
+                        charset="utf-8",
+                        source_type="url",
+                        warnings=render_warnings,
+                    )
+                logger.warning(
+                    "spa browser render result rejected",
+                    extra={"operation": "spa_browser_render", "target": final_url, "status": "rejected"},
+                )
+
     if spa_hit:
         warnings.append(
             WarningItem(

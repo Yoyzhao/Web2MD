@@ -1,0 +1,1530 @@
+{
+  "tag": "pre-r3-baseline",
+  "startedAt": "2026-12-25T18:40:52.596Z",
+  "finishedAt": "2026-12-25T18:41:08.093Z",
+  "gitHead": "b3f31fb0e7dc0d2c4af40ed550cf0355ecc6805d",
+  "annotationPath": "tests\\fixtures\\typical-real-sites\\annotations.json",
+  "annotationSha256": "59ab8292423cfaf172ea7c384b4f2ec4059ba6823bd40253ea1d5ef56e5939e4",
+  "origins": [
+    "http://127.0.0.1:18080"
+  ],
+  "totalScenarios": 3,
+  "passedScenarios": 0,
+  "allPassed": false,
+  "scenarios": [
+    {
+      "id": "wechat-article",
+      "category": "微信公众号（内联隐藏正文恢复/11表/逐行code代码块）",
+      "mode": "url",
+      "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\pre-r3-baseline\\18080\\wechat-article\\wechat-article-18080.md",
+            "sha256": "48d08de4027390f28a2dca0e1d8b36223391de2a48b9918ce956b151faa24087",
+            "byteLength": 22085,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "author",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "#js_content",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 8,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": true,
+          "detail": {
+            "total": 12,
+            "sourcePresent": 12,
+            "hit": 12,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 14,
+            "sourcePresent": 14,
+            "hit": 14,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": true,
+          "detail": {
+            "expectedMainH1": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+            ],
+            "actualH1Count": 1,
+            "firstOk": true,
+            "countOk": true
+          }
+        },
+        {
+          "name": "minExpectedTablesPreserved",
+          "pass": true,
+          "detail": {
+            "minExpectedTables": 11,
+            "actualTables": 11,
+            "metricsSourceTables": 11,
+            "metricsMarkdownTables": 11,
+            "sampleTableShapes": [
+              [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": true,
+          "detail": {
+            "total": 2,
+            "sourcePresent": 2,
+            "hit": 2,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeLinePairsOnSeparateLines",
+          "pass": true,
+          "detail": {
+            "totalPairs": 3,
+            "failedPairs": []
+          }
+        },
+        {
+          "name": "codeVisualLineCountNotCollapsed",
+          "pass": true,
+          "detail": {
+            "sourceVisualMaxLines": 45,
+            "maxRenderedPreLineCount": 45,
+            "minNeed": 38
+          }
+        },
+        {
+          "name": "forbiddenNoiseTextsAbsent",
+          "pass": true,
+          "detail": {
+            "leaked": []
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": []
+          }
+        },
+        {
+          "name": "headingLevelsMatchAnnotation",
+          "pass": true,
+          "detail": {
+            "total": 10,
+            "mismatches": []
+          }
+        },
+        {
+          "name": "sectionAnchorOrderMatchesSource",
+          "pass": true,
+          "detail": {
+            "anchors": [
+              "结论先行",
+              "调优：draft 图化是核心",
+              "性能对比：v0.35.0rc1 vs v0.34.0rc1",
+              "部署文档",
+              "正确性与稳定性",
+              "一页结论"
+            ],
+            "indices": [
+              1,
+              2,
+              8,
+              13,
+              18,
+              19
+            ],
+            "missingOrOutOfOrder": []
+          }
+        },
+        {
+          "name": "minExpectedCodeBlocksPresent",
+          "pass": true,
+          "detail": {
+            "minExpectedCodeBlocks": 2,
+            "actualPreBlocks": 2
+          }
+        },
+        {
+          "name": "tableCellsNoLeadingOrTrailingBrArtifacts",
+          "pass": false,
+          "detail": {
+            "edgeBrCellCount": 340,
+            "samples": [
+              "<br>关键问题<br>",
+              "<br>实测答案<br>",
+              "<br>升级到哪个版本<br>",
+              "<br>vllm-ascend v0.35.0rc1（vLLM 0.35.0，CANN 9.3.0.P253，torch 2.13.0）<br>",
+              "<br>单流 decode 提升多少<br>"
+            ]
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 11196,
+            "sourceChars": 10914,
+            "markdownChars": 10914,
+            "pipelineMs": 722.6000000014901,
+            "turndownMs": 25.5,
+            "totalMs": 821.8000000044703
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 10914,
+            "markdownPlainCompactLen": 8752,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": []
+          }
+        },
+        {
+          "name": "noEmptyMarkdownLinkSyntaxOutsideCode",
+          "pass": true,
+          "detail": {
+            "emptyMdLinks": []
+          }
+        },
+        {
+          "name": "renderedHeadingTextsNoLiteralAsterisks",
+          "pass": true,
+          "detail": {
+            "badHeadings": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 6,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 11196
+        },
+        "source": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "pipelineMs": 722.6000000014901,
+        "turndownMs": 25.5,
+        "totalMs": 821.8000000044703
+      },
+      "warnings": [],
+      "readbackSummary": {
+        "mdSha256": "48d08de4027390f28a2dca0e1d8b36223391de2a48b9918ce956b151faa24087",
+        "mdChars": 17013,
+        "h1Count": 1,
+        "h1Texts": [
+          "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+        ],
+        "headingCount": 21,
+        "tableCount": 11,
+        "preCount": 2,
+        "maxPreLines": 49,
+        "imgCount": 0,
+        "sampleImgSrcs": [],
+        "sourceVisualMaxLines": 45,
+        "sourceTextCompactLen": 10994
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\pre-r3-baseline-18080-wechat-article.png",
+      "elapsedMs": 4976
+    },
+    {
+      "id": "dingtalk-api-doc-url",
+      "category": "接口API文档（纯CSR SPA：URL直抓经本机浏览器渲染回退后正文与完整代码一致）",
+      "mode": "url",
+      "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\pre-r3-baseline\\18080\\dingtalk-api-doc-url\\dingtalk-api-doc-url-18080.md",
+            "sha256": "7175a92c52322794db7c329d79bf8bfc2ea4fe54d0523e4147323beffa8c8386",
+            "byteLength": 227,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": false,
+          "detail": {
+            "rootSel": ".doc-content",
+            "rootHtmlSelMatched": false
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": false,
+          "detail": {
+            "missing": [
+              {
+                "item": "本方案面向企业需要在钉钉场景群中实现自动化消息推送、业务状态实时通知",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "结构化呈现： 群助手消息支持标题、摘要、跳转链接等结构化字段，关键信",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "某中型跨境电商企业同时运营Amazon、Shopee、Lazada三",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "置顶可见： 群助手消息以独立卡片形式展示，不被日常聊天淹没，夜班值班",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "节点保障： 关键时间节点提前24小时自动推送提醒，材料补交逾期案例从",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "消息推送层： 调用发送群助手消息接口，向指定场景群推送结构化通知消息",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "步骤二：申请接口权限，在权限搜索框中输入qyapi_chat_man",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "记录应用的Client ID和Client Secret。说明 请妥",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "异常重试：网络波动时自动重试，最多3次，间隔递增（1s → 2s →",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "target_open_conversation_id：群ID。",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "Q：robotCode和template_id的获取方式是什么？ro",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "有，发送群助手消息接口QPS：1000 次/秒。超出限制的消息将被丢",
+                "inBodyOutsideRoot": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": false,
+          "detail": {
+            "total": 12,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": false,
+          "detail": {
+            "missing": [
+              "场景群机器人消息推送：群助手自动化通知与业务提醒",
+              "概述",
+              "方案背景",
+              "适用场景",
+              "典型业务场景",
+              "场景一：跨境电商多平台订单异常实时告警（跨境电商行业）",
+              "场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业）",
+              "实施指南",
+              "前置条件",
+              "代码实现",
+              "实施步骤",
+              "步骤一：获取应用凭证",
+              "步骤二：添加接口权限",
+              "步骤四：获取关键参数",
+              "步骤五：核心API调用",
+              "常见问题（FAQ）"
+            ]
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": false,
+          "detail": {
+            "total": 16,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 0,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": false,
+          "detail": {
+            "expectedMainH1": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+            "expectedH1Count": 1,
+            "actualH1Texts": [],
+            "actualH1Count": 0,
+            "firstOk": false,
+            "countOk": false
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": false,
+          "detail": {
+            "missing": [
+              "public void getAccessToken() throws Ex",
+              "config.protocol = \"https\";",
+              "com.aliyun.dingtalkoauth2_1_0.Client",
+              ".setAppKey(\"din*********hgn\")",
+              "GetAccessTokenResponse accessToken =",
+              "public void createSceneGroup() throws",
+              "createSceneGroupHeaders.xAcsDi",
+              ".setOwnerUserId(\"1107*",
+              "System.out.println(err",
+              "if (!com.aliyun.teautil.Co",
+              "DingTalkClient client = new DefaultDin",
+              "req.setIsAtAll(false);",
+              "req.setMsgMediaIdParamMap(\"{\\\"pic1\\\":\\",
+              "req.setAtUsers(\"072*****\");",
+              "req.setReceiverUnionIds(\"jHs*****,atc*",
+              "System.out.println(rsp.getBody());"
+            ]
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": false,
+          "detail": {
+            "total": 16,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeLinePairsOnSeparateLines",
+          "pass": false,
+          "detail": {
+            "totalPairs": 6,
+            "failedPairs": [
+              [
+                "public void getAccessToken()",
+                "Config config = new Config()"
+              ],
+              [
+                "Config config = new Config()",
+                "config.protocol = \"https\";"
+              ],
+              [
+                "public void createSceneGroup",
+                "Config config = new Config()"
+              ],
+              [
+                "Config config = new Config()",
+                "config.protocol = \"https\";"
+              ],
+              [
+                "DingTalkClient client = new ",
+                "OapiImChatScencegroupMessage"
+              ],
+              [
+                "OapiImChatScencegroupMessage",
+                "req.setMsgTemplateId(\"inner_"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": []
+          }
+        },
+        {
+          "name": "headingLevelsMatchAnnotation",
+          "pass": false,
+          "detail": {
+            "total": 14,
+            "mismatches": [
+              {
+                "expected": {
+                  "text": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+                  "level": 1
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "概述",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "典型业务场景",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "实施指南",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "实施步骤",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "常见问题（FAQ）",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "方案背景",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "核心价值",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "技术架构",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "代码实现",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "步骤一：获取应用凭证",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "步骤五：核心API调用",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "痛点分析",
+                  "level": 4
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "价值验证",
+                  "level": 4
+                },
+                "found": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "sectionAnchorOrderMatchesSource",
+          "pass": false,
+          "detail": {
+            "anchors": [
+              "概述",
+              "方案背景",
+              "典型业务场景",
+              "实施指南",
+              "代码实现",
+              "实施步骤",
+              "步骤一：获取应用凭证",
+              "步骤五：核心API调用",
+              "常见问题（FAQ）"
+            ],
+            "indices": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "missingOrOutOfOrder": [
+              "概述",
+              "方案背景",
+              "典型业务场景",
+              "实施指南",
+              "代码实现",
+              "实施步骤",
+              "步骤一：获取应用凭证",
+              "步骤五：核心API调用",
+              "常见问题（FAQ）"
+            ]
+          }
+        },
+        {
+          "name": "fullMonacoModelCodePreservedInOneBlock",
+          "pass": false,
+          "detail": {
+            "total": 3,
+            "modelFails": [
+              {
+                "anchorLine": "}",
+                "minNonEmptyLines": 11,
+                "candidatePreLineCounts": []
+              },
+              {
+                "anchorLine": "}",
+                "minNonEmptyLines": 29,
+                "candidatePreLineCounts": []
+              },
+              {
+                "anchorLine": "System.out.println(rsp.getBody());",
+                "minNonEmptyLines": 14,
+                "candidatePreLineCounts": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "mainNonCodeTextRetentionMeetsFloor",
+          "pass": false,
+          "detail": {
+            "actualNonCodePlainCompact": 0,
+            "sourceNonCodeTextChars": 4631,
+            "minRatio": 0.78,
+            "actualRatio": 0
+          }
+        },
+        {
+          "name": "tableCellsNoLeadingOrTrailingBrArtifacts",
+          "pass": true,
+          "detail": {
+            "edgeBrCellCount": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 0,
+            "sourceChars": 0,
+            "markdownChars": 0,
+            "pipelineMs": 238.70000000298023,
+            "turndownMs": 0.4000000059604645,
+            "totalMs": 244.40000000596046
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": false,
+          "detail": {
+            "leftVisibleCompactLen": 0,
+            "markdownPlainCompactLen": 0,
+            "expectedMainH1InLeftPreview": false,
+            "leftH1Sample": []
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": false,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK",
+              "SELECTION_EMPTY"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK"
+            ],
+            "actualWarningCodes": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK"
+            ]
+          }
+        },
+        {
+          "name": "noEmptyMarkdownLinkSyntaxOutsideCode",
+          "pass": true,
+          "detail": {
+            "emptyMdLinks": []
+          }
+        },
+        {
+          "name": "renderedHeadingTextsNoLiteralAsterisks",
+          "pass": true,
+          "detail": {
+            "badHeadings": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "source": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "pipelineMs": 238.70000000298023,
+        "turndownMs": 0.4000000059604645,
+        "totalMs": 244.40000000596046
+      },
+      "warnings": [
+        {
+          "code": "LIKELY_SPA_SHELL",
+          "source": "fetch",
+          "message": "该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入"
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "source": "quality",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域"
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "source": "quality-result",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域"
+        }
+      ],
+      "readbackSummary": {
+        "mdSha256": "7175a92c52322794db7c329d79bf8bfc2ea4fe54d0523e4147323beffa8c8386",
+        "mdChars": 167,
+        "h1Count": 0,
+        "h1Texts": [],
+        "headingCount": 0,
+        "tableCount": 0,
+        "preCount": 0,
+        "maxPreLines": 0,
+        "imgCount": 0,
+        "sampleImgSrcs": [],
+        "sourceVisualMaxLines": 0,
+        "sourceTextCompactLen": 4280
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\pre-r3-baseline-18080-dingtalk-api-doc-url.png",
+      "elapsedMs": 3227
+    },
+    {
+      "id": "modelscope-quickstart-url",
+      "category": "平台文档快速上手（纯CSR SPA：URL直抓经本机浏览器渲染回退后正文与代码一致）",
+      "mode": "url",
+      "url": "https://modelscope.cn/docs/intro/quickstart",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\pre-r3-baseline\\18080\\modelscope-quickstart-url\\modelscope-quickstart-url-18080.md",
+            "sha256": "e9df1e7815133cdd30a4bd8f6ff29a5e81c38348f0b9bbfabc0526d2bb7d4734",
+            "byteLength": 107,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": false,
+          "detail": {
+            "rootSel": ".markdown-body",
+            "rootHtmlSelMatched": false
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": false,
+          "detail": {
+            "missing": [
+              {
+                "item": "本文适用于刚刚接触魔搭ModelScope社区的用户，目标是5分钟内",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "同时我们推荐您安装 Git 和 Git LFS ，这是模型管理包括上",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "由于模型都是通过Git存储，所以也可以在安装Git LFS后，通过g",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "例如在安装 modelscope 和 transformers 之后",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "对于暂时未与ModelScope SDK做原生集成的模型，可以先从M",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "训练完成后，使用以下命令对训练后的权重进行推理。这里的--adapt",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "如果您希望在自有的GPU环境进行模型部署，我们推荐使用vLLM部署大",
+                "inBodyOutsideRoot": false
+              },
+              {
+                "item": "恭喜你！至此你已经成功学习完一个模型的完整使用。若你对平台功能想要更",
+                "inBodyOutsideRoot": false
+              }
+            ]
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": false,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": false,
+          "detail": {
+            "missing": [
+              "快速开始",
+              "环境安装",
+              "模型下载",
+              "使用AutoModel加载模型：",
+              "使用ModelScope pipeline加载模型：",
+              "模型推理",
+              "模型微调",
+              "模型部署",
+              "使用教程"
+            ]
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": false,
+          "detail": {
+            "total": 9,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 0,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": false,
+          "detail": {
+            "expectedMainH1": "快速开始",
+            "expectedH1Count": 1,
+            "actualH1Texts": [],
+            "actualH1Count": 0,
+            "firstOk": false,
+            "countOk": false
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": false,
+          "detail": {
+            "missing": [
+              "pip install modelscope",
+              "from modelscope import snapshot_downlo",
+              "pip install transformers",
+              "from modelscope.pipelines import pipel",
+              "from modelscope import AutoModelForCau",
+              "pip install ms-swift -U",
+              "CUDA_VISIBLE_DEVICES=0 \\ swift infer \\",
+              "vllm serve Qwen/Qwen2.5-7B-Instruct --"
+            ]
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": false,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeLinePairsOnSeparateLines",
+          "pass": false,
+          "detail": {
+            "totalPairs": 2,
+            "failedPairs": [
+              [
+                "from modelscope import snaps",
+                "model_dir = snapshot_downloa"
+              ],
+              [
+                "git lfs install",
+                "git clone https://www.models"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": []
+          }
+        },
+        {
+          "name": "headingLevelsMatchAnnotation",
+          "pass": false,
+          "detail": {
+            "total": 9,
+            "mismatches": [
+              {
+                "expected": {
+                  "text": "快速开始",
+                  "level": 1
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "环境安装",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "模型下载",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "模型推理",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "模型微调",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "模型部署",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "使用教程",
+                  "level": 2
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "使用AutoModel加载模型：",
+                  "level": 3
+                },
+                "found": []
+              },
+              {
+                "expected": {
+                  "text": "使用ModelScope pipeline加载模型：",
+                  "level": 3
+                },
+                "found": []
+              }
+            ]
+          }
+        },
+        {
+          "name": "sectionAnchorOrderMatchesSource",
+          "pass": false,
+          "detail": {
+            "anchors": [
+              "快速开始",
+              "环境安装",
+              "模型下载",
+              "模型推理",
+              "模型微调",
+              "模型部署",
+              "使用教程"
+            ],
+            "indices": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "missingOrOutOfOrder": [
+              "快速开始",
+              "环境安装",
+              "模型下载",
+              "模型推理",
+              "模型微调",
+              "模型部署",
+              "使用教程"
+            ]
+          }
+        },
+        {
+          "name": "minExpectedCodeBlocksPresent",
+          "pass": false,
+          "detail": {
+            "minExpectedCodeBlocks": 14,
+            "actualPreBlocks": 0
+          }
+        },
+        {
+          "name": "mainNonCodeTextRetentionMeetsFloor",
+          "pass": false,
+          "detail": {
+            "actualNonCodePlainCompact": 0,
+            "sourceNonCodeTextChars": 2308,
+            "minRatio": 0.78,
+            "actualRatio": 0
+          }
+        },
+        {
+          "name": "tableCellsNoLeadingOrTrailingBrArtifacts",
+          "pass": true,
+          "detail": {
+            "edgeBrCellCount": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 0,
+            "sourceChars": 0,
+            "markdownChars": 0,
+            "pipelineMs": 47.100000001490116,
+            "turndownMs": 0.7000000029802322,
+            "totalMs": 52.30000000447035
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": false,
+          "detail": {
+            "leftVisibleCompactLen": 0,
+            "markdownPlainCompactLen": 0,
+            "expectedMainH1InLeftPreview": false,
+            "leftH1Sample": []
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": false,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK",
+              "SELECTION_EMPTY"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK"
+            ],
+            "actualWarningCodes": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK"
+            ]
+          }
+        },
+        {
+          "name": "noEmptyMarkdownLinkSyntaxOutsideCode",
+          "pass": true,
+          "detail": {
+            "emptyMdLinks": []
+          }
+        },
+        {
+          "name": "renderedHeadingTextsNoLiteralAsterisks",
+          "pass": true,
+          "detail": {
+            "badHeadings": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "source": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "pipelineMs": 47.100000001490116,
+        "turndownMs": 0.7000000029802322,
+        "totalMs": 52.30000000447035
+      },
+      "warnings": [
+        {
+          "code": "LIKELY_SPA_SHELL",
+          "source": "fetch",
+          "message": "该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入"
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "source": "quality",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域"
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "source": "quality-result",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域"
+        }
+      ],
+      "readbackSummary": {
+        "mdSha256": "e9df1e7815133cdd30a4bd8f6ff29a5e81c38348f0b9bbfabc0526d2bb7d4734",
+        "mdChars": 99,
+        "h1Count": 0,
+        "h1Texts": [],
+        "headingCount": 0,
+        "tableCount": 0,
+        "preCount": 0,
+        "maxPreLines": 0,
+        "imgCount": 0,
+        "sampleImgSrcs": [],
+        "sourceVisualMaxLines": 0,
+        "sourceTextCompactLen": 0
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\pre-r3-baseline-18080-modelscope-quickstart-url.png",
+      "elapsedMs": 2946
+    }
+  ]
+}

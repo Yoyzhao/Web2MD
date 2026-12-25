@@ -51,11 +51,12 @@ export function isHeadingRowW2M(tr: HTMLTableRowElement | null | undefined): boo
  * 普通表格单元格防错列：块级换行折叠为 <br>、残余换行转空格、单层反斜杠奇偶转义 |、按元素兄弟索引拼接列首。
  */
 export function w2mCell(content: string, cellEl: Element): string {
-  let out = content.replace(/\r\n/g, '\n');
+  let out = content.replace(/\r\n/g, '\n').replace(/^\s+|\s+$/g, '');
   out = out
     .replace(/ {2,}\n|\n{2,}/g, '<br>')
     .replace(/\n/g, ' ')
     .replace(/(?:<br>\s*){2,}/g, '<br>')
+    .replace(/^(?:<br>\s*)+|\s*(?:<br>\s*)+$/g, '')
     .trim();
   out = out.replace(/((?:\\)*)\|/g, (_m, bs: string) => (bs.length % 2 === 0 ? `${bs}\\|` : `${bs}|`));
 

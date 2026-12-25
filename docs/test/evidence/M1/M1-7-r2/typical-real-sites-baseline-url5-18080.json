@@ -1,0 +1,1650 @@
+{
+  "annotationSha256": "c46eb02b3f7a4779ad0410f25ba0f7fda3cf92ac2fe60179f3a212d66933734c",
+  "scenarios": [
+    {
+      "id": "vllm-ascend-doc",
+      "category": "技术文档（MkDocs Material：代码/8表/侧栏/标题锚点）",
+      "mode": "url",
+      "url": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/tutorials/models/HY4.1-Flash.html",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\baseline-18080\\18080\\vllm-ascend-doc\\vllm-ascend-doc-18080.md",
+            "sha256": "a7f7efa2aec88adad2d8fb5d53c4d98ca9688249f17fc8d1ba8cecd08999dac9",
+            "byteLength": 34091,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "author",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "article",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 8,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": true,
+          "detail": {
+            "total": 11,
+            "sourcePresent": 11,
+            "hit": 11,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": false,
+          "detail": {
+            "total": 12,
+            "sourcePresent": 12,
+            "hit": 11,
+            "missed": [
+              "ModelScope"
+            ]
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": false,
+          "detail": {
+            "expectedMainH1": "Hy4.1-Flash",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "Hy4.1-Flash¶"
+            ],
+            "actualH1Count": 1,
+            "firstOk": false,
+            "countOk": true
+          }
+        },
+        {
+          "name": "minExpectedTablesPreserved",
+          "pass": false,
+          "detail": {
+            "minExpectedTables": 8,
+            "actualTables": 7,
+            "metricsSourceTables": 7,
+            "metricsMarkdownTables": 7,
+            "sampleTableShapes": [
+              [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              [
+                3,
+                3,
+                3
+              ],
+              [
+                6,
+                6,
+                6,
+                6
+              ],
+              [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                8,
+                8,
+                8,
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": true,
+          "detail": {
+            "total": 4,
+            "sourcePresent": 4,
+            "hit": 4,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeLinePairsOnSeparateLines",
+          "pass": true,
+          "detail": {
+            "totalPairs": 3,
+            "failedPairs": []
+          }
+        },
+        {
+          "name": "codeVisualLineCountNotCollapsed",
+          "pass": true,
+          "detail": {
+            "sourceVisualMaxLines": 98,
+            "maxRenderedPreLineCount": 98,
+            "minNeed": 83
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": false,
+          "detail": {
+            "badTrail": [
+              "Hy4.1-Flash¶",
+              "1 简介¶",
+              "2 支持的特性¶",
+              "3 前提条件¶",
+              "3.1 模型权重¶",
+              "3.2 验证多节点通信¶",
+              "4 安装¶",
+              "4.1 Docker 镜像安装¶",
+              "5 在线服务部署¶",
+              "5.1 使用 KV 缓存池的 Prefill-Decode 分离部署（4P8D）¶"
+            ],
+            "permalinkLeakRef": [
+              "Hy4.1-Flash¶",
+              "1 简介¶",
+              "2 支持的特性¶",
+              "3 前提条件¶",
+              "3.1 模型权重¶"
+            ]
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 20322,
+            "sourceChars": 17474,
+            "markdownChars": 17474,
+            "pipelineMs": 600.2999999970198,
+            "turndownMs": 9.5,
+            "totalMs": 646.7999999970198
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 17474,
+            "markdownPlainCompactLen": 6895,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "Hy4.1-Flash¶"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 4,
+          "tables": 8,
+          "codeBlocks": 21,
+          "headings": 31,
+          "textChars": 20322
+        },
+        "source": {
+          "images": 0,
+          "tables": 7,
+          "codeBlocks": 21,
+          "headings": 31,
+          "textChars": 17474
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 7,
+          "codeBlocks": 21,
+          "headings": 31,
+          "textChars": 17474
+        },
+        "pipelineMs": 600.2999999970198,
+        "turndownMs": 9.5,
+        "totalMs": 646.7999999970198
+      },
+      "warnings": [],
+      "readbackSummary": {
+        "mdSha256": "a7f7efa2aec88adad2d8fb5d53c4d98ca9688249f17fc8d1ba8cecd08999dac9",
+        "mdChars": 27807,
+        "h1Count": 1,
+        "h1Texts": [
+          "Hy4.1-Flash¶"
+        ],
+        "headingCount": 31,
+        "tableCount": 7,
+        "preCount": 21,
+        "maxPreLines": 101,
+        "imgCount": 0,
+        "sampleImgSrcs": [],
+        "sourceVisualMaxLines": 98,
+        "sourceTextCompactLen": 17558
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-18080-18080-vllm-ascend-doc.png",
+      "elapsedMs": 4557
+    },
+    {
+      "id": "wechat-article",
+      "category": "微信公众号（内联隐藏正文恢复/11表/逐行code代码块）",
+      "mode": "url",
+      "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\baseline-18080\\18080\\wechat-article\\wechat-article-18080.md",
+            "sha256": "26b9ca864206ac0e6b8b5a70d1e64a78f068874d61e8970a5e42de51aacbc506",
+            "byteLength": 22022,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "author",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "#js_content",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 8,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": true,
+          "detail": {
+            "total": 12,
+            "sourcePresent": 12,
+            "hit": 12,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 14,
+            "sourcePresent": 14,
+            "hit": 14,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": true,
+          "detail": {
+            "expectedMainH1": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+            ],
+            "actualH1Count": 1,
+            "firstOk": true,
+            "countOk": true
+          }
+        },
+        {
+          "name": "minExpectedTablesPreserved",
+          "pass": true,
+          "detail": {
+            "minExpectedTables": 11,
+            "actualTables": 11,
+            "metricsSourceTables": 11,
+            "metricsMarkdownTables": 11,
+            "sampleTableShapes": [
+              [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              [
+                9,
+                9,
+                9,
+                9,
+                9,
+                9,
+                9
+              ],
+              [
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4,
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": true,
+          "detail": {
+            "total": 2,
+            "sourcePresent": 2,
+            "hit": 2,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeLinePairsOnSeparateLines",
+          "pass": false,
+          "detail": {
+            "totalPairs": 3,
+            "failedPairs": [
+              [
+                "#!/usr/bin/env bash",
+                "# DeepSeek-V4.1-Flash-1214-W"
+              ],
+              [
+                "# DeepSeek-V4.1-Flash-1214-W",
+                "# 拓扑：DP1 / TP8 / EP8；权重入 HBM"
+              ],
+              [
+                "# 拓扑：DP1 / TP8 / EP8；权重入 HBM",
+                "set -euo pipefail"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "codeVisualLineCountNotCollapsed",
+          "pass": false,
+          "detail": {
+            "sourceVisualMaxLines": 45,
+            "maxRenderedPreLineCount": 1,
+            "minNeed": 38
+          }
+        },
+        {
+          "name": "forbiddenNoiseTextsAbsent",
+          "pass": true,
+          "detail": {
+            "leaked": []
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": [],
+            "permalinkLeakRef": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 11196,
+            "sourceChars": 10914,
+            "markdownChars": 10914,
+            "pipelineMs": 602.1000000014901,
+            "turndownMs": 13.399999998509884,
+            "totalMs": 666.2000000029802
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 10914,
+            "markdownPlainCompactLen": 8752,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 6,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 11196
+        },
+        "source": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "pipelineMs": 602.1000000014901,
+        "turndownMs": 13.399999998509884,
+        "totalMs": 666.2000000029802
+      },
+      "warnings": [],
+      "readbackSummary": {
+        "mdSha256": "26b9ca864206ac0e6b8b5a70d1e64a78f068874d61e8970a5e42de51aacbc506",
+        "mdChars": 16950,
+        "h1Count": 1,
+        "h1Texts": [
+          "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+        ],
+        "headingCount": 21,
+        "tableCount": 11,
+        "preCount": 2,
+        "maxPreLines": 2,
+        "imgCount": 0,
+        "sampleImgSrcs": [],
+        "sourceVisualMaxLines": 45,
+        "sourceTextCompactLen": 10994
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-18080-18080-wechat-article.png",
+      "elapsedMs": 4401
+    },
+    {
+      "id": "runoob-css-float",
+      "category": "图文同排（CSS 浮动4图同排/代码示例/侧栏/站点Logo干扰H1）",
+      "mode": "url",
+      "url": "https://www.runoob.com/css/css-float.html",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\baseline-18080\\18080\\runoob-css-float\\runoob-css-float-18080.md",
+            "sha256": "d7fb4657b99b00373ebc674d45fe06092b3d208784e9a6f1b3175bb076701aff",
+            "byteLength": 3112,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "author",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "#content",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 8,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": false,
+          "detail": {
+            "total": 7,
+            "sourcePresent": 7,
+            "hit": 6,
+            "missed": [
+              "CSS Float(浮动)"
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": false,
+          "detail": {
+            "total": 6,
+            "sourcePresent": 6,
+            "hit": 4,
+            "missed": [
+              "clear",
+              "float"
+            ]
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": false,
+          "detail": {
+            "expectedMainH1": "CSS Float(浮动)",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "菜鸟教程 -- 学的不仅是技术，更是梦想！"
+            ],
+            "actualH1Count": 1,
+            "firstOk": false,
+            "countOk": true
+          }
+        },
+        {
+          "name": "requiredImagesPresentAndAbsolute",
+          "pass": true,
+          "detail": {
+            "mustKeepImages": [
+              "https://www.runoob.com/images/klematis_small.jpg",
+              "https://www.runoob.com/images/klematis2_small.jpg",
+              "https://www.runoob.com/images/klematis3_small.jpg",
+              "https://www.runoob.com/images/klematis4_small.jpg"
+            ],
+            "missingImgs": [],
+            "imageCount": 5,
+            "requiredImageMinCount": 0,
+            "allHttp": true,
+            "sampleImgSrcs": [
+              "https://www.runoob.com/images/klematis_small.jpg",
+              "https://www.runoob.com/images/klematis2_small.jpg",
+              "https://www.runoob.com/images/klematis3_small.jpg",
+              "https://www.runoob.com/images/klematis4_small.jpg",
+              "https://www.runoob.com/images/tryitimg.gif"
+            ]
+          }
+        },
+        {
+          "name": "forbiddenNoiseImagesAbsent",
+          "pass": true,
+          "detail": {
+            "badImgs": []
+          }
+        },
+        {
+          "name": "forbiddenNoiseTextsAbsent",
+          "pass": false,
+          "detail": {
+            "leaked": [
+              "菜鸟教程 -- 学的不仅是技术，更是梦想！"
+            ]
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": [],
+            "permalinkLeakRef": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 3699,
+            "sourceChars": 783,
+            "markdownChars": 783,
+            "pipelineMs": 285.3999999985099,
+            "turndownMs": 2.4000000059604645,
+            "totalMs": 300
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": false,
+          "detail": {
+            "leftVisibleCompactLen": 783,
+            "markdownPlainCompactLen": 783,
+            "expectedMainH1InLeftPreview": false,
+            "leftH1Sample": [
+              "菜鸟教程 -- 学的不仅是技术，更是梦想！"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 11,
+          "tables": 1,
+          "codeBlocks": 0,
+          "headings": 15,
+          "textChars": 3699
+        },
+        "source": {
+          "images": 5,
+          "tables": 1,
+          "codeBlocks": 0,
+          "headings": 10,
+          "textChars": 783
+        },
+        "markdown": {
+          "images": 5,
+          "tables": 1,
+          "codeBlocks": 0,
+          "headings": 10,
+          "textChars": 783
+        },
+        "pipelineMs": 285.3999999985099,
+        "turndownMs": 2.4000000059604645,
+        "totalMs": 300
+      },
+      "warnings": [],
+      "readbackSummary": {
+        "mdSha256": "d7fb4657b99b00373ebc674d45fe06092b3d208784e9a6f1b3175bb076701aff",
+        "mdChars": 1933,
+        "h1Count": 1,
+        "h1Texts": [
+          "菜鸟教程 -- 学的不仅是技术，更是梦想！"
+        ],
+        "headingCount": 10,
+        "tableCount": 1,
+        "preCount": 0,
+        "maxPreLines": 0,
+        "imgCount": 5,
+        "sampleImgSrcs": [
+          "https://www.runoob.com/images/klematis_small.jpg",
+          "https://www.runoob.com/images/klematis2_small.jpg",
+          "https://www.runoob.com/images/klematis3_small.jpg",
+          "https://www.runoob.com/images/klematis4_small.jpg",
+          "https://www.runoob.com/images/tryitimg.gif"
+        ],
+        "sourceVisualMaxLines": 0,
+        "sourceTextCompactLen": 1069
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-18080-18080-runoob-css-float.png",
+      "elapsedMs": 2910
+    },
+    {
+      "id": "owid-charts",
+      "category": "图表页面（OWID 数据图表静态回退图/图注/图表链接/多章节）",
+      "mode": "url",
+      "url": "https://ourworldindata.org/energy",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\baseline-18080\\18080\\owid-charts\\owid-charts-18080.md",
+            "sha256": "576611b645408ac92f110274396b2d9bc3d3d39e338b2531f2474c24f237148f",
+            "byteLength": 14022,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "author",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "article",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": false,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 7,
+            "missed": [
+              "In most places, power from new ren"
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": false,
+          "detail": {
+            "total": 10,
+            "sourcePresent": 10,
+            "hit": 6,
+            "missed": [
+              "The world’s energy problem",
+              "Global comparison: how much energy do people consume?",
+              "Air conditioning causes around 3% of greenhouse gas emissions. How will this change in the future?",
+              "Definition: Access to Electricity"
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 0,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": true,
+          "detail": {
+            "expectedMainH1": "Energy",
+            "expectedH1Count": null,
+            "actualH1Texts": [
+              "Energy"
+            ],
+            "actualH1Count": 1,
+            "firstOk": true,
+            "countOk": true
+          }
+        },
+        {
+          "name": "requiredImagesPresentAndAbsolute",
+          "pass": true,
+          "detail": {
+            "mustKeepImages": [
+              "energy-mix.png"
+            ],
+            "missingImgs": [],
+            "imageCount": 22,
+            "requiredImageMinCount": 5,
+            "allHttp": true,
+            "sampleImgSrcs": [
+              "https://ourworldindata.org/grapher/energy-mix.png?hideControls=false",
+              "https://ourworldindata.org/grapher/electricity-mix.png?hideControls=false",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/7769b520-bb70-4474-5aef-110bcfc08100/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/92064dc3-629b-4e44-0e04-933654df5400/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/41009c07-17e0-48fd-585d-e5d6e3838e00/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/4fc7eb86-4666-4efd-6e13-7274a9499000/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/bbe92ef5-80d8-4585-62b3-a8ab4c04c200/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/40db2df9-427e-4185-43e0-a3377fbe6f00/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/2367228b-984d-4434-0913-3752ed5d8600/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/b3c80996-0668-4635-450c-5c9a9d91f600/w=1200",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419676cb-a931-41ff-3fde-d93748a5e900/w=2400",
+              "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9f05d67d-0d16-4494-86fd-23f5c563c200/w=2400"
+            ]
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 11179,
+            "sourceChars": 6312,
+            "markdownChars": 7251,
+            "pipelineMs": 400.5,
+            "turndownMs": 5.700000002980232,
+            "totalMs": 427.6000000014901
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 6312,
+            "markdownPlainCompactLen": 6936,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "Energy"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 104,
+          "tables": 0,
+          "codeBlocks": 2,
+          "headings": 61,
+          "textChars": 11179
+        },
+        "source": {
+          "images": 22,
+          "tables": 0,
+          "codeBlocks": 2,
+          "headings": 28,
+          "textChars": 6312
+        },
+        "markdown": {
+          "images": 22,
+          "tables": 0,
+          "codeBlocks": 2,
+          "headings": 28,
+          "textChars": 7251
+        },
+        "pipelineMs": 400.5,
+        "turndownMs": 5.700000002980232,
+        "totalMs": 427.6000000014901
+      },
+      "warnings": [],
+      "readbackSummary": {
+        "mdSha256": "576611b645408ac92f110274396b2d9bc3d3d39e338b2531f2474c24f237148f",
+        "mdChars": 13994,
+        "h1Count": 1,
+        "h1Texts": [
+          "Energy"
+        ],
+        "headingCount": 28,
+        "tableCount": 0,
+        "preCount": 2,
+        "maxPreLines": 8,
+        "imgCount": 22,
+        "sampleImgSrcs": [
+          "https://ourworldindata.org/grapher/energy-mix.png?hideControls=false",
+          "https://ourworldindata.org/grapher/electricity-mix.png?hideControls=false",
+          "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/7769b520-bb70-4474-5aef-110bcfc08100/w=1200",
+          "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/92064dc3-629b-4e44-0e04-933654df5400/w=1200",
+          "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/41009c07-17e0-48fd-585d-e5d6e3838e00/w=1200",
+          "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/4fc7eb86-4666-4efd-6e13-7274a9499000/w=1200",
+          "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/bbe92ef5-80d8-4585-62b3-a8ab4c04c200/w=1200",
+          "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/40db2df9-427e-4185-43e0-a3377fbe6f00/w=1200"
+        ],
+        "sourceVisualMaxLines": 7,
+        "sourceTextCompactLen": 10455
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-18080-18080-owid-charts.png",
+      "elapsedMs": 5084
+    },
+    {
+      "id": "mdn-learn-images",
+      "category": "图文教程（URL重定向/5正文配图/17代码块/代码语言brush:html）",
+      "mode": "url",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\baseline-18080\\18080\\mdn-learn-images\\mdn-learn-images-18080.md",
+            "sha256": "9057afcbd202ade2f88a59fb30cc485bf7cacbef0d60a7789863fcb533c34804",
+            "byteLength": 36850,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "published",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "main#content",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": false,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 7,
+            "missed": [
+              "最初，web 仅有文字，非常乏味。幸运的是，不久之后，我们就能在网页"
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": false,
+          "detail": {
+            "total": 10,
+            "sourcePresent": 10,
+            "hit": 9,
+            "missed": [
+              "帮助改进 MDN"
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": false,
+          "detail": {
+            "total": 4,
+            "sourcePresent": 4,
+            "hit": 0,
+            "missed": [
+              "前提：",
+              "安装基本软件，掌握 处理文件的基本知识，熟悉 HTML 基础（参见 HTML 入门。）",
+              "目标：",
+              "学习如何在 HTML 中嵌入简单的图片，为它们添加标题，以及 HTML 图片与 CSS 背景图片的关系。"
+            ]
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": true,
+          "detail": {
+            "expectedMainH1": "HTML 中的图片",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "HTML 中的图片"
+            ],
+            "actualH1Count": 1,
+            "firstOk": true,
+            "countOk": true
+          }
+        },
+        {
+          "name": "minExpectedTablesPreserved",
+          "pass": false,
+          "detail": {
+            "minExpectedTables": 1,
+            "actualTables": 0,
+            "metricsSourceTables": 0,
+            "metricsMarkdownTables": 0,
+            "sampleTableShapes": []
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": true,
+          "detail": {
+            "total": 5,
+            "sourcePresent": 5,
+            "hit": 5,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeVisualLineCountNotCollapsed",
+          "pass": true,
+          "detail": {
+            "sourceVisualMaxLines": 68,
+            "maxRenderedPreLineCount": 68,
+            "minNeed": 57
+          }
+        },
+        {
+          "name": "requiredImagesPresentAndAbsolute",
+          "pass": true,
+          "detail": {
+            "mustKeepImages": [
+              "basic-image.png",
+              "alt-text.png",
+              "no-size.png",
+              "size.png",
+              "image-with-title.png"
+            ],
+            "missingImgs": [],
+            "imageCount": 5,
+            "requiredImageMinCount": 5,
+            "allHttp": true,
+            "sampleImgSrcs": [
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/basic-image.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/alt-text.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/no-size.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/size.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/image-with-title.png"
+            ]
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": [],
+            "permalinkLeakRef": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 18396,
+            "sourceChars": 13111,
+            "markdownChars": 13161,
+            "pipelineMs": 303.1000000014901,
+            "turndownMs": 5.399999998509884,
+            "totalMs": 331.1000000014901
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 13111,
+            "markdownPlainCompactLen": 6701,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "HTML 中的图片"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [
+              "REDIRECTED"
+            ],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": [
+              "REDIRECTED",
+              "NON_WHITELIST_IFRAMES_REMOVED"
+            ]
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 5,
+          "tables": 1,
+          "codeBlocks": 17,
+          "headings": 20,
+          "textChars": 18396
+        },
+        "source": {
+          "images": 5,
+          "tables": 0,
+          "codeBlocks": 17,
+          "headings": 18,
+          "textChars": 13111
+        },
+        "markdown": {
+          "images": 5,
+          "tables": 0,
+          "codeBlocks": 17,
+          "headings": 18,
+          "textChars": 13161
+        },
+        "pipelineMs": 303.1000000014901,
+        "turndownMs": 5.399999998509884,
+        "totalMs": 331.1000000014901
+      },
+      "warnings": [
+        {
+          "code": "REDIRECTED",
+          "source": "fetch",
+          "message": "页面发生了 1 次重定向，已使用最终落地地址作为基准"
+        },
+        {
+          "code": "NON_WHITELIST_IFRAMES_REMOVED",
+          "source": "quality",
+          "message": "已移除 2 个非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照"
+        },
+        {
+          "code": "NON_WHITELIST_IFRAMES_REMOVED",
+          "source": "quality-result",
+          "message": "已移除 2 个非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照"
+        }
+      ],
+      "readbackSummary": {
+        "mdSha256": "9057afcbd202ade2f88a59fb30cc485bf7cacbef0d60a7789863fcb533c34804",
+        "mdChars": 23976,
+        "h1Count": 1,
+        "h1Texts": [
+          "HTML 中的图片"
+        ],
+        "headingCount": 18,
+        "tableCount": 0,
+        "preCount": 17,
+        "maxPreLines": 82,
+        "imgCount": 5,
+        "sampleImgSrcs": [
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/basic-image.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/alt-text.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/no-size.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/size.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/image-with-title.png"
+        ],
+        "sourceVisualMaxLines": 68,
+        "sourceTextCompactLen": 13685
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-18080-18080-mdn-learn-images.png",
+      "elapsedMs": 3628
+    }
+  ]
+}

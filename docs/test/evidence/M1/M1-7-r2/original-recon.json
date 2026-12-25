@@ -1,0 +1,2351 @@
+{
+  "collectedAt": "2026-12-25T17:29:49.594Z",
+  "results": [
+    {
+      "id": "vllm-ascend-doc",
+      "category": "技术文档",
+      "url": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/tutorials/models/HY4.1-Flash.html",
+      "collectedAt": "2026-12-25T17:27:54.535Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 311719,
+      "htmlSha256": "a64d18d2fb55f963d9b43207ca30d8808bceeb1bfb4d1c4a44e5c1e1542f688b",
+      "info": {
+        "url": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/tutorials/models/HY4.1-Flash.html",
+        "title": "Hy4.1-Flash - vLLM Ascend (中文)",
+        "h1": [
+          "Hy4.1-Flash¶"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 21224,
+        "bodyTextHead": "跳转至 您正在查看最新的开发者预览版文档。 点击此处 查看最新稳定版（v0.30.0）的文档。 反馈问题 vLLM Ascend (中文) Hy4.1-Flash 键入以开始搜索 vllm-project/vllm-ascend v0.30.0.post2 3.6k 3.2k 首页 快速开始 用户指南 开发者指南 社区 快速开始 概览 快速开始 安装指南 模型教程 Qwen Qwen3-Dense(0.6B/1.7B/4B/8B/14B/32B) Qwen-VL-Dense(8B/32B) Qwen3-30B-A3B Qwen3-235B-A22B Qwen3-VL-30B-A3B-Instruct Qwen3-VL-235B-A22B-Instruct Qwen3-Coder-30B-A3B Qwen3-Embedding Qwen3-VL-Embedding Qwen3-Reranke",
+        "bodyTextTail": "ffload\": true 和 \"dp_shared_memory\": true，使本地 rank 共享这些表。Prefill 主机上的 32 GiB MemCache provider 还会为 KV 块预留额外的 DRAM。 10.2 为什么协调器仍在等待 worker？¶ Prefill 在启动期间加载 Engram 表，Decode 则进行图捕获。检查 worker 日志，并在 Decode 主机上执行第 6 节的健康检查。全部四个 Prefill 和八个 Decode 端点均应返回 HTTP 200。 10.3 KV 缓存传输失败时应该检查什么？¶ 检查两台主机能否通过配置的 KV 传输端口相互访问。对于池相关错误，请确认主机 P 上的元数据服务和 provider 正在运行，且两台主机的 mmc-worker.conf 使用相同的元数据地址。 2026年12月24日 回到页面顶部",
+        "scriptCount": 19,
+        "inlineScriptIds": [
+          {
+            "id": "ethicaladsjs",
+            "type": "text/javascript",
+            "len": 0
+          },
+          {
+            "id": "__config",
+            "type": "application/json",
+            "len": 1223
+          }
+        ],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "Hy4.1-Flash¶"
+          },
+          {
+            "tag": "h2",
+            "text": "1 简介¶"
+          },
+          {
+            "tag": "h2",
+            "text": "2 支持的特性¶"
+          },
+          {
+            "tag": "h2",
+            "text": "3 前提条件¶"
+          },
+          {
+            "tag": "h3",
+            "text": "3.1 模型权重¶"
+          },
+          {
+            "tag": "h3",
+            "text": "3.2 验证多节点通信¶"
+          },
+          {
+            "tag": "h2",
+            "text": "4 安装¶"
+          },
+          {
+            "tag": "h3",
+            "text": "4.1 Docker 镜像安装¶"
+          },
+          {
+            "tag": "h2",
+            "text": "5 在线服务部署¶"
+          },
+          {
+            "tag": "h3",
+            "text": "5.1 使用 KV 缓存池的 Prefill-Decode 分离部署（4P8D）¶"
+          },
+          {
+            "tag": "h2",
+            "text": "6 功能验证¶"
+          },
+          {
+            "tag": "h3",
+            "text": "6.1 文本¶"
+          },
+          {
+            "tag": "h3",
+            "text": "6.2 单张图像¶"
+          },
+          {
+            "tag": "h2",
+            "text": "7 精度评测¶"
+          },
+          {
+            "tag": "h3",
+            "text": "7.1 使用 AISBench¶"
+          },
+          {
+            "tag": "h3",
+            "text": "7.2 精度结果¶"
+          },
+          {
+            "tag": "h2",
+            "text": "8 性能评测¶"
+          },
+          {
+            "tag": "h3",
+            "text": "8.1 使用 vLLM Bench¶"
+          },
+          {
+            "tag": "h2",
+            "text": "9 性能调优¶"
+          },
+          {
+            "tag": "h3",
+            "text": "9.1 参考配置¶"
+          },
+          {
+            "tag": "h3",
+            "text": "9.2 调优指南¶"
+          },
+          {
+            "tag": "h2",
+            "text": "10 常见问题¶"
+          },
+          {
+            "tag": "h3",
+            "text": "10.1 为什么启动期间主机内存占用会增加？¶"
+          },
+          {
+            "tag": "h3",
+            "text": "10.2 为什么协调器仍在等待 worker？¶"
+          },
+          {
+            "tag": "h3",
+            "text": "10.3 KV 缓存传输失败时应该检查什么？¶"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "main",
+            "id": "",
+            "cls": "md-main",
+            "tag": "main",
+            "visible": true,
+            "textChars": 21063,
+            "textHead": "快速开始 概览 快速开始 安装指南 模型教程 Qwen Qwen3-Dense(0.6B/1.7B/4B/8B/14B/32B) Qwen-VL-Dense(8B/32B) Qwen3-30B-A3B Qwen3-235B-A22B Qwen3-VL-30B-A3B-Instruct Qwen3-VL-235B-A22B-Instruct Qwen3-Coder-30B-A3B Qwen3-Embedding Qwen3-VL-Embedding Qwen3-Reranker",
+            "textTail": "m 表，Decode 则进行图捕获。检查 worker 日志，并在 Decode 主机上执行第 6 节的健康检查。全部四个 Prefill 和八个 Decode 端点均应返回 HTTP 200。 10.3 KV 缓存传输失败时应该检查什么？¶ 检查两台主机能否通过配置的 KV 传输端口相互访问。对于池相关错误，请确认主机 P 上的元数据服务和 provider 正在运行，且两台主机的 mmc-worker.conf 使用相同的元数据地址。 2026年12月24日 回到页面顶部",
+            "h1h2Count": 11,
+            "preCount": 21,
+            "tableCount": 8,
+            "imgCount": 2,
+            "iframeCount": 0
+          },
+          {
+            "selector": "article",
+            "id": "",
+            "cls": "md-content__inner md-typeset",
+            "tag": "article",
+            "visible": true,
+            "textChars": 19561,
+            "textHead": "Hy4.1-Flash¶ 1 简介¶ 本版本仅在 950DT 产品上完成验证。A2 和 A3 尚未验证，计划在后续版本中支持。 Hy4.1-Flash 是一个混合专家模型，采用滑动窗口注意力、IndexPool 稀疏注意力、iHC 和 Engram 条件记忆。该检查点包含 42 层语言模型和内嵌的五层 Fuse012 DFly 草稿模型，通过基于锚点的采样和 logit 校正实现投机解码。 本文介绍在 950DT 产品上的环境与模型准备、PD 分离部署、功能验证、精度与性能评",
+            "textTail": "载 Engram 表，Decode 则进行图捕获。检查 worker 日志，并在 Decode 主机上执行第 6 节的健康检查。全部四个 Prefill 和八个 Decode 端点均应返回 HTTP 200。 10.3 KV 缓存传输失败时应该检查什么？¶ 检查两台主机能否通过配置的 KV 传输端口相互访问。对于池相关错误，请确认主机 P 上的元数据服务和 provider 正在运行，且两台主机的 mmc-worker.conf 使用相同的元数据地址。 2026年12月24日",
+            "h1h2Count": 11,
+            "preCount": 21,
+            "tableCount": 8,
+            "imgCount": 0,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [
+          "export IMAGE=\"<HY41_RUNTIME_IMAGE>\" # Replace with the compatible image for your container environment. export ROLE=prefill # Use decode on host D. export CONTA",
+          "ock.mmc.meta_service_url = tcp://<PREFILL_HOST_IP>:50381 ock.mmc.meta_service.config_store_url = tcp://<PREFILL_HOST_IP>:50382 ock.mmc.meta_service.metrics_url ",
+          "ock.mmc.meta_service_url = tcp://<PREFILL_HOST_IP>:50381 ock.mmc.local_service.config_store_url = tcp://<PREFILL_HOST_IP>:50382 ock.mmc.log_level = info ock.mmc",
+          "import signal from memcache_hybrid import DistributedObjectStore store = DistributedObjectStore() result = store.init(0) if result != 0: raise RuntimeError(f\"Me",
+          "MMC_META_CONFIG_PATH=\"$PWD/mmc-meta.conf\" python3 -c 'from memcache_hybrid import MetaService; MetaService.main()'",
+          "export ASCEND_RT_VISIBLE_DEVICES=0 export ASCEND_ENABLE_USE_FABRIC_MEM=1 ACL_OP_INIT_MODE=2 export MF_CONFIG_STORE_PORT_START=42000 MF_CONFIG_STORE_PORT_END=430",
+          "export MMC_LOCAL_CONFIG_PATH=\"$PWD/mmc-worker.conf\" export ASCEND_ENABLE_USE_FABRIC_MEM=1 export MF_CONFIG_STORE_PORT_START=42000 MF_CONFIG_STORE_PORT_END=43000",
+          "#!/usr/bin/env bash set -euo pipefail MODEL_PATH=\"/models/Hy4.1-Flash\" export VLLM_HOST_IP=\"${PREFILL_HOST_IP}\" export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3 export ",
+          "#!/usr/bin/env bash set -euo pipefail MODEL_PATH=\"/models/Hy4.1-Flash\" export VLLM_HOST_IP=\"${DECODE_HOST_IP}\" export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7 ",
+          "export PREFILL_HOST_IP=\"<PREFILL_HOST_IP>\" python3 ./launch_online_dp.py --template ./run_prefill.sh \\ --dp-size 4 --dp-size-local 4 --dp-rank-start 0 \\ --dp-ad",
+          "export DECODE_HOST_IP=\"<DECODE_HOST_IP>\" python3 ./launch_online_dp.py --template ./run_decode.sh \\ --dp-size 8 --dp-size-local 8 --dp-rank-start 0 \\ --dp-addre",
+          "{ \"api_config\": { \"coordinator_api_mgmt_port\": 18081, \"coordinator_obs_port\": 18082 }, \"inference_workers_config\": { \"worker_metaserver_base_port\": 18090 } }",
+          "#!/usr/bin/env bash set -euo pipefail exec python3 -m coord --config \"$PWD/coord-ports.json\" --startup-timeout 1500 \\ --host \"${DECODE_HOST_IP}\" \\ --port 18085 ",
+          "export PREFILL_HOST_IP=\"<PREFILL_HOST_IP>\" export DECODE_HOST_IP=\"<DECODE_HOST_IP>\" bash run_coordinator.sh",
+          "export BASE_URL=\"http://${DECODE_HOST_IP}:18085\" for port in {19100..19103}; do curl -fsS -o /dev/null -w \"Prefill $port: %{http_code}\\n\" \"http://${PREFILL_HOST"
+        ],
+        "tables": [
+          {
+            "rows": 9,
+            "head": [
+              "特性",
+              "4P8D Prefill",
+              "4P8D Decode",
+              "并行配置",
+              "TP1, DP4, EP",
+              "TP1, DP8, EP"
+            ]
+          },
+          {
+            "rows": 3,
+            "head": [
+              "权重版本",
+              "部署角色",
+              "下载链接",
+              "Hy4.1-Flash W4A4, BF16 Engram",
+              "Prefill (DP4)",
+              "ModelScope"
+            ]
+          },
+          {
+            "rows": 2,
+            "head": [
+              "镜像类型",
+              "镜像",
+              "Ubuntu",
+              "quay.io/ascend/vllm-ascend:hy4.1-flash-a5"
+            ]
+          },
+          {
+            "rows": 4,
+            "head": [
+              "角色",
+              "主机 / NPU",
+              "TP / DP",
+              "API 端口",
+              "DP RPC 端口",
+              "KV 端口",
+              "Prefill",
+              "P / 0–3"
+            ]
+          },
+          {
+            "rows": 9,
+            "head": [
+              "参数",
+              "用途",
+              "--no-disable-hybrid-kv-cache-manager, --enable-pre",
+              "在两种角色上启用混合 KV 缓存管理和前缀复用。"
+            ]
+          },
+          {
+            "rows": 4,
+            "head": [
+              "数据集",
+              "评测方法",
+              "GPQA-Diamond",
+              "对全部 198 道题使用零样本思维链提示词。移除推理内容，提取最终答案选项，并与参考答案比较计算准确"
+            ]
+          },
+          {
+            "rows": 4,
+            "head": [
+              "数据集",
+              "硬件",
+              "得分（%）",
+              "max-model-len",
+              "max-num-seqs",
+              "max_out_len",
+              "batch_size",
+              "generation_kwargs"
+            ]
+          },
+          {
+            "rows": 14,
+            "head": [
+              "配置",
+              "Prefill",
+              "Decode",
+              "TP / DP",
+              "1 / 4",
+              "1 / 8"
+            ]
+          }
+        ],
+        "imgs": [
+          {
+            "src": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/logos/vllm-ascend-logo-text-light.png#only-light",
+            "dataSrc": "",
+            "alt": "logo",
+            "w": 141,
+            "h": 24,
+            "naturalWidth": 4276,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/logos/vllm-ascend-logo-text-dark.png#only-dark",
+            "dataSrc": "",
+            "alt": "logo",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 4276,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/logos/vllm-ascend-logo-text-light.png#only-light",
+            "dataSrc": "",
+            "alt": "logo",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 4276,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/logos/vllm-ascend-logo-text-dark.png#only-dark",
+            "dataSrc": "",
+            "alt": "logo",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 4276,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          }
+        ],
+        "iframes": [],
+        "riskHits": [
+          "完成验证"
+        ],
+        "lang": "zh"
+      },
+      "elapsedMs": 9445,
+      "pageErrors": [],
+      "consoleErrorCount": 0,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-vllm-ascend-doc.png"
+    },
+    {
+      "id": "wechat-article",
+      "category": "微信公众号图文",
+      "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+      "collectedAt": "2026-12-25T17:28:06.547Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 5937622,
+      "htmlSha256": "0862d81598bc7bbcf0acfa85e1800d7e4dee596f7414e39c9b6036e01de8bdba",
+      "info": {
+        "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+        "title": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%",
+        "h1": [
+          "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 12519,
+        "bodyTextHead": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% 原创 老Q 老Q的模型实验室 2026年12月23日 17:37 山东 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，做了性能和精度测试。对比下来，单机部署 W4A8 版本权重的收益最高。这一篇把镜像升到 vllm-ascend v0.35.0rc1，基于最新镜像做了参数调优和性能对比，取得了非常不错的优化成绩。 结论先说：单流 decode 4k/128k/512k 提升 64~84%，256-token 延迟 5.12 → 2.99 s（-42%），8 并发 262.6 → 518.3 tok/s（+97%），KV 容量 2.20x → 2.57x（+17%）；cold-32k 2.97 → 2.51 s（-15%），warm-32k 1.84 → ",
+        "bodyTextTail": "-Flash-1214-w4a8 上一篇（1214 单机 W4A8）：https://mp.weixin.qq.com/s/l7XIQ7n8scasaa8-IIdW0Q 上一篇（1214 单机 W8A8）：https://mp.weixin.qq.com/s/v2fI4s-LcJei62XdhXk2dQ 数据来源：v0.35.0rc1 升级调优与性能提升报告（2026-12-23）、单机 W4A8 部署文档（2026-12-18）；性能为热机 bench 口径，单次运行噪声约 ±5–10%，仅将方向一致且高于噪声的差异判为有效。全文已脱敏，server_ip、nic_name、/path/to/models 等占位符部署时替换为实际值。本文性能数据仅对所述拓扑、权重与环境负责，换环境请以自有压测为准；升级到 RC 版本前建议保留旧容器以便回滚。 ​ 老Q的模型实验室 赞 分享 推荐 写留言",
+        "scriptCount": 60,
+        "inlineScriptIds": [
+          {
+            "id": "vite-legacy-polyfill",
+            "type": "",
+            "len": 0
+          },
+          {
+            "id": "vite-legacy-entry",
+            "type": "",
+            "len": 84
+          }
+        ],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%"
+          },
+          {
+            "tag": "h2",
+            "text": "结论先行"
+          },
+          {
+            "tag": "h2",
+            "text": "调优：draft 图化是核心"
+          },
+          {
+            "tag": "h3",
+            "text": "调优前基线"
+          },
+          {
+            "tag": "h3",
+            "text": "候选优化项"
+          },
+          {
+            "tag": "h3",
+            "text": "实验矩阵"
+          },
+          {
+            "tag": "h3",
+            "text": "归因"
+          },
+          {
+            "tag": "h3",
+            "text": "最终配置"
+          },
+          {
+            "tag": "h2",
+            "text": "性能对比：v0.35.0rc1 vs v0.34.0rc1"
+          },
+          {
+            "tag": "h3",
+            "text": "口径 A：综合收益"
+          },
+          {
+            "tag": "h3",
+            "text": "口径 B：纯镜像升级收益"
+          },
+          {
+            "tag": "h3",
+            "text": "长上下文 / 1M"
+          },
+          {
+            "tag": "h3",
+            "text": "提升来源"
+          },
+          {
+            "tag": "h2",
+            "text": "部署文档"
+          },
+          {
+            "tag": "h3",
+            "text": "环境交代"
+          },
+          {
+            "tag": "h3",
+            "text": "启动脚本"
+          },
+          {
+            "tag": "h3",
+            "text": "常用操作"
+          },
+          {
+            "tag": "h3",
+            "text": "运维注意"
+          },
+          {
+            "tag": "h2",
+            "text": "正确性与稳定性"
+          },
+          {
+            "tag": "h2",
+            "text": "一页结论"
+          },
+          {
+            "tag": "h2",
+            "text": "参考链接"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "#js_content",
+            "id": "js_content",
+            "cls": "rich_media_content js_underline_content\n                       autoTypeSetting24psection\n            ",
+            "tag": "div",
+            "visible": true,
+            "textChars": 12408,
+            "textHead": "前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，做了性能和精度测试。对比下来，单机部署 W4A8 版本权重的收益最高。这一篇把镜像升到 vllm-ascend v0.35.0rc1，基于最新镜像做了参数调优和性能对比，取得了非常不错的优化成绩。 结论先说：单流 decode 4k/128k/512k 提升 64~84%，256-token 延迟 5.12 → 2.99 s（-42%），8 并发 262.6 → 518.3 tok/s（+97%）",
+            "textTail": "LcJei62XdhXk2dQ 数据来源：v0.35.0rc1 升级调优与性能提升报告（2026-12-23）、单机 W4A8 部署文档（2026-12-18）；性能为热机 bench 口径，单次运行噪声约 ±5–10%，仅将方向一致且高于噪声的差异判为有效。全文已脱敏，server_ip、nic_name、/path/to/models 等占位符部署时替换为实际值。本文性能数据仅对所述拓扑、权重与环境负责，换环境请以自有压测为准；升级到 RC 版本前建议保留旧容器以便回滚。",
+            "h1h2Count": 7,
+            "preCount": 2,
+            "tableCount": 11,
+            "imgCount": 0,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [
+          "#!/usr/bin/env bash # DeepSeek-V4.1-Flash-1214-W4A8 单机 8 卡启动脚本（v0.35.0rc1 最终配置） # 拓扑：DP1 / TP8 / EP8；权重入 HBM，Engram 表 host-offload set -euo pipefail MODEL_PATH=",
+          "# 停止（务必 docker stop，不要 pkill -9 -f vllm） docker stop ds41-1214w4a8-v035 # 重启（容器还在，只重拉服务） docker restart ds41-1214w4a8-v035 docker exec -d ds41-1214w4a8-v035 bas"
+        ],
+        "tables": [
+          {
+            "rows": 8,
+            "head": [
+              "关键问题",
+              "实测答案",
+              "升级到哪个版本",
+              "vllm-ascend v0.35.0rc1（vLLM 0.35.0，CANN 9.3.0.P253"
+            ]
+          },
+          {
+            "rows": 8,
+            "head": [
+              "指标",
+              "值",
+              "decode 4k/128k/512k/1M",
+              "59.0 / 59.2 / 64.1 / 57.4 tok/s"
+            ]
+          },
+          {
+            "rows": 8,
+            "head": [
+              "项",
+              "依据",
+              "结论",
+              "DSpark draft 图化\"enforce_eager\":false",
+              "官方 DeepSeek-V4.1 指南示例；release notes 里 DSpark draft",
+              "✅ 采用（核心）"
+            ]
+          },
+          {
+            "rows": 11,
+            "head": [
+              "项",
+              "结果",
+              "原因",
+              "enable_adaptive_verification:true",
+              "不采用（单流场景）",
+              "单流 decode 88/75/83/80、延迟 3.86s（基线 3.18s）；acceptanc"
+            ]
+          },
+          {
+            "rows": 7,
+            "head": [
+              "实验",
+              "配置（相对基线）",
+              "decode 4k/128k/512k/1M",
+              "latency",
+              "cold-32k",
+              "warm-32k",
+              "conc8",
+              "c=8/32/64"
+            ]
+          },
+          {
+            "rows": 8,
+            "head": [
+              "指标",
+              "基线",
+              "最终",
+              "提升",
+              "decode 4k / 128k / 512k / 1M",
+              "59.0/59.2/64.1/57.4",
+              "111.1/97.6/109.0/100.5",
+              "+88% / +65% / +70% / +75%"
+            ]
+          },
+          {
+            "rows": 14,
+            "head": [
+              "指标",
+              "v0.34.0rc1 原生产基线",
+              "v0.35.0rc1 调优后",
+              "提升",
+              "decode 4k (tok/s)",
+              "61.9",
+              "113.8",
+              "+84%"
+            ]
+          },
+          {
+            "rows": 14,
+            "head": [
+              "指标",
+              "v0.34.0rc1 调优后",
+              "v0.35.0rc1 调优后",
+              "提升",
+              "",
+              "decode 4k (tok/s)",
+              "80.6",
+              "113.8"
+            ]
+          },
+          {
+            "rows": 5,
+            "head": [
+              "指标",
+              "v0.34.0rc1 原基线",
+              "v0.34.0rc1 调优后",
+              "v0.35.0rc1 调优后",
+              "1M TTFT（decode_speed 983,715 tok prompt）",
+              "110.44 s",
+              "108.97 s",
+              "108.43 s"
+            ]
+          },
+          {
+            "rows": 9,
+            "head": [
+              "项",
+              "值",
+              "硬件",
+              "Atlas 800 A2，8×910B3 64G，1TB 内存，200G RoCE"
+            ]
+          },
+          {
+            "rows": 8,
+            "head": [
+              "项",
+              "结果",
+              "健康检查",
+              "health=200；模型名/端口正确"
+            ]
+          }
+        ],
+        "imgs": [
+          {
+            "src": "",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "",
+            "dataSrc": "",
+            "alt": "跳转二维码",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://mmbiz.qpic.cn/sz_mmbiz_png/83uUvyInA8rdzjRHicrQCZBJsdpfjb5ZdzjS7EsefOrnCa9mcbgibGwwGbvnrtL2OexoGOXribr6XPgliaicFlB4CgYvd2w7FRNKQHfLGmficYJos/0?wx_fmt=png",
+            "dataSrc": "",
+            "alt": "作者头像",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 272,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://mmbiz.qpic.cn/sz_mmbiz_png/83uUvyInA8rdzjRHicrQCZBJsdpfjb5ZdzjS7EsefOrnCa9mcbgibGwwGbvnrtL2OexoGOXribr6XPgliaicFlB4CgYvd2w7FRNKQHfLGmficYJos/0?wx_fmt=png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 32,
+            "h": 32,
+            "naturalWidth": 272,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://res.wx.qq.com/op_res/opqv3ix6k9E4e64ZzO7uIqE3ZblwIojfmt7u70m59yS1ylFK-hTu6Ra8V_LaWQJ1P4OlUJPdXLfVBtrm3TwRrw",
+            "dataSrc": "",
+            "alt": "划线引导图",
+            "w": 252,
+            "h": 214,
+            "naturalWidth": 756,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://res.wx.qq.com/op_res/RCdSzC74aDD_QnWHvT8sNtESWCvezsiPOk6PEvubsj8wv5t3hSJndZcCOdHhYDBlk8xXexSC1CZccFnFO5JCHg",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 882,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://res.wx.qq.com/op_res/RCdSzC74aDD_QnWHvT8sNnXUvwtSaR2y5wHybXLJy_bhOTBTw97S11whc3dq9C0qRKv2tXjGNhrEXV4-6jYgIQ",
+            "dataSrc": "",
+            "alt": "",
+            "w": 300,
+            "h": 78,
+            "naturalWidth": 882,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "",
+            "dataSrc": "",
+            "alt": "赞赏二维码",
+            "w": 110,
+            "h": 110,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          }
+        ],
+        "iframes": [
+          {
+            "src": "https://open.weixin.qq.com/pcopensdk/frame",
+            "w": 0,
+            "h": 0
+          }
+        ],
+        "riskHits": [],
+        "lang": ""
+      },
+      "elapsedMs": 5786,
+      "pageErrors": [],
+      "consoleErrorCount": 1,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-wechat-article.png"
+    },
+    {
+      "id": "dingtalk-api-doc",
+      "category": "接口API文档",
+      "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+      "collectedAt": "2026-12-25T17:28:15.001Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 2142739,
+      "htmlSha256": "993045b27a601edbabac0644dbf3c107b8b32df7d42a1790b4d60c5987597a46",
+      "info": {
+        "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+        "title": "场景群机器人消息推送：群助手自动化通知与业务提醒 - 钉钉开放平台",
+        "h1": [
+          "场景群机器人消息推送：群助手自动化通知与业务提醒"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 8026,
+        "bodyTextHead": "应用中心 开发者文档 开发者后台 登录 文档中心 ｜ 应用开发 开发指南 服务端 API 客户端 JSAPI 事件订阅 钉钉 CLI 平台服务 开发工具 API 调用指南 事件订阅 认证与授权 应用授权 通讯录管理 考勤 日程 公告 签到 日志 宜搭 Agoal 音视频 AI 表格 OA 审批 文档/文件 即时通信 概述 使用教程 集成方案 工作通知消息管理：发送、查询与撤回开发实践 场景群机器人消息推送：群助手自动化通知与业务提醒 群会话全生命周期管理：建群、查群、管群全链路实践 机器人 会话管理 消息通知 互动卡片 常见问题 待办任务 专属钉钉 钉钉应用 应用市场 组织大脑 智能人事 智能招聘 智能填表 智能硬件 企业文化 钉钉快办 模型服务 项目管理 钉钉工作台 行业与生态 视听智能服务 更多开放 签名计算方法 平台公告与计费 更新日志 历史文档（不推荐） 即时通信集成方案场景群机器",
+        "bodyTextTail": "触发限流。 遇到其他问题？ 问问 钉钉开发助手 如何获取robotCode和template_id qyapi_chat_manage权限怎么申请 群助手消息发送接口QPS限制是多少 创建场景群需要哪些关键参数 上一篇：工作通知消息管理：发送、查询与撤回开发实践 下一篇：群会话全生命周期管理：建群、查群、管群全链路实践 本页内容 概述 方案背景 核心价值 适用场景 典型业务场景 场景一：跨境电商多平台订单异常实时告警（跨境电商行业） 场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业） 实施指南 技术架构 前置条件 代码实现 实施步骤 步骤一：获取应用凭证 步骤二：添加接口权限 步骤三：获取访问凭证（accessToken） 步骤四：获取关键参数 步骤五：核心API调用 常见问题（FAQ） 鼠标选中内容，AI智能解释 选中存在疑惑的内容，即可快速唤起AI解释反馈 好的，知道了 开发助手",
+        "scriptCount": 30,
+        "inlineScriptIds": [
+          {
+            "id": "AWSC_etModule",
+            "type": "",
+            "len": 0
+          },
+          {
+            "id": "aplus-baxia",
+            "type": "text/javascript",
+            "len": 0
+          },
+          {
+            "id": "tb-beacon-aplus",
+            "type": "",
+            "len": 0
+          }
+        ],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "场景群机器人消息推送：群助手自动化通知与业务提醒"
+          },
+          {
+            "tag": "h2",
+            "text": "概述"
+          },
+          {
+            "tag": "h3",
+            "text": "方案背景"
+          },
+          {
+            "tag": "h3",
+            "text": "核心价值"
+          },
+          {
+            "tag": "h3",
+            "text": "适用场景"
+          },
+          {
+            "tag": "h2",
+            "text": "典型业务场景"
+          },
+          {
+            "tag": "h3",
+            "text": "场景一：跨境电商多平台订单异常实时告警（跨境电商行业）"
+          },
+          {
+            "tag": "h3",
+            "text": "场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业）"
+          },
+          {
+            "tag": "h2",
+            "text": "实施指南"
+          },
+          {
+            "tag": "h3",
+            "text": "技术架构"
+          },
+          {
+            "tag": "h3",
+            "text": "前置条件"
+          },
+          {
+            "tag": "h3",
+            "text": "代码实现"
+          },
+          {
+            "tag": "h2",
+            "text": "实施步骤"
+          },
+          {
+            "tag": "h3",
+            "text": "步骤一：获取应用凭证"
+          },
+          {
+            "tag": "h3",
+            "text": "步骤二：添加接口权限"
+          },
+          {
+            "tag": "h3",
+            "text": "步骤三：获取访问凭证（accessToken）"
+          },
+          {
+            "tag": "h3",
+            "text": "步骤四：获取关键参数"
+          },
+          {
+            "tag": "h3",
+            "text": "步骤五：核心API调用"
+          },
+          {
+            "tag": "h2",
+            "text": "常见问题（FAQ）"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "main",
+            "id": "",
+            "cls": "ant-layout-content layout-content-content",
+            "tag": "main",
+            "visible": true,
+            "textChars": 7639,
+            "textHead": "即时通信集成方案场景群机器人消息推送：群助手自动化通知与业务提醒 复制页面 场景群机器人消息推送：群助手自动化通知与业务提醒 更新于 2026-10-16 概述 本方案面向企业需要在钉钉场景群中实现自动化消息推送、业务状态实时通知的场景，通过钉钉场景群提供的群助手API，支持三方业务系统申请场景群机器人、创建群模板并绑定机器人，在业务事件触发时调用发送群助手消息接口向指定场景群推送结构化通知。审批人和群成员无需手动刷新即可实时获取业务动态，提升信息触达效率和团队协作响应速度。",
+            "textTail": " 本页内容 概述 方案背景 核心价值 适用场景 典型业务场景 场景一：跨境电商多平台订单异常实时告警（跨境电商行业） 场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业） 实施指南 技术架构 前置条件 代码实现 实施步骤 步骤一：获取应用凭证 步骤二：添加接口权限 步骤三：获取访问凭证（accessToken） 步骤四：获取关键参数 步骤五：核心API调用 常见问题（FAQ） 鼠标选中内容，AI智能解释 选中存在疑惑的内容，即可快速唤起AI解释反馈 好的，知道了 开发助手",
+            "h1h2Count": 6,
+            "preCount": 0,
+            "tableCount": 0,
+            "imgCount": 20,
+            "iframeCount": 0
+          },
+          {
+            "selector": ".doc-content",
+            "id": "",
+            "cls": "doc-content normal",
+            "tag": "div",
+            "visible": true,
+            "textChars": 7306,
+            "textHead": "场景群机器人消息推送：群助手自动化通知与业务提醒 更新于 2026-10-16 概述 本方案面向企业需要在钉钉场景群中实现自动化消息推送、业务状态实时通知的场景，通过钉钉场景群提供的群助手API，支持三方业务系统申请场景群机器人、创建群模板并绑定机器人，在业务事件触发时调用发送群助手消息接口向指定场景群推送结构化通知。审批人和群成员无需手动刷新即可实时获取业务动态，提升信息触达效率和团队协作响应速度。 方案背景 企业业务系统（如监控告警、订单状态变更、审批超时）需向指定钉钉群",
+            "textTail": "tCode与template_id未正确绑定。建议优先检查权限状态和参数有效性。 Q：群助手消息是否有发送频率限制？ 有，发送群助手消息接口QPS：1000 次/秒。超出限制的消息将被丢弃并返回限流错误码。建议对高频事件进行聚合处理（如合并同类异常为一条汇总消息），避免触发限流。 遇到其他问题？ 问问 钉钉开发助手 如何获取robotCode和template_id qyapi_chat_manage权限怎么申请 群助手消息发送接口QPS限制是多少 创建场景群需要哪些关键参数",
+            "h1h2Count": 6,
+            "preCount": 0,
+            "tableCount": 0,
+            "imgCount": 18,
+            "iframeCount": 0
+          },
+          {
+            "selector": "main",
+            "id": "ec9b2be087q8o",
+            "cls": "",
+            "tag": "main",
+            "visible": true,
+            "textChars": 7206,
+            "textHead": "场景群机器人消息推送：群助手自动化通知与业务提醒 更新于 2026-10-16 概述 本方案面向企业需要在钉钉场景群中实现自动化消息推送、业务状态实时通知的场景，通过钉钉场景群提供的群助手API，支持三方业务系统申请场景群机器人、创建群模板并绑定机器人，在业务事件触发时调用发送群助手消息接口向指定场景群推送结构化通知。审批人和群成员无需手动刷新即可实时获取业务动态，提升信息触达效率和团队协作响应速度。 方案背景 企业业务系统（如监控告警、订单状态变更、审批超时）需向指定钉钉群",
+            "textTail": "，缺一不可。 Q：调用群助手消息API失败的常见原因有哪些？ 常见原因包括： ①qyapi_chat_manage权限未申请； ②open_conversation_id无效或群已被解散； ③robotCode与template_id未正确绑定。建议优先检查权限状态和参数有效性。 Q：群助手消息是否有发送频率限制？ 有，发送群助手消息接口QPS：1000 次/秒。超出限制的消息将被丢弃并返回限流错误码。建议对高频事件进行聚合处理（如合并同类异常为一条汇总消息），避免触发限流。",
+            "h1h2Count": 6,
+            "preCount": 0,
+            "tableCount": 0,
+            "imgCount": 9,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [],
+        "tables": [],
+        "imgs": [
+          {
+            "src": "https://gw.alicdn.com/imgextra/i1/O1CN01Flkd9L28UHshAeykK_!!6000000007935-2-tps-360-62.png",
+            "dataSrc": "",
+            "alt": "钉钉开放平台",
+            "w": 180,
+            "h": 31,
+            "naturalWidth": 360,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://gw.alicdn.com/imgextra/i4/O1CN01Zx4PED22rkUkmRe1L_!!6000000007174-2-tps-226-40.png",
+            "dataSrc": "",
+            "alt": "AI 智能摘要",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 226,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://gw.alicdn.com/imgextra/i2/O1CN01UwOv1C27lrTuGFj2D_!!6000000007838-2-tps-17-30.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 17,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8160491971/p1105473.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 788,
+            "h": 446,
+            "naturalWidth": 1696,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8160491971/p1105474.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 788,
+            "h": 446,
+            "naturalWidth": 1696,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p1086792.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 788,
+            "h": 576,
+            "naturalWidth": 1442,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p355281.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 788,
+            "h": 538,
+            "naturalWidth": 1370,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p355273.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 788,
+            "h": 448,
+            "naturalWidth": 1440,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p379280.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 854,
+            "h": 1005,
+            "naturalWidth": 1227,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/2473821461/p379282.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 788,
+            "h": 388,
+            "naturalWidth": 1634,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://gw.alicdn.com/imgextra/i2/O1CN01IRtISO1hvJeLvBwMi_!!6000000004339-2-tps-72-72.png",
+            "dataSrc": "",
+            "alt": "AI",
+            "w": 24,
+            "h": 24,
+            "naturalWidth": 72,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i2/O1CN01lIEFYz1lHFTpu1MLd_!!6000000004793-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i4/O1CN01xqKqVA1svjnvuwepR_!!6000000005829-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i2/O1CN01lIEFYz1lHFTpu1MLd_!!6000000004793-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i4/O1CN01xqKqVA1svjnvuwepR_!!6000000005829-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i2/O1CN01lIEFYz1lHFTpu1MLd_!!6000000004793-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i4/O1CN01xqKqVA1svjnvuwepR_!!6000000005829-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i2/O1CN01lIEFYz1lHFTpu1MLd_!!6000000004793-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i4/O1CN01xqKqVA1svjnvuwepR_!!6000000005829-2-tps-48-48.png",
+            "dataSrc": "",
+            "alt": ">",
+            "w": 16,
+            "h": 16,
+            "naturalWidth": 48,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://gw.alicdn.com/imgextra/i2/O1CN01oWGgE51qji9lhaeEf_!!6000000005532-2-tps-632-254.png",
+            "dataSrc": "",
+            "alt": "鼠标选中内容，AI智能解释",
+            "w": 303,
+            "h": 122,
+            "naturalWidth": 632,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://gw.alicdn.com/imgextra/i2/O1CN01IRtISO1hvJeLvBwMi_!!6000000004339-2-tps-72-72.png",
+            "dataSrc": "",
+            "alt": "开发助手",
+            "w": 28,
+            "h": 28,
+            "naturalWidth": 72,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://gw.alicdn.com/imgextra/i2/O1CN01dsAxnc28DLFNCEhSc_!!6000000007898-2-tps-72-65.png",
+            "dataSrc": "",
+            "alt": "AI",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 72,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://img.alicdn.com/imgextra/i2/O1CN01nfMLjd1J3gVl8RKuB_!!6000000000973-2-tps-200-200.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 200,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          }
+        ],
+        "iframes": [
+          {
+            "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3",
+            "w": 0,
+            "h": 0
+          },
+          {
+            "src": "https://open.dingtalk.com/developer/aiAskAndAnswer?scene=ai_doc_conversation&askPageUrl=https%3A%2F%2Fopen.dingtalk.com%2Fdocument%2Fdevelopment%2Fgroup-assistant-sends-a-message",
+            "w": 0,
+            "h": 0
+          }
+        ],
+        "riskHits": [],
+        "lang": "en"
+      },
+      "elapsedMs": 7520,
+      "pageErrors": [],
+      "consoleErrorCount": 1,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-dingtalk-api-doc.png"
+    },
+    {
+      "id": "modelscope-quickstart",
+      "category": "平台快速上手文档",
+      "url": "https://modelscope.cn/docs/intro/quickstart",
+      "collectedAt": "2026-12-25T17:28:25.080Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 4457576,
+      "htmlSha256": "06e14cccfa12238bee244956e3a0ec7b6681c9409fcf47ca0a4b1dd06dcdfb9a",
+      "info": {
+        "url": "https://modelscope.cn/docs/intro/quickstart",
+        "title": "快速开始 · 文档中心",
+        "h1": [
+          "快速开始 #",
+          "环境安装 #",
+          "模型下载 #",
+          "模型推理 #",
+          "模型微调 #"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 6347,
+        "bodyTextHead": "首页 模型库 数据集 创空间 社区 智能工坊 实验场 AIGC 专区 登录 / 注册 首页 概览 快速入门 快速开始 环境安装 模型库 模型库介绍 模型的下载 模型的上传 模型卡片 模型的版本 模型检索与体验 高阶使用 数据集 创空间 Notebook 合集 AIGC专区 MCP广场 Skills 中心 Agents 科学智能专区 账号管理与组织 Library与命令行教程 大模型训练与推理 模型评测 模型服务 魔粒体系 贡献者指南 模型详解 竞赛指南 常见问题 ModelScope社区 用户协议 开源生态支持 开放平台 OpenAPI 快速开始 在 Notebook 打开 快速开始 # 本文适用于刚刚接触魔搭ModelScope社区的用户，目标是5分钟内熟悉魔搭社区的模型下载和模型推理。希望帮助您设置开发环境，并顺利从魔搭社区开始模型学习，使用和开发。 环境安装 # 您可以使用魔搭社区已",
+        "bodyTextTail": "可以像使用GPT’s tool calling那样来使用它。 魔搭ModelScope也将支持更多模型的部署，敬请期待。 使用教程 # 恭喜你！至此你已经成功学习完一个模型的完整使用。若你对平台功能想要更多地了解可具体参考对应的功能模块，同时平台提供了相应的教程来帮助您更好地理解模型的应用！我们也欢迎你加入到我们的社区贡献你的模型与想法，共同构建绿色开源社区！ 详细教程请参阅：（更多丰富教程与课程内容开发中，敬请期待！） 模型的推理 数据的预处理 模型的训练 模型的评估 文档大纲 快速开始 环境安装 模型下载 使用AutoModel加载模型： 使用ModelScope pipeline加载模型： 模型推理 模型微调 模型部署 使用教程 分享 用户协议 隐私政策 人工智能伦理倡议书 开源行为准则 关于我们 联系我们 浙公网安备33010002000365 沪ICP备2024081488号-1",
+        "scriptCount": 29,
+        "inlineScriptIds": [
+          {
+            "id": "AWSC_etModule",
+            "type": "",
+            "len": 0
+          },
+          {
+            "id": "aplus-baxia",
+            "type": "text/javascript",
+            "len": 0
+          },
+          {
+            "id": "beacon-aplus",
+            "type": "",
+            "len": 0
+          }
+        ],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "快速开始 #"
+          },
+          {
+            "tag": "h1",
+            "text": "环境安装 #"
+          },
+          {
+            "tag": "h1",
+            "text": "模型下载 #"
+          },
+          {
+            "tag": "h3",
+            "text": "使用AutoModel加载模型： #"
+          },
+          {
+            "tag": "h3",
+            "text": "使用ModelScope pipeline加载模型： #"
+          },
+          {
+            "tag": "h1",
+            "text": "模型推理 #"
+          },
+          {
+            "tag": "h1",
+            "text": "模型微调 #"
+          },
+          {
+            "tag": "h1",
+            "text": "模型部署 #"
+          },
+          {
+            "tag": "h1",
+            "text": "使用教程 #"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "main",
+            "id": "",
+            "cls": "antd5-layout-content acss-1a1e4kr ms-page-container css-l6sb4f",
+            "tag": "main",
+            "visible": true,
+            "textChars": 6304,
+            "textHead": "首页 概览 快速入门 快速开始 环境安装 模型库 模型库介绍 模型的下载 模型的上传 模型卡片 模型的版本 模型检索与体验 高阶使用 数据集 创空间 Notebook 合集 AIGC专区 MCP广场 Skills 中心 Agents 科学智能专区 账号管理与组织 Library与命令行教程 大模型训练与推理 模型评测 模型服务 魔粒体系 贡献者指南 模型详解 竞赛指南 常见问题 ModelScope社区 用户协议 开源生态支持 开放平台 OpenAPI 快速开始 在 Note",
+            "textTail": "贡献你的模型与想法，共同构建绿色开源社区！ 详细教程请参阅：（更多丰富教程与课程内容开发中，敬请期待！） 模型的推理 数据的预处理 模型的训练 模型的评估 文档大纲 快速开始 环境安装 模型下载 使用AutoModel加载模型： 使用ModelScope pipeline加载模型： 模型推理 模型微调 模型部署 使用教程 分享 用户协议 隐私政策 人工智能伦理倡议书 开源行为准则 关于我们 联系我们 浙公网安备33010002000365 沪ICP备2024081488号-1",
+            "h1h2Count": 7,
+            "preCount": 15,
+            "tableCount": 0,
+            "imgCount": 4,
+            "iframeCount": 0
+          },
+          {
+            "selector": ".markdown-body",
+            "id": "",
+            "cls": "markdown-body",
+            "tag": "div",
+            "visible": true,
+            "textChars": 5893,
+            "textHead": "快速开始 # 本文适用于刚刚接触魔搭ModelScope社区的用户，目标是5分钟内熟悉魔搭社区的模型下载和模型推理。希望帮助您设置开发环境，并顺利从魔搭社区开始模型学习，使用和开发。 环境安装 # 您可以使用魔搭社区已经预安装好的 Notebook环境 来使用魔搭社区模型。魔搭社区Notebook为新用户提供了一定额度的免费GPU算力（参见文档）和不限时长的免费CPU算力，并预安装了大部分模型可运行的环境依赖。 如果您希望在本地开发环境使用魔搭社区的模型， 我们推荐使用Mod",
+            "textTail": "之后你可以像使用GPT’s tool calling那样来使用它。 魔搭ModelScope也将支持更多模型的部署，敬请期待。 使用教程 # 恭喜你！至此你已经成功学习完一个模型的完整使用。若你对平台功能想要更多地了解可具体参考对应的功能模块，同时平台提供了相应的教程来帮助您更好地理解模型的应用！我们也欢迎你加入到我们的社区贡献你的模型与想法，共同构建绿色开源社区！ 详细教程请参阅：（更多丰富教程与课程内容开发中，敬请期待！） 模型的推理 数据的预处理 模型的训练 模型的评估",
+            "h1h2Count": 7,
+            "preCount": 15,
+            "tableCount": 0,
+            "imgCount": 0,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [
+          "pip install modelscope",
+          "modelscope download --model=\"Qwen/Qwen2.5-0.5B-Instruct\" --local_dir ./model-dir",
+          "from modelscope import snapshot_download model_dir = snapshot_download(\"Qwen/Qwen2.5-0.5B-Instruct\")",
+          "git lfs install git clone https://www.modelscope.cn/Qwen/Qwen2.5-0.5B-Instruct.git",
+          "pip install transformers",
+          "from modelscope import AutoModelForCausalLM, AutoTokenizer model_name = \"Qwen/Qwen2.5-0.5B-Instruct\" model = AutoModelForCausalLM.from_pretrained( model_name, t",
+          "from modelscope.pipelines import pipeline word_segmentation = pipeline('word-segmentation',model='damo/nlp_structbert_word-segmentation_chinese-base')",
+          "from modelscope.pipelines import pipeline from modelscope.utils.constant import Tasks inference_pipeline = pipeline( task=Tasks.auto_speech_recognition, model='",
+          "from modelscope import AutoModelForCausalLM, AutoTokenizer model_name = \"Qwen/Qwen2.5-0.5B-Instruct\" model = AutoModelForCausalLM.from_pretrained( model_name, t",
+          "from diffusers import AutoPipelineForText2Image import torch from modelscope import snapshot_download model_dir = snapshot_download(\"AI-ModelScope/sdxl-turbo\") ",
+          "pip install ms-swift -U",
+          "# 22GB CUDA_VISIBLE_DEVICES=0 \\ swift sft \\ --model Qwen/Qwen2.5-7B-Instruct \\ --train_type lora \\ --dataset 'AI-ModelScope/alpaca-gpt4-data-zh#500' \\ 'AI-Model",
+          "CUDA_VISIBLE_DEVICES=0 \\ swift infer \\ --adapters output/vx-xxx/checkpoint-xxx \\ --stream true \\ --temperature 0 \\ --max_new_tokens 2048",
+          "export VLLM_USE_MODELSCOPE=True",
+          "vllm serve Qwen/Qwen2.5-7B-Instruct --enable-auto-tool-choice --tool-call-parser hermes"
+        ],
+        "tables": [],
+        "imgs": [
+          {
+            "src": "https://g.alicdn.com/code/npm/@alife/msc/0.2.13/assets/site/components/Nav/assets/news-BGVw6iAs.png",
+            "dataSrc": "",
+            "alt": "new",
+            "w": 28,
+            "h": 14,
+            "naturalWidth": 56,
+            "visible": true,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://g.alicdn.com/code/npm/@alife/msc/0.2.13/assets/site/components/Nav/assets/themeNav-CjYmLa0V.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 24,
+            "h": 24,
+            "naturalWidth": 48,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://g.alicdn.com/code/npm/@alife/msc/0.2.13/assets/site/components/Nav/assets/magicCubeIcon-D--atxnJ.png",
+            "dataSrc": "",
+            "alt": "Magic Cube",
+            "w": 18,
+            "h": 18,
+            "naturalWidth": 33,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEkAAAAmCAYAAACI0bZTAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAKeSURBVGiB7Zo9b9NAGICfc1y1Y36C+w9SBkpBSPEWtQywsDahZYeVqV1Y24WpKXV/AUWkVbdEQqLqAl6RkJqf4G58uH4ZmqDUvoRz+hGo7xnf81",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 73,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgOTAxLjc3IDEyMS4zMyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSIjMjcyNTRjIj48cGF0aCBkPSJNNDA3LjIzIDQyLjg1aC0xNi44MnY1Ni4wNkg0MzlWNDIuODV6bTE0Ljk1IDQzLjkyaC",
+            "dataSrc": "",
+            "alt": "",
+            "w": 220,
+            "h": 40,
+            "naturalWidth": 300,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "data:image/gif;base64,R0lGODlhQQBGAPf/ANRGK+XTzHu14/gJI3Soy/3kUv/naf12VrjY8vbi2tzr+TiR3NakVtZuM/oCG/l1NvZtOPlEKf///6mqk/79ltYzJvovGPM4Jvrl3f/zm/qUSP/cdfK3O/u+VuU7KOgLJcWodPm2bvjx7EaX3Dye8empODqY6Fih3fv8tvlYJfmUOv6rlP/6iv",
+            "dataSrc": "",
+            "alt": "",
+            "w": 20,
+            "h": 20,
+            "naturalWidth": 65,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAElUlEQVR42o3Ub2wTBRzG8e9dr9frrV3brWtXV1w2FmEI2xBQoxMElX+BSZAgqC/EaDAaRQy8QDHGYIy+WYIhRIOaCOGFigkJIwhOjPxZBGOGAoFtbIOtHWNr17XX9tper+e7BQIk/t4/nxdP8nsEy7",
+            "dataSrc": "",
+            "alt": "",
+            "w": 20,
+            "h": 20,
+            "naturalWidth": 20,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://g.alicdn.com/code/npm/@alife/msc/0.2.13/assets/site/components/Nav/assets/magicCubeCardBg_light-wfdGKKmD.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 728,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://g.alicdn.com/code/npm/@alife/msc/0.2.13/assets/site/components/Nav/assets/magicCubeIcon-D--atxnJ.png",
+            "dataSrc": "",
+            "alt": "Magic Cube",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 33,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://g.alicdn.com/code/npm/@alife/msc/0.2.13/assets/site/components/Nav/assets/magicCubeCardIcon-C-FEkfQw.png",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 236,
+            "visible": false,
+            "position": "absolute",
+            "float": "none"
+          },
+          {
+            "src": "https://g.alicdn.com/sail-web/maas/2.13.209/static/magicCubePopImgCn.75c16e9c.png",
+            "dataSrc": "",
+            "alt": "banner",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 664,
+            "visible": false,
+            "position": "relative",
+            "float": "none"
+          }
+        ],
+        "iframes": [
+          {
+            "src": "https://g.alicdn.com/platform/xdomain-storage/0.2.4/frame.html#%7B%22options%22%3A%7B%22emulateSession%22%3Atrue%2C%22pageTransitionTimeout%22%3A2000%2C%22sessionTimeout%22%3A86400000%7D%2C%22url%22%3",
+            "w": 0,
+            "h": 0
+          }
+        ],
+        "riskHits": [],
+        "lang": "zh-CN"
+      },
+      "elapsedMs": 8760,
+      "pageErrors": [],
+      "consoleErrorCount": 0,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-modelscope-quickstart.png"
+    },
+    {
+      "id": "wiki-markdown",
+      "category": "图文同排候选(百科浮动缩略图/信息框)",
+      "url": "https://zh.wikipedia.org/wiki/Markdown",
+      "collectedAt": "2026-12-25T17:28:36.277Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": null,
+      "htmlBytes": 188615,
+      "htmlSha256": "e1a94a34235deb04b223098ba364cd33447ce89f1fad37fa3adc2b07b7132390",
+      "info": {
+        "url": "chrome-error://chromewebdata/",
+        "title": "zh.wikipedia.org",
+        "h1": [
+          "无法访问此网站"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 110,
+        "bodyTextHead": "无法访问此网站 zh.wikipedia.org 的响应时间过长。 请试试以下办法： 检查网络连接 检查代理服务器和防火墙 运行 Windows 网络诊断 ERR_CONNECTION_TIMED_OUT 重新加载 详情",
+        "bodyTextTail": "无法访问此网站 zh.wikipedia.org 的响应时间过长。 请试试以下办法： 检查网络连接 检查代理服务器和防火墙 运行 Windows 网络诊断 ERR_CONNECTION_TIMED_OUT 重新加载 详情",
+        "scriptCount": 2,
+        "inlineScriptIds": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "无法访问此网站"
+          }
+        ],
+        "candidates": [],
+        "pres": [],
+        "tables": [],
+        "imgs": [
+          {
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABNEAAABkBAMAAABayruYAAAAJFBMVEUAAADa2tr/////9/e6urpTU1O5ubn39/f///9ZWVlfX1/z8/O/OctmAAAACXRSTlMA//////////ZO3iNwAAALPElEQVR4AezdwY6bShMF4GP6krX9Bqgk9kiI/SzyAAir9lnlFfL6N26OWh",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 1233,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACY4AAADCCAMAAADT9DSoAAAANlBMVEUAAADa2tr/////9/e5ubn39/dTU1P29vbv7+/+/v74+Pjw8PD///9ZWVlfX1/z8/P5+fn///9RgilMAAAAEnRSTlMA///////////////2////9gn80juWAAAR/UlEQVR4AezdAW+jOBPG8Q",
+            "dataSrc": "",
+            "alt": "",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 2446,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          }
+        ],
+        "iframes": [],
+        "riskHits": [],
+        "lang": "zh"
+      },
+      "elapsedMs": 43262,
+      "pageErrors": [],
+      "consoleErrorCount": 0,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-wiki-markdown.png"
+    },
+    {
+      "id": "mdn-css-float",
+      "category": "图文同排候选(CSS float/示例/代码)",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/float",
+      "collectedAt": "2026-12-25T17:29:21.976Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 263760,
+      "htmlSha256": "c1a57d50f0197657c6885be23787d9c05e93144f2fb09bb5b821072a5bb47e95",
+      "info": {
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Reference/Properties/float",
+        "title": "float - CSS：层叠样式表 | MDN",
+        "h1": [
+          "float"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 4897,
+        "bodyTextHead": "跳转到主要内容 跳转到搜索 HTML CSS JavaScript Web APIs All Learn Tools About Blog 面向开发者的 Web 技术 CSS：层叠样式表 CSS 参考 属性 float 此页面由社区从英文翻译而来。了解更多并加入 MDN Web Docs 社区。 View in English Always switch to English float 基线 广泛可用 float CSS 属性指定一个元素应沿其容器的左侧或右侧放置，允许文本和内联元素环绕它。该元素从网页的正常流动（文档流）中移除，但是仍然保持部分的流动性（与绝对定位相反）。 本文内容 尝试一下 语法 形式定义 形式语法 示例 规范 浏览器兼容性 参见 尝试一下 浮动元素是 float 的计算值非 none 的元素。 由于 float 意味着使用块布局，它在某些情况下会修改 display",
+        "bodyTextTail": "ew-* visibility white-space white-space-collapse widows width will-change word-break word-spacing wrap-inside writing-mode x y z-index zoom 选择器 关系选择器 伪类 伪元素 At 规则 Values 类型 函数 构建更美好互联网的蓝图。 MDN 关于 博客 Mozilla 招聘 与我们合作投放广告 MDN Plus 产品帮助 参与贡献 MDN 社区 社区资源 写作指南 MDN Discord MDN GitHub 主页 开发者 Web 技术 学习 Web 开发 指南 教程 术语表 Hacks 博客 网站隐私声明 遥测设置 法律声明 社区参与准则 本内容的部分版权归 mozilla.org 贡献者所有，©1998–2026。内容依据知识共享许可协议提供。",
+        "scriptCount": 7,
+        "inlineScriptIds": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "float"
+          },
+          {
+            "tag": "h2",
+            "text": "本文内容"
+          },
+          {
+            "tag": "h2",
+            "text": "尝试一下"
+          },
+          {
+            "tag": "h2",
+            "text": "语法"
+          },
+          {
+            "tag": "h3",
+            "text": "值"
+          },
+          {
+            "tag": "h2",
+            "text": "形式定义"
+          },
+          {
+            "tag": "h2",
+            "text": "形式语法"
+          },
+          {
+            "tag": "h2",
+            "text": "示例"
+          },
+          {
+            "tag": "h3",
+            "text": "浮动元素是如何定位的"
+          },
+          {
+            "tag": "h3",
+            "text": "清除浮动"
+          },
+          {
+            "tag": "h2",
+            "text": "规范"
+          },
+          {
+            "tag": "h2",
+            "text": "浏览器兼容性"
+          },
+          {
+            "tag": "h2",
+            "text": "参见"
+          },
+          {
+            "tag": "h2",
+            "text": "帮助改进 MDN"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "main",
+            "id": "content",
+            "cls": "layout__content",
+            "tag": "main",
+            "visible": false,
+            "textChars": 2287,
+            "textHead": "此页面由社区从英文翻译而来。了解更多并加入 MDN Web Docs 社区。 View in English Always switch to English float 基线 广泛可用 float CSS 属性指定一个元素应沿其容器的左侧或右侧放置，允许文本和内联元素环绕它。该元素从网页的正常流动（文档流）中移除，但是仍然保持部分的流动性（与绝对定位相反）。 本文内容 尝试一下 语法 形式定义 形式语法 示例 规范 浏览器兼容性 参见 尝试一下 浮动元素是 float 的计",
+            "textTail": "示例。 规范 规范 Cascading Style Sheets Level 2 # propdef-float CSS Logical Properties and Values Module Level 1 # float-clear 浏览器兼容性 参见 区块格式化上下文 使用 clear 强制元素移至浮动元素下方。 帮助改进 MDN 了解如何参与贡献 此页面最后更新于 2025年11月10日，由 MDN 贡献者更新。 在 GitHub 上查看此页面 • 报告此内容的问题",
+            "h1h2Count": 11,
+            "preCount": 1,
+            "tableCount": 3,
+            "imgCount": 0,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [
+          "float = block-start | block-end | inline-start | inline-end | snap-block | <snap-block()> | snap-inline | <snap-inline()> | left | right | top | bottom | none |"
+        ],
+        "tables": [
+          {
+            "rows": 15,
+            "head": [
+              "指定值",
+              "计算值",
+              "inline",
+              "block"
+            ]
+          },
+          {
+            "rows": 5,
+            "head": [
+              "初始值",
+              "none",
+              "适用元素",
+              "是否是继承属性",
+              "计算值",
+              "动画类型"
+            ]
+          },
+          {
+            "rows": 3,
+            "head": [
+              "规范",
+              "Cascading Style Sheets Level 2 # propdef-float"
+            ]
+          }
+        ],
+        "imgs": [],
+        "iframes": [],
+        "riskHits": [],
+        "lang": "zh-CN"
+      },
+      "elapsedMs": 4335,
+      "pageErrors": [],
+      "consoleErrorCount": 0,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-mdn-css-float.png"
+    },
+    {
+      "id": "mdn-http-status",
+      "category": "大表参考候选(HTTP状态码表)",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Status",
+      "collectedAt": "2026-12-25T17:29:28.801Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 151913,
+      "htmlSha256": "4bf698035867cff845c4be42e6641655a5a7e91e61709dba550d37e9c607d0b4",
+      "info": {
+        "url": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Status",
+        "title": "HTTP 响应状态码 - HTTP | MDN",
+        "h1": [
+          "HTTP 响应状态码"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 7393,
+        "bodyTextHead": "跳转到主要内容 跳转到搜索 HTML CSS JavaScript Web APIs All Learn Tools About Blog 面向开发者的 Web 技术 HTTP 参考 HTTP 响应状态码 此页面由社区从英文翻译而来。了解更多并加入 MDN Web Docs 社区。 View in English Always switch to English HTTP 响应状态码 HTTP 响应状态码用来表明特定 HTTP 请求是否成功完成。 响应被归为以下五大类： 信息响应 (100–199) 成功响应 (200–299) 重定向消息 (300–399) 客户端错误响应 (400–499) 服务端错误响应 (500–599) 以下状态码由 section 10 of RFC 2616定义。你可以在RFC 7231中找到更新后的规范。 备注：如果你收到的响应不在 此列表 中，则它为非标",
+        "bodyTextTail": "HTTP Version Not Supported 506 Variant Also Negotiates 507 Insufficient Storage 508 Loop Detected 510 Not Extended 511 Network Authentication Required CSP 指令 权限策略指令 HTTP 资源与规范 构建更美好互联网的蓝图。 MDN 关于 博客 Mozilla 招聘 与我们合作投放广告 MDN Plus 产品帮助 参与贡献 MDN 社区 社区资源 写作指南 MDN Discord MDN GitHub 主页 开发者 Web 技术 学习 Web 开发 指南 教程 术语表 Hacks 博客 网站隐私声明 遥测设置 法律声明 社区参与准则 本内容的部分版权归 mozilla.org 贡献者所有，©1998–2026。内容依据知识共享许可协议提供。",
+        "scriptCount": 6,
+        "inlineScriptIds": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "HTTP 响应状态码"
+          },
+          {
+            "tag": "h2",
+            "text": "本文内容"
+          },
+          {
+            "tag": "h2",
+            "text": "信息响应"
+          },
+          {
+            "tag": "h2",
+            "text": "成功响应"
+          },
+          {
+            "tag": "h2",
+            "text": "重定向消息"
+          },
+          {
+            "tag": "h2",
+            "text": "客户端错误响应"
+          },
+          {
+            "tag": "h2",
+            "text": "服务端错误响应"
+          },
+          {
+            "tag": "h2",
+            "text": "浏览器兼容性"
+          },
+          {
+            "tag": "h2",
+            "text": "参见"
+          },
+          {
+            "tag": "h2",
+            "text": "帮助改进 MDN"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "main",
+            "id": "content",
+            "cls": "layout__content",
+            "tag": "main",
+            "visible": false,
+            "textChars": 5450,
+            "textHead": "此页面由社区从英文翻译而来。了解更多并加入 MDN Web Docs 社区。 View in English Always switch to English HTTP 响应状态码 HTTP 响应状态码用来表明特定 HTTP 请求是否成功完成。 响应被归为以下五大类： 信息响应 (100–199) 成功响应 (200–299) 重定向消息 (300–399) 客户端错误响应 (400–499) 服务端错误响应 (500–599) 以下状态码由 section 10 of RF",
+            "textTail": "tended 服务器需要对请求进行进一步扩展才能完成请求。 511 Network Authentication Required 指示客户端需要进行身份验证才能获得网络访问权限。 浏览器兼容性 参见 维基百科上的 HTTP 状态码 IANA HTTP 状态码官方注册表 rfc4918“102 Processing”移除说明 帮助改进 MDN 了解如何参与贡献 此页面最后更新于 2026年9月7日，由 MDN 贡献者更新。 在 GitHub 上查看此页面 • 报告此内容的问题",
+            "h1h2Count": 10,
+            "preCount": 0,
+            "tableCount": 0,
+            "imgCount": 0,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [],
+        "tables": [],
+        "imgs": [],
+        "iframes": [],
+        "riskHits": [],
+        "lang": "zh-CN"
+      },
+      "elapsedMs": 4287,
+      "pageErrors": [],
+      "consoleErrorCount": 0,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-mdn-http-status.png"
+    },
+    {
+      "id": "owid-charts",
+      "category": "图表页面候选(OWID数据图表与正文)",
+      "url": "https://ourworldindata.org/energy",
+      "collectedAt": "2026-12-25T17:29:35.508Z",
+      "entry": "direct-browser-original-page",
+      "ok": true,
+      "httpStatus": 200,
+      "htmlBytes": 254807,
+      "htmlSha256": "a1b13ce0da540a0d67c40b9b1f08bd447fe8c43281683baf6d9af2c4cd4b79c9",
+      "info": {
+        "url": "https://ourworldindata.org/energy",
+        "title": "Energy | Our World in Data",
+        "h1": [
+          "Energy",
+          "Explore the data",
+          "Research & Writing",
+          "All Charts on Energy(439 charts)"
+        ],
+        "readyState": "complete",
+        "bodyTextChars": 14208,
+        "bodyTextHead": "Our World in Data Browse by topic Data Latest Resources About Subscribe Donate Energy By Hannah Ritchie, Pablo Rosado, and Max Roser Cite this work Reuse this work Introduction Research & Writing Charts The world lacks a safe, low-carbon, and cheap large-scale energy infrastructure. Until we scale up such an energy infrastructure, the world will continue to face two energy problems: hundreds of mi",
+        "bodyTextTail": " Reject optional cookies Accept optional cookies We use a small number of cookies and similar technologies to make our website work. Some of these are essential and can't be switched off. Other optional cookies help us better understand how our website is used — by accepting these, you can help us improve our publication for everyone. Read more in our Privacy Policy or manage your cookie settings.",
+        "scriptCount": 12,
+        "inlineScriptIds": [],
+        "headings": [
+          {
+            "tag": "h1",
+            "text": "Energy"
+          },
+          {
+            "tag": "h3",
+            "text": "Interested in this topic?"
+          },
+          {
+            "tag": "h1",
+            "text": "Explore the data"
+          },
+          {
+            "tag": "h2",
+            "text": "Primary energy use and sources"
+          },
+          {
+            "tag": "h2",
+            "text": "Electricity generation and sources"
+          },
+          {
+            "tag": "h1",
+            "text": "Research & Writing"
+          },
+          {
+            "tag": "h3",
+            "text": "The world’s energy problem"
+          },
+          {
+            "tag": "h3",
+            "text": "What are the safest and cleanest sources of energy?"
+          },
+          {
+            "tag": "h3",
+            "text": "Why did renewables become so cheap so fast?"
+          },
+          {
+            "tag": "h2",
+            "text": "Overview Articles on Energy"
+          },
+          {
+            "tag": "h3",
+            "text": "Access to Energy"
+          },
+          {
+            "tag": "h3",
+            "text": "Energy Production and Consumption"
+          },
+          {
+            "tag": "h3",
+            "text": "Electricity Mix"
+          },
+          {
+            "tag": "h3",
+            "text": "Energy Mix"
+          },
+          {
+            "tag": "h3",
+            "text": "Fossil Fuels"
+          },
+          {
+            "tag": "h3",
+            "text": "Renewable Energy"
+          },
+          {
+            "tag": "h3",
+            "text": "Nuclear Energy"
+          },
+          {
+            "tag": "h3",
+            "text": "Energy Country Profiles"
+          },
+          {
+            "tag": "h2",
+            "text": "Energy Access and Consumption"
+          },
+          {
+            "tag": "h3",
+            "text": "How much energy do data centers and artificial intelligence use?"
+          },
+          {
+            "tag": "h3",
+            "text": "Energy poverty and indoor air pollution: a problem as old as humanity that we can end within our lifetime"
+          },
+          {
+            "tag": "h3",
+            "text": "The number of people without electricity more than halved over the last 20 years"
+          },
+          {
+            "tag": "h3",
+            "text": "How many people do not have access to clean fuels for cooking?"
+          },
+          {
+            "tag": "h3",
+            "text": "Global comparison: how much energy do people consume?"
+          },
+          {
+            "tag": "h3",
+            "text": "The ‘Energy Ladder’: What energy sources do people on different incomes rely on?"
+          },
+          {
+            "tag": "h2",
+            "text": "Energy Sources and Transitions"
+          },
+          {
+            "tag": "h3",
+            "text": "Could biofuels meet demand for global aviation?"
+          },
+          {
+            "tag": "h3",
+            "text": "Putting solar panels on land used for biofuels would produce enough electricity for all cars and trucks to go electric"
+          },
+          {
+            "tag": "h3",
+            "text": "Tracking global data on electric vehicles"
+          },
+          {
+            "tag": "h3",
+            "text": "Decarbonizing electricity is only one step towards a low-carbon energy system"
+          },
+          {
+            "tag": "h3",
+            "text": "How have the world’s energy sources changed over the last two centuries?"
+          },
+          {
+            "tag": "h3",
+            "text": "Is the world making progress in decarbonizing energy?"
+          },
+          {
+            "tag": "h3",
+            "text": "A number of countries have decoupled economic growth from energy use, even if we take offshored production into account"
+          },
+          {
+            "tag": "h3",
+            "text": "How much energy do countries consume when we take offshoring into account?"
+          },
+          {
+            "tag": "h3",
+            "text": "Which countries get the most electricity from low-carbon sources?"
+          },
+          {
+            "tag": "h3",
+            "text": "When will countries phase out coal power?"
+          },
+          {
+            "tag": "h2",
+            "text": "Energy Prices and Impacts"
+          },
+          {
+            "tag": "h3",
+            "text": "Battery costs have declined by 99% in the last three decades, making electrified transport a reality"
+          },
+          {
+            "tag": "h3",
+            "text": "Four minutes of air conditioning"
+          },
+          {
+            "tag": "h3",
+            "text": "How much in subsidies do fossil fuels receive?"
+          },
+          {
+            "tag": "h3",
+            "text": "Air conditioning causes around 3% of greenhouse gas emissions. How will this change in the future?"
+          },
+          {
+            "tag": "h3",
+            "text": "Why did renewables become so cheap so fast?"
+          },
+          {
+            "tag": "h3",
+            "text": "How does the land use of different electricity sources compare?"
+          },
+          {
+            "tag": "h3",
+            "text": "What are the safest and cleanest sources of energy?"
+          },
+          {
+            "tag": "h3",
+            "text": "What was the death toll from Chernobyl and Fukushima?"
+          },
+          {
+            "tag": "h2",
+            "text": "More Key Articles on Energy"
+          },
+          {
+            "tag": "h3",
+            "text": "How primary energy is measured has changed across our charts"
+          },
+          {
+            "tag": "h3",
+            "text": "Definition: Access to Electricity"
+          },
+          {
+            "tag": "h3",
+            "text": "Missing data on energy: our list of datasets that are needed but are not available"
+          },
+          {
+            "tag": "h3",
+            "text": "Primary, secondary, final, and useful energy: Why are there different ways of measuring energy?"
+          },
+          {
+            "tag": "h2",
+            "text": "Country Profiles"
+          },
+          {
+            "tag": "h1",
+            "text": "All Charts on Energy(439 charts)"
+          },
+          {
+            "tag": "h3",
+            "text": "Cite this work"
+          },
+          {
+            "tag": "h3",
+            "text": "Reuse this work freely"
+          },
+          {
+            "tag": "h2",
+            "text": "Cookies help us build a better website"
+          }
+        ],
+        "candidates": [
+          {
+            "selector": "article",
+            "id": "",
+            "cls": "centered-article-container grid grid-cols-12-full-width centered-article-container--heading-variant-light centered-artic",
+            "tag": "article",
+            "visible": true,
+            "textChars": 12731,
+            "textHead": "Energy By Hannah Ritchie, Pablo Rosado, and Max Roser Cite this work Reuse this work Introduction Research & Writing Charts The world lacks a safe, low-carbon, and cheap large-scale energy infrastructure. Until we scale up such an energy in",
+            "textTail": "d-party authors. We will always indicate the original source of the data in our documentation, so you should always check the license of any such third-party data before use and redistribution. All of our charts can be embedded in any site.",
+            "h1h2Count": 12,
+            "preCount": 2,
+            "tableCount": 0,
+            "imgCount": 94,
+            "iframeCount": 0
+          }
+        ],
+        "pres": [
+          "Hannah Ritchie, Pablo Rosado, and Max Roser (2023) - “Energy” Published online at OurWorldinData.org. Retrieved from: 'https://ourworldindata.org/energy' [Onlin",
+          "@article{owid-energy, author = {Hannah Ritchie and Pablo Rosado and Max Roser}, title = {Energy}, journal = {Our World in Data}, year = {2023}, note = {https://"
+        ],
+        "tables": [],
+        "imgs": [
+          {
+            "src": "/oms-logo.svg",
+            "dataSrc": "",
+            "alt": "Oxford Martin School logo",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "/oxford-logo.svg",
+            "dataSrc": "",
+            "alt": "University of Oxford logo",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "/gcdl-logo.svg",
+            "dataSrc": "",
+            "alt": "Global Change Data Lab logo",
+            "w": 0,
+            "h": 0,
+            "naturalWidth": 0,
+            "visible": false,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/509eaec5-f874-4303-9530-fa86189ab600/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 628,
+            "h": 329,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9d3d3477-c865-4390-5705-f366c5308300/w=2256",
+            "dataSrc": "",
+            "alt": "Featured image",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/3c2e8596-cb73-42e6-7f3b-c85258016c00/w=1962",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/7769b520-bb70-4474-5aef-110bcfc08100/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/92064dc3-629b-4e44-0e04-933654df5400/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/41009c07-17e0-48fd-585d-e5d6e3838e00/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/4fc7eb86-4666-4efd-6e13-7274a9499000/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/bbe92ef5-80d8-4585-62b3-a8ab4c04c200/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/40db2df9-427e-4185-43e0-a3377fbe6f00/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/2367228b-984d-4434-0913-3752ed5d8600/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/b3c80996-0668-4635-450c-5c9a9d91f600/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/1bda728d-dc32-4ca7-32f8-dcb5be9a4b00/w=1200",
+            "dataSrc": "",
+            "alt": "Featured image",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/36f19eea-f9df-437e-7aeb-c0a16bc0e100/w=1200",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/8b97ed62-575a-4d3f-f3a5-ffa74e4e2500/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/215a5e68-8999-477f-62e4-ff561a79ac00/w=1143",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/8738d783-f868-44d2-62f2-52426e4a0500/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/fcd40345-c303-42b7-2c7b-efe95cd3ad00/w=3532",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/419676cb-a931-41ff-3fde-d93748a5e900/w=2400",
+            "dataSrc": "",
+            "alt": "Featured image",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9f05d67d-0d16-4494-86fd-23f5c563c200/w=2400",
+            "dataSrc": "",
+            "alt": "Featured image",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/c0afcd62-08bd-4899-8081-5850b823d500/w=5000",
+            "dataSrc": "",
+            "alt": "Thumbnail",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/2f36da02-c134-4a1d-c90b-08de253b9000/w=2142",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/9c79fbfb-55dd-42fc-7c3f-337da9f08500/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/3fbfad7d-1d92-44a5-3cc1-08abb7129400/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/2225c4b6-9d25-4850-ebf9-3eb899c89600/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/8202eb65-6d68-4dd2-3aaf-753bf2b25a00/w=5000",
+            "dataSrc": "",
+            "alt": "Thumbnail",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/8dd59b9c-68b3-4e8e-ab76-903531d2de00/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          },
+          {
+            "src": "https://ourworldindata.org/cdn-cgi/imagedelivery/qLq-8BTgXU8yG0N6HnOy8g/e5696ff0-e0b6-4939-745c-be0403d19e00/w=1600",
+            "dataSrc": "",
+            "alt": "",
+            "w": 302,
+            "h": 158,
+            "naturalWidth": 0,
+            "visible": true,
+            "position": "static",
+            "float": "none"
+          }
+        ],
+        "iframes": [],
+        "riskHits": [],
+        "lang": "en"
+      },
+      "elapsedMs": 12049,
+      "pageErrors": [],
+      "consoleErrorCount": 0,
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\original-owid-charts.png"
+    }
+  ]
+}

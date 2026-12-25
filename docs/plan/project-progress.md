@@ -6,15 +6,16 @@
 
 | 交付线 / 版本 | 能试什么、从哪里进入 | 预期结果 | 已知限制 / 待决定事项 | 下一验收节点 | 依据 / 更新时间 |
 |---|---|---|---|---|---|
-| M1 / v1.0.0（步骤 1-2～7 均已验收通过；当前停在步骤 8 门控前） | 可试用入口：`http://127.0.0.1:18080`（同源托管最新 `web/dist` 交付形态）与 `http://127.0.0.1:5180`（开发代理形态）双在线。原型见 [index.html](../prototype/index.html) | 步骤 1-2、3、4、5A、5B、5C、5D、6（生效整合实现基线 [M1-6-r2](#m1-6-r2)）与步骤 7（生效系统联调基线 [M1-7-r1](#m1-7-r1)，含 `Bug-005`/`Bug-006` 修复）均 `已完成 + 已通过`；累计任务池 **44/52 已完成**；步骤 8～9 保持 `待启动 + 未提交` | ① 步骤 8（系统测试，8 个任务 `T-045`～`T-052`）未获启动授权，不自动开始；② 步骤 7 联调成果与全部文档改动未获 Git 提交/推送授权，`HEAD` 与 `origin/main` 均为 `491221b` | 步骤 8 待用户明确指令「进入步骤 8」或「启动步骤 8」后启动（如需先将步骤 7 成果提交推送 Git，请一并说明） | 2026-12-26 01:11:43（UTC+8）用户原话「验收通过 M1-7-r1」，依据 [M1-7-r1](#m1-7-r1) |
+| M1 / v1.0.0（步骤 1-2～6 历史已验收通过；步骤 7 修订候选 `M1-7-r3` 待用户 L3 复验） | 可直接打开试用：`http://127.0.0.1:18080`（标准 `python -m app` 单进程实例，同源托管含全部本轮修复的最新 `web/dist`）与 `http://127.0.0.1:5180`（Vite dev HMR）双在线。原型见 [index.html](../prototype/index.html) | 步骤 1-2、3、4、5A、5B、5C、5D、6 历史已通过结论与快照保留（`CHG-20261226-01` 对应 PRD v0.8 / 架构 v1.3 / ADR-006 候选修订统一随 [M1-7-r3](#m1-7-r3) 提请 L3 一并确认）；步骤 7 首提 `M1-7-r1` 历史通过保留；`M1-7-r2` 未获 L3 失效（快照保留），现完成纯 SPA URL 浏览器真实渲染直转与格式层级一致性联调及 `Bug-007`～`Bug-022` 修复，步骤 7 修订为 **`待验收 + 待结论`**、候选 [M1-7-r3](#m1-7-r3)，`T-043`/`T-044` 均 `已完成`（任务池恢复 **44/52 已完成**）；步骤 8～9 恢复 `待启动 + 未提交`（未启动） | ① 纯 CSR SPA（钉钉 API、ModelScope）现在**仅粘贴 URL**即可经本机 Chrome 渲染回退直出正文/代码（约 6.5～7.8s API 耗时，仍走前端 Turndown），回退失败或本机无 Chrome 时仍退回原空壳告警与一键文件导入；② 需登录态的 SPA 页面（无头实例不带用户 Cookie）仍建议浏览器另存文件导入；③ 步骤 8 整版测试未获启动授权；④ 本轮改动未获 Git `commit`/`push` 授权（`HEAD` 与 `origin/main` 均为 `b3f31fb`） | 请用户试用并给出步骤 7 修订结论：认可回复 **「验收通过 M1-7-r3」**（或「验收通过步骤 7」），本条 L3 同时确认 `CHG-20261226-01` 对应的 PRD v0.8、架构 v1.3 与 ADR-006 修订 | 2026-12-26 03:12（UTC+8）提交 `M1-7-r3` 待 L3 复验 |
 
-**Agent 接手**：仓库根指引见 [README.md](../../README.md)。先读 `docs/rules/project-rules.md` 与本页「当前入口」「待办与下一步总览」。**步骤 1-2、3、4、5A、5B、5C（`M1-5C-r2`）、5D（`M1-5D-r2`）、6（`M1-6-r2`）与 7（[M1-7-r1](#m1-7-r1)）均已 `已完成 + 已通过`**；步骤 7 候选 `M1-7-r1` 于 2026-12-26 01:11:43（UTC+8）获用户明确原话「验收通过 M1-7-r1」L3 通过，归档验收生效快照 `accepted-snapshot/` 与 L3 核验报告，提交时 `submission-snapshot/` 原字节未动。当前生效基线：系统联调基线 `M1-7-r1`（在整合实现基线 `M1-6-r2` 之上叠加联调最小修复 `Bug-005`/`Bug-006`）；累计任务池 **44/52 已完成**；步骤 8～9 保持 `待启动 + 未提交`（`T-045`～`T-052` 共 8 个任务 `待开发`）。后端标准启动命令 **`uv run --locked python -m app`**（`server/`）；当前 `18080`（同源托管最新 `web/dist`）与 `5180`（Vite dev）均在线健康。浏览器联调统一使用 CDP `Target.createBrowserContext({ disposeOnDetach: true })` 显式隔离上下文。**授权边界**：本轮用户原话「验收通过 M1-7-r1」仅为 L3 验收通过结论，**不包含**启动步骤 8 的授权，**不包含**对步骤 7 未提交改动的 Git `add`/`commit`/`push` 授权。
+**Agent 接手**：仓库根指引见 [README.md](../../README.md)。先读 `docs/rules/project-rules.md` 与本页「当前入口」「待办与下一步总览」。步骤 1-2、3、4、5A、5B、5C（`M1-5C-r2`）、5D（`M1-5D-r2`）、6（`M1-6-r2`）历史已通过结论与快照保留；步骤 7 首提 `M1-7-r1` 于 2026-12-26 01:11:43（UTC+8）获用户 L3 通过并随 `b3f31fb` 提交推送（历史快照与结论保留）。按用户 `/goal` 补充目标口径「网页看到的主要内容与转化后的 markdown 要一致、格式层级尽量一致」，前一未获 L3 的 `M1-7-r2` 已失效（快照保留、口令作废）；当前修订候选 **`[M1-7-r3](#m1-7-r3)`（`待验收 + 待结论`）** 已完成全部 L1/L2 验证：`T-043`/`T-044` 均 `已完成`（任务池 **44/52**），步骤 8～9 `待启动 + 未提交`（任务 `待开发`）。本轮按用户目标授权落地 `CHG-20261226-01` 与 `ADR-006`（PRD `v0.8`、架构 `v1.3`、契约 5.3 行为口径修订统一随 `M1-7-r3` 提请 L3 一并确认），测试先行闭环 `Bug-020`～`Bug-022`（连同此前 `Bug-007`～`Bug-019` 全部 `已解决`）。后端标准启动命令 **`uv run --locked python -m app`**（`server/`）；当前在线 `18080` 为标准入口 `python -m app` 单进程实例（运行最终代码并托管最新 `web/dist`；因本机 `--reload` 复现 T-039 热替换挂起边界而不再用 `--reload`），`5180`（Vite dev HMR）在线。浏览器验证统一使用无痕隔离上下文。**授权边界**：`M1-7-r3` 未经用户 L3 通过前不得代签或自动进入步骤 8；未执行 Git `add`/`commit`/`push`。
 
 ## 待办与下一步总览
 
 | 类型 | 编号 | 一句话 | 对下一步的影响 | 链接 |
 |---|---|---|---|---|
-| 任务 | 步骤 8（待授权启动） | 步骤 7 `M1-7-r1` 已 `已完成 + 已通过`（累计 **44/52**），当前无进行中开发任务，停在步骤 8 门控前 | 步骤 8（系统测试：先建 `test-plan.md`/`test-cases.md` 再按用例执行）须用户另行明确授权后启动；若需先提交推送步骤 7 成果，请用户明确说明 | [STEP-8.md](tasks/M1/STEP-8.md) 与 [M1-7-r1](#m1-7-r1) 验收记录 |
+| 验收 | 步骤 7 修订候选 [M1-7-r3](#m1-7-r3)（待用户 L3 复验） | 纯 SPA 钉钉/ModelScope 仅粘贴 URL 经本机 Chrome 渲染回退直出完整正文与代码，`Bug-020`～`Bug-022` 格式瑕疵修复；7 URL 直抓 + 2 MHTML 双入口 18/18、层级/顺序、T-043 8/8、契约 79/79 与全量门控全部通过 | 当前无 Agent 可独立推进的同轮必验工作；等待用户对 `M1-7-r3` 的 L3 结论（含 `CHG-20261226-01` 对应 PRD v0.8/架构 v1.3/ADR-006 确认）；步骤 8 与 Git 提交推送仍需另行授权 | [M1-7-r3](#m1-7-r3) 与 [STEP-7.md](tasks/M1/STEP-7.md) |
+| 变更 | CHG-20261226-01 | SPA 空壳 URL 本机浏览器渲染回退抓取与页面可见正文/格式层级一致（PRD v0.8 / 架构 v1.3 / ADR-006 / 契约 5.3 行为口径） | 已实施并通过 L1/L2；生效 L3 确认随 `M1-7-r3` 一并进行（通过前 ADR-006 保持 `提议`） | [功能变更.md](../tech/功能变更.md) 与 [ADR-006](../tech/arch/ADR-006-SPA空壳本机浏览器渲染回退抓取.md) |
 | 候选诉求 | TODO-001 | 探针含 `disabled` 属性 checkbox 在 `smart` 流水线 Markdown 中输出普通列表文本而非 `- [x]` 的既有现象定位与契约核对（Vite 7/8 输出一致，非升级回归） | 仅登记候选、未评估未授权；不因此改动业务代码或改变当前阶段状态，待用户决定是否排期核查 | [todo.md](todo.md) |
 | 候选诉求 | TODO-002 | 入口 JS 单 chunk（minified 约 775 KB、>500 kB 构建提示）是否用 `rolldownOptions.output.codeSplitting` 手工分包（当前 gzip 预算余量充足） | 仅建议项，保持 `vite.config.ts` 不动；建议留待步骤 8 `T-048` 性能实测或用户提出优化诉求时再评估 | [todo.md](todo.md) |
 | 候选诉求 | TODO-003 | 本机多版本 Node 下避免误用 `D:\.nodejs\pnpm.exe`（绑 Node 22.14）的统一启动/测试辅助脚本封装候选 | 当前已在 `README.md`/`dev-info.md` 以完整命令规避；是否封装 `scripts/` 脚本待用户决定（未建脚本任务） | [todo.md](todo.md) |
@@ -29,7 +30,7 @@
 | 开始日期 | 2026-12-23（UTC+8） |
 | 预计结束 | 待定（不预设无依据日历日期，按任务依赖顺序与阶段验收门控推进） |
 | 交付基线 | 首轮开发中；当前已验收生效基线：PRD v0.7、技术架构 v1.2（`M1-3-r3`，2026-12-25 用户「验收通过 M1-3-r3」正式生效；非构建工具链子项承 `M1-3-r2` v1.1，历史记录保留）、`api-contract.md` v1.2（第 1～5 节与数据字典承 v1.1 原文、第 6 节随 `M1-5B-r2` 生效）与原型设计基线 `M1-5B-r2`、前端实现基线 5C（`M1-5C-r1`）、后端实现基线 5D（`M1-5D-r1`） |
-| 最后更新 | 2026-12-26 01:11:43（UTC+8） |
+| 最后更新 | 2026-12-26 03:12（UTC+8） |
 
 ## 里程碑概览
 
@@ -39,19 +40,78 @@
 
 | 阶段/切片 | 名称 | 状态 | 验收状态 | 当前修订或依据 |
 |----------|------|------|---------|----------------|
-| 1-2 | PRD | 已完成 | 已通过 | [M1-1-2-r7](#m1-1-2-r7)（PRD v0.7 定稿冻结，2026-12-23 用户明确“验收通过，进入步骤3”） |
-| 3 | 技术架构 | 已完成 | 已通过 | [M1-3-r3](#m1-3-r3)（2026-12-25 17:38（UTC+8） 用户明确原话「验收通过 M1-3-r3」：前端构建工具链 Vite 8.4.6 等精确版本与 engines.node >=22.22.2 修订正式生效，技术架构 v1.2 与 ADR-005（已接受）成为当前步骤 3 基线；已验收历史修订 [M1-3-r2](#m1-3-r2) 的结论与快照原样保留） |
+| 1-2 | PRD | 已完成 | 已通过 | [M1-1-2-r7](#m1-1-2-r7)（PRD v0.7 定稿冻结 L3 结论与快照保留）；按用户 `/goal` 新目标口径登记的 `CHG-20261226-01` 叠加修订（PRD `v0.8`）统一随步骤 7 [M1-7-r3](#m1-7-r3) 一并提交用户 L3 确认 |
+| 3 | 技术架构 | 已完成 | 已通过 | [M1-3-r3](#m1-3-r3)（`v1.2` 已验收基线，结论与快照保留）与 [M1-3-r2](#m1-3-r2)；`CHG-20261226-01` 叠加修订（架构 `v1.3` 候选与 `ADR-006` 提议状态）统一随 [M1-7-r3](#m1-7-r3) 一并提交用户 L3 确认 |
 | 4 | 任务拆解 | 已完成 | 已通过 | [M1-4-r2](#m1-4-r2)（2026-12-24 18:38 验收通过）；本轮仅升级既有依赖精确版本，任务总数 52、各任务范围、验收点与依赖图均不变，确认不受影响，保留原已通过结论 |
 | 5A | 前端原型 | 已完成 | 已通过 | [M1-5A-r3](#m1-5a-r3)（2026-12-24 23:55 用户视觉验收通过：技术图纸/仪器面板方向美化，交互 76/76 两轮连续通过、对比度 22/22、16 项零溢出；唯一权威入口 `docs/prototype/index.md`，accepted-snapshot 与持久证据归档于 `docs/test/evidence/M1/M1-5A-r3/`）；5A 为纯静态 HTML/CSS/JS 原型，不经 Vite 构建，本轮前端构建工具链升级不影响其交付物与运行方式，保留原已通过结论 |
 | 5B | 前端细化/契约 | 已完成 | 已通过 | [M1-5B-r2](#m1-5b-r2)（2026-12-25 10:18 用户明确原话「验收通过 5B」：`M1-5B-r1` 经复核失效后由 r2 修复 R-1～R-6 并验收通过；设计基线与契约 v1.2 第 6 节正式生效，验收快照 `docs/test/evidence/M1/M1-5B-r2/accepted-snapshot/`）；5B 原型同为不经 Vite 的纯静态资产，API 契约 v1.2 字段与交互规则本轮零改动，确认不受影响，保留原已通过结论 |
 | 5C | 前端实现 | 已完成 | 已通过 | 当前生效修订 [M1-5C-r2](#m1-5c-r2)（2026-12-25 22:06:50（UTC+8）用户明确原话「验收通过 M1-5C-r2，并提交推送」：`Bug-002` 健康轮询修复后的 5C 修订正式 `已完成 + 已通过`，成为当前生效前端实现基线；21 个 5C 任务全部 `已完成`、累计 39/52，前端 tsc/eslint/Vitest 179/179 与 Chrome 无痕实测通过；不可变提交快照 `submission-snapshot/` 与验收生效快照 `docs/test/evidence/M1/M1-5C-r2/accepted-snapshot/` 均已归档并随本次指令本地提交推送；历史 [M1-5C-r1](#m1-5c-r1) 原已通过结论与快照原样保留） |
 | 5D | 后端实现 | 已完成 | 已通过 | 当前生效修订 [M1-5D-r2](#m1-5d-r2)（2026-12-25 21:47:52（UTC+8）用户明确原话「验收通过 M1-5D-r2」：`Bug-001` 修复后的 5D 修订正式 `已完成 + 已通过`，成为当前生效后端实现基线；含标准启动入口 `python -m app` 监听 `W2M_HOST`/`W2M_PORT` 与按实际生效地址告警、12 个 5D 任务全部完成、后端 198/198 与 5 接口 + SPA 同源托管上线；不可变提交快照 `submission-snapshot/` 与验收生效快照 `docs/test/evidence/M1/M1-5D-r2/accepted-snapshot/` 均已归档。历史 [M1-5D-r1](#m1-5d-r1) 原已通过结论与快照原样保留） |
 | 6 | 整合 | 已完成 | 已通过 | 当前生效整合实现基线 [M1-6-r2](#m1-6-r2)：于 2026-12-26 00:03:32（UTC+8）经用户明确原话「验收通过 M1-6-r2」L3 验收通过，转为 `已完成 + 已通过` 并归档验收生效快照 `accepted-snapshot/` 与 L3 核验报告（首提 [M1-6-r1](#m1-6-r1) 因 `Bug-004` 未通过的历史结论与原字节快照保留）。`T-040`/`T-041`/`T-042` 全部 `已完成`（任务池 **42/52**）。步骤 1-2、3、4、5A、5B、5C、5D 与步骤 6 全部 `已完成 + 已通过`，当前无待验收阶段；步骤 7～9 保持 `待启动 + 未提交`，未获启动授权 |
-| 7 | 联调 | 已完成 | 已通过 | 系统联调生效基线 [M1-7-r1](#m1-7-r1)：于 2026-12-26 01:11:43（UTC+8）经用户明确原话「验收通过 M1-7-r1」L3 验收通过，转为 `已完成 + 已通过` 并归档 `accepted-snapshot/` 与 L3 核验报告（提交时 `submission-snapshot/` 原字节保留）。`T-043`/`T-044` 均 `已完成`（任务池 **44/52**），含联调缺陷 `Bug-005`/`Bug-006` 修复。步骤 1-2～7 全部 `已完成 + 已通过`，当前无待验收阶段；步骤 8～9 保持 `待启动 + 未提交`（未获启动授权） |
-| 8 | 测试 | 待启动 | 未提交 | 尚未启动（原 `待启动 + 未提交`；5C 回退期间曾临时 `阻塞`，重验后已恢复 `待启动`）；准入依赖步骤 6/7 验收通过 |
-| 9 | 部署 | 待启动 | 未提交 | 尚未启动（原 `待启动 + 未提交`；5C 回退期间曾临时 `阻塞`，重验后已恢复 `待启动`）；准入依赖步骤 8 验收通过 |
+| 7 | 联调 | 待验收 | 待结论 | 首提 [M1-7-r1](#m1-7-r1) 历史 `已通过` 结论与快照保留；`M1-7-r2` 未获 L3 因 `/goal` 目标口径扩展失效（快照保留、口令作废）；当前修订候选 [M1-7-r3](#m1-7-r3) 于 2026-12-26 03:12（UTC+8）完成纯 SPA URL 渲染直转、格式层级一致性修复与全部重验后提交（`待验收 + 待结论`）：`T-043`/`T-044` 均 `已完成`（任务池恢复 **44/52**），并一并提请确认 `CHG-20261226-01`（PRD v0.8 / 架构 v1.3 / ADR-006） |
+| 8 | 测试 | 待启动 | 未提交 | 步骤 7 提交后由返工期临时 `阻塞` 恢复 `待启动 + 未提交`（`T-045`～`T-050` 保持 `待开发` 未启动）；准入依赖步骤 7 最新修订 L3 通过且用户明确启动指令 |
+| 9 | 部署 | 待启动 | 未提交 | 由临时 `阻塞` 恢复 `待启动 + 未提交`（`T-051`～`T-052` 保持 `待开发` 未启动）；准入依赖步骤 8 验收通过 |
 
 ## 阶段/切片验收记录
+
+<a id="m1-7-r3"></a>
+### M1-7-r3
+
+- **里程碑/交付版本 / 技术阶段**：M1 / v1.0.0 / 步骤 7（系统联调目标修订记录——当前处于 `进行中 + 未提交` 联调期，尚未提交 L3；关联 `CHG-20261226-01` 与 [ADR-006](../tech/arch/ADR-006-SPA空壳本机浏览器渲染回退抓取.md)，历史首提 [M1-7-r1](#m1-7-r1) 已通过结论保留，前一未获验收候选 [M1-7-r2](#m1-7-r2) 已失效）
+- **提交时间 / 范围**：2026-12-26 03:12（UTC+8） / 步骤 7 系统联调目标口径修订候选（`multi_agent: false`，单 Agent 串行）。范围依据用户 `/goal` 持续目标明确补充原话「如发现问题，请修复，直至所有典型链接的转化没有问题，即网页看到的主要内容与转化后的markdown内容要一致，格式层级也尽量一致」及点名的纯 CSR SPA 参考链接：① 后端 API-2 新增 SPA 空壳本机 Chrome CDP 渲染回退（`CHG-20261226-01`），使纯 SPA 链接仅粘贴 URL 也产出与页面可见主要内容一致的 HTML 交前端流水线；② 修复格式层级与渲染保真缺陷 `Bug-020`～`Bug-022`（连同前次 `Bug-007`～`Bug-019` 共 16 个典型实测缺陷全部 `已解决`）；③ 7 个 URL 直抓全内容场景（vLLM、微信、Runoob、OWID、MDN + 钉钉、ModelScope）+ 2 个真实 Chrome MHTML 导入场景共 **9 场景**在 `18080` 与 `5180` 双入口共 **18 次**真实 UI 提交/上传/导出/回读验证，并新增 `expectedHeadingLevels`、`orderedSectionAnchors`、Monaco 完整模型行数、表格首尾 `<br>`、渲染正文无字面 `**` 与非代码文本保留率断言；④ 回退安全边界单测与真实本地 Chrome 集成测试、全量前后端门控、T-043 8/8 与契约 79/79 隔离回归。步骤 8 不启动，Git `add`/`commit`/`push` 未执行。
+- **基线与验收材料**：
+  - 历史基线与快照完整性：步骤 1-2（`M1-1-2-r7` PRD v0.7 快照内文件 SHA256 保持 `5d0668b3…0480`）、3（`M1-3-r2`/`M1-3-r3`）、5D（`M1-5D-r2`）、6（`M1-6-r2`）与步骤 7 首提 `M1-7-r1` 的已通过结论及快照目录**零字节改动**；`M1-7-r2/submission-snapshot/` 71 个镜像文件与自身 `manifest.json` 哈希逐一比对 **0 差异、文件集合完全相等**（不可变保留）。
+  - 上游候选修订（统一随本条记录 L3 一并确认，L3 前保持候选状态）：[功能变更.md](../tech/功能变更.md) `CHG-20261226-01`（已确认采纳，验证证据已回填）、[ADR-006](../tech/arch/ADR-006-SPA空壳本机浏览器渲染回退抓取.md)（`提议`）、`prd.md`（`v0.8` 候选修订，v0.7 历史快照保留）、`tech-arch.md`（`v1.3` 候选，含 `w2mInlineCode`/`w2mStrong` 与 `w2mCell` 规则说明同步）、`api-contract.md`（`v1.2` 字段、错误码与 9 码 `WarningItem` 枚举零变化，仅 5.3 用途/字段说明/`LIKELY_SPA_SHELL` 触发条件与 15s 共享预算行为口径细化）、`project-rules.md` 后端约束措辞。接口请求/响应字段、zod schema 与 `WarningCode` 9 码未改。
+  - 生产运行代码改动（相对 Git `HEAD b3f31fb` 累计 17 个文件 = 12 前端 + 4 后端 Python + 1 后端 CDP 脚本）：前端 12 个（M1-7-r2 的 10 个：`step5Denoise.ts`、`step3CodeFold.ts`、`step2Sanitize.ts`、`step7Normalize.ts`、`step4Scope.ts`、`pipelineMeta.ts`、`sourceMeta.ts`、`sessionReducer.ts`、`FileInputPanel.tsx` 与 `textRules.ts`（亦含 Bug-021/022 新增规则），M1-7-r3 新增/追加 `tableRules.ts`（`Bug-020`）、`factory.ts`（注册 `w2mInlineCode`/`w2mStrong`）、`textRules.ts`（`Bug-021`/`Bug-022`））；后端 4 个 Python 文件：`file_parse_service.py`（`Bug-016` 单遍扫描）、`fetch_service.py`（SPA 空壳回退编排与预算/结果校验/告警组装）、`core/constants.py`（回退预算与并发常量）、新增 `services/browser_render_service.py`（Chrome/Node 探测、并发 ≤2、stdin 传参、超时/取消无 await 同步杀进程树与删临时目录、stderr 脱敏诊断）；新增运行辅助脚本 `server/scripts/chrome_cdp_render.mjs`（Node 内置模块 CDP 客户端、`net.BlockList` 逐请求拦截、稳定轮询与懒加载、Monaco 模型物化）。
+  - 测试与验证脚本：新增后端 `server/tests/conftest.py`（单测默认关闭回退）、`test_browser_render_fallback.py`（16 用例，含 2 项真实 Chrome 集成测试），修改 `web/src/core/turndown/factory.test.ts`（+`Bug-020` 1 用例）、新增 `web/src/core/turndown/bug021InlineAndCjkBold.test.ts`（3 用例），保留前次 `realSiteRegression.test.ts` 与 `bug015And18WarningFileUi.test.tsx`；E2E 与基准脚本 `tests/e2e/typicalSpaRenderedBaseline.cjs`（独立 Chrome 原页 Monaco 模型与字号基准）、`buildTypicalAnnotations.cjs`（7 URL 全内容 + 2 MHTML 标注与层级/顺序期望，标注 SHA-256 `59ab8292…56e5939e4`）、`typicalRealSitesVerify.cjs`（支持 `W2M_TYPICAL_EVIDENCE_DIR` 隔离输出，默认 `M1-7-r3`）与 `tests/fixtures/typical-real-sites/annotations.json`。
+  - 不可变提交快照：`docs/test/evidence/M1/M1-7-r3/submission-snapshot/` 与哈希清单 [manifest.json](../test/evidence/M1/M1-7-r3/submission-snapshot/manifest.json)，三方一致性核验 [submission-snapshot-verification.json](../test/evidence/M1/M1-7-r3/submission-snapshot-verification.json) 与构建脚本 `docs/test/evidence/M1/M1-7-r3/scripts/build_submission_snapshot.py`。
+- **验证证据**：
+  - **测试先行失败 → 同目标转绿（未放宽验收目标，测试侧勘误如实留痕）**：
+    - SPA 渲染回退能力：后端新测试未实现前 [bug-spa-render-repro-fail.log](../test/evidence/M1/M1-7-r3/logs/bug-spa-render-repro-fail.log)（`ImportError: cannot import name 'browser_render_service'`，exit 2）；E2E 未改旧后端在 18080 跑新全内容断言 [typical-real-sites-pre-r3-baseline.json](../test/evidence/M1/M1-7-r3/typical-real-sites-pre-r3-baseline.json)（**0/3 通过、allPassed=false**，钉钉/ModelScope URL 在文本/标题/代码/层级/顺序/预览/告警等 15 项内容断言失败，微信新格式检查亦失败）→ 实现后 [bug-spa-render-new-tests-pass.log](../test/evidence/M1/M1-7-r3/logs/bug-spa-render-new-tests-pass.log)（22/22 通过，含既有 fetch 测试；期间测试脚本 `node -e` 下 `process.argv[1]` 误判直接执行致多读 stdin，改为显式 `--run-render` 参数区分入口，产品采集与断言未变）。实现首轮 E2E [post-spa-render-r1-e2e.log](../test/evidence/M1/M1-7-r3/logs/post-spa-render-r1-e2e.log) 15/18（`18080` 未重建 dist 致微信首尾 `<br>` 未生效、钉钉 FAQ 因 `Bug-021` 差 1 片段）→ 定位修复后终验全过。
+    - 格式一致性 `Bug-020`/`Bug-021`/`Bug-022`：分别记录于 [bug-record.md](../debug/bug-record.md) 与 [bug-index.md](../debug/bug-index.md)（状态均 `已解决`）。`Bug-020` [bug020-table-cell-br-fail.log](../test/evidence/M1/M1-7-r3/logs/bug020-table-cell-br-fail.log)（`<section>` 包裹单元格首尾出现 `<br>`）→ [bug020-table-cell-br-pass.log](../test/evidence/M1/M1-7-r3/logs/bug020-table-cell-br-pass.log)；`Bug-021`/`Bug-022` [bug021-022-repro-fail.log](../test/evidence/M1/M1-7-r3/logs/bug021-022-repro-fail.log)（3 例 2 红 1 绿，普通粗体负向保护通过）与 [bug021-022-e2e-fail.log](../test/evidence/M1/M1-7-r3/logs/bug021-022-e2e-fail.log)（MDN 失败 `noLiteralDoubleAsterisksInRenderedProse`）→ [bug021-022-repro-pass.log](../test/evidence/M1/M1-7-r3/logs/bug021-022-repro-pass.log)。测试断言与夹具勘误（`Bug-021` 裸子串 `` `** `` 误伤合法闭合反引号紧邻 `**和**`，改为断言渲染 DOM 文本与 `<code>` 文本无 `**`；新测试文件补 `// @vitest-environment jsdom`）均在记录中如实注明，业务验收检查只增不减。
+  - **典型真实链接双入口终验 18/18（最终标签 `final`）**：报告 [typical-real-sites-final.json](../test/evidence/M1/M1-7-r3/typical-real-sites-final.json)（`allPassed=true`，`18080` 9/9 与 `5180` 9/9）与日志 [final-real-sites-e2e.log](../test/evidence/M1/M1-7-r3/logs/final-real-sites-e2e.log)。9 个场景在 `18080` 的检查通过率分别为：vLLM 30/30、微信 32/32、Runoob 29/29、OWID 27/27、MDN 31/31、钉钉 URL 31/31、钉钉 MHTML 28/28、ModelScope URL 31/31、ModelScope MHTML 27/27（`5180` 亦 9/9 全过）。全部样本核心标注召回 **100%**、非预期重复块 **0**、H1 唯一且匹配标注（vLLM `Hy4.1-Flash`、微信长标题、Runoob `CSS Float(浮动)`、OWID `Energy`、MDN `HTML 中的图片`、钉钉长标题、ModelScope `快速开始`）、`expectedHeadingLevels` 与 `orderedSectionAnchors` **100% 通过**；纯 SPA 两条 URL 直抓均无 `LIKELY_SPA_SHELL`/`SMART_FALLBACK`/`SELECTION_EMPTY` 警告（仅有非正文白名单外 iframe 移除提示——钉钉为跨域存储辅助帧与「钉钉开发助手」AI 问答挂件 iframe，符合契约提示规则）；全程 iframe 零 `allow-scripts`、零页面 JS 异常、导出 `.md` 无 BOM 纯 LF 且与界面逐字一致。
+  - **渲染预览人工与 DOM 对照（「用户看到的 Markdown 预览」直接核验）**：在真实 UI 点击右栏「渲染预览」并截图，指标记录于 [render-preview-visual-check.json](../test/evidence/M1/M1-7-r3/render-preview-visual-check.json)（微信渲染表格 11 张、`edgeBrCount=0`、正文无字面 `**`；MDN `备注：` 为真 `<strong>`（`hasNoteStrong=true`）、正文无字面 `**`）与 [code-pair-preview-check.json](../test/evidence/M1/M1-7-r3/code-pair-preview-check.json)（钉钉左预览与右渲染预览均为 3 个 `<pre>`，第 2 段两边均 **29 行**且首尾行一致；ModelScope 两边均 15 个 `<pre>`、对应代码块逐字一致）；人工目视核对 `screenshots/preview-check-dingtalk-code-pair.png`、`preview-check-modelscope-code-pair.png`、`preview-check-wechat-table.png` 与 `preview-check-mdn-note.png`，确认代码、表格、加粗与标题层级与原页一致（PNG 按 `.gitignore` 规则本地保留）。
+  - **全量质量门控与既有回归（同一最终候选）**：前端 `tsc`（`logs/r3-web-tsc.log`）、`eslint`（`logs/r3-web-eslint.log`）、`vitest` **214/214（31 文件）**（`logs/r3-web-vitest-full.log`）、`build`（`logs/r3-web-build.log`）均 exit 0，`web/dist` 已最新构建并由 `18080` 托管；后端 `ruff`（`logs/r3-backend-ruff.log`）、`mypy` strict（`logs/r3-backend-mypy.log`）、`pytest` **217/217**（`logs/r3-backend-pytest.log`）均 exit 0；既有 T-043 跨模块主链路隔离回归 **8/8 组**（[t043-main-link-report.json](../test/evidence/M1/M1-7-r3/t043-regression/t043-main-link-report.json)）与全接口契约 `18080` 40/40 + `5180` 39/39 = **79/79**（[api-contract-regression-report.json](../test/evidence/M1/M1-7-r3/contract-regression/api-contract-regression-report.json)）均 exit 0。终测后系统内测试用 Chrome（`w2m-chrome-render-*`/`w2m-s6-incog`）残留进程 **0**，`5180` 与 `18080` 保持在线健康；`pyproject.toml`/`uv.lock`/`package.json`/锁文件/`.env.example` 零改动。官方 4 项只读检查在快照构建后实跑（结果记录于 `logs/official-checks.log`，三方一致性另见上方 `submission-snapshot-verification.json`）。
+- **任务核对**：`T-043` 按 `已完成 → 开发中 → 已完成` 完成本轮补充目标联调重验，`T-044` 保持 `已完成`（`T-044` 覆盖的 `SELECTION_EMPTY` 不空报与 `switch-to-file` 恢复规则由单测与 T-043 回归共同确认未回退），累计任务池恢复 **44/52 已完成**；步骤 7 转为 `待验收 + 待结论` 提交 `M1-7-r3`，下游步骤 8～9 恢复 `待启动 + 未提交`（`T-045`～`T-052` 仍 `待开发` 未启动）。
+- **剩余风险与未验证项**：
+  1. **L3 复验与上游候选确认待结论**：本条只代表 Agent L1/L2 完成，未获您明确通过前步骤 7 保持 `待验收 + 待结论`；PRD `v0.8`、架构 `v1.3` 与 `ADR-006`（`提议`）亦在收到本条 L3 通过后才转正式生效（`M1-7-r1` 历史已通过结论与全部历史快照保留）。
+  2. **本机渲染依赖与耗时边界**：SPA 渲染回退依赖本机已安装 Chrome 与 Node ≥22（默认自动探测；可通过 `W2M_BROWSER_RENDER_FALLBACK=0` 关闭，`CHROME_PATH`/`W2M_NODE_PATH` 指定路径）；纯静态页面零额外开销，纯 SPA URL 后端 API 总耗时约 **6.5～7.8s**（单次 ≤15s 总预算，回退失败退回静态告警与一键文件导入）。一次性无头上下文**不携带用户 Cookie/登录态**，需要登录鉴权或复杂人机验证的 SPA 页面仍需浏览器另存文件导入。
+  3. **浏览器 SSRF 残余理论窗口与非正文嵌入**：Node CDP 请求前 DNS/IP 拦截与 Chrome 内核建连时的二次 DNS 解析之间存在理论快速切换窗口（已在 ADR-006 如实记录；由前置固定 IP 静态链路与默认禁内网/恒拒链路本地缓解，彻底消除需独立受控出站代理，未夸大当前防护）。页内白名单外 iframe（如钉钉 AI 助手、MDN 嵌入的外域 frame）按既定契约移除并在警告区明示「嵌入内容未进入正文」，不静默混入也不冒充已转。
+  4. **既有非阻断事项与未执行范围**：vLLM Frontmatter `title` 仍按 `api-contract` `article.title` 优先取 `Flash - vLLM Ascend (中文)`（正文 H1 准确，契约优先级未改）；OWID 卡片链接分区标题可在「全文去噪」本地找回（`smart` 保留主叙事，零重抓已验证）。步骤 8 全量 71 场景、性能/压测与专项安全测试（含 SSRF/浏览器渲染专项渗透矩阵）未执行；本轮全部改动在工作区未提交 Git。
+- **请用户判断**（仅 L3 业务与体验接受判断）：
+  1. **可直接打开双入口试用**：`http://127.0.0.1:18080`（推荐：标准单进程后端 + 最新构建产物）与 `http://127.0.0.1:5180`（Vite dev）。建议重点粘贴测试：① 钉钉 `https://open.dingtalk.com/document/development/group-assistant-sends-a-message`（仅粘贴 URL 无需另存，等约 7～10s 即直接出正文，切换右栏「渲染预览」对比左侧原页，代码块为完整 `java` 代码）；② ModelScope `https://modelscope.cn/docs/intro/quickstart`（仅粘贴 URL 直接出全文与 15 段代码，`快速开始`/`环境安装` 层级清晰）；③ MDN 图片教程链接（首段导语在、`备注：` 为真加粗不显示字面 `**`）；④ 微信链接（11 张表单元格紧凑无多余空行、代码逐行）；⑤ 也可复看 vLLM、Runoob CSS Float 与 OWID Energy。
+  2. **验收结论回复方式**：若认可，请明确回复 **「验收通过 M1-7-r3」** 或 **「验收通过步骤 7」**——本条 L3 同时视为确认 `CHG-20261226-01`、PRD v0.8、技术架构 v1.3 与 ADR-006 正式生效；如有不符请指出具体链接与现象，将继续修复重验。通过后步骤 7 转 `已完成 + 已通过` 并归档 `accepted-snapshot/`（步骤 8 启动与 Git 提交/推送均须您另行明确授权）。
+- **结论 / 用户反馈 / 通过时间**：待结论 / 无 / 无
+- **提交事件**：2026-12-26 03:12（UTC+8）在完成 `CHG-20261226-01` SPA 渲染回退与 `Bug-020`～`Bug-022` 测试先行闭环、终标签 `final` 双入口典型链接 E2E **18/18**、标题层级与顺序断言全过、渲染预览人工与 DOM 并排核对一致、T-043 **8/8**、契约 **79/79**、前端 Vitest **214/214** 与后端 pytest **217/217** 全绿后，生成独立不可变 `M1-7-r3` 提交快照并完成三方 SHA-256 核验，将步骤 7 由 `进行中 + 未提交` 转为 `待验收 + 待结论` 提交 `M1-7-r3` 等待用户 L3；`M1-7-r2` 快照与历史已通过快照原字节保留，不代签 L3、不启动步骤 8、不执行 Git 提交推送。
+
+<a id="m1-7-r2"></a>
+### M1-7-r2
+
+- **里程碑/交付版本 / 技术阶段**：M1 / v1.0.0 / 步骤 7（系统联调修订候选——针对用户 `/goal` 典型真实网页链接补充实测与缺陷修复指令，覆盖 `T-043` 补充真实网页场景、文件导入兜底与 `T-044` 相关告警/排除/恢复单测回归；首提记录 [M1-7-r1](#m1-7-r1)）
+- **提交时间 / 范围**：2026-12-26 02:22:24（UTC+8） / 步骤 7 `T-043` 典型真实网页链接补充联调与缺陷修复范围（`multi_agent: false`，单 Agent 串行推进）。范围包括：用户给定 4 条链接（粘连首行拆分为 vLLM Ascend `HY4.1-Flash` 与微信文章两条）+ 补充典型图文同排（菜鸟 CSS Float）、图表页面（OWID Energy）、图文教程（MDN HTML 图片）共 **7 个真实 URL、9 个场景**在 `18080` 同源构建与 `5180` Vite dev 双入口真实 UI 操作联调（URL 真实抓取、SPA 警告一键切文件页、真实 Chrome 快照 `.mhtml` 上传、三档内容模式本地重算、左预览可见性、三段漏斗、告警、导出 `.md` 独立解析与磁盘逐字回读）；实测发现的 `Bug-007`～`Bug-019` 13 个纯实现缺陷测试先行最小修复；既有 T-043 主链路 8 组回归与全 5 接口契约 79 项回归。冻结 PRD、`api-contract.md`、技术架构、包清单与锁文件零改动，未引入后端 Playwright/Chromium 或任何新依赖。
+- **基线与验收材料**：
+  - 前置已通过基线保留：步骤 1-2、3（`M1-3-r3`）、4、5A、5B、5C（`M1-5C-r2`）、5D（`M1-5D-r2`）、6（`M1-6-r2`）与步骤 7 首提 [M1-7-r1](#m1-7-r1) 历史 L3 结论均保留原样，`M1-7-r1` 的 `submission-snapshot/`、`accepted-snapshot/` 与根目录报告原字节未动。
+  - 最小修改生产代码（11 个文件：10 个前端 + 1 个后端）：前端 `web/src/core/pipeline/step5Denoise.ts`（`Bug-007`）、`step3CodeFold.ts`（`Bug-008`/`009`/`010`）、`step2Sanitize.ts`（`Bug-011`/`019`）、`step7Normalize.ts`（`Bug-012`/`019`）、`step4Scope.ts`（`Bug-013`/`014`）、`pipelineMeta.ts`（`Bug-015`）、`web/src/core/metadata/sourceMeta.ts`（`Bug-017`）、`web/src/core/turndown/rules/textRules.ts`（`Bug-019`）、`web/src/state/sessionReducer.ts`（`Bug-015`）、`web/src/components/input/FileInputPanel.tsx`（`Bug-018`）；后端 `server/app/services/file_parse_service.py`（`Bug-016` 单遍扫描与唯一值预映射）。
+  - 测试与证据脚本：新增单测 `web/src/core/pipeline/realSiteRegression.test.ts`（14 用例）与 `web/src/components/feedback/bug015And18WarningFileUi.test.tsx`（2 用例）、后端 `server/tests/test_mhtml_resource_scan.py`（1 用例）；新增 `tests/e2e/realSiteBaseline.cjs`、`tests/e2e/buildTypicalAnnotations.cjs`、`tests/e2e/typicalRealSitesVerify.cjs` 与标注夹具 `tests/fixtures/typical-real-sites/annotations.json`。先标注后实测：标注从独立静态 HTTP 响应与 Python `email` 标准库解析的 Chrome `Page.captureSnapshot` MHTML 主 HTML 部件生成，不用被测输出反推标注。
+  - 不可变提交快照：`docs/test/evidence/M1/M1-7-r2/submission-snapshot/`（镜像代码、测试、脚本、进度/STEP/dev-info/Bug 记录/测试导航、报告与日志）及哈希清单 [manifest.json](../test/evidence/M1/M1-7-r2/submission-snapshot/manifest.json)，三方 SHA-256 一致性核验 [submission-snapshot-verification.json](../test/evidence/M1/M1-7-r2/submission-snapshot-verification.json) 与构建脚本 `docs/test/evidence/M1/M1-7-r2/scripts/build_submission_snapshot.py`。
+- **验证证据**：
+  - **测试先行失败→同断言转绿（断言未放宽）**：首轮 Vitest 未修复日志 [bug007-015-017-018-web-repro-fail.log](../test/evidence/M1/M1-7-r2/logs/bug007-015-017-018-web-repro-fail.log)（14 项中 **13 项失败** exit 1，仅原有 `<pre>` 显式换行负向保护通过）→ 修复后同断言转绿；`Bug-016` [bug016-mhtml-repro-fail.log](../test/evidence/M1/M1-7-r2/logs/bug016-mhtml-repro-fail.log)（`feed` 重复全量解析 49 次失败）→ 修复后转绿；`Bug-013`/`Bug-014` 首轮部分方案在真实网页不足后追加同根因强化测试第二轮先红（[bug013-014-round2-repro-fail.log](../test/evidence/M1/M1-7-r2/logs/bug013-014-round2-repro-fail.log)）后绿（[bug013-014-round2-repro-pass.log](../test/evidence/M1/M1-7-r2/logs/bug013-014-round2-repro-pass.log)）；`Bug-019` 单独先红（[bug019-repro-fail.log](../test/evidence/M1/M1-7-r2/logs/bug019-repro-fail.log)）后绿（[bug019-repro-pass.log](../test/evidence/M1/M1-7-r2/logs/bug019-repro-pass.log)）。测试过程中两处测试侧勘误如实留痕（pytest 夹具 `set_content` 清除 `Content-*` 头改在之后设头；E2E 空链接正则漏排 `!` 误匹配 `![](url)` 改为 `/(?<!!)\[\]\(/`），均未改动产品验收断言。
+  - **典型真实链接双入口终验 18/18 通过**：报告 [typical-real-sites-final.json](../test/evidence/M1/M1-7-r2/typical-real-sites-final.json)（`allPassed=true`，`18080` 9/9 与 `5180` 9/9）与运行日志 [final-real-sites-e2e.log](../test/evidence/M1/M1-7-r2/logs/final-real-sites-e2e.log)——① 5 条 URL 直抓样本输入源标注项召回 **100%**、非预期重复块 **0**、H1 全部唯一且匹配标注（vLLM `Hy4.1-Flash`、微信长标题、Runoob `CSS Float(浮动)`、OWID `Energy`、MDN `HTML 中的图片`），表格 vLLM 8/8、微信 11/11、Runoob 与 MDN 表矩形无误列，微信 bash 逐行分行、MDN 17 个 `html` 语言代码块无孤立语言行、Runoob 4 张浮动图与 MDN 5 图与 OWID 22 张图表图片绝对化正确且无回环地址污染、无空链接 `[]()` 与标题 `**`/`¶` 残迹；② OWID `全文去噪` 切换找回卡片分区标题且后端抓取请求数前后均为 **1**（零重抓）；③ 钉钉与 ModelScope URL 均准确给出 `LIKELY_SPA_SHELL` 和「改用网页文件导入」按钮、零误报 `SELECTION_EMPTY`、点击后切文件页并展开另存指引；④ 两者的真实 Chrome MHTML 经 UI 导入后 DOM 实际包含的正文/标题/代码 100% 保留（钉钉 3 段 Java 输出 `java` 围栏、ModelScope 15 个代码块完整）；全程 `pageErrors` 为空、iframe 无 `allow-scripts`。关键截图已人工目视核对并抽查导出代码块文本（vLLM 左预览已无巨型图标）。
+  - **MHTML 性能根因修复与语义等价性**：离线 `_parse_mhtml_branch` 在真实 ModelScope 5.72MB MHTML（856 资源）上由修复前 **123.30s**（[mhtml-branch-baseline-123s.log](../test/evidence/M1/M1-7-r2/logs/mhtml-branch-baseline-123s.log)）降至 **6.216s**；真实 HTTP `POST /api/v1/files/parse` 实测 **200、5.455s**（证明后端热重载已生效）；与原朴素参考算法逐资源比对 `refs` 与 `resolved_url` **856/856 完全一致、0 差异**，报告 [mhtml-branch-after-fix.json](../test/evidence/M1/M1-7-r2/mhtml-branch-after-fix.json)。
+  - **全量质量门控与既有主链路/契约回归（同一最终候选）**：前端 `tsc`（[final-web-tsc.log](../test/evidence/M1/M1-7-r2/logs/final-web-tsc.log)）、`eslint`（[final-web-eslint.log](../test/evidence/M1/M1-7-r2/logs/final-web-eslint.log)）、`vitest` **210/210（30 文件）**（[final-web-vitest.log](../test/evidence/M1/M1-7-r2/logs/final-web-vitest.log)）、`build`（[final-web-build.log](../test/evidence/M1/M1-7-r2/logs/final-web-build.log)）均 exit 0，最新 `web/dist` 已由 `18080` 同源托管；后端 `ruff`（[final-backend-ruff.log](../test/evidence/M1/M1-7-r2/logs/final-backend-ruff.log)）、`mypy` strict（[final-backend-mypy.log](../test/evidence/M1/M1-7-r2/logs/final-backend-mypy.log)）、`pytest` **201/201**（[final-backend-pytest.log](../test/evidence/M1/M1-7-r2/logs/final-backend-pytest.log)）均 exit 0；既有 T-043 跨模块主链路联调回归 **8/8 组**（[t043-main-link-report.json](../test/evidence/M1/M1-7-r2/t043-regression/t043-main-link-report.json)，经 `S7_EVIDENCE_DIR` 隔离输出）；全接口契约回归 `18080` **40/40** + `5180` **39/39** 合计 **79/79**（[api-contract-regression-report.json](../test/evidence/M1/M1-7-r2/contract-regression/api-contract-regression-report.json)，经 `S6_EVIDENCE_DIR` 隔离输出）。
+  - **浏览器隔离与官方检查**：全部测试浏览器均用独立临时 `user-data-dir`、`--disable-extensions` 与 CDP `Target.createBrowserContext({ disposeOnDetach: true })` 无痕隔离上下文，测后销毁进程树与临时目录，不触碰用户日常浏览器；`5180`/`18080` 保持在线健康。官方只读检查（`check_project_docs.py --strict`、`--strict --verify-snapshots`、`check_project_info.py`、`check_local_secrets.py`）在快照构建后实跑，记录见 [official-checks.log](../test/evidence/M1/M1-7-r2/logs/official-checks.log)。
+- **任务核对**：`T-043` 按 `已完成 → 开发中 → 已完成` 完成补充重验并恢复 `已完成`，`T-044` 保持 `已完成`，累计任务池恢复 **44/52 已完成**；步骤 7 阶段转为 `待验收 + 待结论` 提交 `M1-7-r2`，下游步骤 8～9 由修复期临时 `阻塞` 恢复 `待启动 + 未提交`（`T-045`～`T-052` 仍 `待开发` 未启动）。
+- **剩余风险与未验证项**：
+  1. **L3 复验待结论**：当前完成的是 Agent L1 技术验收与 L2 功能验收，不代表用户 L3 通过；在您明确给出通过结论前步骤 7 保持 `待验收 + 待结论`，历史 `M1-7-r1` 结论与快照原样保留。
+  2. **纯 CSR SPA 的 URL 直抓边界（冻结 PRD 非目标）**：钉钉 API 与 ModelScope 快速开始经独立静态 GET 证实为纯客户端渲染（返回空壳，去脚本可见文本仅约 31 字与 4 字；ModelScope 虽有 `<link rel="alternate" type="text/markdown">` 声明，但 P0-1 冻结契约对非 HTML Content-Type 返回 `NON_HTML_RESPONSE`）。按 PRD 2.1「P0 内置 Playwright/Chromium 无头浏览器抓取 SPA」为非目标（列 P1）及 P0-1 空壳告警规则，URL 模式现准确告警并提供一键文件导入，经浏览器另存 MHTML 导入已完整转换。若希望只输入这两个纯 SPA URL 不经另存就直接转出全文，属于扩大已确认范围/变更冻结非目标或契约（如无头渲染开关，或支持跟随声明的 `text/markdown` 资源），须您另行明确授权后按变更流程评估，本轮未擅自实施。
+  3. **外部渲染 DOM 固有限制与上游库冻结行为**：Monaco 采用视口虚拟化，未渲染进 DOM 的行在浏览器保存的 HTML 中本身不存在（钉钉第二段 29 行代码模型在快照 DOM 中为前 21 行），本轮保证输入 HTML 中存在的代码行 100% 无损转换，未从 JS 内存伪造输入；OWID 为含卡片链接区的主题门户，`smart` 保留主叙事与图表，`全文去噪` 可本地找回卡片分区标题（均已验证）。vLLM Frontmatter `title` 按 `api-contract` 冻结优先级（`article.title` 优先）取 Readability 清洗值 `Flash - vLLM Ascend (中文)`（`<title>` 原文为 `Hy4.1-Flash - ...`，正文 H1 准确为 `Hy4.1-Flash`），属冻结优先级内的上游库标题裁剪特性，未改契约；Runoob 示例区保留可见「尝试一下」链接与 1 枚教程小图标（非隐藏/悬浮噪声）；微信代码中的弯引号为源文原样字符。
+  4. **步骤 8/9 与 Git 边界**：步骤 8 全量 71 场景、性能/容量/压测与专项安全测试、正式 `test-plan.md`/`test-cases.md` 均未执行；本轮改动全部留在工作区，**未执行 Git `add`/`commit`/`push`**（`HEAD` 与 `origin/main` 均为 `b3f31fb`）。
+- **请用户判断**（仅 L3 业务与体验接受判断）：
+  1. **可直接打开双入口试用**（均已加载本轮全部修复）：`http://127.0.0.1:18080`（同源最新构建产物，推荐先看此入口）与 `http://127.0.0.1:5180`（Vite dev HMR）。建议重点复核：① 粘贴 vLLM 链接 `https://docs.vllm.ai/projects/ascend/zh-cn/latest/tutorials/models/HY4.1-Flash.html` 看左预览正文（不再有顶部巨大黑图标）、标题无 `¶`、8 张表与 21 段代码完整；② 粘贴微信链接 `https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w` 看正文与代码逐行展示；③ 粘贴钉钉 `https://open.dingtalk.com/document/development/group-assistant-sends-a-message` 或 ModelScope `https://modelscope.cn/docs/intro/quickstart` 看琥珀色 SPA 警告上的「改用网页文件导入」按钮（点击直达文件页并展开另存指引），再用浏览器 Ctrl+S 存成 `.mhtml` 导入看正文与代码块完整恢复（约 5～6s 解析完成）；④ 也可直接试用菜鸟 CSS Float、OWID Energy、MDN 图片教程链接。
+  2. **验收结论回复方式**：若认可本轮步骤 7 修订成果，请明确回复 **「验收通过 M1-7-r2」** 或 **「验收通过步骤 7」**；如有不符预期请描述具体链接与现象。通过后步骤 7 转为 `已完成 + 已通过`、归档 `accepted-snapshot/` 并同步生效基线（步骤 8 启动与 Git 提交/推送均需您另行明确授权，本次均不自动执行）。
+- **结论 / 用户反馈 / 通过时间**：待结论 / 无 / 无
+- **提交事件**：2026-12-26 02:22:24（UTC+8）在 `T-043` 恢复 `已完成`、13 个典型实测 Bug 测试先行闭环、典型链接双入口 18/18、T-043 回归 8/8、契约 79/79、全量前后端质量门控全绿后，生成独立不可变 `submission-snapshot/` 与 `manifest.json` 并完成三方 SHA-256 核验，将步骤 7 由修复期 `进行中 + 未提交` 转为 `待验收 + 待结论` 提交 `M1-7-r2` 等待用户 L3 复验；不代签 L3、不启动步骤 8、不执行 Git 提交推送。关联首提 [M1-7-r1](#m1-7-r1)（历史 `已通过` 记录与快照保留）。
+- **待验收提交失效回退注记（2026-12-26 02:33 UTC+8）**：`M1-7-r2` 尚未获用户 L3 结论；用户在持续目标 `/goal` 续接中进一步明确「即网页看到的主要内容与转化后的markdown内容要一致，格式层级也尽量一致」，点名纯 SPA 钉钉与 ModelScope 参考链接仅给静态空壳告警不满足该口径，且原「不改 PRD/契约、不引入无头渲染」边界被用户目标授权修订（`CHG-20261226-01`）。按 `22-stage-gates.md`「待验收提交失效」将步骤 7 退回 `进行中 + 未提交`、`T-043` 退回 `开发中`，本条「请用户判断」及「验收通过 M1-7-r2」口令**作废**；`docs/test/evidence/M1/M1-7-r2/submission-snapshot/` 与 `manifest.json` **保持原字节不可变**（其镜像源文件此后继续演进属正常后续提交行为，三方一致性由快照内镜像自洽核验）。后续以修订记录 [M1-7-r3](#m1-7-r3) 提交验收。
 
 <a id="m1-7-r1"></a>
 ### M1-7-r1
@@ -1407,8 +1467,8 @@
 - **顺序/并行条件**：步骤 7 串行第 1 个任务（步骤 6 整阶段验收通过后启动）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-7.md 中 T-043 章节](tasks/M1/STEP-7.md#t-043)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`tests/e2e/` 跨模块主链路可重复测试脚本、`docs/test/evidence/M1/M1-7-r1/` 联调截图、日志摘要与链路校验报告；实际产出：`tests/e2e/sysJointFixtureServer.py`、`tests/e2e/t043SystemMainLink.cjs`、新增单测 `web/src/core/pipeline/bug005SmartExclude.test.ts` 与 `web/src/views/bug006AppPointSync.test.tsx`、`docs/test/evidence/M1/M1-7-r1/t043-main-link-report.json` 及 `logs/` 测试先行与门控日志、`screenshots/` 本地截图；验证证据：[T-043 主链路联调报告](../test/evidence/M1/M1-7-r1/t043-main-link-report.json)（8/8 组通过，独立 Python 磁盘回读全过，`pageErrors` 为空）、[STEP-7.md T-043 验证表](tasks/M1/STEP-7.md#t-043)、`Bug-005`/`Bug-006` 测试先行 fail→pass 日志（`docs/test/evidence/M1/M1-7-r1/logs/`）、全量前端 Vitest 194/194（`vitest-after-bug006.log`）与后端 ruff/mypy/pytest（200 passed）均 exit 0
-- **阻塞 / 下一步**：无（2026-12-26 00:07:06 `待开发 → 开发中`；2026-12-26 00:49 全部必验项与范围内补充项通过、验证表回填完毕转 `已完成`；联调中发现并闭环 `Bug-005`、`Bug-006` 两个 High 级跨模块实现缺陷，未改冻结 PRD/契约字段） / 进入步骤 7 第二个任务 `T-044`（`开发中`）开展异常降级与恢复联调。
-- **正式验收记录**：未提交（归属步骤 7 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
+- **阻塞 / 下一步**：无（2026-12-26 00:07:06 `待开发 → 开发中`，00:49 转 `已完成` 并随 `M1-7-r1` 验收通过；01:37 按典型链接补充实测退回 `开发中`，02:22 修复 `Bug-007`～`Bug-019` 后随 `M1-7-r2` 提交待验但未获 L3；02:33 因 `/goal` 目标口径补充扩展按「待验收提交失效」再次退回 `开发中`；03:12 完成 `CHG-20261226-01` SPA 渲染回退与 `Bug-020`～`Bug-022` 修复、双入口 18/18 与全量回归后恢复 `已完成`） / 步骤 7 修订候选 `M1-7-r3` 已提交 `待验收 + 待结论`，等待用户 L3 复验（不自动进入步骤 8）。
+- **正式验收记录**：当前阶段待 L3 记录见上方 [M1-7-r3](#m1-7-r3)（历史首提已通过记录 [M1-7-r1](#m1-7-r1) 保留；未获 L3 的 [M1-7-r2](#m1-7-r2) 失效但快照保留，此处不另填用户结论）。本轮新增 `typicalSpaRenderedBaseline.cjs`、SPA 渲染回退单测 `server/tests/test_browser_render_fallback.py`（16 用例，含真实 Chrome 集成与超时清理）、`bug021InlineAndCjkBold.test.ts`（3 用例）与 `Bug-020` 单元回归，终验报告 [typical-real-sites-final.json](../test/evidence/M1/M1-7-r3/typical-real-sites-final.json)（7 URL 直抓全内容 + 2 MHTML 双入口 18/18 通过）。
 
 <a id="t-044-调度"></a>
 ### T-044 调度
@@ -2241,3 +2301,76 @@
 
 **风险与阻塞**：
 - 本轮未执行 Git `add`/`commit`/`push`（`HEAD` 与 `origin/main` 均为 `491221b`），步骤 7 成果与验收落盘文件均在工作区；步骤 8 未启动；`18080` 与 `5180` 保持在线。
+- 勘误（2026-12-26 01:37）：上述 01:11 快照写就后，步骤 7 成果已由用户在上一轮本地提交并推送（当前 `HEAD == origin/main == b3f31fb`）；该行 `491221b` 仅为 01:11 时点旧值，本快照正文保留原时点记录不改写。
+
+### 2026-12-26 01:37:00 步骤 7 典型真实网页链接补充实测与修复回退启动
+
+**当前进度**：里程碑 M1 任务池暂为 **43/52 已完成**（`T-043` 由 `已完成` 退回 `开发中`，`T-044` 保持 `已完成`）；步骤 1-2、3、4、5A、5B、5C、5D、6 保持 `已完成 + 已通过`（沿用本项目步骤 6/7 联调期纯实现缺陷最小修复先例，不追溯回退 5C 历史验收）；步骤 7 由 `已完成 + 已通过` 回退为 **`进行中 + 未提交`**（历史 `M1-7-r1` 结论与快照原样保留，修复后另建 `M1-7-r2`）；下游步骤 8～9 临时 `阻塞 + 未提交`（`T-045`～`T-052` 保持 `待开发` 未启动）。
+
+**本轮用户授权原意与边界**：
+- 用户原话（`/goal`）：找几种典型的真实 HTML 链接（微信文章、技术文档、图文同排、接口 API、图表页面等），通过调用浏览器真实请求解析并查看结果做功能测试，如发现问题请修复，直至所有典型链接转化没有问题；给定参考链接含粘连书写（`...HY4.1-Flash.htmlhttps://mp.weixin.qq.com/...`），按边界拆分为 vLLM Ascend `HY4.1-Flash` 与微信文章两条独立 URL。
+- 明确边界：不启动步骤 8（不建整版 `test-plan.md`/`test-cases.md`，不跑 71 场景/性能压测/专项安全整版测试），不引入后端 Playwright/Chromium 无头抓取依赖，不改变冻结 PRD/API 契约，不执行 Git `commit`/`push`。
+
+**先标注后实测的样本与预登记必验清单（详见 STEP-7 T-043 新增预登记表）**：
+1. **URL 直抓 5 条**：`vllm-ascend-doc`（技术文档）、`wechat-article`（微信文章）、`runoob-css-float`（图文同排浮动图）、`owid-charts`（图表页面）、`mdn-learn-images`（图文教程/重定向/代码表格）。先通过独立 `httpx` 静态响应提取人工核对标注并写入 `tests/fixtures/typical-real-sites/annotations.json`，再在被测产品 UI 提交 URL。
+2. **CSR SPA 2 条（钉钉 API 文档、ModelScope 快速开始）**：独立静态 GET 已证实返回空壳（去 script/style 后可见文本分别约 31 字与 4 字，浏览器真实渲染后正文分别约 6900 字与 5514 字），且 PRD 2.1 明确「本版 P0 内置 Playwright/Chromium 无头浏览器抓取 SPA」为非目标、PRD P0-1 规定空壳走 `LIKELY_SPA_SHELL` 警告 + 网页文件导入兜底。故每条分两段验收：① URL 模式必须准确给出 `LIKELY_SPA_SHELL` 警告与「改用网页文件导入」恢复动作（不静默输出垃圾）；② 用真实 Chrome `Page.captureSnapshot` 生成 `.mhtml` 走文件导入，验证正文/标题/代码/图注完整转换且不混入 UI 装饰。
+
+**进行中**：
+- 编写并运行真实 Chrome 无痕隔离上下文（独立 `BrowserContext` + 临时 `user-data-dir` + 禁扩展）E2E 脚本，在 `18080` 与 `5180` 通过真实 UI 请求解析、检查左右栏预览/漏斗/告警并导出 `.md` 做独立解析回读。
+
+**风险与阻塞**：
+- 步骤 8 因上游步骤 7 回退暂为 `阻塞`，未启动；本轮全部新改动未执行 Git `add`/`commit`/`push`；`M1-7-r1` 的 `submission-snapshot/`、`accepted-snapshot/` 与根目录报告保持原字节不动。
+
+### 2026-12-26 02:22:24 步骤 7 典型真实链接缺陷闭环完成并提交修订候选 `M1-7-r2` 待 L3
+
+**当前进度**：里程碑 M1 任务池恢复 **44/52 已完成**（`T-043` 由 `开发中` 恢复 `已完成`，`T-044` 保持 `已完成`；`T-045`～`T-052` 8 个任务保持 `待开发`）；步骤 1-2～6 保持 `已完成 + 已通过`，步骤 7 当前修订转为 **`待验收 + 待结论`**（唯一待 L3 记录 [M1-7-r2](#m1-7-r2)，首提 [M1-7-r1](#m1-7-r1) 历史 `已通过` 结论与快照原字节保留）；下游步骤 8～9 由临时 `阻塞` 恢复 `待启动 + 未提交`。
+
+**已完成**：
+- 7 个典型真实 URL、9 个场景在 `18080` 与 `5180` 双入口真实浏览器实测与独立导出回读完成（[typical-real-sites-final.json](../test/evidence/M1/M1-7-r2/typical-real-sites-final.json)，**18/18** 通过），人工抽查导出代码块与目视核对关键截图
+- `Bug-007`～`Bug-019` 共 13 个确认缺陷全部按测试先行最小修复并更新为 `已解决`（含 MHTML 856 资源重复解析 123.30s→6.216s、HTTP API-3 5.455s 且 856 项 `refs/resolved_url` 与参考算法 0 差异；Monaco 代码恢复；微信逐行代码分行；表格链接密度防错列；导言前序块找回；SPA 一键文件导入按钮与告警清理）
+- 全量前端 `tsc`/`eslint`/Vitest **210/210**/build、后端 `ruff`/`mypy`/pytest **201/201** 均 exit 0，重新构建 `web/dist` 并由 `18080` 同源托管；T-043 主链路回归 **8/8**、全接口契约 **79/79** 通过；不可变 `submission-snapshot/` 三方 SHA-256 核验 100% 一致
+
+**进行中**：
+- 无开发中编码任务；仅 `M1-7-r2` 等待用户 L3 复验结论。
+
+**下一步**：
+- 用户可直接打开 `http://127.0.0.1:18080` 或 `http://127.0.0.1:5180` 试用本轮典型链接，认可后回复「验收通过 M1-7-r2」；如需启动步骤 8 或提交推送 Git，请另行明确说明。
+
+**风险与阻塞**：
+- 纯 CSR SPA URL 不经手动另存直出全文受冻结 PRD 非目标（P0 无头浏览器为非目标）与 P0-1 非 HTML Content-Type 契约约束，本轮未擅自变更；未代签 L3，未执行 Git `add`/`commit`/`push`（`HEAD` 与 `origin/main` 均为 `b3f31fb`）。
+
+### 2026-12-26 02:33 进度快照（`M1-7-r2` 提交失效回退，进入 `M1-7-r3` 目标口径补充联调）
+
+**当前进度**：里程碑 M1 任务池 **43/52 已完成**（`T-043` 退回 `开发中`，其余已完成任务历史结论保留）；步骤 1-2～6 历史已通过结论与快照保留，`M1-7-r1` 历史已通过保留；步骤 7 当前 `进行中 + 未提交`，目标修订记录 [M1-7-r3](#m1-7-r3) 执行中。
+
+**已完成**：
+- 上一轮 `Bug-007`～`Bug-019` 13 个纯实现缺陷修复与 `M1-7-r2` 不可变提交快照已持久归档（`docs/test/evidence/M1/M1-7-r2/submission-snapshot/` 原字节保留）。
+- 已采集不经 Web2MD 的独立 Chrome 原页渲染基准：钉钉可见正文约 6907 字、Monaco 完整模型 3 段 Java（11/29/14 行），ModelScope 可见正文约 5514 字；确认上一轮「URL 仅给静态空壳告警 + 手动另存」不满足用户 `/goal` 新补充的「网页看到的主要内容与转化后的 markdown 一致、格式层级尽量一致」目标。
+- 已登记 `CHG-20261226-01` 与 `ADR-006`（提议），同步 PRD `v0.8`、技术架构 `v1.3` 候选、`api-contract.md` 5.3 行为口径（字段/9 码枚举不变）与 `project-rules.md`，在 `STEP-7.md` 预登记纯 SPA URL 直转与格式层级一致性验证清单。
+
+**进行中**：
+- `T-043`：测试先行编写 SPA 渲染回退后端单测/集成测试与典型链接新 E2E 标注断言，在旧后端跑出 fail 基线后实现本机 Chrome CDP 渲染回退。
+
+**下一步**：
+- 测试先行 → 最小实现 → 双入口 18/18 与层级/顺序断言全绿 → 全量门控与 T-043/契约回归 → 截图目视与原页对照 → 生成 `M1-7-r3` 不可变快照与官方检查 → 提交用户 L3（口令以届时提交为准，`M1-7-r2` 口令已作废）。
+
+**风险与阻塞**：
+- 浏览器渲染回退须严格满足 SSRF 逐请求拦截、≤15s 共享总预算与超时/取消 Chrome 进程树清理；本机无 Chrome/Node 或回退失败时必须优雅退回 `LIKELY_SPA_SHELL` + 文件导入兜底。步骤 8 未授权启动，未执行 Git `add`/`commit`/`push`。
+
+### 2026-12-26 03:12 进度快照（提交 `M1-7-r3` 待用户 L3 复验）
+
+**当前进度**：里程碑 M1 任务池 **44/52 已完成**（`T-043` 恢复 `已完成`，`T-044` 已完成）；步骤 1-2～6 历史已通过结论保留，`M1-7-r1` 历史通过保留；步骤 7 修订候选 [M1-7-r3](#m1-7-r3) `待验收 + 待结论`；步骤 8～9 `待启动 + 未提交`（未启动）。
+
+**已完成**：
+- 按用户 `/goal` 补充目标实现纯 SPA 空壳本机 Chrome CDP 渲染回退（`CHG-20261226-01`，零新增依赖、SSRF 逐请求拦截、Monaco 完整模型物化、15s 共享预算、超时/取消进程树清理），钉钉与 ModelScope 仅粘贴 URL 直抓 API 约 6.57s/7.82s 返回完整正文。
+- 测试先行修复 `Bug-020`～`Bug-022`（表格首尾 `<br>`、行内 `<code>` 内 `<b>` 污染、CJK 标点边界粗体 CommonMark 不闭合），连同 `Bug-007`～`Bug-019` 全部 `已解决`。
+- 最终标签 `final` 双入口 9 场景 **18/18** 通过（含标题层级 `expectedHeadingLevels` 与顺序 `orderedSectionAnchors` 100%）；前端 Vitest **214/214**、后端 pytest **217/217** 及 tsc/eslint/build/ruff/mypy 全 exit 0；T-043 **8/8**、契约 **79/79** 通过；渲染预览人工截图与 DOM 并排核对一致。
+
+**进行中**：
+- 无开发中编码任务；`M1-7-r3`（含 `CHG-20261226-01` 对应 PRD v0.8 / 架构 v1.3 / ADR-006）等待用户 L3 结论。
+
+**下一步**：
+- 用户试用后回复「验收通过 M1-7-r3」（或反馈问题继续修）；L3 通过后归档 `accepted-snapshot/` 并将 PRD v0.8 / 架构 v1.3 / ADR-006 转正式生效。步骤 8 启动与 Git `commit`/`push` 均须另行授权。
+
+**风险与阻塞**：
+- 纯 SPA 渲染依赖本机 Chrome/Node（回退不可用自动退回原空壳告警 + 一键文件导入）；一次性无头实例不带用户登录 Cookie（登录态页面仍走文件导入）；CDP 预检与 Chrome 内核二次 DNS 解析的理论窗口已在 ADR-006 披露；未代签 L3，未执行 Git 提交推送。

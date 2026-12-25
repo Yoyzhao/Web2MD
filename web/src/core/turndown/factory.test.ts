@@ -184,6 +184,24 @@ describe('T-013 Turndown 工厂与自定义规则', () => {
     expect(unsafeMd).not.toContain('a \\| b');
   });
 
+  it('Bug-020 表格单元格块级包装首尾不产生多余 <br> 空行且内部换行保留', () => {
+    const md = convert(
+      `<table><thead><tr><th><section>列名</section></th><th>多行</th></tr></thead><tbody><tr><td><section><span>升级到哪个版本</span></section></td><td><section>第一行</section><section>第二行</section></td></tr></tbody></table>`,
+    ).markdown;
+    const doc = parseRendered(md);
+    const cells = Array.from(doc.querySelectorAll('th, td')) as HTMLTableCellElement[];
+    expect(cells.length).toBe(4);
+    for (const c of cells) {
+      const html = (c.innerHTML || '').trim();
+      expect(/^<br\s*\/?>/i.test(html)).toBe(false);
+      expect(/<br\s*\/?>$/i.test(html)).toBe(false);
+    }
+    expect(cells[0].textContent?.trim()).toBe('列名');
+    expect(cells[2].textContent?.trim()).toBe('升级到哪个版本');
+    expect(cells[3].textContent?.replace(/\s+/g, '')).toBe('第一行第二行');
+    expect(md).toContain('第一行<br>第二行');
+  });
+
   it('删除线/图片/空链接开关行为与含图片空链接保护', () => {
     const strikeOff = convert('<del>保留纯文本</del>', { strikethrough: false }).markdown;
     expect(strikeOff).not.toContain('~~');

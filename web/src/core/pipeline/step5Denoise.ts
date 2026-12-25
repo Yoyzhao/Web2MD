@@ -343,6 +343,17 @@ function runFeatureDensityPass(ctx: PipelineContext, deps: PipelineDeps): void {
   const densityCands: Element[] = [];
   for (const el of allInside) {
     if (el.tagName === 'LI' || isNonContentTag(el)) continue;
+    // Bug-007：表格矩形与代码块不可拆解——链接密度去噪绝不删 <table>、表格内 td/tr 等节点或包含表格的包装块，防表头与数据错列/整表丢失
+    if (
+      el.tagName === 'TABLE' ||
+      el.closest('table') !== null ||
+      el.querySelector('table') !== null ||
+      el.tagName === 'PRE' ||
+      el.tagName === 'CODE' ||
+      el.closest('pre') !== null
+    ) {
+      continue;
+    }
     // 段落与标题（含内部行内包裹节点）不是链接堆容器：整标题包在自锚点链接中（如 MDN heading-anchor）时链接占比 100% 不得误删
     if (el.closest('p, h1, h2, h3, h4, h5, h6, [role="heading"]')) continue;
     if (hasSelfExemptAttr(el)) continue;

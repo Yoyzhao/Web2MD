@@ -1,0 +1,13 @@
+{
+  "branchWallSec": 6.216,
+  "resourcesCount": 856,
+  "htmlChars": 3909064,
+  "warnings": [],
+  "refSemanticMismatchesAgainstReference": 0,
+  "exactOrderedMatchesVsFirstNExpected": 856,
+  "httpApi3Status": 200,
+  "httpApi3WallSec": 5.455,
+  "httpApi3ResourcesCount": 856,
+  "httpApi3HtmlChars": 3909064,
+  "httpApi3Code": null
+}

@@ -1,0 +1,877 @@
+{
+  "annotationSha256": "c46eb02b3f7a4779ad0410f25ba0f7fda3cf92ac2fe60179f3a212d66933734c",
+  "scenarios": [
+    {
+      "id": "dingtalk-api-doc-url",
+      "category": "接口API文档（CSR SPA：URL静态抓取应准确告警并提供文件导入兜底）",
+      "mode": "url-spa-shell",
+      "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiFetchHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "backendWarningHasLikelySpaShell",
+          "pass": true,
+          "detail": {
+            "apiCodes": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "htmlLen": 300825
+          }
+        },
+        {
+          "name": "uiStateHasLikelySpaShellWarning",
+          "pass": true,
+          "detail": {
+            "warningCodes": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK",
+              "SELECTION_EMPTY"
+            ],
+            "notices": [
+              {
+                "code": "LIKELY_SPA_SHELL",
+                "role": "status",
+                "cls": "alert alert-warning",
+                "text": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+                "buttons": [
+                  {
+                    "text": "展开明细",
+                    "action": "toggle-warning-details"
+                  },
+                  {
+                    "text": "×",
+                    "action": "dismiss-notice"
+                  }
+                ]
+              },
+              {
+                "code": "SMART_FALLBACK",
+                "role": "status",
+                "cls": "alert alert-warning",
+                "text": "未识别到明确单一正文，已按全文去噪转换 SMART_FALLBACK 未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域 查看完整原网页对照 ×",
+                "buttons": [
+                  {
+                    "text": "查看完整原网页对照",
+                    "action": "view-original"
+                  },
+                  {
+                    "text": "×",
+                    "action": "dismiss-notice"
+                  }
+                ]
+              },
+              {
+                "code": "SELECTION_EMPTY",
+                "role": "status",
+                "cls": "alert alert-warning",
+                "text": "当前选取/排除规则下转换结果为空 SELECTION_EMPTY 当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则 ×",
+                "buttons": [
+                  {
+                    "text": "×",
+                    "action": "dismiss-notice"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uiWarningHasFriendlyTitleAndSwitchButton",
+          "pass": false,
+          "detail": {
+            "spaNoticeText": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+            "buttonsBeforeClick": [
+              {
+                "text": "展开明细",
+                "action": "toggle-warning-details"
+              },
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ],
+            "buttonFoundBeforeClick": false,
+            "chineseTitle": "页面疑似前端渲染空壳（SPA Shell）",
+            "rawCodeOnlyTitle": false
+          }
+        },
+        {
+          "name": "switchToFileActionWorks",
+          "pass": false,
+          "detail": {
+            "warningBoxText": "当前共有 3 类警告/错误提示（相同 code 已合并去重），累计 3 次\n仅看汇总\n页面疑似前端渲染空壳（SPA Shell）\nLIKELY_SPA_SHELL\n该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入\n展开明细\n×\n未识别到明确单一正文，已按全文去噪转换\nSMART_FALLBACK\n未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域\n查看完整原网页对照\n×\n当前选取/排除规则下转换结果为空\nSELECTION_EMPTY\n当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则\n×",
+            "spaAlertText": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+            "noticeTitleBeforeClick": "页面疑似前端渲染空壳（SPA Shell）",
+            "rawCodeOnlyTitle": false,
+            "buttonFoundBeforeClick": false,
+            "buttonSelectorHit": null,
+            "clicked": false,
+            "inputTabAfter": "url",
+            "filePanelVisible": false,
+            "guideOpen": false
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ]
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "source": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "pipelineMs": 294.1000000014901,
+        "turndownMs": 2,
+        "totalMs": 310.70000000298023
+      },
+      "warnings": [
+        {
+          "code": "LIKELY_SPA_SHELL",
+          "severity": "warning",
+          "source": "fetch",
+          "title": "页面疑似前端渲染空壳（SPA Shell）",
+          "message": "该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入",
+          "action": null
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "severity": "warning",
+          "source": "quality",
+          "title": "未识别到明确单一正文，已按全文去噪转换",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域",
+          "action": "view-original"
+        },
+        {
+          "code": "SELECTION_EMPTY",
+          "severity": "warning",
+          "source": "quality",
+          "title": "当前选取/排除规则下转换结果为空",
+          "message": "当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则",
+          "action": null
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "severity": "warning",
+          "source": "quality-result",
+          "title": "",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域",
+          "action": "view-original"
+        },
+        {
+          "code": "SELECTION_EMPTY",
+          "severity": "warning",
+          "source": "quality-result",
+          "title": "",
+          "message": "当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则",
+          "action": null
+        }
+      ],
+      "uiDiagnostics": {
+        "notices": [
+          {
+            "code": "LIKELY_SPA_SHELL",
+            "role": "status",
+            "cls": "alert alert-warning",
+            "text": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+            "buttons": [
+              {
+                "text": "展开明细",
+                "action": "toggle-warning-details"
+              },
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ]
+          },
+          {
+            "code": "SMART_FALLBACK",
+            "role": "status",
+            "cls": "alert alert-warning",
+            "text": "未识别到明确单一正文，已按全文去噪转换 SMART_FALLBACK 未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域 查看完整原网页对照 ×",
+            "buttons": [
+              {
+                "text": "查看完整原网页对照",
+                "action": "view-original"
+              },
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ]
+          },
+          {
+            "code": "SELECTION_EMPTY",
+            "role": "status",
+            "cls": "alert alert-warning",
+            "text": "当前选取/排除规则下转换结果为空 SELECTION_EMPTY 当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则 ×",
+            "buttons": [
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ]
+          }
+        ],
+        "spaSwitch": {
+          "warningBoxText": "当前共有 3 类警告/错误提示（相同 code 已合并去重），累计 3 次\n仅看汇总\n页面疑似前端渲染空壳（SPA Shell）\nLIKELY_SPA_SHELL\n该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入\n展开明细\n×\n未识别到明确单一正文，已按全文去噪转换\nSMART_FALLBACK\n未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域\n查看完整原网页对照\n×\n当前选取/排除规则下转换结果为空\nSELECTION_EMPTY\n当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则\n×",
+          "spaAlertText": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+          "noticeTitleBeforeClick": "页面疑似前端渲染空壳（SPA Shell）",
+          "rawCodeOnlyTitle": false,
+          "buttonFoundBeforeClick": false,
+          "buttonSelectorHit": null,
+          "clicked": false,
+          "inputTabAfter": "url",
+          "filePanelVisible": false,
+          "guideOpen": false
+        },
+        "sourceHtmlLen": 300825
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-spa-18080-18080-dingtalk-api-doc-url.png",
+      "elapsedMs": 3020
+    },
+    {
+      "id": "dingtalk-api-doc-mhtml",
+      "category": "接口API文档（浏览器另存MHTML导入：Monaco代码块/行号清理/图标图与正文）",
+      "mode": "file-mhtml",
+      "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\baseline-spa-18080\\18080\\dingtalk-api-doc-mhtml\\dingtalk-api-doc-mhtml-18080.md",
+            "sha256": "634a165494ad45c67f5d6bd13608c26dc7f1781a9fc55758827dbc67a6b9d7fb",
+            "byteLength": 15397,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": ".doc-content",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 8,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": false,
+          "detail": {
+            "total": 12,
+            "sourcePresent": 12,
+            "hit": 11,
+            "missed": [
+              "步骤一：获取应用凭证"
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 0,
+            "sourcePresent": 0,
+            "hit": 0,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": true,
+          "detail": {
+            "expectedMainH1": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "场景群机器人消息推送：群助手自动化通知与业务提醒"
+            ],
+            "actualH1Count": 1,
+            "firstOk": true,
+            "countOk": true
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": false,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 0,
+            "missed": [
+              "public void getAccessToken() throws Ex",
+              ".setAppKey(\"din*********hgn\")",
+              "config.protocol = \"https\";",
+              ".setTitle(\"客户群\")",
+              "if (!com.aliyun.teautil.Common.empty(e",
+              "OapiImChatScencegroupMessageSendV2Requ",
+              "req.setAtMobiles(\"137*****000\");",
+              "System.out.println(rsp.getBody());"
+            ]
+          }
+        },
+        {
+          "name": "codeLinePairsOnSeparateLines",
+          "pass": false,
+          "detail": {
+            "totalPairs": 3,
+            "failedPairs": [
+              [
+                "public void getAccessToken()",
+                "Config config = new Config()"
+              ],
+              [
+                "Config config = new Config()",
+                "config.protocol = \"https\";"
+              ],
+              [
+                "config.protocol = \"https\";",
+                "config.regionId = \"central\";"
+              ]
+            ]
+          }
+        },
+        {
+          "name": "codeVisualLineCountNotCollapsed",
+          "pass": false,
+          "detail": {
+            "sourceVisualMaxLines": 21,
+            "maxRenderedPreLineCount": 0,
+            "minNeed": 17
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": [],
+            "permalinkLeakRef": []
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 7655,
+            "sourceChars": 4525,
+            "markdownChars": 4537,
+            "pipelineMs": 721.7999999970198,
+            "turndownMs": 7.200000002980232,
+            "totalMs": 765.2999999970198
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 4525,
+            "markdownPlainCompactLen": 4537,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "场景群机器人消息推送：群助手自动化通知与业务提醒"
+            ]
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 23,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 23,
+          "textChars": 7655
+        },
+        "source": {
+          "images": 7,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 23,
+          "textChars": 4525
+        },
+        "markdown": {
+          "images": 7,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 23,
+          "textChars": 4537
+        },
+        "pipelineMs": 721.7999999970198,
+        "turndownMs": 7.200000002980232,
+        "totalMs": 765.2999999970198
+      },
+      "warnings": [
+        {
+          "code": "NON_WHITELIST_IFRAMES_REMOVED",
+          "source": "quality",
+          "message": "已移除 2 个非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照"
+        },
+        {
+          "code": "NON_WHITELIST_IFRAMES_REMOVED",
+          "source": "quality-result",
+          "message": "已移除 2 个非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照"
+        }
+      ],
+      "fileInfo": {
+        "mhtmlSha256": "a1faa12f479d6066bed2e5b980edce6415ff817ddaf40d2f5351104f285d82a4",
+        "mhtmlBytes": 16271272,
+        "parsedHtmlChars": 1707635,
+        "baseUrl": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+        "title": "场景群机器人消息推送：群助手自动化通知与业务提醒 - 钉钉开放平台",
+        "charset": "utf-8",
+        "fileSourceType": "mhtml"
+      },
+      "readbackSummary": {
+        "mdSha256": "634a165494ad45c67f5d6bd13608c26dc7f1781a9fc55758827dbc67a6b9d7fb",
+        "mdChars": 8141,
+        "h1Count": 1,
+        "h1Texts": [
+          "场景群机器人消息推送：群助手自动化通知与业务提醒"
+        ],
+        "headingCount": 23,
+        "tableCount": 0,
+        "preCount": 0,
+        "maxPreLines": 0,
+        "imgCount": 7,
+        "sampleImgSrcs": [
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8160491971/p1105473.png",
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8160491971/p1105474.png",
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p1086792.png",
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p355281.png",
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p355273.png",
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/9112993871/p379280.png",
+          "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/2473821461/p379282.png"
+        ],
+        "sourceVisualMaxLines": 21,
+        "sourceTextCompactLen": 7009
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-spa-18080-18080-dingtalk-api-doc-mhtml.png",
+      "elapsedMs": 10958
+    },
+    {
+      "id": "modelscope-quickstart-url",
+      "category": "平台文档快速上手（CSR SPA：URL静态抓取应准确告警并提供文件导入兜底）",
+      "mode": "url-spa-shell",
+      "url": "https://modelscope.cn/docs/intro/quickstart",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiFetchHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "backendWarningHasLikelySpaShell",
+          "pass": true,
+          "detail": {
+            "apiCodes": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "htmlLen": 4864
+          }
+        },
+        {
+          "name": "uiStateHasLikelySpaShellWarning",
+          "pass": true,
+          "detail": {
+            "warningCodes": [
+              "LIKELY_SPA_SHELL",
+              "SMART_FALLBACK",
+              "SELECTION_EMPTY"
+            ],
+            "notices": [
+              {
+                "code": "LIKELY_SPA_SHELL",
+                "role": "status",
+                "cls": "alert alert-warning",
+                "text": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+                "buttons": [
+                  {
+                    "text": "展开明细",
+                    "action": "toggle-warning-details"
+                  },
+                  {
+                    "text": "×",
+                    "action": "dismiss-notice"
+                  }
+                ]
+              },
+              {
+                "code": "SMART_FALLBACK",
+                "role": "status",
+                "cls": "alert alert-warning",
+                "text": "未识别到明确单一正文，已按全文去噪转换 SMART_FALLBACK 未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域 查看完整原网页对照 ×",
+                "buttons": [
+                  {
+                    "text": "查看完整原网页对照",
+                    "action": "view-original"
+                  },
+                  {
+                    "text": "×",
+                    "action": "dismiss-notice"
+                  }
+                ]
+              },
+              {
+                "code": "SELECTION_EMPTY",
+                "role": "status",
+                "cls": "alert alert-warning",
+                "text": "当前选取/排除规则下转换结果为空 SELECTION_EMPTY 当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则 ×",
+                "buttons": [
+                  {
+                    "text": "×",
+                    "action": "dismiss-notice"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uiWarningHasFriendlyTitleAndSwitchButton",
+          "pass": false,
+          "detail": {
+            "spaNoticeText": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+            "buttonsBeforeClick": [
+              {
+                "text": "展开明细",
+                "action": "toggle-warning-details"
+              },
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ],
+            "buttonFoundBeforeClick": false,
+            "chineseTitle": "页面疑似前端渲染空壳（SPA Shell）",
+            "rawCodeOnlyTitle": false
+          }
+        },
+        {
+          "name": "switchToFileActionWorks",
+          "pass": false,
+          "detail": {
+            "warningBoxText": "当前共有 3 类警告/错误提示（相同 code 已合并去重），累计 3 次\n仅看汇总\n页面疑似前端渲染空壳（SPA Shell）\nLIKELY_SPA_SHELL\n该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入\n展开明细\n×\n未识别到明确单一正文，已按全文去噪转换\nSMART_FALLBACK\n未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域\n查看完整原网页对照\n×\n当前选取/排除规则下转换结果为空\nSELECTION_EMPTY\n当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则\n×",
+            "spaAlertText": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+            "noticeTitleBeforeClick": "页面疑似前端渲染空壳（SPA Shell）",
+            "rawCodeOnlyTitle": false,
+            "buttonFoundBeforeClick": false,
+            "buttonSelectorHit": null,
+            "clicked": false,
+            "inputTabAfter": "url",
+            "filePanelVisible": false,
+            "guideOpen": false
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ]
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "source": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 0,
+          "codeBlocks": 0,
+          "headings": 0,
+          "textChars": 0
+        },
+        "pipelineMs": 44.599999994039536,
+        "turndownMs": 0.19999999552965164,
+        "totalMs": 47.29999999701977
+      },
+      "warnings": [
+        {
+          "code": "LIKELY_SPA_SHELL",
+          "severity": "warning",
+          "source": "fetch",
+          "title": "页面疑似前端渲染空壳（SPA Shell）",
+          "message": "该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入",
+          "action": null
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "severity": "warning",
+          "source": "quality",
+          "title": "未识别到明确单一正文，已按全文去噪转换",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域",
+          "action": "view-original"
+        },
+        {
+          "code": "SELECTION_EMPTY",
+          "severity": "warning",
+          "source": "quality",
+          "title": "当前选取/排除规则下转换结果为空",
+          "message": "当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则",
+          "action": null
+        },
+        {
+          "code": "SMART_FALLBACK",
+          "severity": "warning",
+          "source": "quality-result",
+          "title": "",
+          "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域",
+          "action": "view-original"
+        },
+        {
+          "code": "SELECTION_EMPTY",
+          "severity": "warning",
+          "source": "quality-result",
+          "title": "",
+          "message": "当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则",
+          "action": null
+        }
+      ],
+      "uiDiagnostics": {
+        "notices": [
+          {
+            "code": "LIKELY_SPA_SHELL",
+            "role": "status",
+            "cls": "alert alert-warning",
+            "text": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+            "buttons": [
+              {
+                "text": "展开明细",
+                "action": "toggle-warning-details"
+              },
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ]
+          },
+          {
+            "code": "SMART_FALLBACK",
+            "role": "status",
+            "cls": "alert alert-warning",
+            "text": "未识别到明确单一正文，已按全文去噪转换 SMART_FALLBACK 未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域 查看完整原网页对照 ×",
+            "buttons": [
+              {
+                "text": "查看完整原网页对照",
+                "action": "view-original"
+              },
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ]
+          },
+          {
+            "code": "SELECTION_EMPTY",
+            "role": "status",
+            "cls": "alert alert-warning",
+            "text": "当前选取/排除规则下转换结果为空 SELECTION_EMPTY 当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则 ×",
+            "buttons": [
+              {
+                "text": "×",
+                "action": "dismiss-notice"
+              }
+            ]
+          }
+        ],
+        "spaSwitch": {
+          "warningBoxText": "当前共有 3 类警告/错误提示（相同 code 已合并去重），累计 3 次\n仅看汇总\n页面疑似前端渲染空壳（SPA Shell）\nLIKELY_SPA_SHELL\n该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入\n展开明细\n×\n未识别到明确单一正文，已按全文去噪转换\nSMART_FALLBACK\n未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域\n查看完整原网页对照\n×\n当前选取/排除规则下转换结果为空\nSELECTION_EMPTY\n当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则\n×",
+          "spaAlertText": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×",
+          "noticeTitleBeforeClick": "页面疑似前端渲染空壳（SPA Shell）",
+          "rawCodeOnlyTitle": false,
+          "buttonFoundBeforeClick": false,
+          "buttonSelectorHit": null,
+          "clicked": false,
+          "inputTabAfter": "url",
+          "filePanelVisible": false,
+          "guideOpen": false
+        },
+        "sourceHtmlLen": 4864
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-spa-18080-18080-modelscope-quickstart-url.png",
+      "elapsedMs": 3028
+    },
+    {
+      "id": "modelscope-quickstart-mhtml",
+      "category": "平台文档快速上手（浏览器另存MHTML导入：代码块/章节层级/标题锚点#清理）",
+      "mode": "file-mhtml",
+      "url": "https://modelscope.cn/docs/intro/quickstart",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [],
+      "error": "Error: waitFor 超时 (10000ms): Boolean(document.querySelector('[data-testid=\"export-confirm-dialog\"]'))\n页面文本片段: Web2MD\nHTML / 网页 → Markdown 对比转换工具\n后端已连接\n内置示例\n使用帮助\nURL 链接\n网页文件\n粘贴 HTML\n本地网页文件解析 · 支持 MHTML / ZIP / HTML\n拖入 .mhtml / .zip 或点击选择文件\n支持 .html / .htm / .mhtml / .mht / .zip · 单文件 ≤20MB · 当前处理一个文件\nmodelscope-quickstart.mhtml\n文件\n5.72 MB · auto · 已载入\n更换\n移除\n文件字符编码\n编码：自动识别编码\nUTF-8\nGBK（按 GB18030 解码）\nGB18030\nBig5\nGB2312（归一为 GB18030）\n解析文件\n浏览器另存指引 ▸\n浏览器另存指引（登录墙 / SPA 动态页 / 防盗链场景）\n当前文档\n尚未载入网页\n正文范围\n智能提取主体去广告\n智能正文\n全文去噪\n原始全文\n图片处理\n?\n在线链接\n本地下载\n出处与参数\n出处样式\nFrontmatter\n引用块\n不加\n高级设置\n导出结果\n导出 .md\n导出 .html\n存目录\n复制\n请求超时\nCLIE\nlastErr=none\n    at Object.waitFor (E:\\Desktop\\Workspace2\\Web2MD\\tests\\e2e\\cdpBrowser.cjs:247:11)\n    at async exportViaDialog (E:\\Desktop\\Workspace2\\Web2MD\\tests\\e2e\\s6ExportHelpers.cjs:88:3)\n    at async runOneScenario (E:\\Desktop\\Workspace2\\Web2MD\\tests\\e2e\\typicalRealSitesVerify.cjs:717:19)\n    at async main (E:\\Desktop\\Workspace2\\Web2MD\\tests\\e2e\\typicalRealSitesVerify.cjs:809:21)",
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r2\\screenshots\\baseline-spa-18080-18080-modelscope-quickstart-mhtml-exception.png",
+      "elapsedMs": 47191
+    }
+  ]
+}

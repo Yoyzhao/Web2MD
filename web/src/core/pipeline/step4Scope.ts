@@ -75,18 +75,22 @@ export function restoreRawImgSrc(root: Document | Element): void {
 /**
  * B2：原地将匹配 sourceH1Text（次选 articleTitle）的已有标题改名为 <h1>，不额外重复插入标题。
  */
+function headingMatchKey(raw: string | null | undefined): string {
+  return normalizeWsStrip(raw || '').replace(/（/g, '(').replace(/）/g, ')').toLowerCase();
+}
+
 export function restoreMainHeading(scopeRoot: Element, sourceH1Text: string | null, articleTitle: string | null): void {
   const doc = scopeRoot.ownerDocument;
-  const normSource = sourceH1Text ? normalizeWsStrip(sourceH1Text) : '';
-  const normTitle = articleTitle ? normalizeWsStrip(articleTitle) : '';
+  const normSource = headingMatchKey(sourceH1Text);
+  const normTitle = headingMatchKey(articleTitle);
 
   const candidates = Array.from(scopeRoot.querySelectorAll('h1, h2, h3'));
   let target: Element | null = null;
   if (normSource) {
-    target = candidates.find((el) => normalizeWsStrip(el.textContent || '') === normSource) || null;
+    target = candidates.find((el) => headingMatchKey(el.textContent) === normSource) || null;
   }
   if (!target && normTitle) {
-    target = candidates.find((el) => normalizeWsStrip(el.textContent || '') === normTitle) || null;
+    target = candidates.find((el) => headingMatchKey(el.textContent) === normTitle) || null;
   }
 
   if (target && target.tagName !== 'H1') {
@@ -106,19 +110,45 @@ export function restoreMainHeading(scopeRoot: Element, sourceH1Text: string | nu
   }
 }
 
+function isSiteChromeH1(el: Element): boolean {
+  for (let p = el.parentElement; p; p = p.parentElement) {
+    if (p.tagName === 'NAV' || p.getAttribute('role') === 'banner') return true;
+    if (p.tagName === 'HEADER') {
+      // HTML5 语义：article/main 内部的 <header> 是文章自身的标题区（如 OWID <article><header><h1>Energy</h1>），不是站点页眉
+      const inArticleOrMain = Boolean(p.parentElement?.closest('article, main'));
+      if (!inArticleOrMain) return true;
+    }
+    const clsId = ((p.getAttribute('class') || '') + ' ' + (p.getAttribute('id') || '')).toLowerCase();
+    const tokens = clsId.split(/[-_\s]+/).filter(Boolean);
+    if (tokens.includes('logo') || tokens.includes('brand')) return true;
+    if (p.tagName === 'BODY') break;
+  }
+  return false;
+}
+
 function findSourceH1Text(workDoc: Document): string | null {
-  const areas = [
-    ...Array.from(workDoc.querySelectorAll('main, article')),
-    workDoc.body,
-  ].filter((x): x is HTMLElement => !!x);
-  for (const area of areas) {
-    const h1s = area.querySelectorAll('h1');
-    for (const h of h1s) {
-      const text = (h.textContent || '').replace(/\s+/g, ' ').trim();
-      if (text.length >= 1 && text.length <= PIPELINE_LIMITS.h1MaxSourceChars) return text;
+  // Bug-013：排除站点 Logo/header/nav/banner 内的 h1，避免把站点标语补成正文主标题。
+  const h1s = Array.from(workDoc.querySelectorAll('h1')).filter(
+    (h) =>
+      !isSiteChromeH1(h) &&
+      !h.hasAttribute('hidden') &&
+      !/display\s*:\s*none/i.test(h.getAttribute('style') || ''),
+  );
+  const texts: Array<{ key: string; text: string }> = [];
+  for (const h of h1s) {
+    const text = (h.textContent || '').replace(/\s+/g, ' ').trim();
+    if (text.length >= 1 && text.length <= PIPELINE_LIMITS.h1MaxSourceChars) {
+      texts.push({ key: headingMatchKey(text), text });
     }
   }
-  return null;
+  if (texts.length === 0) return null;
+
+  const titleKey = headingMatchKey(workDoc.title || '');
+  if (titleKey) {
+    const byTitle = texts.find((t) => t.key && (titleKey.includes(t.key) || t.key.includes(titleKey)));
+    if (byTitle) return byTitle.text;
+  }
+  return texts[0].text;
 }
 
 function chooseDenoisedFullRoot(ctx: PipelineContext): Element {
@@ -198,6 +228,125 @@ function evaluateExtractedScope(ctx: PipelineContext, deps: PipelineDeps, scopeR
   };
 }
 
+/**
+ * Bug-014：Readability 单篇候选打分与 20% 兄弟提升阈值常把文章正前方的导言兄弟容器（含主 H1、导语长段、前置表格）裁掉。
+ * 在 trySmartMode 返回前，按 data-w2m-uid 在已清洗 workDoc 上映射定位正文分支，将其在 main/article 内紧邻的前序非导航导言容器
+ * 克隆补回 wrapper 头部；要求无 uid 重叠、前缀文本签名未出现、链接密度 <0.4，确保不重复不混导航且保留 Step 1-3 清洗成果。
+ */
+function recoverArticlePreamble(ctx: PipelineContext, wrapper: Element): void {
+  const workDoc = ctx.workDoc;
+  const inScopeUids = new Set<string>();
+  wrapper.querySelectorAll(`[${UID_ATTR}]`).forEach((el) => {
+    const u = el.getAttribute(UID_ATTR);
+    if (u) inScopeUids.add(u);
+  });
+  if (inScopeUids.size === 0) return;
+
+  const workByUid = new Map<string, Element>();
+  workDoc.querySelectorAll(`[${UID_ATTR}]`).forEach((el) => {
+    const u = el.getAttribute(UID_ATTR);
+    if (u) workByUid.set(u, el);
+  });
+
+  const sampleUids = Array.from(inScopeUids).slice(0, 120);
+  const containers = new Set<Element>();
+  for (const u of sampleUids) {
+    const srcEl = workByUid.get(u);
+    if (!srcEl) continue;
+    for (let p = srcEl.parentElement; p && p.tagName !== 'BODY' && p.tagName !== 'HTML'; p = p.parentElement) {
+      if (
+        (p.tagName === 'MAIN' || p.tagName === 'ARTICLE' || p.parentElement?.tagName === 'MAIN' || p.parentElement?.tagName === 'ARTICLE') &&
+        p.closest('main, article')
+      ) {
+        containers.add(p);
+      }
+    }
+  }
+
+  const linkDensityOf = (el: Element): number => {
+    const total = normalizeWsStrip(el.textContent || '').length;
+    if (total === 0) return 1;
+    let linkLen = 0;
+    el.querySelectorAll('a').forEach((a) => {
+      linkLen += normalizeWsStrip(a.textContent || '').length;
+    });
+    return linkLen / total;
+  };
+
+  const picked = new Set<Element>();
+  for (const container of containers) {
+    if (!workDoc.documentElement.contains(container)) continue;
+    const kids = Array.from(container.children);
+    let branchIdx = -1;
+    for (let i = 0; i < kids.length; i++) {
+      const ownU = kids[i].getAttribute(UID_ATTR);
+      let hasScoped = Boolean(ownU && inScopeUids.has(ownU));
+      if (!hasScoped) {
+        const subUids = kids[i].querySelectorAll(`[${UID_ATTR}]`);
+        for (let j = 0; j < subUids.length; j++) {
+          const u = subUids[j].getAttribute(UID_ATTR);
+          if (u && inScopeUids.has(u)) {
+            hasScoped = true;
+            break;
+          }
+        }
+      }
+      if (hasScoped) {
+        branchIdx = i;
+        break;
+      }
+    }
+    if (branchIdx <= 0) continue;
+
+    for (let i = 0; i < branchIdx; i++) {
+      const cand = kids[i];
+      if (['NAV', 'ASIDE', 'FOOTER', 'FORM', 'SCRIPT', 'STYLE'].includes(cand.tagName)) continue;
+      if (cand.closest('nav, aside, footer, form, [role="dialog"]') || !cand.closest('main, article')) continue;
+
+      const t = normalizeWsStrip(cand.textContent || '').length;
+      if (t < 40 || t > 8000 || linkDensityOf(cand) >= 0.4) continue;
+      const hasH1 = Boolean(cand.querySelector('h1'));
+      const hasLeadPara = Array.from(cand.querySelectorAll('p')).some(
+        (p) => normalizeWsStrip(p.textContent || '').length >= PIPELINE_LIMITS.paragraphLongChars,
+      );
+      if (!hasH1 && !hasLeadPara) continue;
+
+      let overlaps = false;
+      const ownU = cand.getAttribute(UID_ATTR);
+      if (ownU && inScopeUids.has(ownU)) overlaps = true;
+      if (!overlaps) {
+        const subUids = cand.querySelectorAll(`[${UID_ATTR}]`);
+        for (let j = 0; j < subUids.length; j++) {
+          const u = subUids[j].getAttribute(UID_ATTR);
+          if (u && inScopeUids.has(u)) {
+            overlaps = true;
+            break;
+          }
+        }
+      }
+      if (!overlaps) picked.add(cand);
+    }
+  }
+
+  if (picked.size === 0) return;
+  const outerMost = Array.from(picked).filter(
+    (c) => !Array.from(picked).some((other) => other !== c && other.contains(c)),
+  );
+  outerMost.sort((a, b) => ((a.compareDocumentPosition(b) & 4) !== 0 ? -1 : 1));
+  const wrapperCompact = normalizeWsStrip(wrapper.textContent || '');
+  const toInsert = outerMost
+    .filter((c) => {
+      const sig = normalizeWsStrip(c.textContent || '').slice(0, 40);
+      return sig.length < 20 || !wrapperCompact.includes(sig);
+    })
+    .slice(0, 4);
+
+  const anchor = wrapper.firstChild;
+  for (const c of toInsert) {
+    wrapper.insertBefore(c.cloneNode(true), anchor);
+  }
+}
+
 function trySmartMode(ctx: PipelineContext, deps: PipelineDeps): Element | null {
   let readDoc: Document;
   try {
@@ -226,6 +375,7 @@ function trySmartMode(ctx: PipelineContext, deps: PipelineDeps): Element | null 
   for (const child of Array.from(fragDoc.body.childNodes)) {
     wrapper.appendChild(ctx.workDoc.importNode(child, true));
   }
+  recoverArticlePreamble(ctx, wrapper);
   // 临时挂入已渲染的 workDoc.body 以便通过 styleProbe 读取图片真实尺寸做 ≤2px 排除。
   ctx.workDoc.body.appendChild(wrapper);
   const verdict = evaluateExtractedScope(ctx, deps, wrapper);

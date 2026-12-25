@@ -158,9 +158,10 @@ export function FileInputPanel(props: FileInputPanelProps) {
     ? {
         name: loadedFile.fileName,
         sizeText: formatBytes(loadedFile.byteSize),
-        charsetText: loadedFile.charset || 'utf-8',
+        charsetText:
+          !loadedFile.charset || loadedFile.charset === 'auto' ? '自动识别' : loadedFile.charset,
         tag: (loadedFile.sourceType || typeTagForFileName(loadedFile.fileName)).toUpperCase(),
-        statusText: '已载入',
+        statusText: loadedFile.charset && loadedFile.charset !== 'auto' ? '已载入' : '已选待解析',
       }
     : effectiveFile
       ? {

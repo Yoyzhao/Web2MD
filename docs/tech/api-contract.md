@@ -232,7 +232,7 @@
 
 ### 5.3 API-2 `POST /api/v1/fetch`
 
-- **用途**：对用户输入 URL 执行协议预检、DNS 解析与 fail-closed IP 校验、固定 IP 连接（保留原 `Host` 与 TLS SNI）、手动逐跳 SSRF 校验的重定向跟随、流式 ≤10MB 读取、编码嗅探解码与警告生成。
+- **用途**：对用户输入 URL 执行协议预检、DNS 解析与 fail-closed IP 校验、固定 IP 连接（保留原 `Host` 与 TLS SNI）、手动逐跳 SSRF 校验的重定向跟随、流式 ≤10MB 读取、编码嗅探解码与警告生成；当静态 HTML 命中 `LIKELY_SPA_SHELL` 三要素时按 `CHG-20261226-01` 在同次请求 ≤15s 总预算的剩余预算内回退本机已安装 Chrome 做一次性独立无痕 CDP 渲染，成功取得非空壳正文则返回渲染后 HTML。
 - **输入（`FetchRequest` JSON）**：
 
   | 字段 | 类型 | 必填/默认值 | 约束与语义 |
@@ -251,11 +251,11 @@
 
   | 字段 | 类型 | 说明 |
   |------|------|------|
-  | `html` | `string` | 解码后的 UTF-8 HTML 字符串（未做去噪，保留原始脚本供左栏隔离沙箱内禁脚本预览与流水线 Step 1 公式/script 提取） |
-  | `baseUrl` | `string` | 用于相对 URL 绝对化的最终基准地址，等于 `finalUrl`（最终重定向落地 URL），前端 Step 0 据此注入 `<base href>` |
-  | `finalUrl` | `string` | HTTP 最终落地地址（经过全部重定向后的 URL），与 PRD P0-1 术语对齐；正常无重定向时等于输入 URL 规范化形式 |
-  | `title` | `string / null` | 从 HTML `<title>` 提取并清理首尾空白的页面标题（有则用，无则 `null`，前端回退域名或 `web2md`） |
-  | `charset` | `string` | 实际用于解码的规范编码名（如 `utf-8`、`gb18030`、`big5`）；`forcedCharset="gbk"` 时用 Python `gb18030` 超集严格解码并如实返回 `"gb18030"`（UI 直接展示真实编码，不伪造标签） |
+  | `html` | `string` | 默认是静态解码后的 UTF-8 HTML 字符串（未做去噪，保留脚本供流水线 Step 1 公式提取与左栏禁脚本预览）；静态命中 SPA 空壳且浏览器渲染回退成功时，为 Chrome 渲染后序列化 DOM HTML（保留页面 `<style>`/`<script>`/样式链接，仅做懒加载触发滚动与将 Monaco 完整模型文本物化为 `<pre><code>`，字节 ≤10MB，供前端同一流水线与禁脚本左栏预览消费） |
+  | `baseUrl` | `string` | 用于相对 URL 绝对化的最终基准地址，等于 `finalUrl`（最终落地 URL），前端 Step 0 据此注入 `<base href>` |
+  | `finalUrl` | `string` | 最终落地地址（静态为 HTTP 重定向链终点；浏览器回退成功时为浏览器 `location.href`，均通过无 userinfo 的 `http(s)` 校验），与 PRD P0-1 术语对齐 |
+  | `title` | `string / null` | 从 HTML `<title>` 提取并清理首尾空白的页面标题（浏览器回退时取渲染后页面标题；有则用，无则 `null`，前端回退域名或 `web2md`） |
+  | `charset` | `string` | 实际用于解码的规范编码名（如 `utf-8`、`gb18030`、`big5`）；浏览器渲染回退输出的 DOM HTML 固定为 `"utf-8"`；`forcedCharset="gbk"` 静态解码时用 Python `gb18030` 超集严格解码并如实返回 `"gb18030"`（UI 直接展示真实编码，不伪造标签） |
   | `sourceType` | `"url"` | 固定 `"url"`，便于前端统一构造 `SourceDocument` |
   | `warnings` | `WarningItem[]` | 非阻断警告列表（无警告为 `[]`），编码枚举见下方 |
 
@@ -264,7 +264,7 @@
   - `NON_UTF8_CONVERTED`：检测到非 UTF-8 编码并已归一解码，`details.charset` 为实际编码；
   - `CHARSET_FORCED`：使用了手动指定编码 `details.charset`；
   - `META_CHARSET_MISMATCH`：`<meta charset>` 声明与 HTTP `Content-Type` charset 或 BOM 不一致，`details.used` 为实际采用编码、`details.declared` 为被覆盖声明；
-  - `LIKELY_SPA_SHELL`：原始 HTML 可见文本去空白 < 80 字且无正文图片/表格特征，但 `<script>` 节点数 ≥ 5（启发式疑似 JS 空壳，提示“该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入”）；
+  - `LIKELY_SPA_SHELL`：原始 HTML 可见文本去空白 < 80 字且无正文图片/表格特征，但 `<script>` 节点数 ≥ 5（启发式疑似 JS 空壳，提示“该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入”）。按 `CHG-20261226-01`（2026-12-26 行为口径细化，字段与 9 码枚举不变）：静态命中该条件时后端先尝试本机 Chrome 渲染回退（环境开关 `W2M_BROWSER_RENDER_FALLBACK` 默认开，`0/false/off/no` 关闭）；只有回退关闭、本机 Chrome/Node 不可用、剩余预算不足、渲染超时/异常、结果超 10MB 或渲染后仍为空壳/可见正文不足时才返回静态 HTML 并输出本警告；渲染回退成功时返回非空壳渲染 HTML 且不附本警告（重定向提示 `REDIRECTED` 仍按实际落地 URL 变化保留，不输出静态编码转换警告）。客户端断开/取消时浏览器进程树与临时目录必须清理并传播取消。
   - `NO_BASE_URL`（API-3）：导入的本地文件未找到可还原的外部原始 http(s) 页面地址，`baseUrl` 为 `""`，相对链接仅在已知内嵌资源映射内解析，其余相对链接保持原文并在界面提示；
   - `ZIP_MAIN_HTML_FALLBACK`（API-3）：ZIP 中存在多个 `.html` 候选，已按“根目录 > 与压缩包同名 > 排除 `_files`/资源目录后非资源页”优先级选定 `details.selected`（包内相对路径），`details.candidates` 为候选相对路径列表（不含文件系统绝对路径）；
   - `LOCAL_RELATIVE_RESOURCE_UNMAPPED`（API-3）：主 HTML 中部分相对 `img[src]` 未能在 ZIP/MHTML 资源表中找到对应内嵌文件（常见于用户只单独上传一个 `.html` 而没上传 `_files` 目录），`details.count` 为未映射图片数，提示“部分本地相对图片未随文件导入，建议打包 ZIP 或保存为 MHTML 后导入”；
@@ -277,7 +277,7 @@
   5. 依次严格尝试 `utf-8` → `gb18030` → `big5`（`errors="strict"` 第一个通过者胜出；避免把英文 ASCII 误判 Big5：纯 ASCII 已在 `utf-8` 通过）；
   6. 以上均失败：`charset_normalizer.from_bytes(raw).best()` 兜底解码（仍输出字符串），并附 `warning` 说明经统计探测解码；若仍无法得到有效字符串报 `422 ENCODING_DECODE_FAILED`。
 - **重定向方法保持规则**：上游返回 `301/302/303` 时 GET 保持 GET（本接口上游请求只有 GET，无请求体转发，故无方法降级风险）；每一跳取 `Location` 按当前 URL 用标准 URL join 解析为新绝对 URL，重新执行 URL 预检（拒绝 `Location` 指向 `file:`/`javascript:`、含 userinfo、IP 校验失败，跳内网报 `REDIRECT_SSRF_BLOCKED`）与固定 IP 连接，累计跳数 >5 报 `REDIRECT_LIMIT_EXCEEDED`。
-- **错误与限额**：适用错误码：`INVALID_URL`、`UNSUPPORTED_PROTOCOL`、`SSRF_BLOCKED`、`REDIRECT_SSRF_BLOCKED`、`REDIRECT_LIMIT_EXCEEDED`、`DNS_RESOLVE_FAILED`、`UPSTREAM_CONNECT_FAILED`、`UPSTREAM_TIMEOUT`、`UPSTREAM_HTTP_ERROR`（含 `details.upstreamStatus`）、`NON_HTML_RESPONSE`、`PAYLOAD_TOO_LARGE`、`ENCODING_DECODE_FAILED`、`INVALID_PARAMS`。HTML 累计读取 ≤10MB；总超时 ≤15s。幂等与取消见 2.6。
+- **错误与限额**：适用错误码：`INVALID_URL`、`UNSUPPORTED_PROTOCOL`、`SSRF_BLOCKED`、`REDIRECT_SSRF_BLOCKED`、`REDIRECT_LIMIT_EXCEEDED`、`DNS_RESOLVE_FAILED`、`UPSTREAM_CONNECT_FAILED`、`UPSTREAM_TIMEOUT`、`UPSTREAM_HTTP_ERROR`（含 `details.upstreamStatus`）、`NON_HTML_RESPONSE`、`PAYLOAD_TOO_LARGE`、`ENCODING_DECODE_FAILED`、`INVALID_PARAMS`。HTML 累计读取 ≤10MB；单次请求总超时 ≤15s（静态抓取与浏览器渲染回退共享同一 15s 墙钟总预算：浏览器回退预算取 `min(12.5s, 15s - 静态已耗时 - 0.5s)`，剩余预算 <4s 时跳过回退直接返回静态结果，确保服务端总耗时 ≤15s，先于前端 `fetch` 18s 客户端超时）。浏览器回退中所有 HTTP(S) 请求（含重定向与子资源）均做 DNS/IP 拦截（链路本地/未指定/组播/广播恒拒，环回/私网/CGNAT 仅在 `allowPrivate=true` 放行，非 http(s)/data/blob 拒绝）且 `--no-proxy-server` 直连。幂等与取消见 2.6。
 
 ### 5.4 API-3 `POST /api/v1/files/parse`
 

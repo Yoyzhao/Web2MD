@@ -1,0 +1,419 @@
+{
+  "annotationSha256": "59ab8292423cfaf172ea7c384b4f2ec4059ba6823bd40253ea1d5ef56e5939e4",
+  "scenarios": [
+    {
+      "id": "mdn-learn-images",
+      "category": "图文教程（URL重定向/5正文配图/17代码块/代码语言brush:html）",
+      "mode": "url",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML",
+      "origin": "http://127.0.0.1:18080",
+      "pass": false,
+      "checks": [
+        {
+          "name": "apiHttp200",
+          "pass": true,
+          "detail": {
+            "apiStatus": 200
+          }
+        },
+        {
+          "name": "diskExportMatchesStateMarkdown",
+          "pass": true,
+          "detail": {
+            "path": "tests\\.artifacts\\typical-real-sites\\downloads\\bug021-022-e2e-baseline\\18080\\mdn-learn-images\\mdn-learn-images-18080.md",
+            "sha256": "b547a8d7c9bb000a743624c4f0eec487e4c31f139f5ea2307d94134cb6649c97",
+            "byteLength": 36237,
+            "utf8NoBom": true,
+            "pureLf": true,
+            "matchesState": true
+          }
+        },
+        {
+          "name": "frontmatterValid",
+          "pass": true,
+          "detail": {
+            "hasFrontmatter": true,
+            "frontmatterKeys": [
+              "title",
+              "source",
+              "published",
+              "created"
+            ],
+            "frontmatterError": null
+          }
+        },
+        {
+          "name": "sourceContainsRootAndAnnotations",
+          "pass": true,
+          "detail": {
+            "rootSel": "main#content",
+            "rootHtmlSelMatched": true
+          }
+        },
+        {
+          "name": "allAnnotatedTextsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "textRecall100OfSourcePresent",
+          "pass": true,
+          "detail": {
+            "total": 8,
+            "sourcePresent": 8,
+            "hit": 8,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedHeadingsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "headingRecall100InHeadingNodes",
+          "pass": true,
+          "detail": {
+            "total": 10,
+            "sourcePresent": 10,
+            "hit": 10,
+            "missed": []
+          }
+        },
+        {
+          "name": "allAnnotatedCellsInSourceRoot",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "tableCellRecall100InTableCells",
+          "pass": true,
+          "detail": {
+            "total": 4,
+            "sourcePresent": 4,
+            "hit": 4,
+            "missed": []
+          }
+        },
+        {
+          "name": "mainH1MatchesAnnotation",
+          "pass": true,
+          "detail": {
+            "expectedMainH1": "HTML 中的图片",
+            "expectedH1Count": 1,
+            "actualH1Texts": [
+              "HTML 中的图片"
+            ],
+            "actualH1Count": 1,
+            "firstOk": true,
+            "countOk": true
+          }
+        },
+        {
+          "name": "minExpectedTablesPreserved",
+          "pass": true,
+          "detail": {
+            "minExpectedTables": 1,
+            "actualTables": 1,
+            "metricsSourceTables": 1,
+            "metricsMarkdownTables": 1,
+            "sampleTableShapes": [
+              [
+                2,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "name": "allAnnotatedCodeSnippetsInSource",
+          "pass": true,
+          "detail": {
+            "missing": []
+          }
+        },
+        {
+          "name": "codeSnippetRecall100InPreBlocks",
+          "pass": true,
+          "detail": {
+            "total": 5,
+            "sourcePresent": 5,
+            "hit": 5,
+            "missed": []
+          }
+        },
+        {
+          "name": "codeVisualLineCountNotCollapsed",
+          "pass": true,
+          "detail": {
+            "sourceVisualMaxLines": 68,
+            "maxRenderedPreLineCount": 68,
+            "minNeed": 57
+          }
+        },
+        {
+          "name": "requiredImagesPresentAndAbsolute",
+          "pass": true,
+          "detail": {
+            "mustKeepImages": [
+              "basic-image.png",
+              "alt-text.png",
+              "no-size.png",
+              "size.png",
+              "image-with-title.png"
+            ],
+            "missingImgs": [],
+            "imageCount": 5,
+            "requiredImageMinCount": 5,
+            "allHttp": true,
+            "sampleImgSrcs": [
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/basic-image.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/alt-text.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/no-size.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/size.png",
+              "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/image-with-title.png"
+            ]
+          }
+        },
+        {
+          "name": "noLocalhostOrLoopbackLinkImagePollution",
+          "pass": true,
+          "detail": {
+            "badHrefs": [],
+            "badImgs": [],
+            "convAttrLoopback": []
+          }
+        },
+        {
+          "name": "unexpectedDuplicateBlocksZero",
+          "pass": true,
+          "detail": {
+            "count": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "headingPermalinkSymbolsCleaned",
+          "pass": true,
+          "detail": {
+            "badTrail": []
+          }
+        },
+        {
+          "name": "headingLevelsMatchAnnotation",
+          "pass": true,
+          "detail": {
+            "total": 7,
+            "mismatches": []
+          }
+        },
+        {
+          "name": "sectionAnchorOrderMatchesSource",
+          "pass": true,
+          "detail": {
+            "anchors": [
+              "HTML 中的图片",
+              "怎样将图片放到网页上？",
+              "备选文本",
+              "媒体资源和许可",
+              "了解许可类型",
+              "CSS 背景图片",
+              "总结"
+            ],
+            "indices": [
+              0,
+              1,
+              2,
+              6,
+              7,
+              14,
+              17
+            ],
+            "missingOrOutOfOrder": []
+          }
+        },
+        {
+          "name": "minExpectedCodeBlocksPresent",
+          "pass": true,
+          "detail": {
+            "minExpectedCodeBlocks": 17,
+            "actualPreBlocks": 17
+          }
+        },
+        {
+          "name": "tableCellsNoLeadingOrTrailingBrArtifacts",
+          "pass": true,
+          "detail": {
+            "edgeBrCellCount": 0,
+            "samples": []
+          }
+        },
+        {
+          "name": "noLiteralDoubleAsterisksInRenderedProse",
+          "pass": false,
+          "detail": {
+            "literalCount": 14,
+            "sampleSnippets": [
+              "**备注：**为了更容易理解下面的内容，建议你阅读 URL 和",
+              "**备注：**搜索引擎还会读取图像文件名并将其计入 SEO。因",
+              "**备注：**你也可以在 GitHub 仓库中找到本节的完整示",
+              "**备注：**如需了解更多信息，请参阅我们的替代文本指南。",
+              "**备注：**虽然如我们所说，使用 HTML 属性来指定图片的"
+            ]
+          }
+        },
+        {
+          "name": "threeStageFunnelPresentAndNonNegative",
+          "pass": true,
+          "detail": {
+            "originalChars": 18396,
+            "sourceChars": 13413,
+            "markdownChars": 13463,
+            "pipelineMs": 387.80000000447035,
+            "turndownMs": 16.100000001490116,
+            "totalMs": 460.69999999552965
+          }
+        },
+        {
+          "name": "iframeSandboxNeverAllowsScripts",
+          "pass": true,
+          "detail": {
+            "iframes": [
+              {
+                "sandbox": "",
+                "testid": "",
+                "inLeftBody": true
+              }
+            ],
+            "iframeScripts": []
+          }
+        },
+        {
+          "name": "leftPreviewVisibleAndHasMainContent",
+          "pass": true,
+          "detail": {
+            "leftVisibleCompactLen": 13413,
+            "markdownPlainCompactLen": 7003,
+            "expectedMainH1InLeftPreview": true,
+            "leftH1Sample": [
+              "HTML 中的图片"
+            ]
+          }
+        },
+        {
+          "name": "warningCodesMatchExpectation",
+          "pass": true,
+          "detail": {
+            "expected": [
+              "REDIRECTED"
+            ],
+            "forbidden": [
+              "LIKELY_SPA_SHELL"
+            ],
+            "missingExpectedWarnings": [],
+            "hitForbiddenWarnings": [],
+            "actualWarningCodes": [
+              "REDIRECTED",
+              "NON_WHITELIST_IFRAMES_REMOVED"
+            ]
+          }
+        },
+        {
+          "name": "noEmptyMarkdownLinkSyntaxOutsideCode",
+          "pass": true,
+          "detail": {
+            "emptyMdLinks": []
+          }
+        },
+        {
+          "name": "renderedHeadingTextsNoLiteralAsterisks",
+          "pass": true,
+          "detail": {
+            "badHeadings": []
+          }
+        },
+        {
+          "name": "pageErrorsZero",
+          "pass": true,
+          "detail": {
+            "newPageErrors": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "original": {
+          "images": 5,
+          "tables": 1,
+          "codeBlocks": 17,
+          "headings": 20,
+          "textChars": 18396
+        },
+        "source": {
+          "images": 5,
+          "tables": 1,
+          "codeBlocks": 17,
+          "headings": 18,
+          "textChars": 13413
+        },
+        "markdown": {
+          "images": 5,
+          "tables": 1,
+          "codeBlocks": 17,
+          "headings": 18,
+          "textChars": 13463
+        },
+        "pipelineMs": 387.80000000447035,
+        "turndownMs": 16.100000001490116,
+        "totalMs": 460.69999999552965
+      },
+      "warnings": [
+        {
+          "code": "REDIRECTED",
+          "source": "fetch",
+          "message": "页面发生了 1 次重定向，已使用最终落地地址作为基准"
+        },
+        {
+          "code": "NON_WHITELIST_IFRAMES_REMOVED",
+          "source": "quality",
+          "message": "已移除 2 个非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照"
+        },
+        {
+          "code": "NON_WHITELIST_IFRAMES_REMOVED",
+          "source": "quality-result",
+          "message": "已移除 2 个非白名单外部 iframe（嵌入内容未进入正文）。如需查看原嵌入内容可查看完整原网页对照"
+        }
+      ],
+      "readbackSummary": {
+        "mdSha256": "b547a8d7c9bb000a743624c4f0eec487e4c31f139f5ea2307d94134cb6649c97",
+        "mdChars": 22855,
+        "h1Count": 1,
+        "h1Texts": [
+          "HTML 中的图片"
+        ],
+        "headingCount": 18,
+        "tableCount": 1,
+        "preCount": 17,
+        "maxPreLines": 82,
+        "imgCount": 5,
+        "sampleImgSrcs": [
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/basic-image.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/alt-text.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/no-size.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/size.png",
+          "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_images/image-with-title.png"
+        ],
+        "sourceVisualMaxLines": 68,
+        "sourceTextCompactLen": 13685
+      },
+      "screenshot": "docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\bug021-022-e2e-baseline-18080-mdn-learn-images.png",
+      "elapsedMs": 4372
+    }
+  ]
+}

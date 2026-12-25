@@ -5,9 +5,17 @@ import { removeWithRecord } from './types';
 
 const LANG_VALUE_RE = /^[a-z0-9+#._-]{1,30}$/;
 const LANG_CLASS_RE = /(?:^|\s)(?:language|lang|highlight)-([a-zA-Z0-9+#._-]{1,30})(?=\s|$)/;
+const BRUSH_LANG_RE = /(?:^|\s)brush:\s*([a-zA-Z0-9+#._-]{1,30})(?=\s|$)/i;
 
 export function normalizeWsStrip(text: string): string {
   return text.replace(/\s+/g, '');
+}
+
+function sanitizeCodeLang(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const v = raw.trim().toLowerCase();
+  if (!v || v === 'plaintext' || v === 'plain' || v === 'text') return null;
+  return LANG_VALUE_RE.test(v) ? v : null;
 }
 
 export function extractCodeLanguage(el: Element): string | null {
@@ -18,19 +26,19 @@ export function extractCodeLanguage(el: Element): string | null {
     el.getAttribute('data-lang'),
     el.getAttribute('data-language'),
     codeChild?.getAttribute('data-lang'),
+    codeChild?.getAttribute('data-language'),
+    el.getAttribute('data-mode-id'),
   ];
   for (const c of candidates) {
-    if (c) {
-      const v = c.trim().toLowerCase();
-      if (LANG_VALUE_RE.test(v)) return v;
-    }
+    const v = sanitizeCodeLang(c);
+    if (v) return v;
   }
   const classTargets = [el.getAttribute('class') || '', codeChild?.getAttribute('class') || ''];
   for (const cls of classTargets) {
-    const m = LANG_CLASS_RE.exec(cls);
+    const m = LANG_CLASS_RE.exec(cls) || BRUSH_LANG_RE.exec(cls);
     if (m && m[1]) {
-      const v = m[1].toLowerCase();
-      if (LANG_VALUE_RE.test(v)) return v;
+      const v = sanitizeCodeLang(m[1]);
+      if (v) return v;
     }
   }
   return null;
@@ -60,7 +68,46 @@ function cleanGutterAndCopyControls(root: Element): void {
     .forEach((n) => n.remove());
 }
 
-function normalizePreInPlace(pre: Element, lang: string | null): string {
+/**
+ * Bug-009：Monaco 编辑器代码块在删 script 后 DOM 中以 .view-line 表示行。
+ * 在 Step 3 最前面把顶层 .monaco-editor 原地替换为干净 <pre><code>，排除行号列、minimap 画布与嵌套控件。
+ */
+function normalizeMonacoEditors(ctx: PipelineContext): void {
+  if (!ctx.settings.smartCodeBlock) return;
+  const doc = ctx.workDoc;
+  const editors = Array.from(doc.querySelectorAll('.monaco-editor')).filter(
+    (el) => !el.parentElement?.closest('.monaco-editor') && !el.classList.contains('rename-box'),
+  );
+  for (const editor of editors) {
+    if (!doc.documentElement.contains(editor)) continue;
+    const viewLines = Array.from(editor.querySelectorAll('.view-line')).filter(
+      (v) => v.closest('.monaco-editor') === editor,
+    );
+    if (viewLines.length === 0) continue;
+
+    const langHolder = editor.closest('[data-mode-id]');
+    const lang = sanitizeCodeLang(langHolder?.getAttribute('data-mode-id')) || extractCodeLanguage(editor);
+    const codeText = viewLines
+      .map((v) => (v.textContent || '').replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/[ \t]+$/g, ''))
+      .join('\n')
+      .replace(/\n+$/g, '');
+
+    const pre = doc.createElement('pre');
+    const oldUid = editor.getAttribute(UID_ATTR);
+    if (oldUid) pre.setAttribute(UID_ATTR, oldUid);
+    const code = doc.createElement('code');
+    if (lang) code.setAttribute('data-code-lang', lang);
+    code.textContent = codeText;
+    pre.appendChild(code);
+    editor.replaceWith(pre);
+  }
+}
+
+function normalizePreInPlace(
+  pre: Element,
+  lang: string | null,
+  preChildSnaps?: Map<Element, ElementStyleSnapshot>,
+): string {
   cleanGutterAndCopyControls(pre);
   const lines = Array.from(pre.querySelectorAll('div.line, span.line')).filter(
     (ln) => ln.closest('pre') === pre,
@@ -72,7 +119,38 @@ function normalizePreInPlace(pre: Element, lang: string | null): string {
       .join('\n')
       .replace(/(?:\n[ \t]*)+$/g, '');
   } else {
-    codeText = readTextWithBr(pre).replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/\n+$/g, '');
+    const rawCodeText = readTextWithBr(pre).replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/\n+$/g, '');
+    codeText = rawCodeText;
+    const rawNonEmptyLines = rawCodeText.split('\n').filter((l) => l.trim().length > 0).length;
+
+    // Bug-008：行间无 \n 文本但由多个行级 <code>/块级直接子元素排版（靠 CSS display 换行）时恢复行分隔。
+    // 仅在拼接结果去空白签名与原 pre 文本完全一致（字符守恒）时采用，确保只补换行不增删字符。
+    if (rawNonEmptyLines < 2) {
+      const directLineCands = Array.from(pre.children).filter(
+        (c) => c.tagName === 'CODE' || c.tagName === 'DIV' || c.tagName === 'SPAN',
+      );
+      const codeKids = directLineCands.filter((c) => c.tagName === 'CODE');
+      let lineEls: Element[] = [];
+      if (codeKids.length >= 2) {
+        lineEls = codeKids;
+      } else {
+        const blockKids = directLineCands.filter((c) => {
+          const snap = preChildSnaps?.get(c);
+          return !!snap && (snap.display === 'block' || snap.display === 'flex' || snap.display === 'list-item');
+        });
+        if (blockKids.length >= 2) lineEls = blockKids;
+      }
+
+      if (lineEls.length >= 2) {
+        const candidate = lineEls
+          .map((le) => readTextWithBr(le).replace(/\u00a0/g, ' ').replace(/\r/g, '').replace(/^\n+|\n+$/g, ''))
+          .join('\n')
+          .replace(/(?:\n[ \t]*)+$/g, '');
+        if (normalizeWsStrip(candidate) === normalizeWsStrip(rawCodeText)) {
+          codeText = candidate;
+        }
+      }
+    }
   }
   const doc = pre.ownerDocument;
   while (pre.firstChild) pre.removeChild(pre.firstChild);
@@ -83,9 +161,31 @@ function normalizePreInPlace(pre: Element, lang: string | null): string {
   return codeText;
 }
 
-function normalizeCodeBlocks(ctx: PipelineContext): void {
+function cleanupPreLanguageLabel(pre: Element, lang: string | null): void {
+  if (!lang) return;
+  let prev: Node | null = pre.previousSibling;
+  while (prev && prev.nodeType === 3 && !(prev.textContent || '').trim()) prev = prev.previousSibling;
+  if (!prev || prev.nodeType !== 1) return;
+  const el = prev as Element;
+  if (!['DIV', 'SPAN', 'P', 'SMALL', 'LABEL'].includes(el.tagName) || el.closest('pre')) return;
+  const labelText = (el.textContent || '').replace(/\u00a0/g, ' ').trim().toLowerCase();
+  if (!labelText || labelText.length > 24 || labelText !== lang.toLowerCase()) return;
+  const clsId = (el.getAttribute('class') || '') + ' ' + (el.getAttribute('id') || '');
+  if (/example-header|code-header|code-title|language-name|lang-label|code-lang|highlight-header/i.test(clsId)) {
+    el.remove();
+  }
+}
+
+function normalizeCodeBlocks(ctx: PipelineContext, deps: PipelineDeps): void {
   if (!ctx.settings.smartCodeBlock) return;
   const doc = ctx.workDoc;
+
+  // 先批量采集全部 pre 子元素样式快照（先读后写），供无显式换行 pre 的行级子元素判定使用
+  const allPreChildren: Element[] = [];
+  for (const p of Array.from(doc.querySelectorAll('pre'))) {
+    allPreChildren.push(...Array.from(p.children));
+  }
+  const preChildSnaps = deps.styleProbe.captureBatch(allPreChildren, doc);
 
   // 1) 非 <pre> 代码特征容器：若内部已有 <pre> 仅清理行号并把语言透传给内部 <pre>；否则整体规范为 <pre><code>。
   const featureContainers = Array.from(doc.querySelectorAll('div, section, table, code')).filter(
@@ -100,7 +200,8 @@ function normalizeCodeBlocks(ctx: PipelineContext): void {
       cleanGutterAndCopyControls(el);
       for (const ip of innerPres) {
         const ipLang = extractCodeLanguage(ip) || lang;
-        normalizePreInPlace(ip, ipLang);
+        normalizePreInPlace(ip, ipLang, preChildSnaps);
+        cleanupPreLanguageLabel(ip, ipLang);
       }
       continue;
     }
@@ -123,12 +224,15 @@ function normalizeCodeBlocks(ctx: PipelineContext): void {
     code.textContent = codeText;
     pre.appendChild(code);
     el.replaceWith(pre);
+    cleanupPreLanguageLabel(pre, lang);
   }
 
   // 2) 所有 <pre> 原地规范化（保留同一节点引用与 data-w2m-uid）。
   for (const pre of Array.from(doc.querySelectorAll('pre'))) {
     if (!doc.documentElement.contains(pre)) continue;
-    normalizePreInPlace(pre, extractCodeLanguage(pre));
+    const lang = extractCodeLanguage(pre);
+    normalizePreInPlace(pre, lang, preChildSnaps);
+    cleanupPreLanguageLabel(pre, lang);
   }
 
   // 3) 紧邻展示 <pre> 的隐藏同文本副本 <pre> 去重（记 hidden 归因）。
@@ -271,7 +375,8 @@ function restoreCollapsedLongContent(ctx: PipelineContext, deps: PipelineDeps): 
 }
 
 export function runStep3CodeFold(ctx: PipelineContext, deps: PipelineDeps): void {
-  normalizeCodeBlocks(ctx);
+  normalizeMonacoEditors(ctx);
+  normalizeCodeBlocks(ctx, deps);
   expandDetails(ctx);
   restoreCollapsedLongContent(ctx, deps);
 }

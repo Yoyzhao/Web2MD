@@ -106,7 +106,9 @@ export function runStep2Sanitize(ctx: PipelineContext, deps: PipelineDeps): void
     const svgSnaps = deps.styleProbe.captureBatch(svgs, doc);
     for (const svg of svgs) {
       const s = svgSnaps.get(svg);
-      const small = !!s && s.width <= PIPELINE_LIMITS.decorativeSvgMaxSize && s.height <= PIPELINE_LIMITS.decorativeSvgMaxSize;
+      const small =
+        (!!s && s.width <= PIPELINE_LIMITS.decorativeSvgMaxSize && s.height <= PIPELINE_LIMITS.decorativeSvgMaxSize) ||
+        hasSmallIconViewBox(svg);
       let inButtonOrHidden = false;
       let p = svg.parentElement;
       while (p) {
@@ -137,4 +139,60 @@ export function runStep2Sanitize(ctx: PipelineContext, deps: PipelineDeps): void
 
   // 揭示静态页面内联 JS 入场占位隐藏正文（供 Step 3 计算样式、Step 4 Readability 与 Step 5 可见性判定读取到正文）。
   revealInlineJsPlaceholderHidden(doc);
+
+  // 清除标题内纯 UI 永久链接/自锚点装饰（不影响正文真实链接与 C# 等标题文字）。
+  cleanHeadingSelfAnchors(doc);
+}
+
+const HEADING_ANCHOR_CLASS_RE = /(?:^|\s)(?:headerlink|heading-anchor|md-anchor|permalink|anchor-link)(?:\s|$)/i;
+
+function compactAnchorText(raw: string | null | undefined): string {
+  return (raw || '').replace(/\s+/g, '');
+}
+
+function isSelfAnchorLink(a: Element): boolean {
+  const href = (a.getAttribute('href') || '').trim();
+  const cls = a.getAttribute('class') || '';
+  const title = a.getAttribute('title') || '';
+  return href.startsWith('#') || HEADING_ANCHOR_CLASS_RE.test(cls) || /permanent\s*link/i.test(title);
+}
+
+/** viewBox 内在尺寸 ≤24 的图标（典型 Material 24×24 图标）：外部 CSS 未加载导致渲染快照默认 300×150 时仍识别为装饰小图标。 */
+function hasSmallIconViewBox(svg: Element): boolean {
+  const raw = (svg.getAttribute('viewBox') || '').trim();
+  if (!raw) return false;
+  const parts = raw.split(/[\s,]+/).map(Number);
+  if (parts.length !== 4 || parts.some((n) => !Number.isFinite(n))) return false;
+  const w = parts[2] || 0;
+  const h = parts[3] || 0;
+  return w > 0 && h > 0 && w <= PIPELINE_LIMITS.decorativeSvgMaxSize && h <= PIPELINE_LIMITS.decorativeSvgMaxSize;
+}
+
+/**
+ * Bug-011：清理 h1-h6 内的永久链接符号（¶/# 链接或 md-anchor 等锚点类 span）与整标题自锚点链接包裹。
+ * 仅针对自锚点/锚点类元素且文本为纯符号或包裹全部标题文字，绝不误删普通引用链接或标题中的 C# 文字。
+ */
+export function cleanHeadingSelfAnchors(doc: Document): void {
+  doc.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach((h) => {
+    for (const el of Array.from(h.querySelectorAll('a, span'))) {
+      if (!h.contains(el)) continue;
+      const cls = el.getAttribute('class') || '';
+      const txt = compactAnchorText(el.textContent);
+      const symbolOnly = txt === '' || txt === '#' || txt === '¶';
+      if (el.tagName === 'A') {
+        if (symbolOnly && isSelfAnchorLink(el)) el.remove();
+      } else if (symbolOnly && HEADING_ANCHOR_CLASS_RE.test(cls)) {
+        el.remove();
+      }
+    }
+
+    // 第二遍处理整标题被自锚点链接包裹（如 MDN <a class="heading-anchor">Title</a>）：解包保留文字
+    for (const a of Array.from(h.querySelectorAll('a'))) {
+      if (!h.contains(a) || !isSelfAnchorLink(a)) continue;
+      const aTxt = compactAnchorText(a.textContent);
+      if (aTxt.length > 0 && compactAnchorText(h.textContent) === aTxt) {
+        a.replaceWith(...Array.from(a.childNodes));
+      }
+    }
+  });
 }

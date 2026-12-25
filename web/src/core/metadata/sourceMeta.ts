@@ -26,6 +26,14 @@ function cleanText(raw: string | null | undefined): string | null {
   return t || null;
 }
 
+/** 对第三方 byline 猜测结果做最小非作者文本守卫（表单标签串/验证码提示/超长串不当作者名）。 */
+function cleanBylineAuthor(raw: string | null | undefined): string | null {
+  const t = cleanText(raw);
+  if (!t) return null;
+  if (t.length > 80 || /必填|验证码|captcha|confirmation\s*code/i.test(t)) return null;
+  return t;
+}
+
 export function isValidHttpUrl(raw: string | null | undefined): raw is string {
   if (!raw) return false;
   try {
@@ -94,8 +102,8 @@ export function extractSourceMeta(input: ExtractMetaInput): SourceMeta {
   const author =
     cleanText(input.author) ||
     htmlAuthor ||
-    cleanText(input.readabilityByline) ||
-    cleanText(input.byline) ||
+    cleanBylineAuthor(input.readabilityByline) ||
+    cleanBylineAuthor(input.byline) ||
     null;
 
   const published = cleanText(input.published) || htmlPublished || null;

@@ -1,0 +1,434 @@
+{
+  "revision": "M1-7-r3",
+  "milestone": "M1",
+  "stage": "7",
+  "createdAt": "2026-12-26T03:15:11+08:00",
+  "note": "Immutable submission snapshot for M1-7-r3 (STEP-7 revision for SPA URL browser-render fallback via CHG-20261226-01 and Bug-007..Bug-022 fixes); do not overwrite.",
+  "files": [
+    {
+      "path": "docs/debug/bug-index.md",
+      "sha256": "9c1f7e80313c740b0ed11289f5cdf8bcb4ff3c1d105b330ffc4df803ffdc8e6f",
+      "sizeBytes": 11542
+    },
+    {
+      "path": "docs/debug/bug-record.md",
+      "sha256": "50d130b3a6e26f03f754ad558e16bdff94b78072e84dddfb9192d55c2afd3dbe",
+      "sizeBytes": 106350
+    },
+    {
+      "path": "docs/debug/bug-taxonomy.md",
+      "sha256": "fd426b5f89c2cd48ab025bc546fa90c4ea95e206c219ece57aaf9911d267f0d1",
+      "sizeBytes": 2327
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "609dbf016dcd63dbac76ef1385d789eb098802713be0479299f10f16935b9d5f",
+      "sizeBytes": 58979
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "89224ea79edbd55874c702e395d378fa8f089ed0bb6fa6004e8540a7fa1ca527",
+      "sizeBytes": 498238
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5D.md",
+      "sha256": "cf362002494194b022c081e6019e60705de53f538056033d3b15ed97dfe6c023",
+      "sizeBytes": 179514
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-7.md",
+      "sha256": "f61346322f451da01776fdba38d268b16e7a289937526d1d673922b66dd7f71f",
+      "sizeBytes": 70289
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "sha256": "d058059a06810518bd68378fc2a8108c80bd3a43c1c0d9d4ac6c48a6ed09c087",
+      "sizeBytes": 197092
+    },
+    {
+      "path": "docs/rules/project-rules.md",
+      "sha256": "7de4a079913c1d386057012e2e7c5b0340db76dcaa9c6c7f6da21115cf740794",
+      "sizeBytes": 17263
+    },
+    {
+      "path": "docs/tech/INDEX.md",
+      "sha256": "967015b08643e882aa0c10b0f967491eab7f3e6fef96ce90cd055a3b87a94ea8",
+      "sizeBytes": 4289
+    },
+    {
+      "path": "docs/tech/api-contract.md",
+      "sha256": "4e7090e2c3faa12d406c68e7c59b84066df8b6111ebe9aacf9475147736547b7",
+      "sizeBytes": 211418
+    },
+    {
+      "path": "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md",
+      "sha256": "1be0c1d0ae821014018083f3f95ea5e50f93492fb5c2e34eabfbfdd39cc44ed3",
+      "sizeBytes": 15153
+    },
+    {
+      "path": "docs/tech/arch/ADR-002-无持久化会话模型与受控临时资源生命周期.md",
+      "sha256": "9cd19c7240a12072dad9bbf09d2a7c83c0545a12232e22260ff7ff2227489f52",
+      "sizeBytes": 14688
+    },
+    {
+      "path": "docs/tech/arch/ADR-003-本地交付运行形态与端口约定.md",
+      "sha256": "c8227d999745e342676f14f18fc613142ae6dbd94bb3b7b6e21c6d2ede08b65c",
+      "sizeBytes": 10796
+    },
+    {
+      "path": "docs/tech/arch/ADR-004-安全出站抓取固定IP连接与内容沙箱防线.md",
+      "sha256": "b641bc721e039304e6c8bd9040f7d494d7b761f1d6b5c2d2d068754d75c7a86d",
+      "sizeBytes": 29901
+    },
+    {
+      "path": "docs/tech/arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md",
+      "sha256": "085a35f63b072b45745161496bf513c11a0411e0711bb6315668ac8832d60347",
+      "sizeBytes": 11869
+    },
+    {
+      "path": "docs/tech/arch/ADR-006-SPA空壳本机浏览器渲染回退抓取.md",
+      "sha256": "3603227d158ea9d8bc7ceb7c9b5f9ace2176e9ae489537d3653581ad9486bccd",
+      "sizeBytes": 12710
+    },
+    {
+      "path": "docs/tech/tech-arch.md",
+      "sha256": "2f8500bca3a8ce01b8e93109acd87e5eb92ff79e61dd6c4cb14737d23eccfeeb",
+      "sizeBytes": 270239
+    },
+    {
+      "path": "docs/tech/功能变更.md",
+      "sha256": "622e160441affebda948cf666325236de93067d579365479e5a2b96cec04db29",
+      "sizeBytes": 13966
+    },
+    {
+      "path": "docs/test/README.md",
+      "sha256": "e4149aa00dfcbcabf709a4edf79ccbd783b92e9a2c077d30ee6fc408256b4e46",
+      "sizeBytes": 22856
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/code-pair-preview-check.json",
+      "sha256": "08a1684f10edba749da9249335277ead46c8fbe3f851de171152406f3a922d8e",
+      "sizeBytes": 2227
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/contract-regression/api-contract-regression-report.json",
+      "sha256": "317f69089d7a3bc547af04c304113c5ddac0b2f930467b97d22e97dbbf40f766",
+      "sizeBytes": 23378
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug-spa-render-new-tests-pass.log",
+      "sha256": "4474f2b2395d7b5138af7f4b3db1340a95b7739263e0f556923810d8ab001747",
+      "sizeBytes": 103
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug-spa-render-repro-fail.log",
+      "sha256": "b1aa112c6334e36cf89b0125ae8bd583b93b22665bf5ccaa2b9231acacd720b0",
+      "sizeBytes": 1076
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug020-table-cell-br-fail.log",
+      "sha256": "5de9df95f2641f7e3f45e6c7e49453b2026ac5d931acb71b5938ba7f61c85708",
+      "sizeBytes": 2960
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug020-table-cell-br-pass.log",
+      "sha256": "54d7a9668f61a7267837f6ee6c3a4cb92d9deb8a94f9e969184e0a00451685fe",
+      "sizeBytes": 476
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug021-022-e2e-fail.log",
+      "sha256": "b27105f8fd60d9cd1cda25f109ecf81670fe218ee4d6de2ce5a4209c1fc01458",
+      "sizeBytes": 255
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug021-022-repro-fail.log",
+      "sha256": "0ed6f7988a5185590f33a6dd110a9dee467a165200839279b07cc94e2f95ad0f",
+      "sizeBytes": 3327
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/bug021-022-repro-pass.log",
+      "sha256": "f023a964b38946826eae62b7fc4d8b77ed5ae63d2dbe692eba9e8bdf4aa17a37",
+      "sizeBytes": 612
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/contract-regression.log",
+      "sha256": "95d8bcce008ca7c221065610a53f8d7975fc95b4f26c8a3f838c1aa4b8bb90e0",
+      "sizeBytes": 301
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/final-real-sites-e2e.log",
+      "sha256": "188a1e11a28fa949bd26b27279ad64f860cd564240c2079248fbd82f08f265d4",
+      "sizeBytes": 1266
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/post-spa-render-r1-e2e.log",
+      "sha256": "6198b39aa5b1a95d11f6b2b35503e104f16b43bf36db944ba58f9dc462cb0e2c",
+      "sizeBytes": 1395
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/post-spa-render-r2-e2e.log",
+      "sha256": "9ba76bcb1066f51c1709341a90bf6a56bf86628b22b5a6b3ddad0219ef75a7bf",
+      "sizeBytes": 1292
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/pre-r3-e2e-fail.log",
+      "sha256": "a6091b468018818f59e5b6e520e911dab6755019469dadb405d0adfd4d77c070",
+      "sizeBytes": 1367
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-backend-mypy.log",
+      "sha256": "fc2d63558038566b6672dd622b2d6ae5ff74392a04449145d6f9d0f8357e8435",
+      "sizeBytes": 47
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-backend-pytest.log",
+      "sha256": "bcc7932136cbccc0d27fb546f434c11a8e4fd98713f9c1ea2d143c796df8c1f0",
+      "sizeBytes": 348
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-backend-ruff.log",
+      "sha256": "881513cd027e0334026cfcbad052e34fecb3f2c1fef5ab000c86973bc0196cd7",
+      "sizeBytes": 22
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-web-build.log",
+      "sha256": "d70d9fb11484ba449df69734542da2790436a5c975a486526c029bddce0d6b1a",
+      "sizeBytes": 1248
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-web-eslint.log",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "sizeBytes": 2
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-web-tsc.log",
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "sizeBytes": 2
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/r3-web-vitest-full.log",
+      "sha256": "9b6564640d4335ed39ad31ec3d039540f2285328439102a4b6259537d208d3ff",
+      "sizeBytes": 8554
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/render-preview-check.log",
+      "sha256": "5bd98398e7408d2e6324a222ed5dbb3564538664da2e57be889d80761e294ed0",
+      "sizeBytes": 3189
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/logs/t043-regression.log",
+      "sha256": "e70a6414021b808d59810301f512021c77ca112fbd2da97fba366339282b8e50",
+      "sizeBytes": 1183
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/render-preview-visual-check.json",
+      "sha256": "57ed38e70adea83dc86ee2dcc688271ab9845353cbbaf2406152ab4914e3fd9e",
+      "sizeBytes": 3126
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/scripts/build_submission_snapshot.py",
+      "sha256": "f4bc8d7500dd945956ed3ad6dc7b8a5dd3ef48c63c4de74a010d3450e08ce87b",
+      "sizeBytes": 8262
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/t043-regression/t043-main-link-report.json",
+      "sha256": "f6adfc47f8cd107ef4fc2fd8942442b438691fab1cd71c22e6b56132484779c4",
+      "sizeBytes": 25146
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/typical-real-sites-bug021-022-e2e-baseline.json",
+      "sha256": "237bc88a64e403f1a573c871d8894ad4a11a3a73d7a4fb91e0aaeacb1898b851",
+      "sizeBytes": 12896
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/typical-real-sites-final.json",
+      "sha256": "f13f95e5da13837d29981f5b017bf0b1b3173cecdeb3a0d3e35aec65ad57d936",
+      "sizeBytes": 185900
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/typical-real-sites-post-spa-render-r1.json",
+      "sha256": "b62285bec7d059d2917546dc8ad36d601d7084f57b448e3cb078f01fbfb7c9cc",
+      "sizeBytes": 183131
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/typical-real-sites-post-spa-render-r2.json",
+      "sha256": "7e626ea1160bede5da1cc93ee73f07103337fe46d7e6ef6e2d029c155edc3ef3",
+      "sizeBytes": 186517
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r3/typical-real-sites-pre-r3-baseline.json",
+      "sha256": "34f6806539a90268745a706200e489ee81aea8a7ea11ce0341f9d8fcce16ff80",
+      "sizeBytes": 43330
+    },
+    {
+      "path": "server/app/core/constants.py",
+      "sha256": "3e08c6d505e21d5a7645cf406a5c62ec4bf72e1665536273cba3c4116bafe2a5",
+      "sizeBytes": 3737
+    },
+    {
+      "path": "server/app/services/browser_render_service.py",
+      "sha256": "9993cf1ae6f6fee16d36762b70ac8d5ebb4f9df84718b0cdaf3761299c5b5aaf",
+      "sizeBytes": 10740
+    },
+    {
+      "path": "server/app/services/fetch_service.py",
+      "sha256": "a27365b4cd5cd416d81d6639600d1af9cfd0ea56ca0c67c7c4455fd73940b018",
+      "sizeBytes": 11647
+    },
+    {
+      "path": "server/app/services/file_parse_service.py",
+      "sha256": "6fc11cbc084fa8886ef10400eb011c821964d62a636c05c706b777e6d350af2f",
+      "sizeBytes": 34005
+    },
+    {
+      "path": "server/scripts/chrome_cdp_render.mjs",
+      "sha256": "67be555675f66978ef5337cd563bb90b5ca57658d548c8e6c5653b829bb67dc4",
+      "sizeBytes": 19162
+    },
+    {
+      "path": "server/tests/conftest.py",
+      "sha256": "27951f9c6b88f3f29f918bf0b8535fc56e52c705f9c6c27ae304a6a1324f1be7",
+      "sizeBytes": 479
+    },
+    {
+      "path": "server/tests/test_browser_render_fallback.py",
+      "sha256": "da2ff776a996aa872f95c9e098d7dd6c979ba067a6230b01cb4672f140fb50e5",
+      "sizeBytes": 24310
+    },
+    {
+      "path": "server/tests/test_mhtml_resource_scan.py",
+      "sha256": "409a9f6afa62609ab5a87f6e696e62cbc2e5884da8204d809195e951b59419ae",
+      "sizeBytes": 4607
+    },
+    {
+      "path": "tests/contract/api_contract_check.py",
+      "sha256": "69027a8dcfcfa154d250bdef506a2eb0658fea14bac0c0b96d822c60587c6820",
+      "sizeBytes": 39346
+    },
+    {
+      "path": "tests/e2e/buildTypicalAnnotations.cjs",
+      "sha256": "280d6e210fdfab14091d3f5d78d1679b149cc1ba702ed0c17d7b537617813994",
+      "sizeBytes": 28396
+    },
+    {
+      "path": "tests/e2e/cdpBrowser.cjs",
+      "sha256": "a25944597ad5cb417c4cceca2e1a9f9825845e843b6e1d2056da5f09ea796a31",
+      "sizeBytes": 17268
+    },
+    {
+      "path": "tests/e2e/realSiteBaseline.cjs",
+      "sha256": "11630398526521813839e29d80cf3da9f30211f7f13a51adf95aa3e1249a6781",
+      "sizeBytes": 9318
+    },
+    {
+      "path": "tests/e2e/s6ExportHelpers.cjs",
+      "sha256": "25e86ae2dd0330f6619bff6aac6a7d4a72a2ef0e802140409070fc30eebea55a",
+      "sizeBytes": 9073
+    },
+    {
+      "path": "tests/e2e/s6TestCommon.cjs",
+      "sha256": "a4f50076f9f9fa91e20fb6ebd201632d8d937a950c57dd6cda33b1e6d2ec6aad",
+      "sizeBytes": 8227
+    },
+    {
+      "path": "tests/e2e/t043SystemMainLink.cjs",
+      "sha256": "dc9b9535a33e0e951deff3e29ffbb2a9076a6438d45f59c0fc657fda0965fe2d",
+      "sizeBytes": 65800
+    },
+    {
+      "path": "tests/e2e/typicalRealSitesVerify.cjs",
+      "sha256": "0febd8969eef2638382d13a65ee4fcb15acec47fba6d5367b1538963aa5d6120",
+      "sizeBytes": 52287
+    },
+    {
+      "path": "tests/e2e/typicalSpaRenderedBaseline.cjs",
+      "sha256": "c9b377533ac35a2ed889f4c2ac077303eec0b63aed0b7affdd7462e9b73baec0",
+      "sizeBytes": 7086
+    },
+    {
+      "path": "tests/fixtures/typical-real-sites/annotations.json",
+      "sha256": "59ab8292423cfaf172ea7c384b4f2ec4059ba6823bd40253ea1d5ef56e5939e4",
+      "sizeBytes": 38851
+    },
+    {
+      "path": "web/src/components/feedback/bug015And18WarningFileUi.test.tsx",
+      "sha256": "76330f8fcc8c74f035f35836874fe61cda3eb5b6b7e6295cacf5c2a3415a7246",
+      "sizeBytes": 3515
+    },
+    {
+      "path": "web/src/components/input/FileInputPanel.tsx",
+      "sha256": "04d0c0fdfbd06cdc9049017dcc72e9dcc00e31f286805298cf4f548cec19e0e4",
+      "sizeBytes": 12961
+    },
+    {
+      "path": "web/src/core/metadata/sourceMeta.ts",
+      "sha256": "026e07f09ddd55adf21a4e29092b1ad3367c98be4abab3c5a3452ab8e6206db3",
+      "sizeBytes": 4403
+    },
+    {
+      "path": "web/src/core/pipeline/pipelineMeta.ts",
+      "sha256": "8109cc5784bec8499e0dc39c19d0dce977defad83a9ca7ddef25e016c4e9f34b",
+      "sizeBytes": 6967
+    },
+    {
+      "path": "web/src/core/pipeline/realSiteRegression.test.ts",
+      "sha256": "049da6652c2e6ca4594cf8617883e1e5f61a6093139d3dc0469910162c5bffc3",
+      "sizeBytes": 21008
+    },
+    {
+      "path": "web/src/core/pipeline/step2Sanitize.ts",
+      "sha256": "7f97947a76fe17791a1b92c1cc53ada2d6be434a36b18e93d0e8d68b0ace59e5",
+      "sizeBytes": 8620
+    },
+    {
+      "path": "web/src/core/pipeline/step3CodeFold.ts",
+      "sha256": "677409c43f934aac63d4a10d2688dbd197881c30dbd1b3002fab04eca64f7c38",
+      "sizeBytes": 15809
+    },
+    {
+      "path": "web/src/core/pipeline/step4Scope.ts",
+      "sha256": "7e407455cce5bdf52e77cab3df46d45632521122f03eadea491b9a9d9872cd3d",
+      "sizeBytes": 17930
+    },
+    {
+      "path": "web/src/core/pipeline/step5Denoise.ts",
+      "sha256": "0c3d2440eb62e68324cd8b1eef54afe876d4e10c5d041bc16a0bc85d121d545d",
+      "sizeBytes": 16422
+    },
+    {
+      "path": "web/src/core/pipeline/step7Normalize.ts",
+      "sha256": "27368743397a46b65853741e87fbe7df8dde3775bb1aa1cc680870ccab5e7828",
+      "sizeBytes": 7616
+    },
+    {
+      "path": "web/src/core/turndown/bug021InlineAndCjkBold.test.ts",
+      "sha256": "f21546bd78985c8e1f8d334f885584dda351b67cea08d5dc2b3e8c732c9d7bb5",
+      "sizeBytes": 2915
+    },
+    {
+      "path": "web/src/core/turndown/factory.test.ts",
+      "sha256": "c62598500269fd12b550944d4ddbc7457fe94beb2a2862ae644316babd13af0a",
+      "sizeBytes": 18705
+    },
+    {
+      "path": "web/src/core/turndown/factory.ts",
+      "sha256": "ae252d7a0eb819630b7ce352e03b55b05760fe4c12e44666501fd03bef006aa6",
+      "sizeBytes": 3792
+    },
+    {
+      "path": "web/src/core/turndown/rules/tableRules.ts",
+      "sha256": "353b3b13e3eca190c3dd150388a1f3821df84ef19e42c26ef120cadedcd662c5",
+      "sizeBytes": 3965
+    },
+    {
+      "path": "web/src/core/turndown/rules/textRules.ts",
+      "sha256": "5dc37b179423faf865b3723def90348dc7493bec8cc81528642b2f4f5fe932ce",
+      "sizeBytes": 6469
+    },
+    {
+      "path": "web/src/state/sessionReducer.ts",
+      "sha256": "b51ffbe627be42d47a883866aae525aa73b8fab30ee7cba2e147bf4c64ec9a8c",
+      "sizeBytes": 57103
+    }
+  ]
+}

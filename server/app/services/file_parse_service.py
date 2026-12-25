@@ -701,6 +701,37 @@ async def _parse_mhtml_branch(
     if mres.content_location and mres.content_location.lower().startswith(("http://", "https://")):
         m_dir_url = mres.content_location
 
+    # Bug-016：全量属性扫描只做一次，随后按唯一属性值单次 resolve_ref 归组到各部件。
+    # 等价性：原逻辑对每个资源按 entries 顺序 _append_unique 累积匹配值，
+    # 等价于按全局唯一值首次出现顺序分配到对应资源。
+    collector = _AttrCollector()
+    try:
+        collector.feed(main_text)
+        collector.close()
+    except Exception:
+        logger.debug("HTML 属性解析遇到异常标记，使用已解析片段")
+
+    unique_attr_values: list[str] = []
+    seen_attr_vals: set[str] = set()
+    for _tag, amap in collector.entries:
+        for attr, raw_v in amap.items():
+            for val in _attr_split_values(attr, raw_v):
+                if val and val not in seen_attr_vals:
+                    seen_attr_vals.add(val)
+                    unique_attr_values.append(val)
+
+    matched_vals_by_part: dict[int, list[str]] = {}
+    for val in unique_attr_values:
+        part = mres.resolve_ref(val)
+        if part is None:
+            continue
+        bucket = matched_vals_by_part.get(id(part))
+        if bucket is None:
+            bucket = []
+            matched_vals_by_part[id(part)] = bucket
+        if len(bucket) < 200:
+            bucket.append(val)
+
     resources: list[EmbeddedResource] = []
     registered_part_ids: set[int] = set()
     for idx, mp in enumerate(mres.resources):
@@ -752,21 +783,11 @@ async def _parse_mhtml_branch(
         if not refs:
             refs = [f"mhtml-part-{idx}"]
 
-        resolved_url: str | None = None
-        collector = _AttrCollector()
-        try:
-            collector.feed(main_text)
-            collector.close()
-        except Exception:
-            logger.debug("HTML 属性解析遇到异常标记，使用已解析片段")
+        matched_attr_vals = matched_vals_by_part.get(id(mp), [])
+        for v in matched_attr_vals:
+            _append_unique(refs, v, limit=200)
 
-        matched_attr_vals: list[str] = []
-        for _tag, amap in collector.entries:
-            for attr, raw_v in amap.items():
-                for val in _attr_split_values(attr, raw_v):
-                    if mres.resolve_ref(val) is mp:
-                        _append_unique(refs, val, limit=200)
-                        _append_unique(matched_attr_vals, val)
+        resolved_url: str | None = None
         for v in matched_attr_vals:
             u = _urljoin_valid_http(base_url, v)
             if u is not None:
@@ -791,15 +812,9 @@ async def _parse_mhtml_branch(
             )
         )
 
-    # MHTML 未映射统计：仅统计相对/cid: 图片与样式引用中未命中已登记资源的节点（http 外链与 data: 不计）
-    collector2 = _AttrCollector()
-    try:
-        collector2.feed(main_text)
-        collector2.close()
-    except Exception:
-        logger.debug("HTML 属性解析遇到异常标记，使用已解析片段")
+    # MHTML 未映射统计：复用上面单次 collector.entries，不再重复解析 HTML
     unmapped_count = 0
-    for tag, amap in collector2.entries:
+    for tag, amap in collector.entries:
         if tag != "img":
             continue
         local_vals: list[str] = []

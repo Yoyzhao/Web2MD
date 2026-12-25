@@ -135,6 +135,11 @@ export function runStep7Normalize(ctx: PipelineContext): Document {
     }
 
     if (ctx.settings.removeEmptyLinks) {
+      // 无可见文本且不包含图片/媒体/表格的纯图标或空壳链接直接移除，防输出 [](url) 或在预览留下空图标位
+      if (!(a.textContent || '').trim() && !a.querySelector('img, video, audio, table, pre')) {
+        a.remove();
+        continue;
+      }
       const baseNoHash = validBase ? validBase.replace(/#.*$/, '') : '';
       const hrefNoHash = resolvedHref.replace(/#.*$/, '');
       if (rawTrim === '#' || (resolvedHref.endsWith('#') && hrefNoHash === baseNoHash)) {
@@ -192,6 +197,13 @@ export function runStep7Normalize(ctx: PipelineContext): Document {
         .replaceAll('\uFEFF', '')
         .replaceAll('\u00A0', ' ');
     }
+  }
+
+  // ⑤ 标题内部 b/strong 解包：标题本身已是粗体，避免相邻片段输出 **** 违反 CommonMark 定界规则而残留字面 **
+  for (const h of Array.from(body.querySelectorAll('h1, h2, h3, h4, h5, h6'))) {
+    h.querySelectorAll('b, strong').forEach((b) => {
+      b.replaceWith(...Array.from(b.childNodes));
+    });
   }
 
   return outDoc;

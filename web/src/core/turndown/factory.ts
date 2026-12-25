@@ -5,9 +5,11 @@ import { formatCodeBlock } from './rules/codeRule';
 import { isComplexTable, isHeadingRowW2M, serializeComplexTableHtml, w2mCell, w2mRow } from './rules/tableRules';
 import {
   createEmptyLinkRule,
+  createInlineCodeRule,
   createMathRule,
   createSkipImageRule,
   createStrikethroughRule,
+  createStrongRule,
 } from './rules/textRules';
 
 /**
@@ -80,6 +82,10 @@ export function createTurndownService(s: ConversionSettings): TurndownService {
   if (s.removeEmptyLinks) {
     td.addRule('w2mEmptyLink', createEmptyLinkRule());
   }
+
+  // 3. 行内代码与粗体保真规则（filter 与 pre/table 互斥；addRule 后注册优先命中）
+  td.addRule('w2mInlineCode', createInlineCodeRule());
+  td.addRule('w2mStrong', createStrongRule(s.strongDelimiter));
 
   return td;
 }

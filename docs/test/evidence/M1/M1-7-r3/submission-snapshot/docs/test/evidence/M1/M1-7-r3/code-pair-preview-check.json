@@ -1,0 +1,56 @@
+[
+  {
+    "id": "dingtalk-code-pair",
+    "rightClicked": true,
+    "selInfo": {
+      "totalVisibleIframes": 2,
+      "hasLeft": true,
+      "hasRight": true,
+      "rightParentHtml": "<div class=\"render-wrap\" style=\"\"><iframe sandbox=\"\" srcdoc=\"&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;s"
+    },
+    "leftInfo": {
+      "preCount": 3,
+      "lines": 29,
+      "textHead": "public void createSceneGroup() throws Exception {\n        Config config = new Config();\n        config.protocol = \"https\";\n        config.regionId = \"central\";\n"
+    },
+    "rightInfo": {
+      "preCount": 3,
+      "h1Count": 1,
+      "h2Count": 5,
+      "lines": 29,
+      "textHead": "public void createSceneGroup() throws Exception {\n        Config config = new Config();\n        config.protocol = \"https\";\n        config.regionId = \"central\";\n",
+      "sampleLineTail": [
+        "        }",
+        "    }"
+      ]
+    },
+    "shotFile": "E:\\Desktop\\Workspace2\\Web2MD\\docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\preview-check-dingtalk-code-pair.png"
+  },
+  {
+    "id": "modelscope-code-pair",
+    "rightClicked": true,
+    "selInfo": {
+      "totalVisibleIframes": 2,
+      "hasLeft": true,
+      "hasRight": true,
+      "rightParentHtml": "<div class=\"render-wrap\"><iframe sandbox=\"\" srcdoc=\"&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-CN&quot;&gt;&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;script-src"
+    },
+    "leftInfo": {
+      "preCount": 15,
+      "lines": 2,
+      "textHead": "git lfs install\ngit clone https://www.modelscope.cn/Qwen/Qwen2.5-0.5B-Instruct.git"
+    },
+    "rightInfo": {
+      "preCount": 15,
+      "h1Count": 1,
+      "h2Count": 6,
+      "lines": 2,
+      "textHead": "git lfs install\ngit clone https://www.modelscope.cn/Qwen/Qwen2.5-0.5B-Instruct.git\n",
+      "sampleLineTail": [
+        "git lfs install",
+        "git clone https://www.modelscope.cn/Qwen/Qwen2.5-0.5B-Instruct.git"
+      ]
+    },
+    "shotFile": "E:\\Desktop\\Workspace2\\Web2MD\\docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\preview-check-modelscope-code-pair.png"
+  }
+]

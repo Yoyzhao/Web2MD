@@ -1,0 +1,60 @@
+[
+  {
+    "id": "wechat-table",
+    "clickedPreview": true,
+    "leftAnchorText": "ERR:evalInIframe 未找到 iframe: iframe[data-vis-role=\"left\"]",
+    "rightAnchorText": "\n\n\n关键问题\n实测答案\n\n\n\n\n升级到哪个版本\nvllm-ascend v0.35.0rc1（vLLM 0.35.0，CANN 9.3.0.P253，torch 2.13.0）\n\n\n单流 decode 提升多少\n4k/128k/512k：",
+    "rightRenderMetrics": {
+      "h1Count": 1,
+      "h2Count": 7,
+      "h3Count": 13,
+      "tableCount": 11,
+      "preCount": 2,
+      "strongCount": 0,
+      "hasNoteStrong": false,
+      "edgeBrCount": 0,
+      "literalStarsInProse": 0,
+      "bodyTextSample": "文档属性：DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% · https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1wtitleDeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%sourcehttps://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1wauthor老Qcreated2026-12-26DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%\n\n前两篇"
+    },
+    "screenshot": "E:\\Desktop\\Workspace2\\Web2MD\\docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\preview-check-wechat-table.png"
+  },
+  {
+    "id": "mdn-note",
+    "clickedPreview": true,
+    "leftAnchorText": "ERR:evalInIframe 未找到 iframe: iframe[data-vis-role=\"left\"]",
+    "rightAnchorText": "备注：",
+    "rightRenderMetrics": {
+      "h1Count": 1,
+      "h2Count": 7,
+      "h3Count": 7,
+      "tableCount": 1,
+      "preCount": 17,
+      "strongCount": 14,
+      "hasNoteStrong": true,
+      "edgeBrCount": 0,
+      "literalStarsInProse": 0,
+      "bodyTextSample": "文档属性：HTML 中的图片 - 学习 Web 开发 · https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTMLtitleHTML 中的图片 - 学习 Web 开发sourcehttps://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTMLpublished2026-05-29T07:26:21.000Zcreated2026-12-26此页面由社区从"
+    },
+    "screenshot": "E:\\Desktop\\Workspace2\\Web2MD\\docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\preview-check-mdn-note.png"
+  },
+  {
+    "id": "dingtalk-code",
+    "clickedPreview": false,
+    "leftAnchorText": "ERR:evalInIframe 未找到 iframe: iframe[data-vis-role=\"left\"]",
+    "rightAnchorText": "ERR:evalInIframe 未找到 iframe: iframe[data-vis-role=\"right\"]",
+    "rightRenderMetrics": {
+      "err": "evalInIframe 未找到 iframe: iframe[data-vis-role=\"right\"]"
+    },
+    "screenshot": "E:\\Desktop\\Workspace2\\Web2MD\\docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\preview-check-dingtalk-code.png"
+  },
+  {
+    "id": "modelscope-code",
+    "clickedPreview": false,
+    "leftAnchorText": "ERR:evalInIframe 未找到 iframe: iframe[data-vis-role=\"left\"]",
+    "rightAnchorText": "ERR:evalInIframe 未找到 iframe: iframe[data-vis-role=\"right\"]",
+    "rightRenderMetrics": {
+      "err": "evalInIframe 未找到 iframe: iframe[data-vis-role=\"right\"]"
+    },
+    "screenshot": "E:\\Desktop\\Workspace2\\Web2MD\\docs\\test\\evidence\\M1\\M1-7-r3\\screenshots\\preview-check-modelscope-code.png"
+  }
+]

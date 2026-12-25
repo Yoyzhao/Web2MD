@@ -1,0 +1,732 @@
+{
+  "task": "T-043",
+  "startedAt": "2026-12-25T18:15:26.458Z",
+  "isolation": "CDP Target.createBrowserContext({ disposeOnDetach: true }) + 独立临时 user-data-dir + --incognito + --disable-extensions",
+  "rows": {
+    "row1": {
+      "http://127.0.0.1:5180": {
+        "pass": true,
+        "details": {
+          "initial": {
+            "title": "系统联调主链路样本文章",
+            "sourceType": "url",
+            "charset": "utf-8",
+            "backendOnline": true,
+            "allowPrivateAfter": false,
+            "mdLen": 1524
+          },
+          "localUrlRow": {
+            "okInitial": true,
+            "funnelOk": true,
+            "denOk": true,
+            "rawOk": true,
+            "backOk": true,
+            "mdFile": "5180-online-md.md",
+            "verifyPassed": true,
+            "verify": {
+              "allPassed": true,
+              "total": 1,
+              "passed": 1,
+              "failed": 0,
+              "cases": [
+                {
+                  "kind": "markdown",
+                  "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t043-1798222526457\\5180-md-online\\5180-online-md.md",
+                  "size": 3174,
+                  "noBomAllLf": true,
+                  "id": "md-online",
+                  "pass": true
+                }
+              ]
+            }
+          },
+          "smartFallback": {
+            "fallbackOk": true,
+            "warning": {
+              "code": "SMART_FALLBACK",
+              "action": "view-original",
+              "severity": "warning",
+              "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域"
+            },
+            "notice": {
+              "key": "quality:SMART_FALLBACK",
+              "code": "SMART_FALLBACK",
+              "source": "quality",
+              "role": "status",
+              "severity": "warning",
+              "requestId": "",
+              "text": "未识别到明确单一正文，已按全文去噪转换 SMART_FALLBACK 未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域 查看完整原网页对照 ×"
+            },
+            "mdHasLeft": true,
+            "mdHasRight": true,
+            "afterViewOriginal": {
+              "onlyInScope": false,
+              "leftView": "preview"
+            }
+          },
+          "publicUrlRow": {
+            "pubSmartOk": true,
+            "pubModesOk": true,
+            "charset": "utf-8",
+            "title": "HTTP: Hypertext Transfer Protocol | MDN",
+            "mdLenSmart": 11421,
+            "mdLenDen": 11421,
+            "mdLenRaw": 63862,
+            "warnings": [],
+            "pubMdFile": "5180-public-md.md",
+            "pubVerifyPassed": true,
+            "pubVerify": {
+              "allPassed": true
+            }
+          }
+        },
+        "pageErrors": []
+      },
+      "http://127.0.0.1:18080": {
+        "pass": true,
+        "details": {
+          "initial": {
+            "title": "系统联调主链路样本文章",
+            "sourceType": "url",
+            "charset": "utf-8",
+            "backendOnline": true,
+            "allowPrivateAfter": false,
+            "mdLen": 1524
+          },
+          "localUrlRow": {
+            "okInitial": true,
+            "funnelOk": true,
+            "denOk": true,
+            "rawOk": true,
+            "backOk": true,
+            "mdFile": "18080-online-md.md",
+            "verifyPassed": true,
+            "verify": {
+              "allPassed": true,
+              "total": 1,
+              "passed": 1,
+              "failed": 0,
+              "cases": [
+                {
+                  "kind": "markdown",
+                  "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t043-1798222526457\\18080-md-online\\18080-online-md.md",
+                  "size": 3174,
+                  "noBomAllLf": true,
+                  "id": "md-online",
+                  "pass": true
+                }
+              ]
+            }
+          },
+          "smartFallback": {
+            "fallbackOk": true,
+            "warning": {
+              "code": "SMART_FALLBACK",
+              "action": "view-original",
+              "severity": "warning",
+              "message": "未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域"
+            },
+            "notice": {
+              "key": "quality:SMART_FALLBACK",
+              "code": "SMART_FALLBACK",
+              "source": "quality",
+              "role": "status",
+              "severity": "warning",
+              "requestId": "",
+              "text": "未识别到明确单一正文，已按全文去噪转换 SMART_FALLBACK 未识别到明确单一正文，已按全文去噪转换。可查看完整原网页对照，或开启「点选」直接锁定主体区域 查看完整原网页对照 ×"
+            },
+            "mdHasLeft": true,
+            "mdHasRight": true,
+            "afterViewOriginal": {
+              "onlyInScope": false,
+              "leftView": "preview"
+            }
+          },
+          "publicUrlRow": {
+            "pubSmartOk": true,
+            "pubModesOk": true,
+            "charset": "utf-8",
+            "title": "HTTP: Hypertext Transfer Protocol | MDN",
+            "mdLenSmart": 11421,
+            "mdLenDen": 11421,
+            "mdLenRaw": 63862,
+            "warnings": [],
+            "pubMdFile": "18080-public-md.md",
+            "pubVerifyPassed": true,
+            "pubVerify": {
+              "allPassed": true
+            }
+          }
+        },
+        "pageErrors": []
+      }
+    },
+    "row2": {
+      "http://127.0.0.1:5180": {
+        "steps": {
+          "enter": {
+            "onlyInScopeBefore": true,
+            "onlyInScopeInPick": true,
+            "leftViewInPick": "preview",
+            "sandbox": "allow-same-origin",
+            "sandboxAll": [
+              {
+                "title": "输入网页预览",
+                "sandbox": "allow-same-origin",
+                "allowScripts": false,
+                "bothDangerous": false
+              }
+            ]
+          },
+          "lock": {
+            "incClick": {
+              "hoverInitial": "p.byline · 24 字",
+              "hoverFinal": "article#main-article · 1104 字",
+              "point": {
+                "x": 357,
+                "y": 679,
+                "tag": "P",
+                "id": ""
+              }
+            },
+            "lockOk": true,
+            "codeNoLineNums": true,
+            "selector": "#main-article",
+            "hasBadge": true
+          },
+          "exclude1": {
+            "excClick": {
+              "hoverInitial": "p · 100 字",
+              "hoverFinal": "div#in-article-extra · 180 字",
+              "point": {
+                "x": 357,
+                "y": 690,
+                "tag": "P",
+                "id": ""
+              }
+            },
+            "excOk": true,
+            "markInfo": {
+              "redBoxes": 2,
+              "redBadges": 0,
+              "chips": 1,
+              "chipBarText": "点选排除#1 #in-article-extra×"
+            },
+            "stack": [
+              "#in-article-extra"
+            ]
+          },
+          "recovery": {
+            "undoOk": true,
+            "chipRemoveOk": true,
+            "redBadgeRemoveOk": true,
+            "greyOnlyExplain": {
+              "greyOk": true,
+              "greyInfo": {
+                "count": 6,
+                "clickedText": "未在选取范围内"
+              },
+              "popText": "未在选取范围内 · 原因说明×未在选取范围内（当前为点选正文锁定模式）该区域不在当前点选正文锁定范围内。点击工具条锁定徽标 × 解除锁定，或重新「点选正文」选择更大容器即可找回。"
+            },
+            "resetKeepsCustomCss": {
+              "stack": [],
+              "includeSelector": "",
+              "customCssSelectors": [
+                ".manual-hide-me"
+              ],
+              "mdHasPromo": true,
+              "mdHasManualCssHidden": false
+            },
+            "recoverAllOk": true
+          },
+          "escExit": {
+            "escOk": true,
+            "stEscOnlyInScope": true,
+            "leftView": "preview",
+            "sandbox": "",
+            "overlayLeft": {
+              "hoverBoxes": 0,
+              "overlayBoxes": 0,
+              "lockBadge": true
+            },
+            "sbEsc": [
+              {
+                "title": "输入网页预览",
+                "sandbox": "",
+                "allowScripts": false,
+                "bothDangerous": false
+              }
+            ]
+          }
+        },
+        "pass": true,
+        "pageErrors": []
+      },
+      "http://127.0.0.1:18080": {
+        "steps": {
+          "enter": {
+            "onlyInScopeBefore": true,
+            "onlyInScopeInPick": true,
+            "leftViewInPick": "preview",
+            "sandbox": "allow-same-origin",
+            "sandboxAll": [
+              {
+                "title": "输入网页预览",
+                "sandbox": "allow-same-origin",
+                "allowScripts": false,
+                "bothDangerous": false
+              }
+            ]
+          },
+          "lock": {
+            "incClick": {
+              "hoverInitial": "p.byline · 24 字",
+              "hoverFinal": "article#main-article · 1104 字",
+              "point": {
+                "x": 357,
+                "y": 679,
+                "tag": "P",
+                "id": ""
+              }
+            },
+            "lockOk": true,
+            "codeNoLineNums": true,
+            "selector": "#main-article",
+            "hasBadge": true
+          },
+          "exclude1": {
+            "excClick": {
+              "hoverInitial": "p · 100 字",
+              "hoverFinal": "div#in-article-extra · 180 字",
+              "point": {
+                "x": 357,
+                "y": 690,
+                "tag": "P",
+                "id": ""
+              }
+            },
+            "excOk": true,
+            "markInfo": {
+              "redBoxes": 2,
+              "redBadges": 0,
+              "chips": 1,
+              "chipBarText": "点选排除#1 #in-article-extra×"
+            },
+            "stack": [
+              "#in-article-extra"
+            ]
+          }
+        },
+        "pass": true,
+        "pageErrors": []
+      }
+    },
+    "row3": {
+      "http://127.0.0.1:5180": {
+        "slowCancelRetry": {
+          "cancelRetryOk": true,
+          "sawProgressOrCancel": true,
+          "cancelBarText": "已取消：成功 0 项已引用本地文件，其余保留在线链接，可点重试继续重试继续",
+          "hasRetryIncompleteBtn": true,
+          "runningAtCancelCheck": false,
+          "readyAfterRetry": 4,
+          "totalAfterRetry": 4
+        },
+        "mixedImages": {
+          "totalAssets": 5,
+          "readyCount": 3,
+          "failedCount": 2,
+          "localPathsOk": true,
+          "readyWrittenLocal": true,
+          "failedKeptOnline": true,
+          "failSummary": "共 5 张图片：成功 3 张（已引用本地文件），失败 2 张（暂保留在线链接）。",
+          "failMsgs": [
+            "目标站点返回异常 HTTP 状态（403）",
+            "目标站点返回异常 HTTP 状态（403）"
+          ],
+          "retryFailedTriggeredRequest": true,
+          "stillFailedAfterRetry": 2,
+          "localPreviewRendered": true,
+          "previewImgs": [
+            {
+              "src": "/api/v1/resources/c7c2985a3116491182873ccb9479e3fd",
+              "naturalWidth": 120,
+              "complete": true
+            },
+            {
+              "src": "/api/v1/resources/5d7644fda3e242d3a975b592a1855e1c",
+              "naturalWidth": 120,
+              "complete": true
+            },
+            {
+              "src": "/api/v1/resources/96ae6e9bf9e44a3b82b54c23bf73a279",
+              "naturalWidth": 120,
+              "complete": true
+            },
+            {
+              "src": "http://127.0.0.1:50999/img/always-403-a.png",
+              "naturalWidth": 0,
+              "complete": true
+            },
+            {
+              "src": "http://127.0.0.1:50999/img/always-403-b.png",
+              "naturalWidth": 0,
+              "complete": true
+            }
+          ],
+          "zipDiskCheck": {
+            "passed": true,
+            "localRefCount": 3
+          },
+          "offlineZipCheck": {
+            "ok": true,
+            "allLocalRendered": true,
+            "noImageNetwork": true,
+            "localRefCount": 3,
+            "zipImageFiles": 3,
+            "localImgs": [
+              {
+                "src": "images/img-001-f9ca3de3.png",
+                "nw": 120,
+                "cur": "file:///E:/Desktop/Workspace2/"
+              },
+              {
+                "src": "images/img-002-015b9ebe.png",
+                "nw": 120,
+                "cur": "file:///E:/Desktop/Workspace2/"
+              },
+              {
+                "src": "images/img-003-a923c9a2.png",
+                "nw": 120,
+                "cur": "file:///E:/Desktop/Workspace2/"
+              }
+            ],
+            "onlineFallbackCount": 2
+          },
+          "htmlDiskCheck": {
+            "passed": true
+          },
+          "htmlBrowserCheck": {
+            "total": 5,
+            "dataImgs": [
+              {
+                "nw": 120
+              },
+              {
+                "nw": 120
+              },
+              {
+                "nw": 120
+              }
+            ],
+            "httpImgs": [
+              "http://127.0.0.1:50999/img/always-403-a.png",
+              "http://127.0.0.1:50999/img/always-403-b.png"
+            ],
+            "relImgs": []
+          },
+          "htmlOfflineOk": true
+        },
+        "pass": true,
+        "pageErrors": []
+      },
+      "http://127.0.0.1:18080": {
+        "slowCancelRetry": {
+          "cancelRetryOk": true,
+          "sawProgressOrCancel": true,
+          "cancelBarText": "已取消：成功 0 项已引用本地文件，其余保留在线链接，可点重试继续重试继续",
+          "hasRetryIncompleteBtn": true,
+          "runningAtCancelCheck": false,
+          "readyAfterRetry": 4,
+          "totalAfterRetry": 4
+        },
+        "mixedImages": {
+          "totalAssets": 5,
+          "readyCount": 3,
+          "failedCount": 2,
+          "localPathsOk": true,
+          "readyWrittenLocal": true,
+          "failedKeptOnline": true,
+          "failSummary": "共 5 张图片：成功 3 张（已引用本地文件），失败 2 张（暂保留在线链接）。",
+          "failMsgs": [
+            "目标站点返回异常 HTTP 状态（403）",
+            "目标站点返回异常 HTTP 状态（403）"
+          ],
+          "retryFailedTriggeredRequest": true,
+          "stillFailedAfterRetry": 2,
+          "localPreviewRendered": true,
+          "previewImgs": [
+            {
+              "src": "/api/v1/resources/86d89bef9daa426d99855cbdbe16c766",
+              "naturalWidth": 120,
+              "complete": true
+            },
+            {
+              "src": "/api/v1/resources/d23da5e6bb8f41d1ba2b70d2368b7de1",
+              "naturalWidth": 120,
+              "complete": true
+            },
+            {
+              "src": "/api/v1/resources/65866bb64be947caa4ca87d8339b68e0",
+              "naturalWidth": 120,
+              "complete": true
+            },
+            {
+              "src": "http://127.0.0.1:50999/img/always-403-a.png",
+              "naturalWidth": 0,
+              "complete": true
+            },
+            {
+              "src": "http://127.0.0.1:50999/img/always-403-b.png",
+              "naturalWidth": 0,
+              "complete": true
+            }
+          ],
+          "zipDiskCheck": {
+            "passed": true,
+            "localRefCount": 3
+          },
+          "offlineZipCheck": {
+            "ok": true,
+            "allLocalRendered": true,
+            "noImageNetwork": true,
+            "localRefCount": 3,
+            "zipImageFiles": 3,
+            "localImgs": [
+              {
+                "src": "images/img-001-f9ca3de3.png",
+                "nw": 120,
+                "cur": "file:///E:/Desktop/Workspace2/"
+              },
+              {
+                "src": "images/img-002-015b9ebe.png",
+                "nw": 120,
+                "cur": "file:///E:/Desktop/Workspace2/"
+              },
+              {
+                "src": "images/img-003-a923c9a2.png",
+                "nw": 120,
+                "cur": "file:///E:/Desktop/Workspace2/"
+              }
+            ],
+            "onlineFallbackCount": 2
+          },
+          "htmlDiskCheck": {
+            "passed": true
+          },
+          "htmlBrowserCheck": {
+            "total": 5,
+            "dataImgs": [
+              {
+                "nw": 120
+              },
+              {
+                "nw": 120
+              },
+              {
+                "nw": 120
+              }
+            ],
+            "httpImgs": [
+              "http://127.0.0.1:50999/img/always-403-a.png",
+              "http://127.0.0.1:50999/img/always-403-b.png"
+            ],
+            "relImgs": []
+          },
+          "htmlOfflineOk": true
+        },
+        "pass": true,
+        "pageErrors": []
+      }
+    },
+    "row4": {
+      "http://127.0.0.1:5180": {
+        "url403": {
+          "notices": [
+            {
+              "code": "UPSTREAM_HTTP_ERROR",
+              "severity": "error",
+              "text": "目标站点返回异常状态 UPSTREAM_HTTP_ERROR 目标站点拒绝访问（HTTP 403，可能有反爬或防盗链），可尝试浏览器另存为网页文件后导入 请求编号：4baf36a68db74fffab2cc80d45180682（reque"
+            }
+          ],
+          "has403RecBtn": true,
+          "recBtnText403": "改用网页文件导入",
+          "keptAfter403": true,
+          "st403Len": 1524
+        },
+        "loginWall": {
+          "warning": {
+            "code": "LOGIN_WALL_SUSPECTED",
+            "action": "switch-to-file",
+            "severity": "warning",
+            "message": "疑似登录墙（正文有效字数偏少或含登录提示）。当前结果正常展示且不阻断导出，建议改用浏览器另存网页文件导入完整已登录页面"
+          },
+          "notice": {
+            "key": "quality:LOGIN_WALL_SUSPECTED",
+            "code": "LOGIN_WALL_SUSPECTED",
+            "source": "quality",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "疑似登录墙（正文有效字数偏少或含登录提示） LOGIN_WALL_SUSPECTED 疑似登录墙（正文有效字数偏少或含登录提示）。当前结果正常展示且不阻断导出，建议改用浏览器另存网页文件导入完整已登录页面 改用网页文件导入 ×"
+          },
+          "hasQualitySwitchBtn": true,
+          "qualityBtnText": "改用网页文件导入"
+        },
+        "mhtmlRow": {
+          "mhtmlOk": true,
+          "reusePickerOk": true,
+          "mhtmlExportOk": true,
+          "title": "系统联调主链路样本文章"
+        },
+        "zipRow": {
+          "zipConvertOk": true,
+          "zipExportOk": true,
+          "baseUrl": "http://127.0.0.1:50999/sys-main-article",
+          "mdSnippet": "---\ntitle: \"ZIP另存主链路样本\"\ncreated: \"2026-12-26\"\n---\n\n# ZIP另存主链路样本标题\n\nZipImportSentinelA 浏览器另存完整网页打包导入第一段正文，包含足够长度用于智能正文提取与去噪验证，确保内容完整不丢失。\n\nZipImportSentinelB 第二段正文包含相对链接 [第二章相对链接](http://127.0.0.1:50999/docs/chapter-2.html) 验证基准地址还原与绝对化。\n\nZipInArticlePromo 框内推广卡"
+        },
+        "pass": true,
+        "pageErrors": []
+      },
+      "http://127.0.0.1:18080": {
+        "url403": {
+          "notices": [
+            {
+              "code": "UPSTREAM_HTTP_ERROR",
+              "severity": "error",
+              "text": "目标站点返回异常状态 UPSTREAM_HTTP_ERROR 目标站点拒绝访问（HTTP 403，可能有反爬或防盗链），可尝试浏览器另存为网页文件后导入 请求编号：defe138895094ac1a9bca9152d76d16a（reque"
+            }
+          ],
+          "has403RecBtn": true,
+          "recBtnText403": "改用网页文件导入",
+          "keptAfter403": true,
+          "st403Len": 1524
+        },
+        "loginWall": {
+          "warning": {
+            "code": "LOGIN_WALL_SUSPECTED",
+            "action": "switch-to-file",
+            "severity": "warning",
+            "message": "疑似登录墙（正文有效字数偏少或含登录提示）。当前结果正常展示且不阻断导出，建议改用浏览器另存网页文件导入完整已登录页面"
+          },
+          "notice": {
+            "key": "quality:LOGIN_WALL_SUSPECTED",
+            "code": "LOGIN_WALL_SUSPECTED",
+            "source": "quality",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "疑似登录墙（正文有效字数偏少或含登录提示） LOGIN_WALL_SUSPECTED 疑似登录墙（正文有效字数偏少或含登录提示）。当前结果正常展示且不阻断导出，建议改用浏览器另存网页文件导入完整已登录页面 改用网页文件导入 ×"
+          },
+          "hasQualitySwitchBtn": true,
+          "qualityBtnText": "改用网页文件导入"
+        },
+        "mhtmlRow": {
+          "mhtmlOk": true,
+          "reusePickerOk": true,
+          "mhtmlExportOk": true,
+          "title": "系统联调主链路样本文章"
+        },
+        "zipRow": {
+          "zipConvertOk": true,
+          "zipExportOk": true,
+          "baseUrl": "http://127.0.0.1:50999/sys-main-article",
+          "mdSnippet": "---\ntitle: \"ZIP另存主链路样本\"\ncreated: \"2026-12-26\"\n---\n\n# ZIP另存主链路样本标题\n\nZipImportSentinelA 浏览器另存完整网页打包导入第一段正文，包含足够长度用于智能正文提取与去噪验证，确保内容完整不丢失。\n\nZipImportSentinelB 第二段正文包含相对链接 [第二章相对链接](http://127.0.0.1:50999/docs/chapter-2.html) 验证基准地址还原与绝对化。\n\nZipInArticlePromo 框内推广卡"
+        },
+        "pass": true,
+        "pageErrors": []
+      }
+    }
+  },
+  "publicSamples": {
+    "lowFreqApiSurvey": [
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "status": 200,
+        "elapsedMs": 1551,
+        "htmlChars": 1184898,
+        "charset": "utf-8",
+        "title": "RFC 9110: HTTP Semantics",
+        "warnings": [],
+        "errorCode": null,
+        "requestId": null
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+        "status": 200,
+        "elapsedMs": 937,
+        "htmlChars": 37946,
+        "charset": "utf-8",
+        "title": null,
+        "warnings": [],
+        "errorCode": null,
+        "requestId": null
+      },
+      {
+        "url": "https://docs.python.org/3/tutorial/classes.html",
+        "status": 504,
+        "elapsedMs": 8233,
+        "htmlChars": 0,
+        "charset": null,
+        "title": null,
+        "warnings": [],
+        "errorCode": "UPSTREAM_TIMEOUT",
+        "requestId": "9c22b20019504628a81d35b1d25b64f7"
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "status": 200,
+        "elapsedMs": 202,
+        "htmlChars": 223281,
+        "charset": "utf-8",
+        "title": "HTTP: Hypertext Transfer Protocol | MDN",
+        "warnings": [],
+        "errorCode": null,
+        "requestId": null
+      },
+      {
+        "url": "https://example.com/",
+        "status": 502,
+        "elapsedMs": 502,
+        "htmlChars": 0,
+        "charset": null,
+        "title": null,
+        "warnings": [],
+        "errorCode": "UPSTREAM_CONNECT_FAILED",
+        "requestId": "63278603989f47709ce6afb2e9051765"
+      }
+    ],
+    "browserRecords": [
+      {
+        "origin": "http://127.0.0.1:5180",
+        "kind": "public-full-browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "ok": true,
+        "charset": "utf-8",
+        "title": "HTTP: Hypertext Transfer Protocol | MDN",
+        "warnings": []
+      },
+      {
+        "origin": "http://127.0.0.1:18080",
+        "kind": "public-full-browser",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+        "ok": true,
+        "charset": "utf-8",
+        "title": "HTTP: Hypertext Transfer Protocol | MDN",
+        "warnings": []
+      }
+    ]
+  },
+  "fixture": {
+    "baseUrl": "http://127.0.0.1:50999",
+    "port": 50999,
+    "deadPort": 51001
+  },
+  "finishedAt": "2026-12-25T18:17:15.217Z",
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "allPassed": true
+  }
+}

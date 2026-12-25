@@ -144,7 +144,12 @@ export function collectHeuristicWarnings(ctx: PipelineContext, convertedTextChar
     );
   }
 
-  if (bodyTextChars === 0 && !convertedHasStructure) {
+  const hasUserScopeRules =
+    ctx.lockedScopeActive ||
+    (ctx.settings.includeSelector || '').trim() !== '' ||
+    ctx.settings.pickedExcludeStack.length > 0 ||
+    ctx.settings.customCssSelectors.length > 0;
+  if (bodyTextChars === 0 && !convertedHasStructure && hasUserScopeRules) {
     pushWarningUnique(
       ctx,
       makeQualityWarning('SELECTION_EMPTY', '当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则'),

@@ -1,0 +1,1195 @@
+{
+  "version": 2,
+  "generatedAt": "2026-12-25T18:40:32.120Z",
+  "provenance": {
+    "method": "独立 httpx 静态 HTTP 响应、Python email 标准库解析的 Chrome MHTML 主 HTML 部件、以及独立真实 Chrome（不经 Web2MD）渲染后的原页正文 DOM 与 window.monaco 模型先标注，未调用 Web2MD 后端或流水线；标题层级结合原 DOM 标签与视觉字号登记 expectedHeadingLevels 与 orderedSectionAnchors。"
+  },
+  "samples": [
+    {
+      "id": "vllm-ascend-doc",
+      "category": "技术文档（MkDocs Material：代码/8表/侧栏/标题锚点）",
+      "mode": "url",
+      "url": "https://docs.vllm.ai/projects/ascend/zh-cn/latest/tutorials/models/HY4.1-Flash.html",
+      "contentRootSelector": "article",
+      "expectedMainH1": "Hy4.1-Flash",
+      "expectedH1Count": 1,
+      "minExpectedTables": 8,
+      "mustKeepImages": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL"
+      ],
+      "forbiddenNoiseTexts": [],
+      "codeLinePairs": [
+        [
+          "export IMAGE=\"<HY41_RUNTIME_IMAG",
+          "export ROLE=prefill # Use decode"
+        ],
+        [
+          "export DECODE_HOST_IP=\"<DECODE_H",
+          "python3 ./launch_online_dp.py --"
+        ],
+        [
+          "export COORDINATOR_IP=\"<COORDINA",
+          "export SERVED_MODEL_NAME=hy4.1-f"
+        ]
+      ],
+      "rootSelector": "article",
+      "sourceTextChars": 19561,
+      "sourceH1Count": 1,
+      "sourcePreCount": 21,
+      "sourceTableCount": 8,
+      "sourceImgCount": 0,
+      "allHeadings": [
+        "Hy4.1-Flash",
+        "1 简介",
+        "2 支持的特性",
+        "3 前提条件",
+        "3.1 模型权重",
+        "3.2 验证多节点通信",
+        "4 安装",
+        "4.1 Docker 镜像安装",
+        "5 在线服务部署",
+        "5.1 使用 KV 缓存池的 Prefill-Decode 分离部署（4P8D）",
+        "6 功能验证",
+        "6.1 文本",
+        "6.2 单张图像",
+        "7 精度评测",
+        "7.1 使用 AISBench",
+        "7.2 精度结果",
+        "8 性能评测",
+        "8.1 使用 vLLM Bench",
+        "9 性能调优",
+        "9.1 参考配置",
+        "9.2 调优指南",
+        "10 常见问题",
+        "10.1 为什么启动期间主机内存占用会增加？",
+        "10.2 为什么协调器仍在等待 worker？",
+        "10.3 KV 缓存传输失败时应该检查什么？"
+      ],
+      "mustKeepHeadings": [
+        "Hy4.1-Flash",
+        "2 支持的特性",
+        "3.2 验证多节点通信",
+        "4.1 Docker 镜像安装",
+        "6 功能验证",
+        "6.2 单张图像",
+        "7.1 使用 AISBench",
+        "8.1 使用 vLLM Bench",
+        "9.1 参考配置",
+        "10.1 为什么启动期间主机内存占用会增加？",
+        "10.3 KV 缓存传输失败时应该检查什么？"
+      ],
+      "mustKeepTexts": [
+        "Hy4.1-Flash 是一个混合专家模型，采用滑动窗口注意力、In",
+        "两个检查点采用相同的 42 层语言模型架构。两种角色均使用 --qu",
+        "两台主机均使用第 4.1 节中的容器和对应角色的检查点挂载配置。运行",
+        "等待出现 MemCache LocalService READY 后",
+        "等待全部四个 Prefill 和八个 Decode 端点报告 App",
+        "验证池化复用时，先向一个 Prefill rank 发送覆盖多个完整",
+        "向主机 D 上的协调器发送请求。将 COORDINATOR_IP 设",
+        "检查两台主机能否通过配置的 KV 传输端口相互访问。对于池相关错误，"
+      ],
+      "mustKeepTableCells": [
+        "4P8D Prefill",
+        "投机解码",
+        "CPU 卸载，在 Decode rank 间共享",
+        "ModelScope",
+        "API 端口",
+        "Decode",
+        "将 Engram 表卸载到 CPU 内存，并在本地 DP rank 之间共享。",
+        "数据集",
+        "max-model-len",
+        "76.06",
+        "MooncakeConnectorV2 消费者",
+        "启用 / 启用"
+      ],
+      "mustKeepCodeSnippets": [
+        "export IMAGE=\"<HY41_RUNTIME_IMAGE>\" #",
+        "#!/usr/bin/env bash set -euo pipefail",
+        "export PREFILL_HOST_IP=\"<PREFILL_HOST_",
+        "export COORDINATOR_IP=\"<COORDINATOR_IP"
+      ],
+      "expectedHeadingLevels": [
+        {
+          "text": "Hy4.1-Flash",
+          "level": 1
+        },
+        {
+          "text": "1 简介",
+          "level": 2
+        },
+        {
+          "text": "3 前提条件",
+          "level": 2
+        },
+        {
+          "text": "3.1 模型权重",
+          "level": 3
+        },
+        {
+          "text": "4 安装",
+          "level": 2
+        },
+        {
+          "text": "4.1 Docker 镜像安装",
+          "level": 3
+        },
+        {
+          "text": "10 常见问题",
+          "level": 2
+        }
+      ],
+      "orderedSectionAnchors": [
+        "Hy4.1-Flash",
+        "1 简介",
+        "2 支持的特性",
+        "3 前提条件",
+        "3.1 模型权重",
+        "4 安装",
+        "5 在线服务部署",
+        "6 功能验证",
+        "7 精度评测",
+        "8 性能评测",
+        "9 性能调优",
+        "10 常见问题"
+      ]
+    },
+    {
+      "id": "wechat-article",
+      "category": "微信公众号（内联隐藏正文恢复/11表/逐行code代码块）",
+      "mode": "url",
+      "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+      "contentRootSelector": "#js_content",
+      "expectedMainH1": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%",
+      "expectedH1Count": 1,
+      "minExpectedTables": 11,
+      "mustKeepImages": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL"
+      ],
+      "forbiddenNoiseTexts": [
+        "在小说阅读器读本章"
+      ],
+      "codeLinePairs": [
+        [
+          "#!/usr/bin/env bash",
+          "# DeepSeek-V4.1-Flash-1214-W"
+        ],
+        [
+          "# DeepSeek-V4.1-Flash-1214-W",
+          "# 拓扑：DP1 / TP8 / EP8；权重入 HBM"
+        ],
+        [
+          "# 拓扑：DP1 / TP8 / EP8；权重入 HBM",
+          "set -euo pipefail"
+        ]
+      ],
+      "rootSelector": "#js_content",
+      "sourceTextChars": 11970,
+      "sourceH1Count": 0,
+      "sourcePreCount": 2,
+      "sourceTableCount": 11,
+      "sourceImgCount": 0,
+      "allHeadings": [
+        "结论先行",
+        "调优：draft 图化是核心",
+        "调优前基线",
+        "候选优化项",
+        "实验矩阵",
+        "归因",
+        "最终配置",
+        "性能对比：v0.35.0rc1 vs v0.34.0rc1",
+        "口径 A：综合收益",
+        "口径 B：纯镜像升级收益",
+        "长上下文 / 1M",
+        "提升来源",
+        "部署文档",
+        "环境交代",
+        "启动脚本",
+        "常用操作",
+        "运维注意",
+        "正确性与稳定性",
+        "一页结论",
+        "参考链接"
+      ],
+      "mustKeepHeadings": [
+        "结论先行",
+        "调优前基线",
+        "候选优化项",
+        "归因",
+        "性能对比：v0.35.0rc1 vs v0.34.0rc1",
+        "口径 B：纯镜像升级收益",
+        "长上下文 / 1M",
+        "部署文档",
+        "启动脚本",
+        "运维注意",
+        "正确性与稳定性",
+        "参考链接"
+      ],
+      "mustKeepTexts": [
+        "前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机",
+        "从 v0.35.0rc1 的镜像文档和 release notes",
+        "K=7（实验4）：acceptance 26.7%（第 6/7 个",
+        "K 保持 5；env 保留 AIV + BUFFSIZE=1024；",
+        "A2/910B3 上用不上的：950DT 专属（FlashMLA p",
+        "模型名 / 端口不变：deepseek-v4.1-flash-121",
+        "vllm-ascend v0.35.0rc1 release not",
+        "数据来源：v0.35.0rc1 升级调优与性能提升报告（2026-1"
+      ],
+      "mustKeepTableCells": [
+        "关键问题",
+        "8 并发",
+        "✅ 采用（小幅正收益）",
+        "不可行",
+        "59.0/59.2/64.1/57.4",
+        "1.48 s",
+        "305.8/749.7/1068.3",
+        "1M prefill TTFT",
+        "65.6",
+        "c=8 (r2)",
+        "+17%",
+        "875.7",
+        "quay.io/ascend/vllm-ascend:v0.35.0rc1（fe8a930ba58a，25.8GB）",
+        "全量能力评测"
+      ],
+      "mustKeepCodeSnippets": [
+        "#!/usr/bin/env bash",
+        "# 停止（务必 docker stop，不要 pkill -9 -f v"
+      ],
+      "minExpectedCodeBlocks": 2,
+      "expectedHeadingLevels": [
+        {
+          "text": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%",
+          "level": 1
+        },
+        {
+          "text": "结论先行",
+          "level": 2
+        },
+        {
+          "text": "调优：draft 图化是核心",
+          "level": 2
+        },
+        {
+          "text": "调优前基线",
+          "level": 3
+        },
+        {
+          "text": "候选优化项",
+          "level": 3
+        },
+        {
+          "text": "最终配置",
+          "level": 3
+        },
+        {
+          "text": "性能对比：v0.35.0rc1 vs v0.34.0rc1",
+          "level": 2
+        },
+        {
+          "text": "部署文档",
+          "level": 2
+        },
+        {
+          "text": "启动脚本",
+          "level": 3
+        },
+        {
+          "text": "正确性与稳定性",
+          "level": 2
+        }
+      ],
+      "orderedSectionAnchors": [
+        "结论先行",
+        "调优：draft 图化是核心",
+        "性能对比：v0.35.0rc1 vs v0.34.0rc1",
+        "部署文档",
+        "正确性与稳定性",
+        "一页结论"
+      ]
+    },
+    {
+      "id": "runoob-css-float",
+      "category": "图文同排（CSS 浮动4图同排/代码示例/侧栏/站点Logo干扰H1）",
+      "mode": "url",
+      "url": "https://www.runoob.com/css/css-float.html",
+      "contentRootSelector": "#content",
+      "expectedMainH1": "CSS Float(浮动)",
+      "expectedH1Count": 1,
+      "minExpectedTables": 1,
+      "mustKeepImages": [
+        "https://www.runoob.com/images/klematis_small.jpg",
+        "https://www.runoob.com/images/klematis2_small.jpg",
+        "https://www.runoob.com/images/klematis3_small.jpg",
+        "https://www.runoob.com/images/klematis4_small.jpg"
+      ],
+      "forbiddenImageSubstrings": [
+        "qrcode.png"
+      ],
+      "observedImageSubstrings": [
+        "tryitimg.gif"
+      ],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL"
+      ],
+      "forbiddenNoiseTexts": [
+        "菜鸟教程 -- 学的不仅是技术，更是梦想！"
+      ],
+      "codeLinePairs": [],
+      "rootSelector": "#content",
+      "sourceTextChars": 1191,
+      "sourceH1Count": 1,
+      "sourcePreCount": 0,
+      "sourceTableCount": 1,
+      "sourceImgCount": 5,
+      "allHeadings": [
+        "CSS Float(浮动)",
+        "什么是 CSS Float（浮动）？",
+        "元素怎样浮动",
+        "彼此相邻的浮动元素",
+        "清除浮动 - 使用 clear",
+        "更多实例",
+        "CSS 中所有的浮动属性"
+      ],
+      "mustKeepHeadings": [
+        "CSS Float(浮动)",
+        "什么是 CSS Float（浮动）？",
+        "元素怎样浮动",
+        "彼此相邻的浮动元素",
+        "清除浮动 - 使用 clear",
+        "更多实例",
+        "CSS 中所有的浮动属性"
+      ],
+      "mustKeepTexts": [
+        "CSS 的 Float（浮动），会使元素向左或向右移动，其周围的元素",
+        "元素的水平方向浮动，意味着元素只能左右移动而不能上下移动。",
+        "一个浮动元素会尽量向左或向右移动，直到它的外边缘碰到包含框或另一个浮",
+        "如果你把几个浮动的元素放到一起，如果有空间的话，它们将彼此相邻。",
+        "在这里，我们对图片廊使用 float 属性：",
+        "clear 属性指定元素两侧不能出现浮动元素。",
+        "让我们为图像添加边框和边距并浮动到段落的右侧",
+        "\"CSS\" 列中的数字表示不同的 CSS 版本（CSS1 或 CSS"
+      ],
+      "mustKeepTableCells": [
+        "CSS",
+        "clear",
+        "指定不允许元素周围有浮动元素。",
+        "float",
+        "指定一个盒子（元素）是否可以浮动。",
+        "left right none inherit"
+      ],
+      "mustKeepCodeSnippets": [],
+      "expectedHeadingLevels": [
+        {
+          "text": "CSS Float(浮动)",
+          "level": 1
+        },
+        {
+          "text": "什么是 CSS Float（浮动）？",
+          "level": 2
+        },
+        {
+          "text": "元素怎样浮动",
+          "level": 2
+        },
+        {
+          "text": "彼此相邻的浮动元素",
+          "level": 2
+        },
+        {
+          "text": "清除浮动 - 使用 clear",
+          "level": 2
+        },
+        {
+          "text": "更多实例",
+          "level": 2
+        },
+        {
+          "text": "CSS 中所有的浮动属性",
+          "level": 2
+        }
+      ],
+      "orderedSectionAnchors": [
+        "CSS Float(浮动)",
+        "什么是 CSS Float",
+        "元素怎样浮动",
+        "彼此相邻的浮动元素",
+        "清除浮动 - 使用 clear",
+        "更多实例",
+        "CSS 中所有的浮动属性"
+      ]
+    },
+    {
+      "id": "owid-charts",
+      "category": "图表页面（OWID 数据图表静态回退图/图注/图表链接/多章节）",
+      "mode": "url",
+      "url": "https://ourworldindata.org/energy",
+      "contentRootSelector": "article",
+      "expectedMainH1": "Energy",
+      "expectedH1Count": 1,
+      "minExpectedTables": 0,
+      "mustKeepImages": [
+        "energy-mix.png"
+      ],
+      "requiredImageMinCount": 5,
+      "forbiddenImageSubstrings": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL"
+      ],
+      "forbiddenNoiseTexts": [],
+      "codeLinePairs": [],
+      "rootSelector": "article",
+      "sourceTextChars": 12216,
+      "sourceH1Count": 4,
+      "sourcePreCount": 2,
+      "sourceTableCount": 0,
+      "sourceImgCount": 97,
+      "allHeadings": [
+        "Energy",
+        "Research & Writing",
+        "Country Profiles",
+        "All Charts on Energy(439 charts)",
+        "Cite this work",
+        "Reuse this work freely"
+      ],
+      "mustKeepHeadings": [
+        "Energy",
+        "Research & Writing",
+        "Country Profiles",
+        "All Charts on Energy(439 charts)",
+        "Cite this work",
+        "Reuse this work freely"
+      ],
+      "mustKeepTexts": [
+        "The world lacks a safe, low-carbon",
+        "Subscribe to get email updates on",
+        "This is the metric that many inter",
+        "Most of the world’s primary energy",
+        "Electricity is just one component",
+        "Global electricity generation is g",
+        "There are huge differences in the",
+        "The data produced by third parties"
+      ],
+      "mustKeepTableCells": [],
+      "mustKeepCodeSnippets": [],
+      "secondaryDenoisedFull": {
+        "mustKeepHeadings": [
+          "Interested in this topic?",
+          "Overview Articles on Energy",
+          "More Key Articles on Energy"
+        ],
+        "note": "PRD P0-5 用例 4：smart 未纳入的卡片分区标题，切换全文去噪应完整找回且不重新请求后端"
+      },
+      "expectedHeadingLevels": [
+        {
+          "text": "Energy",
+          "level": 1
+        },
+        {
+          "text": "Primary energy use and sources",
+          "level": 2
+        },
+        {
+          "text": "Electricity generation and sources",
+          "level": 2
+        }
+      ],
+      "orderedSectionAnchors": [
+        "Energy",
+        "Primary energy use and sources",
+        "Electricity generation and sources"
+      ]
+    },
+    {
+      "id": "mdn-learn-images",
+      "category": "图文教程（URL重定向/5正文配图/17代码块/代码语言brush:html）",
+      "mode": "url",
+      "url": "https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding/Images_in_HTML",
+      "contentRootSelector": "main#content",
+      "expectedMainH1": "HTML 中的图片",
+      "expectedH1Count": 1,
+      "minExpectedTables": 1,
+      "mustKeepImages": [
+        "basic-image.png",
+        "alt-text.png",
+        "no-size.png",
+        "size.png",
+        "image-with-title.png"
+      ],
+      "requiredImageMinCount": 5,
+      "expectedWarningCodes": [
+        "REDIRECTED"
+      ],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL"
+      ],
+      "forbiddenNoiseTexts": [],
+      "codeLinePairs": [],
+      "rootSelector": "main#content",
+      "sourceTextChars": 15013,
+      "sourceH1Count": 1,
+      "sourcePreCount": 17,
+      "sourceTableCount": 1,
+      "sourceImgCount": 5,
+      "allHeadings": [
+        "HTML 中的图片",
+        "怎样将图片放到网页上？",
+        "备选文本",
+        "宽度和高度",
+        "图像标题",
+        "动手练习：嵌入一张图片",
+        "媒体资源和许可",
+        "了解许可类型",
+        "搜索适用于自由许可的图像",
+        "通过为图片搭配说明文字的方式来解说图片",
+        "动手练习：创建一个 figure",
+        "CSS 背景图片",
+        "网页上的其他图形",
+        "技能测试！",
+        "总结"
+      ],
+      "mustKeepHeadings": [
+        "HTML 中的图片",
+        "备选文本",
+        "宽度和高度",
+        "动手练习：嵌入一张图片",
+        "媒体资源和许可",
+        "搜索适用于自由许可的图像",
+        "通过为图片搭配说明文字的方式来解说图片",
+        "CSS 背景图片",
+        "网页上的其他图形",
+        "总结"
+      ],
+      "mustKeepTexts": [
+        "最初，web 仅有文字，非常乏味。幸运的是，不久之后，我们就能在网页",
+        "备注：像 <img> 和 <video> 这样的元素有时被称为可替换",
+        "链接：如果你把图片嵌套在 <a> 标签里，来把图片变成链接，那你还必",
+        "如果设置的图片大小过大，你的图片将看起来粗糙、模糊或太小，不仅浪费带",
+        "支付许可费用以使用它们。这可以是一次性费用，用于无限制使用（“免版税",
+        "某些搜索引擎会提供工具，帮助你查找具有自由许可的图像。例如，使用 G",
+        "你也可以使用 CSS 把图片嵌入网站中（JavaScript 也行，",
+        "到此为止，我们已经详细介绍了图片和说明文字，在下篇文章中，我们将进一"
+      ],
+      "mustKeepTableCells": [
+        "前提：",
+        "安装基本软件，掌握 处理文件的基本知识，熟悉 HTML 基础（参见 HTML 入门。）",
+        "目标：",
+        "学习如何在 HTML 中嵌入简单的图片，为它们添加标题，以及 HTML 图片与 CSS 背景图片的关系。"
+      ],
+      "mustKeepCodeSnippets": [
+        "<img src=\"dinosaur.jpg\" alt=\"恐龙\" />",
+        "<img src=\"images/dinosaur.jpg\" alt=\"Th",
+        "<h2>实时输出</h2> <div class=\"output\" styl",
+        "<figure> <img src=\"images/dinosaur.jpg",
+        "p { background-image: url(\"images/dino"
+      ],
+      "minExpectedCodeBlocks": 17,
+      "expectedHeadingLevels": [
+        {
+          "text": "HTML 中的图片",
+          "level": 1
+        },
+        {
+          "text": "怎样将图片放到网页上？",
+          "level": 2
+        },
+        {
+          "text": "备选文本",
+          "level": 3
+        },
+        {
+          "text": "媒体资源和许可",
+          "level": 2
+        },
+        {
+          "text": "了解许可类型",
+          "level": 3
+        },
+        {
+          "text": "版权所有",
+          "level": 4
+        },
+        {
+          "text": "CSS 背景图片",
+          "level": 2
+        }
+      ],
+      "orderedSectionAnchors": [
+        "HTML 中的图片",
+        "怎样将图片放到网页上？",
+        "备选文本",
+        "媒体资源和许可",
+        "了解许可类型",
+        "CSS 背景图片",
+        "总结"
+      ]
+    },
+    {
+      "id": "dingtalk-api-doc-url",
+      "category": "接口API文档（纯CSR SPA：URL直抓经本机浏览器渲染回退后正文与完整代码一致）",
+      "mode": "url",
+      "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+      "contentRootSelector": ".doc-content",
+      "expectedMainH1": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+      "expectedH1Count": 1,
+      "minExpectedTables": 0,
+      "mustKeepImages": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL",
+        "SMART_FALLBACK",
+        "SELECTION_EMPTY"
+      ],
+      "forbiddenNoiseTexts": [],
+      "mustKeepCodeSnippets": [
+        "public void getAccessToken() throws Ex",
+        "config.protocol = \"https\";",
+        "com.aliyun.dingtalkoauth2_1_0.Client",
+        ".setAppKey(\"din*********hgn\")",
+        "GetAccessTokenResponse accessToken =",
+        "public void createSceneGroup() throws",
+        "createSceneGroupHeaders.xAcsDi",
+        ".setOwnerUserId(\"1107*",
+        "System.out.println(err",
+        "if (!com.aliyun.teautil.Co",
+        "DingTalkClient client = new DefaultDin",
+        "req.setIsAtAll(false);",
+        "req.setMsgMediaIdParamMap(\"{\\\"pic1\\\":\\",
+        "req.setAtUsers(\"072*****\");",
+        "req.setReceiverUnionIds(\"jHs*****,atc*",
+        "System.out.println(rsp.getBody());"
+      ],
+      "codeLinePairs": [
+        [
+          "public void getAccessToken()",
+          "Config config = new Config()"
+        ],
+        [
+          "Config config = new Config()",
+          "config.protocol = \"https\";"
+        ],
+        [
+          "public void createSceneGroup",
+          "Config config = new Config()"
+        ],
+        [
+          "Config config = new Config()",
+          "config.protocol = \"https\";"
+        ],
+        [
+          "DingTalkClient client = new ",
+          "OapiImChatScencegroupMessage"
+        ],
+        [
+          "OapiImChatScencegroupMessage",
+          "req.setMsgTemplateId(\"inner_"
+        ]
+      ],
+      "expectedCodeModels": [
+        {
+          "anchorLine": "}",
+          "minNonEmptyLines": 11
+        },
+        {
+          "anchorLine": "}",
+          "minNonEmptyLines": 29
+        },
+        {
+          "anchorLine": "System.out.println(rsp.getBody());",
+          "minNonEmptyLines": 14
+        }
+      ],
+      "expectedNonCodeTextRatioMin": 0.78,
+      "sourceNonCodeTextChars": 4631,
+      "rootSelector": ".doc-content",
+      "sourceTextChars": 7317,
+      "sourceH1Count": 1,
+      "sourcePreCount": 3,
+      "sourceTableCount": 0,
+      "sourceImgCount": 18,
+      "allHeadings": [
+        "场景群机器人消息推送：群助手自动化通知与业务提醒",
+        "概述",
+        "方案背景",
+        "核心价值",
+        "适用场景",
+        "典型业务场景",
+        "场景一：跨境电商多平台订单异常实时告警（跨境电商行业）",
+        "场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业）",
+        "实施指南",
+        "技术架构",
+        "前置条件",
+        "代码实现",
+        "实施步骤",
+        "步骤一：获取应用凭证",
+        "步骤二：添加接口权限",
+        "步骤三：获取访问凭证（accessToken）",
+        "步骤四：获取关键参数",
+        "步骤五：核心API调用",
+        "常见问题（FAQ）"
+      ],
+      "mustKeepHeadings": [
+        "场景群机器人消息推送：群助手自动化通知与业务提醒",
+        "概述",
+        "方案背景",
+        "适用场景",
+        "典型业务场景",
+        "场景一：跨境电商多平台订单异常实时告警（跨境电商行业）",
+        "场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业）",
+        "实施指南",
+        "前置条件",
+        "代码实现",
+        "实施步骤",
+        "步骤一：获取应用凭证",
+        "步骤二：添加接口权限",
+        "步骤四：获取关键参数",
+        "步骤五：核心API调用",
+        "常见问题（FAQ）"
+      ],
+      "mustKeepTexts": [
+        "本方案面向企业需要在钉钉场景群中实现自动化消息推送、业务状态实时通知",
+        "结构化呈现： 群助手消息支持标题、摘要、跳转链接等结构化字段，关键信",
+        "某中型跨境电商企业同时运营Amazon、Shopee、Lazada三",
+        "置顶可见： 群助手消息以独立卡片形式展示，不被日常聊天淹没，夜班值班",
+        "节点保障： 关键时间节点提前24小时自动推送提醒，材料补交逾期案例从",
+        "消息推送层： 调用发送群助手消息接口，向指定场景群推送结构化通知消息",
+        "步骤二：申请接口权限，在权限搜索框中输入qyapi_chat_man",
+        "记录应用的Client ID和Client Secret。说明 请妥",
+        "异常重试：网络波动时自动重试，最多3次，间隔递增（1s → 2s →",
+        "target_open_conversation_id：群ID。",
+        "Q：robotCode和template_id的获取方式是什么？ro",
+        "有，发送群助手消息接口QPS：1000 次/秒。超出限制的消息将被丢"
+      ],
+      "mustKeepTableCells": [],
+      "expectedHeadingLevels": [
+        {
+          "text": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+          "level": 1
+        },
+        {
+          "text": "概述",
+          "level": 2
+        },
+        {
+          "text": "典型业务场景",
+          "level": 2
+        },
+        {
+          "text": "实施指南",
+          "level": 2
+        },
+        {
+          "text": "实施步骤",
+          "level": 2
+        },
+        {
+          "text": "常见问题（FAQ）",
+          "level": 2
+        },
+        {
+          "text": "方案背景",
+          "level": 3
+        },
+        {
+          "text": "核心价值",
+          "level": 3
+        },
+        {
+          "text": "技术架构",
+          "level": 3
+        },
+        {
+          "text": "代码实现",
+          "level": 3
+        },
+        {
+          "text": "步骤一：获取应用凭证",
+          "level": 3
+        },
+        {
+          "text": "步骤五：核心API调用",
+          "level": 3
+        },
+        {
+          "text": "痛点分析",
+          "level": 4
+        },
+        {
+          "text": "价值验证",
+          "level": 4
+        }
+      ],
+      "orderedSectionAnchors": [
+        "概述",
+        "方案背景",
+        "典型业务场景",
+        "实施指南",
+        "代码实现",
+        "实施步骤",
+        "步骤一：获取应用凭证",
+        "步骤五：核心API调用",
+        "常见问题（FAQ）"
+      ]
+    },
+    {
+      "id": "dingtalk-api-doc-mhtml",
+      "category": "接口API文档（浏览器另存MHTML导入：Monaco代码块/行号清理/图标图与正文）",
+      "mode": "file-mhtml",
+      "url": "https://open.dingtalk.com/document/development/group-assistant-sends-a-message",
+      "fixtureRelPath": "tests/.artifacts/typical-real-sites/dingtalk-api-doc.mhtml",
+      "contentRootSelector": ".doc-content",
+      "expectedMainH1": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+      "expectedH1Count": 1,
+      "minExpectedTables": 0,
+      "mustKeepImages": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [],
+      "forbiddenNoiseTexts": [],
+      "mustKeepCodeSnippets": [
+        "public void getAccessToken() throws Ex",
+        ".setAppKey(\"din*********hgn\")",
+        "config.protocol = \"https\";",
+        ".setTitle(\"客户群\")",
+        "if (!com.aliyun.teautil.Common.empty(e",
+        "OapiImChatScencegroupMessageSendV2Requ",
+        "req.setAtMobiles(\"137*****000\");",
+        "System.out.println(rsp.getBody());"
+      ],
+      "codeLinePairs": [
+        [
+          "public void getAccessToken()",
+          "Config config = new Config()"
+        ],
+        [
+          "Config config = new Config()",
+          "config.protocol = \"https\";"
+        ],
+        [
+          "config.protocol = \"https\";",
+          "config.regionId = \"central\";"
+        ]
+      ],
+      "rootSelector": ".doc-content",
+      "sourceTextChars": 7216,
+      "sourceH1Count": 1,
+      "sourcePreCount": 0,
+      "sourceTableCount": 0,
+      "sourceImgCount": 18,
+      "allHeadings": [
+        "场景群机器人消息推送：群助手自动化通知与业务提醒",
+        "概述",
+        "方案背景",
+        "核心价值",
+        "适用场景",
+        "典型业务场景",
+        "场景一：跨境电商多平台订单异常实时告警（跨境电商行业）",
+        "场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业）",
+        "实施指南",
+        "技术架构",
+        "前置条件",
+        "代码实现",
+        "实施步骤",
+        "步骤一：获取应用凭证",
+        "步骤二：添加接口权限",
+        "步骤三：获取访问凭证（accessToken）",
+        "步骤四：获取关键参数",
+        "步骤五：核心API调用",
+        "常见问题（FAQ）"
+      ],
+      "mustKeepHeadings": [
+        "场景群机器人消息推送：群助手自动化通知与业务提醒",
+        "方案背景",
+        "核心价值",
+        "典型业务场景",
+        "场景二：保险经纪公司理赔案件进度实时同步（保险经纪行业）",
+        "实施指南",
+        "前置条件",
+        "代码实现",
+        "步骤一：获取应用凭证",
+        "步骤三：获取访问凭证（accessToken）",
+        "步骤四：获取关键参数",
+        "常见问题（FAQ）"
+      ],
+      "mustKeepTexts": [
+        "本方案面向企业需要在钉钉场景群中实现自动化消息推送、业务状态实时通知",
+        "结构化呈现： 群助手消息支持标题、摘要、跳转链接等结构化字段，关键信",
+        "消息淹没风险： 工作群内日常沟通频繁，异常通知以纯文本形式发送后被大",
+        "关键节点遗漏： 理赔材料补交截止日、核保补充资料要求等关键时间节点无",
+        "模板配置层： 在开发者后台场景群页面创建群模板，获取template",
+        "请妥善保管 Client Secret，不要泄露给第三方。建议将其存",
+        "Q：qyapi_chat_manage权限如何申请？在应用详情页的开",
+        "有，发送群助手消息接口QPS：1000 次/秒。超出限制的消息将被丢"
+      ],
+      "mustKeepTableCells": [],
+      "expectedHeadingLevels": [
+        {
+          "text": "场景群机器人消息推送：群助手自动化通知与业务提醒",
+          "level": 1
+        },
+        {
+          "text": "概述",
+          "level": 2
+        },
+        {
+          "text": "实施步骤",
+          "level": 2
+        },
+        {
+          "text": "方案背景",
+          "level": 3
+        },
+        {
+          "text": "代码实现",
+          "level": 3
+        },
+        {
+          "text": "痛点分析",
+          "level": 4
+        }
+      ],
+      "orderedSectionAnchors": [
+        "概述",
+        "典型业务场景",
+        "实施指南",
+        "实施步骤",
+        "常见问题（FAQ）"
+      ]
+    },
+    {
+      "id": "modelscope-quickstart-url",
+      "category": "平台文档快速上手（纯CSR SPA：URL直抓经本机浏览器渲染回退后正文与代码一致）",
+      "mode": "url",
+      "url": "https://modelscope.cn/docs/intro/quickstart",
+      "contentRootSelector": ".markdown-body",
+      "expectedMainH1": "快速开始",
+      "expectedH1Count": 1,
+      "minExpectedTables": 0,
+      "minExpectedCodeBlocks": 14,
+      "mustKeepImages": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [
+        "LIKELY_SPA_SHELL",
+        "SMART_FALLBACK",
+        "SELECTION_EMPTY"
+      ],
+      "forbiddenNoiseTexts": [],
+      "codeLinePairs": [
+        [
+          "from modelscope import snaps",
+          "model_dir = snapshot_downloa"
+        ],
+        [
+          "git lfs install",
+          "git clone https://www.models"
+        ]
+      ],
+      "expectedNonCodeTextRatioMin": 0.78,
+      "sourceNonCodeTextChars": 2308,
+      "rootSelector": ".markdown-body",
+      "sourceTextChars": 5884,
+      "sourceH1Count": 7,
+      "sourcePreCount": 15,
+      "sourceTableCount": 0,
+      "sourceImgCount": 0,
+      "allHeadings": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "使用AutoModel加载模型：",
+        "使用ModelScope pipeline加载模型：",
+        "模型推理",
+        "模型微调",
+        "模型部署",
+        "使用教程"
+      ],
+      "mustKeepHeadings": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "使用AutoModel加载模型：",
+        "使用ModelScope pipeline加载模型：",
+        "模型推理",
+        "模型微调",
+        "模型部署",
+        "使用教程"
+      ],
+      "mustKeepTexts": [
+        "本文适用于刚刚接触魔搭ModelScope社区的用户，目标是5分钟内",
+        "同时我们推荐您安装 Git 和 Git LFS ，这是模型管理包括上",
+        "由于模型都是通过Git存储，所以也可以在安装Git LFS后，通过g",
+        "例如在安装 modelscope 和 transformers 之后",
+        "对于暂时未与ModelScope SDK做原生集成的模型，可以先从M",
+        "训练完成后，使用以下命令对训练后的权重进行推理。这里的--adapt",
+        "如果您希望在自有的GPU环境进行模型部署，我们推荐使用vLLM部署大",
+        "恭喜你！至此你已经成功学习完一个模型的完整使用。若你对平台功能想要更"
+      ],
+      "mustKeepTableCells": [],
+      "mustKeepCodeSnippets": [
+        "pip install modelscope",
+        "from modelscope import snapshot_downlo",
+        "pip install transformers",
+        "from modelscope.pipelines import pipel",
+        "from modelscope import AutoModelForCau",
+        "pip install ms-swift -U",
+        "CUDA_VISIBLE_DEVICES=0 \\ swift infer \\",
+        "vllm serve Qwen/Qwen2.5-7B-Instruct --"
+      ],
+      "expectedHeadingLevels": [
+        {
+          "text": "快速开始",
+          "level": 1
+        },
+        {
+          "text": "环境安装",
+          "level": 2
+        },
+        {
+          "text": "模型下载",
+          "level": 2
+        },
+        {
+          "text": "模型推理",
+          "level": 2
+        },
+        {
+          "text": "模型微调",
+          "level": 2
+        },
+        {
+          "text": "模型部署",
+          "level": 2
+        },
+        {
+          "text": "使用教程",
+          "level": 2
+        },
+        {
+          "text": "使用AutoModel加载模型：",
+          "level": 3
+        },
+        {
+          "text": "使用ModelScope pipeline加载模型：",
+          "level": 3
+        }
+      ],
+      "orderedSectionAnchors": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "模型推理",
+        "模型微调",
+        "模型部署",
+        "使用教程"
+      ]
+    },
+    {
+      "id": "modelscope-quickstart-mhtml",
+      "category": "平台文档快速上手（浏览器另存MHTML导入：代码块/章节层级/标题锚点#清理）",
+      "mode": "file-mhtml",
+      "url": "https://modelscope.cn/docs/intro/quickstart",
+      "fixtureRelPath": "tests/.artifacts/typical-real-sites/modelscope-quickstart.mhtml",
+      "contentRootSelector": ".markdown-body",
+      "expectedMainH1": "快速开始",
+      "expectedH1Count": 1,
+      "minExpectedTables": 0,
+      "mustKeepImages": [],
+      "expectedWarningCodes": [],
+      "forbiddenWarningCodes": [],
+      "forbiddenNoiseTexts": [],
+      "codeLinePairs": [],
+      "rootSelector": ".markdown-body",
+      "sourceTextChars": 5884,
+      "sourceH1Count": 7,
+      "sourcePreCount": 15,
+      "sourceTableCount": 0,
+      "sourceImgCount": 0,
+      "allHeadings": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "使用AutoModel加载模型：",
+        "使用ModelScope pipeline加载模型：",
+        "模型推理",
+        "模型微调",
+        "模型部署",
+        "使用教程"
+      ],
+      "mustKeepHeadings": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "使用AutoModel加载模型：",
+        "使用ModelScope pipeline加载模型：",
+        "模型推理",
+        "模型微调",
+        "模型部署",
+        "使用教程"
+      ],
+      "mustKeepTexts": [
+        "本文适用于刚刚接触魔搭ModelScope社区的用户，目标是5分钟内",
+        "如果您在高带宽的机器上运行，推荐使用ModelScope命令行工具下",
+        "ModelScope支持原生的pipeline推理，同时也兼容了由T",
+        "ms-swift是魔搭社区提供的大模型与多模态大模型微调部署框架，现",
+        "您可以使用魔搭社区 SwingDeploy 来一键部署指定的模型到云",
+        "恭喜你！至此你已经成功学习完一个模型的完整使用。若你对平台功能想要更"
+      ],
+      "mustKeepTableCells": [],
+      "mustKeepCodeSnippets": [
+        "pip install modelscope",
+        "pip install transformers",
+        "from modelscope.pipelines import pipel",
+        "# 22GB CUDA_VISIBLE_DEVICES=0 \\ swift",
+        "vllm serve Qwen/Qwen2.5-7B-Instruct --"
+      ],
+      "observedSourceTopH1Texts": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "使用AutoModel加载模型：",
+        "使用ModelScope pipeline加载模型：",
+        "模型推理",
+        "模型微调",
+        "模型部署",
+        "使用教程"
+      ],
+      "expectedHeadingLevels": [
+        {
+          "text": "快速开始",
+          "level": 1
+        },
+        {
+          "text": "环境安装",
+          "level": 2
+        },
+        {
+          "text": "模型下载",
+          "level": 2
+        },
+        {
+          "text": "模型推理",
+          "level": 2
+        },
+        {
+          "text": "使用教程",
+          "level": 2
+        },
+        {
+          "text": "使用AutoModel加载模型：",
+          "level": 3
+        }
+      ],
+      "orderedSectionAnchors": [
+        "快速开始",
+        "环境安装",
+        "模型下载",
+        "模型推理",
+        "模型部署",
+        "使用教程"
+      ]
+    }
+  ]
+}

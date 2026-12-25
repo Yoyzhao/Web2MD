@@ -537,7 +537,10 @@ export function buildSourceWarningViews(
       title: WARNING_ITEM_TITLES[w.code] || '接口提示',
       message: w.message || WARNING_ITEM_TITLES[w.code] || w.code,
       action: null,
-      recoveryActions: [],
+      recoveryActions:
+        w.code === 'LIKELY_SPA_SHELL'
+          ? [{ key: 'switch-to-file', label: '改用网页文件导入', primary: true }]
+          : [],
       requestId: null,
       dismissible: true,
       count: 1,
