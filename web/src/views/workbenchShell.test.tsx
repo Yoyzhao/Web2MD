@@ -399,8 +399,8 @@ describe('T-021 最小工作台壳组装与交互', () => {
     expect(switchBtn).not.toBeNull();
     expect(switchBtn.textContent).toBe('改用网页文件导入');
     act(() => switchBtn.click());
-    await waitFor(() => store.getState().ui.inputTab === 'file' && item.container.querySelector('[data-testid="file-panel-placeholder"]') !== null, '切换到文件页占位');
-    expect(item.container.querySelector('[data-testid="file-panel-placeholder"]')!.textContent).toContain('文件导入完整功能将在后续任务接入');
+    await waitFor(() => store.getState().ui.inputTab === 'file' && item.container.querySelector('[data-testid="file-input-panel"]') !== null, '切换到文件页完整面板');
+    expect(item.container.querySelector('[data-testid="file-panel-placeholder"]')).toBeNull();
     expect((item.container.querySelector('#save-guide-box') as HTMLDetailsElement).open).toBe(true);
     expect(view.state.doc.toString()).toContain('KEEP_THIS_MARKDOWN_SENTINEL');
 
@@ -524,6 +524,7 @@ describe('T-021 最小工作台壳组装与交互', () => {
     expect(view.state.doc.toString()).toBe(mdBeforeError);
 
     act(() => (item.container.querySelector('button[data-input-tab="file"]') as HTMLButtonElement).click());
-    expect(item.container.querySelector('[data-testid="file-panel-placeholder"]')).not.toBeNull();
+    expect(item.container.querySelector('[data-testid="file-input-panel"]')).not.toBeNull();
+    expect(item.container.querySelector('[data-testid="file-panel-placeholder"]')).toBeNull();
   });
 });

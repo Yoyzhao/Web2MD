@@ -2,9 +2,9 @@
 
 - **编号**：ADR-005
 - **标题**：前端构建工具链升级至 Vite 8.4.6（Rolldown/OXC）与配套版本决策
-- **状态**：提议
+- **状态**：已接受
 - **日期**：2026-12-25
-- **生效依据 / 验收状态**：随 [M1-3-r3](../../plan/project-progress.md#m1-3-r3) 提交用户 L3 验收，当前为 `待验收 + 待结论`（**未代签、尚未正式生效**；用户明确验收通过后本 ADR 状态改为 `已接受`，届时 ADR-001 中被取代的 Vite 构建子项同步标注）。决策前的依赖选择与本地实施已由用户 2026-12-25 在会话选项中明确采纳，工作区已按该选择实施并验证通过（见下）。
+- **生效依据 / 验收状态**：已于 2026-12-25 17:38（UTC+8） 经用户明确原话「验收通过 M1-3-r3」L3 验收通过（[M1-3-r3](../../plan/project-progress.md#m1-3-r3)），状态由 `提议` 正式转为 `已接受`；ADR-001 中被部分取代的 Vite 构建工具链及 `lucide-react`/`markdown-it` 版本子项同步生效标注。决策前的依赖选择与本地实施已由用户 2026-12-25 在会话选项中明确采纳，工作区已按该选择实施并验证通过（见下）。
 - **关联**：CHG [CHG-20261225-01](../功能变更.md)；任务 `T-007`（[STEP-5C.md](../../plan/tasks/M1/STEP-5C.md#t-007)）；权威调研与依赖验证记录 [vite8-toolchain-upgrade-research.md](../research/vite8-toolchain-upgrade-research.md)；[ADR-001](ADR-001-前后端技术栈与本地资源打包选型.md)；[tech-arch.md](../tech-arch.md)；[dev-info.md](../../info/dev/dev-info.md)
 
 ## 背景
@@ -14,7 +14,7 @@
 3. 用户提出「检查升级项目组件，最好使用最新的组件和新特性，比如vite 8」，并在 Agent 完成隔离候选比较与实测后，明确选择：
    - 「Vite 8 组合（TS 5.9.3 保持，推荐）」（不采用与 `typescript-eslint@8.77.0` peer `<6.1.0` 硬冲突的 TS 7.1.2）；
    - 「包含 engines 下限收紧」（`engines.node` 由 `>=22.0.0` 改为 `>=22.22.2`）；
-   - 「验证通过后本地提交并推送」（`M1-3-r3` 保持 `待验收 + 待结论`，提交仅为工作区检查点）。
+   - 「验证通过后本地提交并推送」（提交当时 `M1-3-r3` 为 `待验收 + 待结论` 工作区检查点；其后已于 2026-12-25 17:38（UTC+8） 经用户「验收通过 M1-3-r3」L3 通过）。
 4. 本机实测发现工具链运行环境坑：`D:\.nodejs\pnpm.exe` 独立二进制固定使用 Node `v22.14.0` 并把 `D:\.nodejs` 注入子进程 `PATH`，即使外层 `PATH` 首位是 Node `24.22.3` 亦如此；Node `22.14.0` 缺 `zlib.createZstdDecompress`，会让 Vitest 加载的 `undici@8.14.1` 崩溃。
 
 ## 决策
@@ -31,8 +31,8 @@
    - `web/pnpm-workspace.yaml`（`minimumReleaseAge: 1440`、零豁免、`allowBuilds: { esbuild: true }`）、`vite.config.ts`、`tsconfig.json`、`eslint.config.mjs` 全部零改动；Vite `engines.node` 的 optional peer `esbuild@0.28.2` 仍在锁图中，保留 `esbuild` 构建授权白名单仍然必要。
    - 后端 `server/pyproject.toml` 与 `uv.lock` 零改动（后端 12 个直接依赖与核心传递包均已为 PyPI 最新稳定版）。
 3. **工具链运行命令口径**：在本机运行前端 `pnpm` 脚本（`test`/`build`/`typecheck`/`lint`/`exec`）时，使用 Node 24 驱动 corepack 中的 pnpm `12.23.0`（`D:\nvm\v24.22.3\node.exe D:\nvm\v24.22.3\node_modules\corepack\dist\corepack.js pnpm ...`），确保子进程运行时为 Node `v24.22.3`（含 `createZstdDecompress`），而非 `D:\.nodejs\pnpm.exe` 绑定的 `v22.14.0`。
-4. **与 ADR-001 的取代关系（部分取代，非整体废弃）**：本 ADR 经用户随 `M1-3-r3` 验收通过后，**仅部分取代 ADR-001 中「Vite `7.3.8` + `@vitejs/plugin-react` `5.2.0`（Vite 7 Rollup/esbuild 构建线）」以及 `lucide-react 1.94.0`、`markdown-it 15.2.0` 的版本锁定子项**；ADR-001 关于 React 19、TS 5.9、Radix + Tailwind 4 无头 UI、Turndown 浏览器执行与细粒度规则、CodeMirror 6 懒加载、FastAPI/uv 后端、无数据库与本地资源打包禁 CDN 等其余决策继续有效，ADR-001 状态保持 `已接受`（仅追加部分取代注记，不改写历史正文）。
-5. **生效门控**：`M1-3-r3` 处于 `待验收 + 待结论` 期间，步骤 3 的已验收历史基线仍为 `M1-3-r2`；本 ADR 在 L3 验收通过前维持 `提议`。工作区源码、锁文件与正在运行的 `5180` 开发进程已先行切换并验证到 Vite `8.4.6`（用户已授权的候选实施与工作区检查点提交），运行事实与阶段验收结论分开记录。
+4. **与 ADR-001 的取代关系（部分取代，非整体废弃）**：本 ADR 已经用户随 `M1-3-r3` 于 2026-12-25 验收通过（原话「验收通过 M1-3-r3」）生效，**仅部分取代 ADR-001 中「Vite `7.3.8` + `@vitejs/plugin-react` `5.2.0`（Vite 7 Rollup/esbuild 构建线）」以及 `lucide-react 1.94.0`、`markdown-it 15.2.0` 的版本锁定子项**；ADR-001 关于 React 19、TS 5.9、Radix + Tailwind 4 无头 UI、Turndown 浏览器执行与细粒度规则、CodeMirror 6 懒加载、FastAPI/uv 后端、无数据库与本地资源打包禁 CDN 等其余决策继续有效，ADR-001 状态保持 `已接受`（仅追加部分取代注记，不改写历史正文）。
+5. **生效门控（已达成）**：`M1-3-r3` 于 2026-12-25 13:44 提交时为 `待验收 + 待结论`（当时历史已验收基线为 `M1-3-r2`）；其后用户于 2026-12-25 17:38（UTC+8） 明确给出「验收通过 M1-3-r3」，L3 门控达成，本 ADR 正式转为 `已接受` 并成为当前生效构建工具链决策。工作区源码、锁文件与开发进程在验收前已先行验证到 Vite `8.4.6`。
 
 ## 适用范围
 
@@ -74,7 +74,7 @@
    - 后端 `uv run --locked pytest`（113 passed）、`ruff check .`、`mypy app` 全 exit 0。
    - 真实 Chrome（`--incognito` + 独立临时 profile + 禁外网 DNS 规则）在隔离 dev/preview 服务与运行中的 `http://127.0.0.1:5180` 上均通过核心功能断言，输出 Markdown 与 Vite 7.3.8 基线逐字节一致。
    - 运行中 `5180`（PID `37192`）内存内 `/@vite/client` 已核实为 Vite `8.4.6` 代码（非仅磁盘版本变更）。
-2. **L3 待用户确认**：用户对 `M1-3-r3` 给出明确「验收通过」（或修改意见）后，本 ADR 由 `提议` 改为 `已接受`，并同步在 ADR-001 与 `tech-arch.md`、`INDEX.md` 生效说明中完成状态收尾（不改写 `submission-snapshot/` 不可变快照）。
+2. **L3 验收已完成（已生效）**：用户已于 2026-12-25 17:38（UTC+8） 明确给出「验收通过 M1-3-r3」，本 ADR 已由 `提议` 改为 `已接受`，并同步完成 ADR-001 部分取代注记与 `tech-arch.md`、`INDEX.md` 生效说明收尾（提交时 `submission-snapshot/` 不可变快照保持原字节不变，验收生效版本另存 `accepted-snapshot/`）。
 
 ## 重评触发条件
 

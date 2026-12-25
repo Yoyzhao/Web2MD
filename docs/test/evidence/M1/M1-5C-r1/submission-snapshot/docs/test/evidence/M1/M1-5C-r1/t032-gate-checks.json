@@ -1,0 +1,61 @@
+{
+  "buildManifestExists": true,
+  "entryKeys": [
+    "index.html"
+  ],
+  "entryStaticClosureCount": 1,
+  "closureFileDetails": [
+    {
+      "file": "assets/index-D8U0RlDK.css",
+      "rawBytes": 59175,
+      "gzipBytes": 12461
+    },
+    {
+      "file": "assets/index-zF0ixdK-.js",
+      "rawBytes": 929946,
+      "gzipBytes": 303610
+    }
+  ],
+  "firstScreenGzipBytes": 316071,
+  "firstScreenGzipKB": 308.66,
+  "firstScreenRawKB": 965.94,
+  "budgetGzipBytes": 819200,
+  "budgetPassed": true,
+  "codeMirror": {
+    "manifestKeys": [
+      "node_modules/.pnpm/@codemirror+commands@6.11.2/node_modules/@codemirror/commands/dist/index.js",
+      "node_modules/.pnpm/@codemirror+lang-html@6.4.12/node_modules/@codemirror/lang-html/dist/index.js",
+      "node_modules/.pnpm/@codemirror+lang-markdown@6.5.3/node_modules/@codemirror/lang-markdown/dist/index.js",
+      "node_modules/.pnpm/@codemirror+state@6.7.6/node_modules/@codemirror/state/dist/index.js",
+      "node_modules/.pnpm/@codemirror+view@6.44.4/node_modules/@codemirror/view/dist/index.js"
+    ],
+    "inStaticClosure": [],
+    "dynamicChunkFiles": [
+      "assets/dist-BsV0hX03.js",
+      "assets/dist-BOCbMzz3.js",
+      "assets/dist-aEy7Bgu9.js",
+      "assets/dist-CUB9zrjU.js",
+      "assets/dist-DeFOSclo.js"
+    ],
+    "filesInEntryClosure": [],
+    "asyncSplitPassed": true
+  },
+  "cdnHits": [],
+  "noExternalCdnPassed": true,
+  "sourceForbiddenHits": [],
+  "sourceForbiddenPassed": true,
+  "structure": {
+    "coreExportUiRuntimeImports": [],
+    "componentsPipelineImports": [],
+    "passed": true,
+    "note": "core/export 仅纯 TS + 类型接口 Import type ApiAdapter；components 只依赖 core/render、core/export、core/images 与 props/controller 回调，不直接依赖 core/pipeline，无通用控件按页面分派业务动作。"
+  },
+  "prototypeMapping": {
+    "tokenCount": 67,
+    "missingTokens": [],
+    "stateLabRulePresent": false,
+    "cssExternalImportPresent": false,
+    "passed": true
+  },
+  "allPassed": true
+}

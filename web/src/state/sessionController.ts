@@ -98,6 +98,11 @@ export interface SessionController {
   setRightView(view: 'markdown' | 'preview'): void;
   setOnlyInScope(value: boolean): void;
   setMarkRemoved(value: boolean): void;
+  setDrawerOpen(open: boolean): void;
+  setSplitRatio(ratio: number): void;
+  setSyncScroll(value: boolean): void;
+  setPointSubMode(subMode: 'include' | 'exclude'): void;
+  setSaveGuideExpanded(value: boolean): void;
   togglePointSelect(active: boolean): void;
   editMarkdown(next: string): void;
   resetMarkdown(): void;
@@ -1183,6 +1188,28 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
 
     setMarkRemoved(value) {
       dispatch({ type: 'uiChanged', patch: { markRemoved: Boolean(value) } });
+    },
+
+    setDrawerOpen(open) {
+      dispatch({ type: 'uiChanged', patch: { drawerOpen: Boolean(open) } });
+    },
+
+    setSplitRatio(ratio) {
+      const clamped = Math.min(0.8, Math.max(0.2, Number(ratio) || 0.5));
+      dispatch({ type: 'uiChanged', patch: { splitRatio: clamped } });
+      persistPrefsNow();
+    },
+
+    setSyncScroll(value) {
+      dispatch({ type: 'uiChanged', patch: { syncScroll: Boolean(value) } });
+    },
+
+    setPointSubMode(subMode) {
+      dispatch({ type: 'pointSubModeChanged', subMode });
+    },
+
+    setSaveGuideExpanded(value) {
+      dispatch({ type: 'uiChanged', patch: { saveGuideExpanded: Boolean(value) } });
     },
 
     togglePointSelect(active) {

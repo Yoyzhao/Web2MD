@@ -1,12 +1,12 @@
 # 开发环境信息 — Web2MD
 
-- 版本：`v1.4`（2026-12-25 前端构建工具链升级至 Vite `8.4.6` 等候选的工作区与运行环境事实同步：版本清单、`engines.node`、Node/pnpm 多版本与 corepack 命令口径、`5180` 重启后实跑 Vite 8 事实；端口与后端版本基线不变）
+- 版本：`v1.4`（2026-12-25 前端构建工具链升级至 Vite `8.4.6` 等已生效的工作区与运行环境事实同步：版本清单、`engines.node`、Node/pnpm 多版本与 corepack 命令口径、`5180` 重启后实跑 Vite 8 事实；端口与后端版本基线不变）
 - 日期：2026-12-25
 - 需求与规则来源：[PRD v0.7（已定稿冻结）](../../prd/prd.md)、[项目规则](../../rules/project-rules.md)、工作区规则 `.trae/rules/prj.md`
 - 关联架构与契约：[技术架构](../../tech/tech-arch.md)、[API 契约与数据字典](../../tech/api-contract.md)、[技术选型调研与依赖验证记录](../../tech/research/tech-stack-selection.md)、[Vite 8 工具链升级调研与依赖验证记录](../../tech/research/vite8-toolchain-upgrade-research.md)
 - 适用范围：M1（v1.0）本机开发环境日常编码、调试、联调、任务验收与常规测试；不描述常驻 QA/生产环境（本项目为本地/内网个人工具，无常驻独立测试或生产集群）
 - 文档生命周期状态：活跃
-- 生效依据：技术栈、端口与开发环境基线已于 2026-12-24 随 [M1-3-r2](../../plan/project-progress.md#m1-3-r2) 经用户明确验收通过正式生效；本次前端 Vite 8 版本修订经用户 2026-12-25 明确选择采纳并先行在工作区与开发进程实施验证，阶段 3 基线修订随 [M1-3-r3](../../plan/project-progress.md#m1-3-r3) 提交验收（**当前 `待验收 + 待结论`，未代签 L3**，通过后作为正式生效架构基线；本文件同时如实记录当前工作区与运行进程实际版本事实）
+- 生效依据：技术栈、端口与开发环境基线已于 2026-12-24 随 [M1-3-r2](../../plan/project-progress.md#m1-3-r2) 经用户明确验收通过正式生效；本次前端 Vite 8 版本修订经用户 2026-12-25 明确选择采纳并先行在工作区与开发进程实施验证，阶段 3 基线修订随 [M1-3-r3](../../plan/project-progress.md#m1-3-r3) 提交验收并已于 2026-12-25 17:38（UTC+8） 经用户明确原话「验收通过 M1-3-r3」L3 验收通过（**当前 `已完成 + 已通过`**，正式作为生效架构基线；本文件同时如实记录当前工作区与运行进程实际版本事实）
 - 阶段与验收状态：统一引用 [project-progress.md](../../plan/project-progress.md)，本文件不另建验收状态字段
 
 > 约束：只写非敏感信息；真实密码、密钥、Token、含凭证连接串通过环境变量、未跟踪本地配置或受控渠道注入，绝不写入本文件、源码或 Git。
@@ -17,9 +17,9 @@
 |------|------|------|
 | 项目形态 | 分离式（前端 TypeScript SPA + Python API） | 开发期 `5180` 前端与 `18080` 后端分离并代理 `/api`；本地运行交付由 FastAPI 同源托管 `web/dist`，对应 `22-stage-gates.md` 分离式 `5C/5D -> 6 -> 7` 链路 |
 | 桌面端集成 | 无 | 纯浏览器 Web 应用，不做 Electron/Tauri |
-| 前端/全栈框架 | React `19.3.1` + Vite `8.4.6`（Rolldown `1.6.0` / OXC minify，`M1-3-r3` 候选）+ TypeScript `5.9.3` | 单页工作台（无多级路由，不引入前端路由库）；状态用 React 内置 `useReducer` + Context + 纯 TS 控制器；`engines.node >=22.22.2` |
+| 前端/全栈框架 | React `19.3.1` + Vite `8.4.6`（Rolldown `1.6.0` / OXC minify，`M1-3-r3` 已生效）+ TypeScript `5.9.3` | 单页工作台（无多级路由，不引入前端路由库）；状态用 React 内置 `useReducer` + Context + 纯 TS 控制器；`engines.node >=22.22.2` |
 | 后端实现 | FastAPI `0.168.4` + Uvicorn `0.58.0`（`watchfiles` 重载） | 仅做 URL 安全抓取、文件解包与编码归一化、图片安全下载与受控临时资源提供、静态产物托管；Turndown 转换在前端执行 |
-| UI 方案 | Radix UI Primitives + Tailwind CSS `4.3.5`（`@tailwindcss/vite`）+ `lucide-react` `1.96.0`（`M1-3-r3` 候选）+ CodeMirror 6（懒加载） | 无头组件自组样式，贴合 PRD 6.2 现代开发者工具浅色基调；图标、字体与样式全部本地打包，禁外部 CDN；设计 token 已在步骤 5A 原型 `styles.css` 中固化并随 `M1-5A-r3` 验收通过，5B 细化后供 5C 映射 |
+| UI 方案 | Radix UI Primitives + Tailwind CSS `4.3.5`（`@tailwindcss/vite`）+ `lucide-react` `1.96.0`（`M1-3-r3` 已生效）+ CodeMirror 6（懒加载） | 无头组件自组样式，贴合 PRD 6.2 现代开发者工具浅色基调；图标、字体与样式全部本地打包，禁外部 CDN；设计 token 已在步骤 5A 原型 `styles.css` 中固化并随 `M1-5A-r3` 验收通过，5B 细化后供 5C 映射 |
 | 数据库类型 | 无持久化数据库（浏览器会话内存 + `localStorage` 白名单偏好 + 服务端短时临时文件） | 用户确认本地/内网个人工具，无账号与历史持久化 |
 | 数据访问 | 不适用（无 ORM/SQL 驱动）；服务端临时资源经内存登记表 `TempResourceRecord` 与受控目录文件 IO 读写 | 禁止按客户端传入路径读盘；`localStorage` 仅存白名单参数/界面偏好 |
 | 测试方案 | 前端 Vitest `5.1.2` + jsdom `31.3.0`（仅测试环境）+ `tsc` + ESLint `10.17.0`；后端 Pytest `9.2.0` + pytest-asyncio `1.5.0` + `httpx` ASGI 传输 + Ruff `0.17.8` + mypy `2.5.0`；真实浏览器用 Chrome DevTools MCP | 不使用已弃用的 Starlette `TestClient` 做 httpx 兼容测试；`jsdom` 严禁打进浏览器生产包；P0 不引入 Playwright/Selenium 无头浏览器 |
@@ -62,11 +62,11 @@
 | 后端生产依赖 | `dependencies`（精确 `==`） | `fastapi==0.168.4`、`uvicorn==0.58.0`、`watchfiles==1.3.0`、`httpx==0.29.0`、`python-multipart==0.0.37`、`charset-normalizer==3.5.3`、`pydantic-settings==2.16.4`、`defusedxml==0.7.1` |
 | 后端开发依赖 | `dependency-groups.dev`（精确 `==`） | `pytest==9.2.0`、`pytest-asyncio==1.5.0`（pytest 配置 `asyncio_mode = "strict"`、`asyncio_default_fixture_loop_scope = "function"`；strict 模式下异步 fixture 必须用 `@pytest_asyncio.fixture`，已实测 `-W error::DeprecationWarning` 零告警通过）、`ruff==0.17.8`（配置见 `tech-arch.md`：启用 `E/F/I/UP/B/ASYNC/S`，为 FastAPI `File`/`Depends` 等配置 `lint.flake8-bugbear.extend-immutable-calls`，测试目录配置 `"tests/**" = ["S101"]` 并从包工作目录 `server/` 运行）、`mypy==2.5.0`（配置 `strict = true`、`python_version = "3.13"`） |
 
-> 工具链配置基线：TS 配置 `"strict": true`、`"esModuleInterop": true`、`"skipLibCheck": true`（项目源码全量严格检查）；`packageManager` 字段设为 `pnpm@12.23.0`；`engines.node` 为 `>=22.22.2`（`M1-3-r3` 候选收紧，确保具备 `createZstdDecompress`）；前端 `pnpm-workspace.yaml` 配置 `minimumReleaseAge: 1440` 与 `allowBuilds: { esbuild: true }`（pnpm 12 构建授权键名；Vite 8 自身 optional peer `esbuild@0.28.2` 仍在锁文件中，故保留 `esbuild` 白名单且未做任何豁免）。上述 4 项升级版本在 `M1-3-r3` 用户 L3 验收前属已实施验证的提交候选，与 `M1-3-r3` 验收状态分开理解。
+> 工具链配置基线：TS 配置 `"strict": true`、`"esModuleInterop": true`、`"skipLibCheck": true`（项目源码全量严格检查）；`packageManager` 字段设为 `pnpm@12.23.0`；`engines.node` 为 `>=22.22.2`（`M1-3-r3` 收紧（已生效），确保具备 `createZstdDecompress`）；前端 `pnpm-workspace.yaml` 配置 `minimumReleaseAge: 1440` 与 `allowBuilds: { esbuild: true }`（pnpm 12 构建授权键名；Vite 8 自身 optional peer `esbuild@0.28.2` 仍在锁文件中，故保留 `esbuild` 白名单且未做任何豁免）。上述 4 项升级版本在 `M1-3-r3` 用户 L3 验收前属已实施验证的提交候选，与 `M1-3-r3` 验收状态分开理解。
 
 ## 当前运行版本基线
 
-按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 13:41：步骤 1-2、4、5A、5B 均已验收通过（5B 基线 `M1-5B-r2`）；步骤 3 原基线 `M1-3-r2` 已验收，当前 Vite 8 工具链修订候选 `M1-3-r3` 已提交待用户验收（`待验收 + 待结论`）；URL 切片开发窗口 `T-007`～`T-026` 全部完成并停在授权窗口终点，5C/5D 阶段验收均为 `进行中 + 未提交`。当前**有正在运行的本项目开发服务**：后端 uvicorn（监听 PID `34240`，父进程 PID `6240`，启动于 `12:46:44`，`server/.venv` 下 `uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload`，本轮未重启）与前端 Vite dev（监听 PID `37192`，启动于 `2026-12-25 13:33:50`，可执行文件 `D:\nvm\v24.22.3\node.exe`，命令行 `D:\nvm\v24.22.3\node.exe E:\Desktop\Workspace2\Web2MD\web\node_modules\vite\bin\vite.js --host 127.0.0.1 --port 5180 --strictPort`）。前端原 PID `24988` 经 `/@vite/client` source map 核实内存仍为 Vite 7.3.8（热重载未替换服务端内核），已按服务重启规则核实进程树归属（`34988→5380→11588→2996→24988` 均属本工作区 dev，未触碰用户终端外壳 `pwsh` PID `7736`）停旧并启动新实例；新实例通过 `Win32_Process.Create` 直接启动脱离工具调用 Job 清理，跨 Shell 调用存活、`/@vite/client` 内嵌 `vite@8.4.6` 路径与无痕浏览器冒烟均已实测。上述 PID 为瞬态进程标识，复用前请重新核验端口与归属。
+按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 17:38:11（UTC+8）复核：步骤 1-2、3（`M1-3-r3` `v1.2`，历史 `M1-3-r2` 保留）、4、5A、5B（`M1-5B-r2`）、5C（`M1-5C-r1`）均已验收通过（`已完成 + 已通过`）；5D 阶段保持 `进行中 + 未提交`（URL 段 `T-022`～`T-026` 已完成，剩余 `T-033`～`T-039` 待授权启动）。当前**有正在运行的本项目开发服务**（本次 CIM 实测）：后端 uvicorn 监听 `127.0.0.1:18080`（监听 PID `25480`，父 PID `27496`，`server/.venv` 下 `uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload`，reload 子进程 PID `26808`）与前端 Vite dev 监听 `127.0.0.1:5180`（监听 PID `14008`，可执行文件 `D:\nvm\v24.24.0\node.exe`，当前 Shell `node -v` 亦为 `v24.24.0`，参数 `--host 127.0.0.1 --port 5180 --strictPort`，运行 Vite `8.4.6`）。上述 PID 为瞬态进程标识，复用前请重新核验端口与归属，禁止重复启动。
 
 | 环境 / 服务 / 批次 | 实际应用版本与状态 | 仓库 / 来源分支 / Tag / Commit | 构建编号 / 制品标识或摘要 | 数据库 / Schema / 已应用迁移 | 生效配置版本 | 核实状态 / 时间 / 依据 |
 |---|---|---|---|---|---|---|

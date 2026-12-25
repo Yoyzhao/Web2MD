@@ -1,0 +1,55 @@
+{
+  "taskId": "T-027",
+  "revision": "M1-5C-r1",
+  "verifiedAt": "2026-12-25T08:45:19.035Z",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "win32"
+  },
+  "gates": {
+    "vitestExport": {
+      "exitCode": 0,
+      "passed": 12,
+      "failed": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t027-vitest.log"
+    },
+    "vitestAll": {
+      "exitCode": 0,
+      "passed": 159,
+      "failed": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t027-vitest-all.log"
+    },
+    "tsc": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t027-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t027-eslint.log"
+    }
+  },
+  "checks": [
+    {
+      "item": "imageSummary 严格 5 键且 ExportArtifact 9 字段齐全",
+      "status": "passed"
+    },
+    {
+      "item": "存活终检引用/文件集合严格相等且不改右栏原文（含 ready 实拉、重下新名同步、回退在线、无源移除）",
+      "status": "passed"
+    },
+    {
+      "item": ".md/目录直写/单 HTML 编码、无脚本与 5MB/50MB 内嵌上限规则（P0-7 用例 1～10）",
+      "status": "passed"
+    }
+  ],
+  "artifacts": {
+    "web/src/core/export/fileName.ts": "85c46dd2886602186666702c089b5d20d3cf4572f854b00f91b96552090efe81",
+    "web/src/core/export/liveness.ts": "c2e2a45263384904ec60bc2f26dc94dfbae2bdc99ca5030c1d3459f39dbf9212",
+    "web/src/core/export/exportMarkdown.ts": "08ba2723e8d1115fc94e65957a052b1426a803de81cf74bd91f59d92fcaf0df9",
+    "web/src/core/export/exportZip.ts": "9ddbf4058d3970e4b6cb433f79c34aead4f47add667f5e8a36388f77902c0824",
+    "web/src/core/export/exportHtml.ts": "7ac3a5fa1bd758ed23376510ecd0dbff7394c20df6db01663f406b474fe02e6c",
+    "web/src/core/export/folderWrite.ts": "5ad542430500c23f2c7ad3949ad412376c56360e73acdbc0127b216f495f5ee5",
+    "web/src/core/export/index.ts": "01bad9fa26e001ffbc117c7e154f8a96ecab12f39ad23234ded23c183bcd28a9",
+    "web/src/core/export/export.test.ts": "215c9cc3a9cc6b7be06b3f9c24f596c2e77d54546b417d57ce14135facc3d0cc"
+  }
+}

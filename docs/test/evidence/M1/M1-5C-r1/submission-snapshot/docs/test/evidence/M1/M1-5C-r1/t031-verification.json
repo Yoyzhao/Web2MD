@@ -1,0 +1,46 @@
+{
+  "taskId": "T-031",
+  "revision": "M1-5C-r1",
+  "verifiedAt": "2026-12-25T09:02:02.437Z",
+  "gates": {
+    "vitest": {
+      "exitCode": 0,
+      "passed": 5,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t031-vitest.log"
+    },
+    "vitestAll": {
+      "exitCode": 0,
+      "passed": 174,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t031-vitest-all.log"
+    },
+    "tsc": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t031-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t031-eslint.log"
+    }
+  },
+  "checks": [
+    {
+      "item": "选择器唯一命中与 ↑/↓ 粒度栈边界（连续 10 次不超过 body、绝不选 html）",
+      "status": "passed"
+    },
+    {
+      "item": "块级提升高亮不改原节点 style、点击防跳转提交唯一选择器、输入区不劫持方向键",
+      "status": "passed"
+    },
+    {
+      "item": "Esc/完成/active=false/卸载/srcdoc 与 keyDeps 变化清理 100% 配对并恢复 onlyInScope，sandbox 空分支零 contentDocument 访问",
+      "status": "passed"
+    }
+  ],
+  "notes": "修复显式 sandbox=\"\" 被 || 回退覆盖导致误读 contentDocument 的真实缺陷。真实 Chrome 沙箱冒烟并入 T-032 P0-10 走查。",
+  "artifacts": {
+    "web/src/components/picker/pickerLogic.ts": "9b31b4d60f747b2260bf5087209ca134c25b834ca2c07eb05d62bf836dbe33e9",
+    "web/src/components/picker/PickerOverlay.tsx": "66a38ea5abbf7ede480313b0f80e55397765c4d3e64073d5e9445eaadf9d4146",
+    "web/src/components/picker/pickerLogic.test.ts": "7f2bb3c25926b4f978142ee24c5b289ea363889402d7ae49aef4c1db4dd3440e",
+    "web/src/components/picker/pickerOverlay.test.tsx": "9221190daf9d8920920759e14fdacd2fcf3e0e76ee229c1b76e3ca9bcee8a96f"
+  }
+}

@@ -50,6 +50,12 @@ function handleUiHint(hint: UiFocusHint): void {
     case 'focus-file':
       focusByIdLater('save-guide-box');
       break;
+    case 'focus-custom-css':
+      focusByIdLater('custom-css-selectors');
+      break;
+    case 'open-image-help':
+      focusByIdLater('image-help-btn');
+      break;
     case 'focus-invalid-field':
       focusByIdLater('url-input', true);
       break;

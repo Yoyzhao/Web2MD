@@ -1,0 +1,397 @@
+{
+  "revision": "M1-5C-r1",
+  "baseUrl": "http://127.0.0.1:5180",
+  "prototypeUrl": "file:///E:/Desktop/Workspace2/Web2MD/docs/prototype/index.html",
+  "startedAt": "2026-12-25T09:21:01.027Z",
+  "uncaughtExceptions": [],
+  "consoleErrors": [],
+  "externalRequests": [],
+  "externalPreviewImageAttempts": [
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://blog.example.com/assets/diagram.png",
+    "https://img.example.com/pic-a.png",
+    "https://img.example.com/pic-a.png"
+  ],
+  "externalImageBlockedEvents": [
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://blog.example.com/assets/diagram.png",
+      "errorText": "net::ERR_CONNECTION_CLOSED"
+    },
+    {
+      "url": "https://img.example.com/pic-a.png",
+      "errorText": "net::ERR_ABORTED"
+    },
+    {
+      "url": "https://img.example.com/pic-a.png",
+      "errorText": "net::ERR_CONNECTION_CLOSED"
+    }
+  ],
+  "allRequests": [
+    "Document:http://127.0.0.1:5180/",
+    "Script:http://127.0.0.1:5180/@vite/client",
+    "Script:http://127.0.0.1:5180/src/main.tsx?t=1798190444856",
+    "Script:http://127.0.0.1:5180/@react-refresh",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/react.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/react-dom_client.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/App.tsx?t=1798190444856",
+    "Script:http://127.0.0.1:5180/src/styles/index.css?t=1798190444856",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.pnpm/vite@8.4.6_@types+node@24.1_7d174fa71c2732ab1eaf6bbb522c5f26/node_modules/vite/",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/react-DGKjWZ4h.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/state/sessionReducer.ts",
+    "Script:http://127.0.0.1:5180/src/state/sessionController.ts?t=1798189443354",
+    "Script:http://127.0.0.1:5180/src/state/prefs.ts",
+    "Script:http://127.0.0.1:5180/src/state/sessionContext.tsx",
+    "Script:http://127.0.0.1:5180/src/api/httpAdapter.ts",
+    "Script:http://127.0.0.1:5180/src/core/constants.ts",
+    "Script:http://127.0.0.1:5180/src/views/WorkbenchPage.tsx?t=1798190444856",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/rolldown-runtime-nwr4M8im.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/types/models.ts",
+    "Script:http://127.0.0.1:5180/src/core/metadata/frontmatter.ts",
+    "Script:http://127.0.0.1:5180/src/core/images/markdownTokens.ts",
+    "Script:http://127.0.0.1:5180/src/core/images/assetMap.ts",
+    "Script:http://127.0.0.1:5180/src/core/render/index.ts",
+    "Script:http://127.0.0.1:5180/src/api/client.ts",
+    "Script:http://127.0.0.1:5180/src/core/engine.ts",
+    "Script:http://127.0.0.1:5180/src/core/metadata/sourceMeta.ts",
+    "Script:http://127.0.0.1:5180/src/core/images/imageDataStore.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/lucide-react.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/core/samples/index.ts",
+    "Script:http://127.0.0.1:5180/src/core/export/index.ts",
+    "Script:http://127.0.0.1:5180/src/components/input/InputSection.tsx?t=1798190444856",
+    "Script:http://127.0.0.1:5180/src/components/toolbar/ConfigToolbar.tsx?t=1798190444856",
+    "Script:http://127.0.0.1:5180/src/components/toolbar/AdvancedDrawer.tsx",
+    "Script:http://127.0.0.1:5180/src/components/feedback/HealthBadge.tsx?t=1798190302721",
+    "Script:http://127.0.0.1:5180/src/components/feedback/EmptyGuide.tsx?t=1798190302718",
+    "Script:http://127.0.0.1:5180/src/components/feedback/WarningSummary.tsx",
+    "Script:http://127.0.0.1:5180/src/components/compare/LeftPanel.tsx?t=1798190367892",
+    "Script:http://127.0.0.1:5180/src/components/compare/RightPanel.tsx?t=1798189421641",
+    "Script:http://127.0.0.1:5180/src/components/compare/MetricsStrip.tsx?t=1798189494262",
+    "Script:http://127.0.0.1:5180/src/components/compare/SplitPane.tsx",
+    "Script:http://127.0.0.1:5180/src/components/picker/PickerOverlay.tsx?t=1798190096673",
+    "Script:http://127.0.0.1:5180/src/components/export/ExportDialogs.tsx",
+    "Script:http://127.0.0.1:5180/src/components/export/ImageFailurePanel.tsx",
+    "Script:http://127.0.0.1:5180/src/core/render/taskListRule.ts",
+    "Script:http://127.0.0.1:5180/src/core/render/markdownRenderer.ts",
+    "Script:http://127.0.0.1:5180/src/core/render/previewStyles.ts",
+    "Script:http://127.0.0.1:5180/src/core/render/previewDoc.ts",
+    "Script:http://127.0.0.1:5180/src/api/health.ts",
+    "Script:http://127.0.0.1:5180/src/api/fetchApi.ts",
+    "Script:http://127.0.0.1:5180/src/api/fileApi.ts",
+    "Script:http://127.0.0.1:5180/src/api/imageApi.ts",
+    "Script:http://127.0.0.1:5180/src/api/resourceUrl.ts",
+    "Script:http://127.0.0.1:5180/src/types/api.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/yaml.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/zod.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/core/domHost.ts",
+    "Script:http://127.0.0.1:5180/src/core/styleProbe.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/index.ts",
+    "Script:http://127.0.0.1:5180/src/core/turndown/factory.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/react-dom-Bpjqc8RM.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/core/export/exportMarkdown.ts",
+    "Script:http://127.0.0.1:5180/src/core/export/liveness.ts",
+    "Script:http://127.0.0.1:5180/src/core/export/fileName.ts",
+    "Script:http://127.0.0.1:5180/src/core/export/exportHtml.ts",
+    "Script:http://127.0.0.1:5180/src/core/export/exportZip.ts",
+    "Script:http://127.0.0.1:5180/src/core/export/folderWrite.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@radix-ui_react-radio-group.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/components/input/FileInputPanel.tsx?t=1798190302834",
+    "Script:http://127.0.0.1:5180/src/components/input/PasteInputPanel.tsx",
+    "Script:http://127.0.0.1:5180/src/components/input/UrlInputPanel.tsx?t=1798190302834",
+    "Script:http://127.0.0.1:5180/src/components/compare/CodeEditor.tsx",
+    "Script:http://127.0.0.1:5180/src/components/compare/OverlayManager.ts?t=1798190367892",
+    "Script:http://127.0.0.1:5180/src/components/picker/pickerLogic.ts?t=1798190096613",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/markdown-it.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/dompurify.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step0Base.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step1Extract.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step2Sanitize.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step3CodeFold.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step4Scope.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step5Denoise.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step6Exclude.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step7Normalize.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/step8Output.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/pipelineMeta.ts",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/types.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/turndown.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/turndown-plugin-gfm.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/core/turndown/rules/codeRule.ts",
+    "Script:http://127.0.0.1:5180/src/core/turndown/rules/tableRules.ts",
+    "Script:http://127.0.0.1:5180/src/core/turndown/rules/textRules.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/fflate.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/jsx-runtime-BWfaTI3T.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/src/core/pipeline/securityHtml.ts",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@mozilla_readability.js?v=3de981a1",
+    "Fetch:http://127.0.0.1:5180/api/v1/health",
+    "Other:http://127.0.0.1:5180/favicon.ico",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@codemirror_state.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@codemirror_view.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@codemirror_commands.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@codemirror_lang-markdown.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/@codemirror_lang-html.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/dist-C-p_FkSJ.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/dist-CAk86F3b.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/dist-BQSMbD4U.js?v=3de981a1",
+    "Script:http://127.0.0.1:5180/node_modules/.vite/deps/dist-tHDKSDw6.js?v=3de981a1",
+    "Fetch:http://127.0.0.1:5180/api/v1/health",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Fetch:http://127.0.0.1:5180/api/v1/health",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Fetch:http://127.0.0.1:5180/api/v1/health",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Image:https://blog.example.com/assets/diagram.png",
+    "Fetch:http://127.0.0.1:5180/api/v1/health",
+    "Fetch:http://127.0.0.1:5180/api/v1/fetch",
+    "Fetch:http://127.0.0.1:5180/api/v1/files/parse",
+    "Image:https://img.example.com/pic-a.png",
+    "Image:https://img.example.com/pic-a.png",
+    "Fetch:http://127.0.0.1:5180/api/v1/images/download",
+    "Fetch:http://127.0.0.1:5180/api/v1/health",
+    "Fetch:http://127.0.0.1:5180/api/v1/resources/ebbf2737827df1abd80b4b8bbf90dddc",
+    "Document:file:///E:/Desktop/Workspace2/Web2MD/docs/prototype/index.html",
+    "Stylesheet:file:///E:/Desktop/Workspace2/Web2MD/docs/prototype/styles.css",
+    "Script:file:///E:/Desktop/Workspace2/Web2MD/docs/prototype/app.js"
+  ],
+  "checks": {
+    "emptySkeleton": {
+      "appShell": true,
+      "topbar": true,
+      "commandDeck": true,
+      "inputTabs": 3,
+      "toolbarStrip": true,
+      "welcomeGallery": true,
+      "showcaseCards": 4,
+      "stateLabCount": 0,
+      "tabSelectedUrl": "true",
+      "bodyOverflowX": "visible"
+    },
+    "sampleLoadExternalRequestsDelta": 0,
+    "overlayFullOriginal": {
+      "sandbox": "allow-same-origin",
+      "layerPresent": true,
+      "badgeCount": 2,
+      "iframeDocReadable": true,
+      "iframeMarkElements": 0
+    },
+    "grayBadgeExplainsOnly": {
+      "popoverShown": true,
+      "popoverText": "超出当前转换范围未纳入正文（自动范围裁减） · 原因说明\n×\n\n超出当前转换范围未纳入正文（自动范围裁减）\n\n超出当前转换范围未纳入正文（自动范围裁减）（Readability 正文范围外或未激活选项卡面板）。可切换到「全文去噪」保留多栏正"
+    },
+    "grayBadgeDoesNotMutateMarkdown": true,
+    "overlayClearedOnSourceView": true,
+    "drawerMetrics": {
+      "width": 540,
+      "maxWidthStyle": "560px",
+      "rectLeft": 900,
+      "viewportW": 1440,
+      "fitsRightEdge": true
+    },
+    "pickerEnter": {
+      "sandbox": "allow-same-origin",
+      "hasScriptPermission": false,
+      "docReadable": true,
+      "hasArticle": true
+    },
+    "hoverHighlight": {
+      "boxShown": true,
+      "tagText": "h1 · 11 字"
+    },
+    "lockBadgeText": "已锁定选取：body > article\n×",
+    "redManualMarkCount": 2,
+    "stackAfterUndo": 0,
+    "afterPickerReset": {
+      "lockBadge": false,
+      "chips": 0
+    },
+    "customCssAfterResetAll": ".custom-keep-rule",
+    "afterEscExit": {
+      "pickerBar": false,
+      "hoverBoxLeft": false,
+      "overlayBoxes": 2
+    },
+    "dirtyBadgeShown": true,
+    "dirtyConfirmDialogShown": true,
+    "dirtyPreservedAfterCancel": true,
+    "dirtyStillMarkedAfterCancel": true,
+    "downloadedMd": {
+      "fileName": "前端转换流水线设计笔记 - 示例博客.md",
+      "bytes": 1103,
+      "hasBom": false,
+      "hasCR": false,
+      "containsSampleTitle": true,
+      "preview": "---\ntitle: \"前端转换流水线设计笔记 - 示例博客\"\nauthor: \"林工\"\npublished: \"2026-12-20T08:00:00+08:"
+    },
+    "summaryToastAfterExport": "已内嵌 0 张图片，1 张保留在线链接。文件：前端转换流水线设计笔记 - 示例博客.md",
+    "htmlDefaultLinkRadioChecked": true,
+    "downloadedHtml": {
+      "fileName": "前端转换流水线设计笔记 - 示例博客.html",
+      "bytes": 3739,
+      "hasDoctype": true,
+      "hasInlineStyle": true,
+      "hasScriptTag": false,
+      "hasLocalImagesRef": false
+    },
+    "realFetchApiResponseCheck": {
+      "hasSsrBlockMessage": true,
+      "backendStillOnline": true,
+      "hasOfflineBanner": false
+    }
+  },
+  "phaseAMetrics": {
+    "initialFunnel": "原始输入\n图 1\n表 1\n代码 1\n标题 3\n字 301\n→\n转换源\n图 1\n表 1\n代码 1\n标题 3\n字 287\n范围/去噪裁减 ▾\n→\nMarkdown\n图 1\n表 1\n代码 1\n标题 3\n字 287\n转换差异 ▾\n预处理 86ms · 转换 4ms · 总 112ms\n归因说明",
+    "denoisedPressed": "true",
+    "rawFullDisabledNote": "原始全文不做正文范围裁剪（仍清理隐藏重复副本），无需切换转换范围"
+  },
+  "phaseBMock": {
+    "fileUpload": {
+      "fileCardText": "browser-save-sample.html\nHTML\n428 B · utf-8 · 已载入\n更换\n移除",
+      "bodyHasMockTitle": true,
+      "filePanelPresent": true,
+      "placeholderGone": true
+    },
+    "localImages": {
+      "pillText": "图片 1/1\n明细",
+      "rightTextHasLocalImage": true,
+      "mdHasLocalRef": true
+    },
+    "zipDownload": {
+      "zipFileName": "Mock 文件标题.zip",
+      "zipBytes": 636,
+      "entries": [
+        "Mock 文件标题.md",
+        "images/img-ebbf27.png"
+      ],
+      "localRefs": [
+        "images/img-ebbf27.png"
+      ],
+      "zipImages": [
+        "images/img-ebbf27.png"
+      ],
+      "allRefsPresent": true
+    }
+  },
+  "screenshots": [
+    "screenshots/prod-empty-1920x1080.png",
+    "screenshots/prod-empty-1440x900.png",
+    "screenshots/prod-empty-1280x800.png",
+    "screenshots/prod-empty-900x800.png",
+    "screenshots/prod-smart-1920x1080.png",
+    "screenshots/prod-smart-1440x900.png",
+    "screenshots/prod-smart-1280x800.png",
+    "screenshots/prod-smart-900x800.png",
+    "screenshots/prod-overlay-marks-1440x900.png",
+    "screenshots/prod-drawer-1440x900.png",
+    "screenshots/prod-picker-exclude-1440x900.png",
+    "screenshots/prod-export-dialog-1440x900.png",
+    "screenshots/prod-mock-file-loaded-1440x900.png",
+    "screenshots/prod-paste-mode-1920x1080.png"
+  ],
+  "pngPathsIgnoredNote": "PNG 截图按 .gitignore 规则不入库，仅在工作区持久目录本地查看，文档用代码路径列出",
+  "prototypeScreenshots": [
+    "screenshots/proto-empty-1920x1080.png",
+    "screenshots/proto-empty-1440x900.png",
+    "screenshots/proto-empty-1280x800.png",
+    "screenshots/proto-empty-900x800.png",
+    "screenshots/proto-workbench-1440x900.png",
+    "screenshots/proto-drawer-1440x900.png"
+  ],
+  "prototypeDrawerWidth": 620,
+  "finishedAt": "2026-12-25T09:21:34.510Z",
+  "objectivePass": {
+    "emptySkeletonMatchesPrototype": true,
+    "zeroExternalBusinessRequests": true,
+    "previewOnlineImagesBlockedNoConnection": true,
+    "sampleZeroExternalRequests": true,
+    "drawerWithinLimit": true,
+    "overlayAndSourceCleanup": true,
+    "pickerFlowAndResetPreservesCustomCss": true,
+    "dirtyProtected": true,
+    "realMdDownloadNoBomLf": true,
+    "htmlExportSafeStandalone": true,
+    "pointLockSpecificAndRedMarkShown": true,
+    "mockFileAndZipPipelineWorks": true,
+    "zeroUncaughtJsExceptions": true
+  },
+  "allObjectivePassed": true
+}

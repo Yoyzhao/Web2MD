@@ -1,0 +1,32 @@
+{
+  "sourceFile": "docs/prototype/styles.css",
+  "sourceSha256": "0e970f9f24fbefa37271c38c8dc596dc9d61f29c38e25d9f5f4a508a68e5d5cd",
+  "generatedAt": "2026-12-25T16:34:16.773569",
+  "sourceCssSha256InHeadNote": true,
+  "outputFile": "web/src/styles/index.css",
+  "rootTokenVariablesCount": 67,
+  "componentLayerRuleBlocks": 368,
+  "keyframesBlocksKept": 7,
+  "droppedDebugSelectors": [
+    ".state-lab",
+    ".state-lab-fab",
+    ".state-lab-fab:hover",
+    ".state-lab-dot",
+    ".state-lab-fab.has-active .state-lab-dot",
+    ".state-lab-panel",
+    ".state-lab-panel[hidden]",
+    ".state-lab-head",
+    ".state-lab-tag",
+    ".state-lab-note",
+    ".state-lab-note code",
+    ".state-lab-grid",
+    ".state-lab-item",
+    ".state-lab-item:hover",
+    ".state-lab-item[aria-pressed=\"true\"]",
+    ".state-lab-foot"
+  ],
+  "idRemap": {
+    "#notice-stack": ".w2m-notice-stack"
+  },
+  "rootClassScope": ".w2m-app"
+}

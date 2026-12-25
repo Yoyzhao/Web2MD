@@ -1,0 +1,161 @@
+{
+  "taskId": "T-032",
+  "revision": "M1-5C-r1",
+  "verifiedAt": "2026-12-25T09:25:39.707Z",
+  "localTimeLabel": "2026-12-25 17:25:39（UTC+8）",
+  "nodeVersion": "v24.24.0",
+  "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+  "commands": {
+    "tsc": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t032-tsc.log"
+    },
+    "eslint": {
+      "command": "node node_modules/eslint/bin/eslint.js .",
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t032-eslint.log"
+    },
+    "vitest": {
+      "command": "node node_modules/vitest/vitest.mjs run",
+      "exitCode": 0,
+      "testFilesPassed": 25,
+      "testFilesTotal": 25,
+      "testsPassed": 178,
+      "testsTotal": 178,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t032-vitest.log"
+    },
+    "viteBuild": {
+      "command": "node node_modules/vite/bin/vite.js build",
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t032-vite-build.log"
+    }
+  },
+  "bundleAndStaticGates": {
+    "reportPath": "docs/test/evidence/M1/M1-5C-r1/t032-gate-checks.json",
+    "firstScreenGzipBytes": 316071,
+    "firstScreenGzipKB": 308.66,
+    "budgetBytes": 819200,
+    "budgetPassed": true,
+    "codeMirrorAsyncSplitPassed": true,
+    "codeMirrorChunkFiles": [
+      "assets/dist-BsV0hX03.js",
+      "assets/dist-BOCbMzz3.js",
+      "assets/dist-aEy7Bgu9.js",
+      "assets/dist-CUB9zrjU.js",
+      "assets/dist-DeFOSclo.js"
+    ],
+    "noExternalCdnPassed": true,
+    "sourceForbiddenPassed": true,
+    "structurePassed": true,
+    "prototypeTokenCount": 67,
+    "prototypeMissingTokens": [],
+    "allPassed": true
+  },
+  "structureCheck": {
+    "coreExportUiRuntimeImports": [],
+    "componentsPipelineImports": [],
+    "passed": true,
+    "conclusion": "core/export 仅纯 TS + 类型接口 Import type ApiAdapter；components 只依赖 core/render、core/export、core/images 与 props/controller 回调，不直接依赖 core/pipeline，无通用控件按页面分派业务动作。"
+  },
+  "realChromeIncognitoWalkthrough": {
+    "reportPath": "docs/test/evidence/M1/M1-5C-r1/visual-mapping/chrome-5c-walkthrough.json",
+    "browserMode": "headless=new + --incognito + 独立临时 user-data-dir + --disable-extensions + MAP * ~NOTFOUND EXCLUDE 127.0.0.1",
+    "allObjectivePassed": true,
+    "objectivePass": {
+      "emptySkeletonMatchesPrototype": true,
+      "zeroExternalBusinessRequests": true,
+      "previewOnlineImagesBlockedNoConnection": true,
+      "sampleZeroExternalRequests": true,
+      "drawerWithinLimit": true,
+      "overlayAndSourceCleanup": true,
+      "pickerFlowAndResetPreservesCustomCss": true,
+      "dirtyProtected": true,
+      "realMdDownloadNoBomLf": true,
+      "htmlExportSafeStandalone": true,
+      "pointLockSpecificAndRedMarkShown": true,
+      "mockFileAndZipPipelineWorks": true,
+      "zeroUncaughtJsExceptions": true
+    },
+    "uncaughtJsExceptions": 0,
+    "consoleErrors": 0,
+    "externalNonImageRequests": 0,
+    "backendOnlineModes": [
+      "真实后端在线（/api/v1/health 在线徽标已连接、SSRF 内网默认拦截真实错误提示）",
+      "CDP Fetch 对未上线 API-3/API-4/API-5 注入契约 Mock（5C Mock 驱动验证，非步骤 6 联调）"
+    ],
+    "viewports": [
+      "1920x1080",
+      "1440x900",
+      "1280x800",
+      "900x800"
+    ],
+    "screenshotDirectoryRepoRelative": "docs/test/evidence/M1/M1-5C-r1/visual-mapping/screenshots",
+    "screenshotsGitIgnored": true
+  },
+  "visualSideBySideComparison": {
+    "prototypeRevision": "M1-5B-r2",
+    "prototypeFilesModified": false,
+    "method": "同一无痕 Chrome 实例、相同 4 视口分别截取生产 http://127.0.0.1:5180 与 file:///docs/prototype/index.html，并由 Agent 用 Read 工具读取 PNG 逐张比对",
+    "consistentElements": [
+      "根图纸网格画布与顶栏（brand-logo/brand-name/brand-subtitle、health-btn 胶囊、divider、内置示例/使用帮助按钮）",
+      "命令台 input-tabs（CSS counter 01/02/03 编号、下划线选中态、右侧等宽提示）与 URL 输入行（field-input-lg + 编码下拉 + btn-primary btn-lg）与可折叠「网络与安全选项」行",
+      "toolbar-strip 5 格眉标分区（01 当前文档 / 02 正文范围三档 seg-group / 03 图片处理 seg-group + ? 帮助 / 04 出处与参数 / 05 导出结果高亮主按钮与次按钮单行排布）",
+      "metrics-strip 三段漏斗胶囊 + 范围/去噪裁减与转换差异差额按钮 + 右侧耗时与归因说明",
+      "compare-workspace 左右 panel（01 输入网页 / 02 Markdown 铭牌、seg-group 视图切换、subbar 开关与右侧三色图例）",
+      "右侧抽屉头部/apply-bar/drawer-group/param-row/底部完成按钮与遮罩层级、空态 welcome-workspace 画廊缩略图卡片与 SAMPLES·04 分隔线"
+    ],
+    "intentionalDifferences": [
+      "原型 .state-lab 调试切换器按契约不交付（生产 0 个）",
+      "原型 URL 预填演示地址，生产默认为空输入框（真实用户起点）",
+      "抽屉宽度生产 540px（T-028 任务卡硬性要求 ≤560px，内联 maxWidth 560px）vs 原型 620px",
+      "示例卡片标题与描述取 T-008 真实 BUILTIN_SAMPLES，原型为示意文案；缩略图结构与布局一致",
+      "仅看转换范围为 true 时按 T-030 契约隐藏「标记已去噪区域」开关（仅完整原网页展示态显示）",
+      "窄屏 900×800 工具条横向可滚动且 SplitPane 显示「左栏/右栏」快速切换与等宽复位（任务卡 <1024px 要求）",
+      "空态在原型三输入说明文字基础上额外保留一行紧凑的三输入方式快捷按钮（高 30px，不挤占画廊首屏）"
+    ],
+    "prototypeStyleMappingSummary": {
+      "reportPath": "docs/test/evidence/M1/M1-5C-r1/visual-mapping/prototype-style-mapping.json",
+      "keys": [
+        "sourceFile",
+        "sourceSha256",
+        "generatedAt",
+        "sourceCssSha256InHeadNote",
+        "outputFile",
+        "rootTokenVariablesCount",
+        "componentLayerRuleBlocks",
+        "keyframesBlocksKept",
+        "droppedDebugSelectors",
+        "idRemap",
+        "rootClassScope"
+      ]
+    }
+  },
+  "t027ToT032TaskSummaries": [
+    {
+      "taskId": "T-027",
+      "verificationReport": "docs/test/evidence/M1/M1-5C-r1/t027-verification.json",
+      "result": "passed"
+    },
+    {
+      "taskId": "T-028",
+      "verificationReport": "docs/test/evidence/M1/M1-5C-r1/t028-verification.json",
+      "result": "passed"
+    },
+    {
+      "taskId": "T-029",
+      "verificationReport": "docs/test/evidence/M1/M1-5C-r1/t029-verification.json",
+      "result": "passed"
+    },
+    {
+      "taskId": "T-030",
+      "verificationReport": "docs/test/evidence/M1/M1-5C-r1/t030-verification.json",
+      "result": "passed"
+    },
+    {
+      "taskId": "T-031",
+      "verificationReport": "docs/test/evidence/M1/M1-5C-r1/t031-verification.json",
+      "result": "passed"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "startedAt": "2026-12-25T13:34:52.3688742+08:00",
+  "node24": "v24.22.3",
+  "gates": {
+    "pnpm-via-node24-exec-node": {
+      "command": "corepack pnpm --dir web exec node -e <version/zstd probe>",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 304,
+      "logFile": "gates/pnpm-via-node24-exec-node.log",
+      "lastLines": "v24.22.3 D:\\nvm\\v24.22.3\\node.exe zstd=function"
+    },
+    "install-frozen": {
+      "command": "corepack pnpm --dir web install --frozen-lockfile",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 331,
+      "logFile": "gates/install-frozen.log",
+      "lastLines": "✓ Lockfile passes supply-chain policies (verified 6m ago)\r\nLockfile is up to date, resolution step is skipped\r\nDone in 121ms using pnpm v12.23.0"
+    },
+    "pnpm-audit": {
+      "command": "corepack pnpm --dir web audit --registry=https://registry.npmjs.org",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 4495,
+      "logFile": "gates/pnpm-audit.log",
+      "lastLines": "No known vulnerabilities found"
+    },
+    "typecheck": {
+      "command": "pnpm --dir web typecheck (tsc --noEmit -p tsconfig.json)",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 3688,
+      "logFile": "gates/typecheck.log",
+      "lastLines": "$ tsc --noEmit -p tsconfig.json"
+    },
+    "eslint": {
+      "command": "pnpm --dir web lint (eslint .)",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 2894,
+      "logFile": "gates/eslint.log",
+      "lastLines": "$ eslint ."
+    },
+    "vitest": {
+      "command": "pnpm --dir web test (vitest run)",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 4943,
+      "logFile": "gates/vitest.log",
+      "lastLines": "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m18 passed\u001b[39m\u001b[22m\u001b[90m (18)\u001b[39m\r\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m147 passed\u001b[39m\u001b[22m\u001b[90m (147)\u001b[39m\r\n\u001b[2m   Start at \u001b[22m 13:35:04\r\n\u001b[2m   Duration \u001b[22m 4.20s\u001b[2m (environment 63%, tests 21%, import 13%, transform 2%)\u001b[22m\r\n\u001b[2m    Isolate \u001b[22m \u001b[33m18 workers spawned\u001b[39m\u001b[2m · ~1.37s startup each (spawn + environment, per file)\u001b[22m\r\n\u001b[2m            \u001b[22m \u001b[2mat least ~870ms faster with \u001b[22m\u001b[33misolate: false\u001b[39m\u001b[2m — reuses workers across files instead of one per file\u001b[22m"
+    },
+    "build": {
+      "command": "pnpm --dir web build (tsc --noEmit -p tsconfig.json && vite build)",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD",
+      "exitCode": 0,
+      "durationMs": 4350,
+      "logFile": "gates/build.log",
+      "lastLines": "[plugin builtin:vite-reporter] \r\n(!) Some chunks are larger than 500 kB after minification. Consider:\r\n- Using dynamic import() to code-split the application\r\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\r\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\r\n\u001b[32m✓ built in 346ms\u001b[39m"
+    },
+    "vite-build-only": {
+      "command": "node24 node_modules/vite/bin/vite.js build",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\web",
+      "exitCode": 0,
+      "durationMs": 713,
+      "logFile": "gates/vite-build-only.log",
+      "lastLines": "[plugin builtin:vite-reporter] \r\n(!) Some chunks are larger than 500 kB after minification. Consider:\r\n- Using dynamic import() to code-split the application\r\n- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\r\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\r\n\u001b[32m✓ built in 344ms\u001b[39m"
+    },
+    "backend-pytest": {
+      "command": "uv run --locked pytest",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+      "exitCode": 0,
+      "durationMs": 8306,
+      "logFile": "gates/backend-pytest.log",
+      "lastLines": "tests\\test_fetch_api.py .......                                          [ 30%]\r\ntests\\test_pinned_http_security.py .......                               [ 37%]\r\ntests\\test_smoke.py ..                                                   [ 38%]\r\ntests\\test_url_guard_ip_policy.py ...................................... [ 72%]\r\n...............................                                          [100%]\r\n============================= 113 passed in 7.69s ============================="
+    },
+    "backend-ruff": {
+      "command": "uv run --locked ruff check .",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+      "exitCode": 0,
+      "durationMs": 187,
+      "logFile": "gates/backend-ruff.log",
+      "lastLines": "All checks passed!"
+    },
+    "backend-mypy": {
+      "command": "uv run --locked mypy app",
+      "cwd": "E:\\Desktop\\Workspace2\\Web2MD\\server",
+      "exitCode": 0,
+      "durationMs": 672,
+      "logFile": "gates/backend-mypy.log",
+      "lastLines": "Success: no issues found in 25 source files"
+    }
+  },
+  "finishedAt": "2026-12-25T13:35:23.4420163+08:00",
+  "allExitZero": true
+}

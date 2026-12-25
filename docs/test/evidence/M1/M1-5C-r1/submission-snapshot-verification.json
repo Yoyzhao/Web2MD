@@ -1,0 +1,12 @@
+{
+  "verifiedAt": "2026-12-25T09:25:39.802Z",
+  "threeWaySnapshotHashesMatch": true,
+  "threeWayMismatches": [],
+  "mirroredFileCount": 52,
+  "fiveCTasksCompletedCount": 21,
+  "taskStatusFailures": [],
+  "stepUnfilledVerificationCells": [],
+  "m13R3SnapshotFilesIntact": true,
+  "prdSha256Unchanged": true,
+  "allSubmissionChecksPassed": true
+}

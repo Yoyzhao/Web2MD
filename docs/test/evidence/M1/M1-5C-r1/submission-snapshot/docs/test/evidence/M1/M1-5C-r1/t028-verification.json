@@ -1,0 +1,49 @@
+{
+  "taskId": "T-028",
+  "revision": "M1-5C-r1",
+  "verifiedAt": "2026-12-25T08:50:02.964Z",
+  "gates": {
+    "vitest": {
+      "exitCode": 0,
+      "passed": 3,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t028-vitest.log"
+    },
+    "vitestAll": {
+      "exitCode": 0,
+      "passed": 162,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t028-vitest-all.log"
+    },
+    "tsc": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t028-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t028-eslint.log"
+    }
+  },
+  "checks": [
+    {
+      "item": "主界面精简与抽屉全量持久化参数（含 preset 与两个独立去噪开关）",
+      "status": "passed"
+    },
+    {
+      "item": "文件拖拽计数/多文件首合法/卡片与后端离线可用性矩阵",
+      "status": "passed"
+    },
+    {
+      "item": "radiogroup 键盘可切、可访问名完整、零禁用 DOM 属性字符串",
+      "status": "passed"
+    }
+  ],
+  "artifacts": {
+    "web/src/components/input/UrlInputPanel.tsx": "5e5ad958d2b665e66906b44c873df8daded28d888362b1fff696d9c77352ae0e",
+    "web/src/components/input/FileInputPanel.tsx": "58752a5a601e865956f9c9ee153ad9c3a8989852f127707e73d833a34fa616c9",
+    "web/src/components/input/PasteInputPanel.tsx": "811f725ba603583e89b98703910be1ec7cc5a6d716a67aa5c17293a831a98123",
+    "web/src/components/input/InputSection.tsx": "01f36e89f6cd02d101063f79a463bf33b6a41f5eb774c7271ad0d402752aef03",
+    "web/src/components/toolbar/ConfigToolbar.tsx": "4ae41d9475c3e9317b01885e712f16d957a81b8e47445ff9f994d4f523b70fb0",
+    "web/src/components/toolbar/AdvancedDrawer.tsx": "b1c1885842bbe0d689f95e297caabeecf8e0cfd0a7c879c0acedd7bff0f6043c",
+    "web/src/components/toolbar/toolbar.test.tsx": "51d78a29770aa30cbffabf746ff6bcc3bc81ab26f24c85bc30cb3d031854101d",
+    "web/src/state/sessionController.ts": "10a0bb515a869a88ea67361557d79ea2ef1f2fe1eb706b62e40731272052092f"
+  }
+}

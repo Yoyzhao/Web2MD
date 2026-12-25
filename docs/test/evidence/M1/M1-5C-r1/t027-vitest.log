@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mE:/Desktop/Workspace2/Web2MD/web[39m
+
+ [32m✓[39m src/core/export/export.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2032[2mms[22m[39m
+   [32m✓[39m T-027 core/export 导出核心 [2m(12)[22m
+     [33m[2m✓[22m[39m 单 HTML 内嵌上限：单张 >5MB 回退在线，累计 >50MB 截断后续内嵌[33m 1942[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 16:44:41
+[2m   Duration [22m 2.95s[2m (tests 73%, environment 19%, import 5%, transform 3%)[22m
+
+

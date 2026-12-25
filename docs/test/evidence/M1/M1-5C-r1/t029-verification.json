@@ -1,0 +1,47 @@
+{
+  "taskId": "T-029",
+  "revision": "M1-5C-r1",
+  "verifiedAt": "2026-12-25T08:53:08.950Z",
+  "gates": {
+    "vitest": {
+      "exitCode": 0,
+      "passed": 4,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t029-vitest.log"
+    },
+    "vitestAll": {
+      "exitCode": 0,
+      "passed": 166,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t029-vitest-all.log"
+    },
+    "tsc": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t029-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t029-eslint.log"
+    }
+  },
+  "checks": [
+    {
+      "item": "5 种 QualityWarning.action 按钮映射与分发，null 无按钮，后端 code action:null",
+      "status": "passed"
+    },
+    {
+      "item": "导出确认/下载中分支/覆盖确认与 imageSummary 5 键摘要精确渲染",
+      "status": "passed"
+    },
+    {
+      "item": "相同 code 合并一条可展开明细、图片失败重试子集与二次确认移除、wasReset 消费",
+      "status": "passed"
+    }
+  ],
+  "artifacts": {
+    "web/src/components/export/ExportDialogs.tsx": "b29489f64f7d1e6ef68fab0c480992550306950da63839d78b1c637f32154c31",
+    "web/src/components/export/ImageFailurePanel.tsx": "79654eff2295cecd23f9f0b1be5fedaa8d528923aa866a0e2c7c5fcc2e3ad40f",
+    "web/src/components/feedback/EmptyGuide.tsx": "5a669da86be0fd34370b1a8b2668f2f381904e4e188262aeec03f00b3b9f1a04",
+    "web/src/components/feedback/WarningSummary.tsx": "7202c7adfd5591e20bb385e4d27f58cba24097acdc4812777323924731bade67",
+    "web/src/components/feedback/AlertStack.tsx": "95ad0ec10daf32b38b9aa77a2d3d12a73b29cbaaf93b3ad500014fd06626f2f1",
+    "web/src/components/feedback/feedback.test.tsx": "9464e051346e59e6bc654de7723764de6395bc651e25986c52b9dbdaf4fd1431"
+  }
+}

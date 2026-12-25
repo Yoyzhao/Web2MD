@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-12-25 17:38:11（UTC+8）",
+  "submissionSnapshotUnchanged": true,
+  "subErrors": [],
+  "acceptedSnapshotCount": 23,
+  "acceptedSnapshotLiveAndManifestMatch": true,
+  "changedFilesCount": 9,
+  "changedFiles": [
+    "docs/info/dev/dev-info.md",
+    "docs/plan/project-progress.md",
+    "docs/plan/tasks/M1/STEP-5C.md",
+    "docs/rules/project-rules.md",
+    "docs/tech/功能变更.md",
+    "docs/tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md",
+    "docs/tech/arch/ADR-005-前端构建工具链升级至Vite8与Rolldown.md",
+    "docs/tech/INDEX.md",
+    "docs/tech/tech-arch.md"
+  ],
+  "pairCountScannedInProgress": 19,
+  "pairMismatchTargets": [],
+  "overview3": "| 3 | 技术架构 | 已完成 | 已通过 | [M1-3-r3](#m1-3-r3)（2026-12-25 17:38（UTC+8） 用户明确原话「验收通过 M1-3-r3」：前端构建工具链 Vite 8.4.6 等精确版本与 engines.node >=22.22.2 修订正式生效，技术架构 v1.2 与 ADR-005（已接受）成为当前步骤 3 基线；已验收历史修订 [M1-3-r2](#m1-3-r2) 的结论与快照原样保留） |",
+  "overview5c": "| 5C | 前端实现 | 已完成 | 已通过 | [M1-5C-r1](#m1-5c-r1)（2026-12-25 17:33（UTC+8） 用户明确原话「验收通过 5C」：21 个 5C 任务（`T-007`～`T-021`、`T-027`～`T-032`）全部完成，原型 67 项 token 与组件样式映射及 4 视口视觉核对通过；提交时不可变快照 `submission-snapshot/` 原样保留，验收生效版本归档于 `docs/test/evidence/M1/M1-5C-r1/accepted-snapshot/`） |",
+  "conclusionLine": "- **结论 / 用户反馈 / 通过时间**：已通过 / 用户明确原话「验收通过 M1-3-r3」，确认前端构建工具链精确版本修订（Vite 8.4.6、plugin-react 6.4.0、lucide-react 1.96.0、markdown-it 15.2.1、engines.node >=22.22.2）、ADR-005 转 已接受 及 ADR-001 相关子项部分取代生效 / 2026-12-25 17:38（UTC+8）",
+  "adr5StatusAccepted": true,
+  "prdSha256Unchanged": true,
+  "updated5CTaskAcceptanceLinks": 19,
+  "allPassed": true
+}

@@ -1,0 +1,283 @@
+{
+  "recordId": "M1-5C-r1",
+  "milestone": "M1",
+  "stage": "5C",
+  "statusAtSubmission": "待验收 + 待结论",
+  "submittedAt": "2026-12-25 17:25:39（UTC+8）",
+  "date": "2026-12-25",
+  "supersedesSubmission": "无（5C 首次整阶段验收提交；历史 T-007～T-021 任务级验证与 M1-3-r3 提交快照均保留）",
+  "authorizationBasis": "用户 2026-12-25 原话「A」（选择方案 A：原型视觉映射 + 串行完成 T-027～T-032 并提交 M1-5C-r1 验收）",
+  "baseline": {
+    "prdSha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+    "localGitBaselineCommit": "b4f8bf2ea3c20501e51e0f511c390193ea5a85ed",
+    "gitCommitPerformed": false,
+    "gitCommitAuthorized": false,
+    "skillVersionCreatedBaseline": "general-1.71.8",
+    "skillVersionExecuting": "general-1.72.0",
+    "step3PreviousAcceptedBaseline": "M1-3-r2（M1-3-r3 修订保持待验收 + 待结论，未改动其快照）",
+    "stage5BPreviousAcceptedBaseline": "M1-5B-r2（原型与 5B 设计文件零改动，未回退 5B）"
+  },
+  "snapshotDirRepoRelative": "docs/test/evidence/M1/M1-5C-r1/submission-snapshot",
+  "files": [
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "df01eba14e200ecbb53bf105f900c5a8e11933c49b6f8c8fd8c6e048cc9fb2d0",
+      "sizeBytes": 338829
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5C.md",
+      "sha256": "eba4a5c00477df5c014064ce4aa823ecb222e372a62c08c5bf1404e9aeb10e64",
+      "sizeBytes": 285599
+    },
+    {
+      "path": "docs/prd/prd.md",
+      "sha256": "5d0668b3a0d640a84784837504ef084030889c73afe8d6b05cdfb20b0e0fc480",
+      "sizeBytes": 190944
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/scripts/check-t032-gates.cjs",
+      "sha256": "f8107cd416308d844fd036953c40dc57f78cdcdd578acb0d6848606b5e0ea2d4",
+      "sizeBytes": 8056
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t027-verification.json",
+      "sha256": "1d059cabcd32c837ad343a45252079563f5d6ec9a27951b5fb6fcddca7d95652",
+      "sizeBytes": 2062
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t028-verification.json",
+      "sha256": "6c58afc3136d5f9244e85e22f553f1ef1ac94dde6a431296fbf94f45b0dd8b63",
+      "sizeBytes": 1966
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t029-verification.json",
+      "sha256": "e07d7dc986c46ea012609975e39b6abb47d3921df3d7b8c1bcfb1c47b4a40017",
+      "sizeBytes": 1782
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t030-verification.json",
+      "sha256": "08fce412269d7cc9153d372419bf2ada83ea48969ffec4f9f3cd364477636efd",
+      "sizeBytes": 1508
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t031-verification.json",
+      "sha256": "6b34e1112adcd7544a0d6788365ca20d006114dabcfb8ac51eaad925bff6b1a2",
+      "sizeBytes": 1771
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t032-gate-checks.json",
+      "sha256": "137c88bc823575599bd41d6239406053f09c0f99a4dd4d6d9d69c91e0736485d",
+      "sizeBytes": 2009
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/t032-verification.json",
+      "sha256": "80d6027929bfd1dfd4284571a7fbbc202fad2b33f3939f29954de286518ff594",
+      "sizeBytes": 7051
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/visual-mapping/chrome-5c-walkthrough.cjs",
+      "sha256": "f479f90c26db405e4b354295d64b4e3886fdff8929f25131ea23fec9dde8c397",
+      "sizeBytes": 41417
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/visual-mapping/chrome-5c-walkthrough.json",
+      "sha256": "b80e32b167dcf6c7cc1f1a457bd37ca90920e870ac0b905757e6b0796ec266e8",
+      "sizeBytes": 18611
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r1/visual-mapping/prototype-style-mapping.json",
+      "sha256": "bcd5962ab9c7ea7fd5222b13658b3967a89d09914ae9b9e4961ecf848b8ef963",
+      "sizeBytes": 948
+    },
+    {
+      "path": "web/src/App.tsx",
+      "sha256": "7644223231643e2c9e7c9c7eec2c04a275717e19147965ae7b82c7a0ff9dd3e1",
+      "sizeBytes": 4668
+    },
+    {
+      "path": "web/src/components/compare/LeftPanel.tsx",
+      "sha256": "85b39c0ef201d6c521a414954afdcb1b8c3579eb35e81d0ca9b2dd0b480496cd",
+      "sizeBytes": 13282
+    },
+    {
+      "path": "web/src/components/compare/MetricsStrip.tsx",
+      "sha256": "1e18c963ad2ddaa9e6e078b4b90b9c3342305ea8bfd7a6e974c5e4936243d7ea",
+      "sizeBytes": 8188
+    },
+    {
+      "path": "web/src/components/compare/overlay.test.ts",
+      "sha256": "a50674c22efd4565d96ff9672863672f05a16faf0b775a297feb3857bf04857a",
+      "sizeBytes": 20256
+    },
+    {
+      "path": "web/src/components/compare/OverlayManager.ts",
+      "sha256": "ee067b1add5e8d34cb8e71e0b74ebe96be3ead1821adb0dac76f5e6111610a60",
+      "sizeBytes": 24621
+    },
+    {
+      "path": "web/src/components/compare/RightPanel.tsx",
+      "sha256": "84792270be7ec25658c8be6f25302572161452dc8545aa492cf015ebcc771524",
+      "sizeBytes": 4783
+    },
+    {
+      "path": "web/src/components/compare/SplitPane.tsx",
+      "sha256": "2d45458e4289341c59a2643f76bbb528fd045fe66a66155389565a0d92ea3e7e",
+      "sizeBytes": 5922
+    },
+    {
+      "path": "web/src/components/export/ExportDialogs.tsx",
+      "sha256": "b29489f64f7d1e6ef68fab0c480992550306950da63839d78b1c637f32154c31",
+      "sizeBytes": 11426
+    },
+    {
+      "path": "web/src/components/export/ImageFailurePanel.tsx",
+      "sha256": "79654eff2295cecd23f9f0b1be5fedaa8d528923aa866a0e2c7c5fcc2e3ad40f",
+      "sizeBytes": 7497
+    },
+    {
+      "path": "web/src/components/feedback/AlertStack.tsx",
+      "sha256": "95ad0ec10daf32b38b9aa77a2d3d12a73b29cbaaf93b3ad500014fd06626f2f1",
+      "sizeBytes": 1191
+    },
+    {
+      "path": "web/src/components/feedback/EmptyGuide.tsx",
+      "sha256": "880f7bfe0530b356dbadf4216621dd5d11963fc4bcdb5b9278257bfbc118d5eb",
+      "sizeBytes": 6951
+    },
+    {
+      "path": "web/src/components/feedback/feedback.test.tsx",
+      "sha256": "9464e051346e59e6bc654de7723764de6395bc651e25986c52b9dbdaf4fd1431",
+      "sizeBytes": 15514
+    },
+    {
+      "path": "web/src/components/feedback/HealthBadge.tsx",
+      "sha256": "bc6cdd4fda87adb28cf892ce5789e0797ff4a317109c6c3fc6ed76fd5a358a3e",
+      "sizeBytes": 849
+    },
+    {
+      "path": "web/src/components/feedback/WarningSummary.tsx",
+      "sha256": "7202c7adfd5591e20bb385e4d27f58cba24097acdc4812777323924731bade67",
+      "sizeBytes": 16829
+    },
+    {
+      "path": "web/src/components/input/FileInputPanel.tsx",
+      "sha256": "58752a5a601e865956f9c9ee153ad9c3a8989852f127707e73d833a34fa616c9",
+      "sizeBytes": 12816
+    },
+    {
+      "path": "web/src/components/input/InputSection.tsx",
+      "sha256": "01f36e89f6cd02d101063f79a463bf33b6a41f5eb774c7271ad0d402752aef03",
+      "sizeBytes": 4438
+    },
+    {
+      "path": "web/src/components/input/PasteInputPanel.tsx",
+      "sha256": "811f725ba603583e89b98703910be1ec7cc5a6d716a67aa5c17293a831a98123",
+      "sizeBytes": 2269
+    },
+    {
+      "path": "web/src/components/input/UrlInputPanel.tsx",
+      "sha256": "5c5b2bc9c8a58acc217f97bfbe98b2ffa53deb5d1b4b192f898f6fda6cc412d7",
+      "sizeBytes": 5859
+    },
+    {
+      "path": "web/src/components/picker/pickerLogic.test.ts",
+      "sha256": "7f2bb3c25926b4f978142ee24c5b289ea363889402d7ae49aef4c1db4dd3440e",
+      "sizeBytes": 4256
+    },
+    {
+      "path": "web/src/components/picker/pickerLogic.ts",
+      "sha256": "8d2ec4ee24649a6c1a024b45bed71d5aba567b734f029523ec796153c0afd864",
+      "sizeBytes": 9889
+    },
+    {
+      "path": "web/src/components/picker/pickerOverlay.test.tsx",
+      "sha256": "34f82058432e2ea3994a874af01e3248832cb4ae696fff689cded56de5062979",
+      "sizeBytes": 18964
+    },
+    {
+      "path": "web/src/components/picker/PickerOverlay.tsx",
+      "sha256": "e5e427ebc464d5624123bdd86664e6f6bab8724352f397d1fed69a400a685d42",
+      "sizeBytes": 19206
+    },
+    {
+      "path": "web/src/components/toolbar/AdvancedDrawer.tsx",
+      "sha256": "b1c1885842bbe0d689f95e297caabeecf8e0cfd0a7c879c0acedd7bff0f6043c",
+      "sizeBytes": 18188
+    },
+    {
+      "path": "web/src/components/toolbar/ConfigToolbar.tsx",
+      "sha256": "1786d0e99843cbab6c6b848a467e0e79b935aff59e408678fe2eedd4cb9dd4dc",
+      "sizeBytes": 13708
+    },
+    {
+      "path": "web/src/components/toolbar/toolbar.test.tsx",
+      "sha256": "51d78a29770aa30cbffabf746ff6bcc3bc81ab26f24c85bc30cb3d031854101d",
+      "sizeBytes": 16703
+    },
+    {
+      "path": "web/src/core/export/export.test.ts",
+      "sha256": "215c9cc3a9cc6b7be06b3f9c24f596c2e77d54546b417d57ce14135facc3d0cc",
+      "sizeBytes": 26196
+    },
+    {
+      "path": "web/src/core/export/exportHtml.ts",
+      "sha256": "7ac3a5fa1bd758ed23376510ecd0dbff7394c20df6db01663f406b474fe02e6c",
+      "sizeBytes": 16498
+    },
+    {
+      "path": "web/src/core/export/exportMarkdown.ts",
+      "sha256": "08ba2723e8d1115fc94e65957a052b1426a803de81cf74bd91f59d92fcaf0df9",
+      "sizeBytes": 1503
+    },
+    {
+      "path": "web/src/core/export/exportZip.ts",
+      "sha256": "9ddbf4058d3970e4b6cb433f79c34aead4f47add667f5e8a36388f77902c0824",
+      "sizeBytes": 1631
+    },
+    {
+      "path": "web/src/core/export/fileName.ts",
+      "sha256": "85c46dd2886602186666702c089b5d20d3cf4572f854b00f91b96552090efe81",
+      "sizeBytes": 1954
+    },
+    {
+      "path": "web/src/core/export/folderWrite.ts",
+      "sha256": "5ad542430500c23f2c7ad3949ad412376c56360e73acdbc0127b216f495f5ee5",
+      "sizeBytes": 4560
+    },
+    {
+      "path": "web/src/core/export/index.ts",
+      "sha256": "01bad9fa26e001ffbc117c7e154f8a96ecab12f39ad23234ded23c183bcd28a9",
+      "sizeBytes": 9711
+    },
+    {
+      "path": "web/src/core/export/liveness.ts",
+      "sha256": "c2e2a45263384904ec60bc2f26dc94dfbae2bdc99ca5030c1d3459f39dbf9212",
+      "sizeBytes": 13750
+    },
+    {
+      "path": "web/src/state/sessionController.ts",
+      "sha256": "121ebc3a33c8a9180fb77686b20e144e8c4da4b6ac89b41850fdb84f7623d2eb",
+      "sizeBytes": 48258
+    },
+    {
+      "path": "web/src/styles/index.css",
+      "sha256": "43d85b70c36cf68a90d963d3854f102824643b75eda2b647eb5d756812e1559c",
+      "sizeBytes": 57704
+    },
+    {
+      "path": "web/src/views/workbench.test.tsx",
+      "sha256": "50da7b26451263c986184801b8c7c6029859e766cc5ea00f2842d837c7b126c4",
+      "sizeBytes": 25891
+    },
+    {
+      "path": "web/src/views/WorkbenchPage.tsx",
+      "sha256": "5a11e819601ffb6dda531a9f768ee3c0686bf5c0019f86c06437ad767a90dc49",
+      "sizeBytes": 37487
+    },
+    {
+      "path": "web/src/views/workbenchShell.test.tsx",
+      "sha256": "100a5404ebba87d48546c827d16ed4eb3fff794f501738c31cd79b446cb5ddcf",
+      "sizeBytes": 24615
+    }
+  ]
+}

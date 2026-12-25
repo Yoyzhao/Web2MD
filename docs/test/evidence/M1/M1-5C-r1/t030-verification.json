@@ -1,0 +1,41 @@
+{
+  "taskId": "T-030",
+  "revision": "M1-5C-r1",
+  "verifiedAt": "2026-12-25T08:57:30.053Z",
+  "gates": {
+    "vitest": {
+      "exitCode": 0,
+      "passed": 3,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t030-vitest.log"
+    },
+    "vitestAll": {
+      "exitCode": 0,
+      "passed": 169,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t030-vitest-all.log"
+    },
+    "tsc": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t030-tsc.log"
+    },
+    "eslint": {
+      "exitCode": 0,
+      "log": "docs/test/evidence/M1/M1-5C-r1/t030-eslint.log"
+    }
+  },
+  "checks": [
+    {
+      "item": "9 枚举颜色角标点击映射（manual 红斜纹移除、manual-css 只提示编辑、其余只弹说明、outside-lock 固定文案）",
+      "status": "passed"
+    },
+    {
+      "item": "onlyInScope/视图/markRemoved/unmount 四路径立即清空覆盖层且监听器 add/remove 严格配对、无残留 rAF",
+      "status": "passed"
+    }
+  ],
+  "notes": "覆盖层全部绘制于父容器 .preview-host，不修改 iframe DOM；sandbox=\"\" 分支不读 contentDocument；锁定根外补框仅浅灰说明。",
+  "artifacts": {
+    "web/src/components/compare/OverlayManager.ts": "2e648776d91e9a2492a8fd2f0fab952b4b04c990abdf878011a8ee7670dfe4d8",
+    "web/src/components/compare/LeftPanel.tsx": "85793c9b1823b387c5d2020628ec4de277202aaa12111625e50fd29202c5bc3b",
+    "web/src/components/compare/overlay.test.ts": "86485de4dac581a28425fb911eb6d0633a93258fe02724657e66974c223ee616"
+  }
+}
