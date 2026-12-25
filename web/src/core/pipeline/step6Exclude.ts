@@ -19,8 +19,9 @@ function applySelectorRules(
   rules: string[],
   category: Extract<RemovedRegionCategory, 'manual' | 'manual-css'>,
   reasonLabel: string,
+  rootOverride?: Element,
 ): void {
-  const root = ctx.scopeRoot;
+  const root = rootOverride || ctx.scopeRoot;
   if (!root || rules.length === 0) return;
 
   for (const rule of rules) {
@@ -56,6 +57,30 @@ function applySelectorRules(
       throw err;
     }
   }
+}
+
+/**
+ * Bug-005 非锁定 smart 模式 Readability 预排除：Readability 提取会剥除普通元素 class 并改写标签结构（div→p），
+ * 故在进入 Readability 前先在保留完整选择器特征与 data-w2m-uid 的 workDoc.body 子树上执行同一套排除规则（仍保护 body 根）。
+ * 后续 Step 6 在 scopeRoot 上的常规执行保留（幂等，已移除节点不会重复命中或重复记录）。
+ */
+export function runSmartPreReadabilityExclude(ctx: PipelineContext): void {
+  const bodyRoot = ctx.workDoc.body || ctx.workDoc.documentElement;
+  if (!bodyRoot) return;
+  applySelectorRules(
+    ctx,
+    uniqueNonEmpty(ctx.settings.pickedExcludeStack),
+    'manual',
+    '点选排除（点击标记或标签可恢复）',
+    bodyRoot,
+  );
+  applySelectorRules(
+    ctx,
+    uniqueNonEmpty(ctx.settings.customCssSelectors),
+    'manual-css',
+    '手动 CSS 忽略（在高级设置中修改）',
+    bodyRoot,
+  );
 }
 
 /**

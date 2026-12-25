@@ -1,0 +1,435 @@
+{
+  "task": "T-042-contract",
+  "startedAt": "2026-12-26T01:02:41+0800",
+  "bases": [
+    "http://127.0.0.1:5180"
+  ],
+  "results": [
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-1 GET /health 200 三键 status=ok/apiVersion=v1 与安全头",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "version": "0.1.0",
+        "apiVersion": "v1"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 成功响应 7 键与 REDIRECTED WarningItem 枚举/details",
+      "pass": true,
+      "elapsedMs": 0.1,
+      "detail": {
+        "finalUrl": "http://127.0.0.1:56658/article",
+        "charset": "utf-8",
+        "warnings": [
+          "REDIRECTED"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 forcedCharset=gbk 超集解码如实返回 gb18030",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "charset": "gb18030"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 file 协议 UNSUPPORTED_PROTOCOL 400",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "UNSUPPORTED_PROTOCOL",
+        "detailsKeys": []
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 userinfo URL 拒绝 INVALID_URL 400",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_URL",
+        "detailsKeys": []
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 内网未授权 SSRF_BLOCKED 403",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "SSRF_BLOCKED",
+        "detailsKeys": [
+          "blockedCategory",
+          "host"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 链路本地 SSRF_BLOCKED 恒拒",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "SSRF_BLOCKED",
+        "detailsKeys": [
+          "blockedCategory",
+          "host"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 重定向内网/恒拒 REDIRECT_SSRF_BLOCKED 403",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "REDIRECT_SSRF_BLOCKED",
+        "detailsKeys": [
+          "blockedCategory",
+          "host",
+          "redirectCount",
+          "redirected"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 重定向超 5 跳 REDIRECT_LIMIT_EXCEEDED 502",
+      "pass": true,
+      "elapsedMs": 0.2,
+      "detail": {
+        "code": "REDIRECT_LIMIT_EXCEEDED",
+        "detailsKeys": [
+          "redirectCount"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 上游 HTTP 403 UPSTREAM_HTTP_ERROR 502",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "UPSTREAM_HTTP_ERROR",
+        "detailsKeys": [
+          "upstreamStatus"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 非 HTML PDF NON_HTML_RESPONSE 502",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "NON_HTML_RESPONSE",
+        "detailsKeys": [
+          "contentType"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 forcedCharset=utf-8 解码 GBK 失败 ENCODING_DECODE_FAILED 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "ENCODING_DECODE_FAILED",
+        "detailsKeys": [
+          "charset"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 缺 url 字段 INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "detailsKeys": [
+          "issues"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 未知拼错键 allowprivate INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "detailsKeys": [
+          "issues"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 错误 forcedCharset 非法枚举 INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "detailsKeys": [
+          "issues"
+        ]
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API 未知路径 404 JSON NOT_FOUND（不回退 HTML）",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-2 慢流超时 504 UPSTREAM_TIMEOUT（15s 服务端超时，四键齐全）",
+      "pass": true,
+      "elapsedMs": 15.0,
+      "detail": {
+        "elapsedMs": 15012.0,
+        "phase": "total"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 .html multipart 上传 200 精确 8 键",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "resourceSetId": "a30b502b6df040b3bf9b2a83124f49b7"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 0 字节空文件 400 INVALID_PARAMS（reason=EMPTY_FILE/byteSize=0）",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 forcedCharset 非法 422 INVALID_PARAMS（与空文件 400 区分）",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 .pdf 上传 415 UNSUPPORTED_FILE_TYPE",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "UNSUPPORTED_FILE_TYPE"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 伪装 .zip（PDF 魔数）415",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "UNSUPPORTED_FILE_TYPE"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 损坏 ZIP ZIP_CORRUPT 400",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "ZIP_CORRUPT"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 Zip Slip 路径逃逸拒绝 400 ZIP_SLIP_DETECTED",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "ZIP_SLIP_DETECTED"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 ZIP 无 HTML 400 ZIP_NO_HTML",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "ZIP_NO_HTML"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-3 ZIP 内嵌资源 EmbeddedResource 精确 7 键与唯一性",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "imagePreviewUrl": "/api/v1/resources/d3c2aff8dd544c3f9e4a406e2da424c5",
+        "resourceId": "d3c2aff8dd544c3f9e4a406e2da424c5",
+        "byteSize": 74
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 混合批次 200（部分成功部分失败）：wx_fmt jpg/防盗链重试/resource/HTML假图与 11 键不变量",
+      "pass": true,
+      "elapsedMs": 0.2,
+      "detail": {
+        "summary": {
+          "total": 4,
+          "ready": 3,
+          "failed": 1,
+          "skipped": 0
+        },
+        "jpgExt": "jpg",
+        "codes": {
+          "c-url": "ready",
+          "c-hot": "ready",
+          "c-res": "ready",
+          "c-fail-html": "NON_IMAGE_CONTENT"
+        }
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 allowPrivate=false 环回与私网图片单项 SSRF_BLOCKED（整批仍 200）",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "total": 2,
+        "ready": 0,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 allowPrivate=true 对私网地址放行 SSRF 校验（非 SSRF_BLOCKED）",
+      "pass": true,
+      "elapsedMs": 5.0,
+      "detail": {
+        "errorCode": "UPSTREAM_TIMEOUT"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 整批拒绝 空 items BATCH_EMPTY 400",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "BATCH_EMPTY",
+        "status": 400
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 整批拒绝 items 超 200 BATCH_ITEMS_EXCEEDED 400",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "BATCH_ITEMS_EXCEEDED",
+        "status": 400
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 整批拒绝 clientKey 重复 INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "status": 422
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 整批拒绝 sourceType=url 缺 url INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "status": 422
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 整批拒绝 未知键 extra forbid INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "status": 422
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-4 整批拒绝 items 内 file:// URL 非 http(s) schema 拦截 INVALID_PARAMS 422",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "code": "INVALID_PARAMS",
+        "status": 422
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-5 200 实读字节/安全 MIME/no-store/nosniff/inline 文件名与无 304",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "bytes": 74,
+        "mime": "image/png"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-5 非法 resourceId 格式 400 INVALID_RESOURCE_ID JSON",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_RESOURCE_ID"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "API-5 不存在 resourceId 404 RESOURCE_NOT_FOUND JSON",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "status": 404,
+        "code": "RESOURCE_NOT_FOUND"
+      }
+    },
+    {
+      "baseUrl": "http://127.0.0.1:5180",
+      "name": "CORS 非白名单不回 ACAO、白名单精确回显非 *、预检含 POST",
+      "pass": true,
+      "elapsedMs": 0.0,
+      "detail": {
+        "allowOrigin": "http://127.0.0.1:5180",
+        "preflightMethods": "GET,HEAD,PUT,PATCH,POST,DELETE"
+      }
+    }
+  ],
+  "passed": true,
+  "failure": null,
+  "fixtureBase": "http://127.0.0.1:56658",
+  "totalAssertions": 39,
+  "finishedAt": "2026-12-26T01:03:02+0800"
+}

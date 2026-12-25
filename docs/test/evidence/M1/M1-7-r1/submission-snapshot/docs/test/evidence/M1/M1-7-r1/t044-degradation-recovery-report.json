@@ -1,0 +1,265 @@
+{
+  "task": "T-044",
+  "startedAt": "2026-12-25T17:00:19.979Z",
+  "ttlSimulationMethod": "通过真实重启后端进程清空内存 TempStore 使旧 resourceId 的 API-5 访问真实返回 404（模拟临时资源 TTL 到期失效，不修改生产代码与阈值），同时通过测试站 __control 将其中 1 张原图下线返回 404 模拟原图失效；TTL 单调时钟精确过期逻辑由后端 pytest 单测覆盖",
+  "phases": {
+    "phase1": {
+      "cancelAndDuplicate": {
+        "btnTextInLoading": "取消抓取",
+        "fetchPostDuringLoading": 1,
+        "fixtureSlowHitsLoading": 1,
+        "btnLoadingAfterCancel": "false",
+        "btnTextAfterCancel": "解析并转换",
+        "errorNoticesAfterCancel": [],
+        "mdPreservedBaseline": true,
+        "upstreamDisconnectDetected": true,
+        "upstreamDisconnectAfterMs": 608,
+        "upstreamClosedBeforeTimeout": true,
+        "pass": true
+      },
+      "raceAB": {
+        "mechanism": "A 真实经后端取回 HTML 后由适配器传输包装层延迟至 A 起始后 8000ms 才 resolve（不随 signal abort 消失，专测 requestSeq/documentId 迟到响应守卫）；t=1s 点击真实取消按钮并发真实 UI 提交 B（0.3s）",
+        "aStillLoadingAt1s": true,
+        "bShownMsAfterSubmitB": 435,
+        "bShownMsAfterAStart": 1766,
+        "deliveredLate": true,
+        "signalAbortedAtDelivery": true,
+        "pollCountUntilPastAOriginalReturn": 38,
+        "samplesAfterLateADelivery": 7,
+        "allKeptB": true,
+        "finalTitle": "慢速页面B标题",
+        "fetchRequestsSeen": 1,
+        "pass": true
+      },
+      "debounce10": {
+        "computeSeqBefore": 11,
+        "computeSeqAfter": 12,
+        "computeSeqDelta": 1,
+        "lastValue": "#in-article-extra",
+        "lastOnlyMatches": true,
+        "distinctLensInTail": [
+          1333
+        ],
+        "uniqueLensWholeCount": 2,
+        "pass": true
+      },
+      "nativeAlertCount": 0,
+      "pageErrors": [],
+      "pass": true
+    },
+    "phase2": {
+      "securityImages": {
+        "assets": [
+          {
+            "originalUrl": "http://127.0.0.1:8623/img/hotlink-blocked.png",
+            "status": "failed",
+            "localPath": null,
+            "errorCode": "UPSTREAM_HTTP_ERROR",
+            "errorMessage": "目标站点返回异常 HTTP 状态（403）"
+          },
+          {
+            "originalUrl": "http://127.0.0.1:8623/img/unsafe.svg",
+            "status": "failed",
+            "localPath": null,
+            "errorCode": "SVG_UNSAFE",
+            "errorMessage": "SVG 含潜在不安全内容，已拒绝本地保存"
+          },
+          {
+            "originalUrl": "http://127.0.0.1:8623/img/ok-a.png",
+            "status": "ready",
+            "localPath": "images/img-003-f9ca3de3.png",
+            "errorCode": null,
+            "errorMessage": null
+          }
+        ],
+        "panelErrorMessages": [
+          "目标站点返回异常 HTTP 状态（403）",
+          "SVG 含潜在不安全内容，已拒绝本地保存"
+        ],
+        "pass": true
+      },
+      "largeHtml": {
+        "htmlBytes": 5550421,
+        "mb": 5.29,
+        "hasWarningCode": true,
+        "noticeVisible": true,
+        "mdHasHeadAndTail": true,
+        "bodyChildren": 1,
+        "zeroApiRequestsDuringPaste": 0,
+        "pass": true
+      },
+      "invalidCss": {
+        "cssErrText": "INVALID_SELECTOR以下选择器语法非法已跳过：[[[",
+        "ariaInvalid": "true",
+        "mdKept": true,
+        "pass": true
+      },
+      "selectionEmptyRecovery": {
+        "hasEmptyWarning": true,
+        "emptyWarnText": "当前选取/排除规则下转换结果为空 SELECTION_EMPTY 当前选取/排除规则下转换结果为空，请检查锁定范围或排除规则 ×",
+        "mdEmptyBeforeRecover": true,
+        "restoredMdHasSentinel": true,
+        "emptyClearedAfterRecovery": true,
+        "bodyChildren": 1,
+        "pass": true
+      },
+      "localStorageAudit": {
+        "entries": [
+          {
+            "key": "web2md:prefs:v1",
+            "length": 617,
+            "preview": "{\"preset\":\"default-gfm\",\"contentMode\":\"raw-full\",\"metadataStyle\":\"frontmatter\",\"headingStyle\":\"atx\",\"bulletListMarker\":\"-\",\"codeBlockStyle\":\"fenced\",\"emDelimiter\":\"_\",\"strongDelimiter\":\"**\",\"linkStyle\":\"inlined\",\"linkReferenceStyle\":\"full\",\"hr\":\"---\",\"tables\":true,\"strikethrough\":true,\"taskListItems"
+          }
+        ],
+        "maxValueBytes": 617,
+        "pollutedCount": 0,
+        "pass": true
+      },
+      "nativeAlertCount": 0,
+      "pageErrors": [],
+      "pass": true,
+      "externalCss": {
+        "refuse": {
+          "elapsedMsToBodyReady": 426,
+          "mdLen": 968,
+          "allSixLongParasKept": true,
+          "whiteScreen": false,
+          "warnings": [],
+          "pass": true
+        },
+        "hang": {
+          "elapsedMsToBodyReady": 828,
+          "mdLen": 966,
+          "allSixLongParasKept": true,
+          "whiteScreen": false,
+          "warnings": [],
+          "pass": true
+        }
+      }
+    },
+    "phase3": {
+      "zipDeadLinksDetail": {
+        "refs": [
+          "images/img-001-f9ca3de3.png",
+          "images/img-002-015b9ebe.png"
+        ],
+        "deadLocalLinks": 0,
+        "deadList": []
+      },
+      "offlineZipImgs": [
+        {
+          "src": "images/img-001-f9ca3de3.png",
+          "nw": 120,
+          "cur": "file:///E:/Desktop/W"
+        },
+        {
+          "src": "images/img-002-015b9ebe.png",
+          "nw": 120,
+          "cur": "file:///E:/Desktop/W"
+        }
+      ],
+      "main": {
+        "allReadyBefore": true,
+        "isDirtyBeforeExport": true,
+        "mdHasUserEditBefore": true,
+        "oldResourcePreviewUrlStatusAfterExpirySim": 404,
+        "oldResourceErrorCode": "RESOURCE_NOT_FOUND",
+        "oldPreviewUrl": "/api/v1/resources/e68d413a5aa6425eae061b7f2f19e0bb",
+        "ttlNoticesBeforeExport": [
+          {
+            "code": "RESOURCE_NOT_FOUND",
+            "text": "临时资源引用已失效 RESOURCE_NOT_FOUND 临时资源已不存在（可能后端已重启或已清理），请重新导入原文件或重新下载图片 请求编号：c7fb2e513eee43228d1dd846856c7f7e（requestId） 重新导入"
+          }
+        ],
+        "zipExportFile": "t044-ttl-liveness.zip",
+        "zipVerifyPassed": true,
+        "zipVerifyError": null,
+        "zipLocalRefCount": 2,
+        "deadLocalLinks": 0,
+        "fellBackOnlineInZip": true,
+        "deadAssetOriginalUrl": "http://127.0.0.1:8623/img/ttl-dead-c.png",
+        "toast": "已内嵌 0 张图片，1 张保留在线链接；本地就绪图片 2 张（引用本地文件）。文件：t044-ttl-liveness.zip；1 张本地图片临时缓存已失效，已在导出文件中回退为原在线链接",
+        "toastHasFallback": true,
+        "fallbackNoticePresent": true,
+        "userEditorMdUnchanged": true,
+        "imageModeAfterExport": "local",
+        "liveRedownloadHitA": true,
+        "liveRedownloadHitB": true,
+        "deadRedownloadAttempted": true,
+        "upstreamLiveImageRequestsDuringExport": 2
+      },
+      "pass": true
+    },
+    "phase4": {
+      "offlineStage": {
+        "killedPidsA": [
+          22224,
+          29668
+        ],
+        "offlineUiOk": true,
+        "offlineBannerText": "后端未连接：URL 抓取与文件解析暂不可用，粘贴 HTML 转换仍可正常使用\n重新检测连接",
+        "urlBtnDisabledWhileOffline": true,
+        "pasteOfflineOk": true,
+        "exportMdPassed": true,
+        "exportHtmlPassed": true,
+        "noApiDuringOfflinePaste": true,
+        "builtinSampleZeroExternalEnvOk": true,
+        "sampleMarkdownLength": 643,
+        "sampleApiRequests": 0,
+        "sampleNonHealthApiUrls": [],
+        "blockedExternalResourceAttemptsByOfflineEnv": [
+          "https://blog.example.com/assets/diagram.png"
+        ],
+        "urlFetchRestoredAfterCycleA": true
+      },
+      "recoveryStage": {
+        "hasZipB": true,
+        "currentSourceResourcesCountBeforeProbe": 1,
+        "backendOnlineAfterRecheck": true,
+        "offlineBannerGoneAfterRecovery": true,
+        "oldResourceHttpStatus": 404,
+        "oldResourceApiCode": "RESOURCE_NOT_FOUND",
+        "invalidNotice": {
+          "key": "http:RESOURCE_NOT_FOUND",
+          "code": "RESOURCE_NOT_FOUND",
+          "message": "临时资源已不存在（可能后端已重启或已清理），请重新导入原文件或重新下载图片",
+          "recoveryActions": [
+            {
+              "key": "reimport-source-file",
+              "label": "重新导入原文件",
+              "primary": true
+            }
+          ]
+        },
+        "invalidDomNoticeText": "临时资源引用已失效 RESOURCE_NOT_FOUND 临时资源已不存在（可能后端已重启或已清理），请重新导入原文件或重新下载图片 请求编号：a9994f2e6c394ed084bf841840f0368c（requestId） 重新导入原文件 复制错误摘要 ×",
+        "hasReimportBtn": true,
+        "reimportJumpOk": true,
+        "reimportedMarkdownHasSentinel": true,
+        "newPreviewUrl": "/api/v1/resources/e75ed043cb404db5b5536f11ca26936a",
+        "newPreviewHttpStatusAfterReimport": 200
+      },
+      "pass": true,
+      "nativeAlertCount": 0,
+      "pageErrors": []
+    }
+  },
+  "fixture": {
+    "baseUrl": "http://127.0.0.1:8623",
+    "port": 8623,
+    "deadPort": 8624
+  },
+  "backendLogAudit": {
+    "logFile": "docs/test/evidence/M1/M1-7-r1/logs/t044-backend-stdio.log",
+    "logBytes": 21399,
+    "containsSecretQueryValue": false,
+    "containsQuerySecretKey": false,
+    "pass": true
+  },
+  "summary": {
+    "phaseTotal": 4,
+    "phasePassed": 4,
+    "logAuditPassed": true,
+    "allPassed": true
+  },
+  "finishedAt": "2026-12-25T17:01:48.640Z"
+}

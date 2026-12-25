@@ -1,0 +1,352 @@
+{
+  "revision": "M1-7-r1",
+  "stage": "步骤 7 系统联调",
+  "conclusion": "已通过",
+  "userFeedback": "验收通过 M1-7-r1",
+  "acceptedAt": "2026-12-26T01:11:43+08:00",
+  "stageStatusAfter": "已完成 + 已通过",
+  "submissionSnapshotFilesUnchanged": true,
+  "acceptedSnapshotThreeWayAllMatched": true,
+  "acceptedSnapshotFileCount": 48,
+  "acceptedManifestSha256": "e08defcbde7af441f7e332716fb84443149d588a3e353c674dc80eb8e739d409",
+  "gitCommittedOrPushed": false,
+  "proceededToNextStage": false,
+  "files": [
+    {
+      "path": "docs/debug/bug-index.md",
+      "sourceSha256": "ee6ac1d231b2b57076018a874f6b07e4d9cc9e122deddb2746d8d5314519b8cf",
+      "acceptedSnapshotSha256": "ee6ac1d231b2b57076018a874f6b07e4d9cc9e122deddb2746d8d5314519b8cf",
+      "manifestSha256": "ee6ac1d231b2b57076018a874f6b07e4d9cc9e122deddb2746d8d5314519b8cf",
+      "matched": true
+    },
+    {
+      "path": "docs/debug/bug-record.md",
+      "sourceSha256": "7905fa5104623e5d626de8f5e968cc0eb38f77748dd0d89550a73a0a2a56c126",
+      "acceptedSnapshotSha256": "7905fa5104623e5d626de8f5e968cc0eb38f77748dd0d89550a73a0a2a56c126",
+      "manifestSha256": "7905fa5104623e5d626de8f5e968cc0eb38f77748dd0d89550a73a0a2a56c126",
+      "matched": true
+    },
+    {
+      "path": "docs/debug/bug-taxonomy.md",
+      "sourceSha256": "ba55b00badb0397dd08afc3685391477471a36f49958314a7331777c82c9fb3f",
+      "acceptedSnapshotSha256": "ba55b00badb0397dd08afc3685391477471a36f49958314a7331777c82c9fb3f",
+      "manifestSha256": "ba55b00badb0397dd08afc3685391477471a36f49958314a7331777c82c9fb3f",
+      "matched": true
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sourceSha256": "3f45be8d18ed44e7d1adbf18fe21cc02231ffb7d84967d65d5e21ef5f3e7e73e",
+      "acceptedSnapshotSha256": "3f45be8d18ed44e7d1adbf18fe21cc02231ffb7d84967d65d5e21ef5f3e7e73e",
+      "manifestSha256": "3f45be8d18ed44e7d1adbf18fe21cc02231ffb7d84967d65d5e21ef5f3e7e73e",
+      "matched": true
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sourceSha256": "7fd509b4b76564fe02ee5ac528da8b21bcc9e22196e3bd83c23372003aa23117",
+      "acceptedSnapshotSha256": "7fd509b4b76564fe02ee5ac528da8b21bcc9e22196e3bd83c23372003aa23117",
+      "manifestSha256": "7fd509b4b76564fe02ee5ac528da8b21bcc9e22196e3bd83c23372003aa23117",
+      "matched": true
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-7.md",
+      "sourceSha256": "93e8ec12803ca0e3bb8832c2b087eed4fb3a931e92c2142659513df1c3fd74d1",
+      "acceptedSnapshotSha256": "93e8ec12803ca0e3bb8832c2b087eed4fb3a931e92c2142659513df1c3fd74d1",
+      "manifestSha256": "93e8ec12803ca0e3bb8832c2b087eed4fb3a931e92c2142659513df1c3fd74d1",
+      "matched": true
+    },
+    {
+      "path": "docs/test/README.md",
+      "sourceSha256": "b81feadb2105399a0eefe95349b93dfa04eae27caaf6f0c48907c55ab1a6990e",
+      "acceptedSnapshotSha256": "b81feadb2105399a0eefe95349b93dfa04eae27caaf6f0c48907c55ab1a6990e",
+      "manifestSha256": "b81feadb2105399a0eefe95349b93dfa04eae27caaf6f0c48907c55ab1a6990e",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/api-contract-18080-report.json",
+      "sourceSha256": "a4b0d94d4ae14308c73d765c4badedb52eb70be1af92513ef4d4440661a23915",
+      "acceptedSnapshotSha256": "a4b0d94d4ae14308c73d765c4badedb52eb70be1af92513ef4d4440661a23915",
+      "manifestSha256": "a4b0d94d4ae14308c73d765c4badedb52eb70be1af92513ef4d4440661a23915",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/api-contract-5180-report.json",
+      "sourceSha256": "2da6e2535970c6933d8fab6f12129437e96c7b9e5bd7fab7f08133cf6842950b",
+      "acceptedSnapshotSha256": "2da6e2535970c6933d8fab6f12129437e96c7b9e5bd7fab7f08133cf6842950b",
+      "manifestSha256": "2da6e2535970c6933d8fab6f12129437e96c7b9e5bd7fab7f08133cf6842950b",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/bug005-repro-fail.log",
+      "sourceSha256": "c233b1a8134e1445e7fa2481b9048fe18c64dcc3d7b53a34727d3034756ac5de",
+      "acceptedSnapshotSha256": "c233b1a8134e1445e7fa2481b9048fe18c64dcc3d7b53a34727d3034756ac5de",
+      "manifestSha256": "c233b1a8134e1445e7fa2481b9048fe18c64dcc3d7b53a34727d3034756ac5de",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/bug005-repro-pass.log",
+      "sourceSha256": "3a50dfed15f0f3354feee54170dd3d34a0fe622e9f1be8aec151d66785a06e83",
+      "acceptedSnapshotSha256": "3a50dfed15f0f3354feee54170dd3d34a0fe622e9f1be8aec151d66785a06e83",
+      "manifestSha256": "3a50dfed15f0f3354feee54170dd3d34a0fe622e9f1be8aec151d66785a06e83",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/bug006-repro-fail.log",
+      "sourceSha256": "38ca46f2229dd86c7b1af4d6036c311b4edfd1847d0931f92d4d672083538ed1",
+      "acceptedSnapshotSha256": "38ca46f2229dd86c7b1af4d6036c311b4edfd1847d0931f92d4d672083538ed1",
+      "manifestSha256": "38ca46f2229dd86c7b1af4d6036c311b4edfd1847d0931f92d4d672083538ed1",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/bug006-repro-pass.log",
+      "sourceSha256": "f337658e22ba44295006fdfcf49768fcbc60d794f40480455fd0e2c051afd8b2",
+      "acceptedSnapshotSha256": "f337658e22ba44295006fdfcf49768fcbc60d794f40480455fd0e2c051afd8b2",
+      "manifestSha256": "f337658e22ba44295006fdfcf49768fcbc60d794f40480455fd0e2c051afd8b2",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/contract-18080.log",
+      "sourceSha256": "09073168206b765ab1941a87b65cb7c67fcffb94c9be4241847601ac6000e812",
+      "acceptedSnapshotSha256": "09073168206b765ab1941a87b65cb7c67fcffb94c9be4241847601ac6000e812",
+      "manifestSha256": "09073168206b765ab1941a87b65cb7c67fcffb94c9be4241847601ac6000e812",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/contract-5180.log",
+      "sourceSha256": "c12258bd420801bdd22d284abb6e78b13222688d1aea80bcdf807a86b8268b6f",
+      "acceptedSnapshotSha256": "c12258bd420801bdd22d284abb6e78b13222688d1aea80bcdf807a86b8268b6f",
+      "manifestSha256": "c12258bd420801bdd22d284abb6e78b13222688d1aea80bcdf807a86b8268b6f",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/eslint.log",
+      "sourceSha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+      "acceptedSnapshotSha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+      "manifestSha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-backend-mypy.log",
+      "sourceSha256": "dabfe9cda912714cdc654091ac8afe8d42fa03311ac477b1adc45f41fe1610c6",
+      "acceptedSnapshotSha256": "dabfe9cda912714cdc654091ac8afe8d42fa03311ac477b1adc45f41fe1610c6",
+      "manifestSha256": "dabfe9cda912714cdc654091ac8afe8d42fa03311ac477b1adc45f41fe1610c6",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-backend-pytest.log",
+      "sourceSha256": "31ddb085cd1d4963da94c09f04100504050ffbfe305c687f7a8addcc954d5279",
+      "acceptedSnapshotSha256": "31ddb085cd1d4963da94c09f04100504050ffbfe305c687f7a8addcc954d5279",
+      "manifestSha256": "31ddb085cd1d4963da94c09f04100504050ffbfe305c687f7a8addcc954d5279",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-backend-ruff.log",
+      "sourceSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "acceptedSnapshotSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "manifestSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-web-build.log",
+      "sourceSha256": "f58b1472c0524ba1d6071c5687c34dd44200d46b5eb8d01c9f39daca6c9fed4f",
+      "acceptedSnapshotSha256": "f58b1472c0524ba1d6071c5687c34dd44200d46b5eb8d01c9f39daca6c9fed4f",
+      "manifestSha256": "f58b1472c0524ba1d6071c5687c34dd44200d46b5eb8d01c9f39daca6c9fed4f",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-web-eslint.log",
+      "sourceSha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+      "acceptedSnapshotSha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+      "manifestSha256": "cc5a0b39c7052d24c24888403c48018b4fcccc9d799f81be6c9c30c9e19c85fc",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-web-tsc.log",
+      "sourceSha256": "19f696f2661e94dc27615631e68dcd8d158f3faaed38425fc49e6d12703f1796",
+      "acceptedSnapshotSha256": "19f696f2661e94dc27615631e68dcd8d158f3faaed38425fc49e6d12703f1796",
+      "manifestSha256": "19f696f2661e94dc27615631e68dcd8d158f3faaed38425fc49e6d12703f1796",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/final-web-vitest.log",
+      "sourceSha256": "3bcd26d95bb3a7f20bae65077889546d49750079c0fb7413dbd40fabb23d59d6",
+      "acceptedSnapshotSha256": "3bcd26d95bb3a7f20bae65077889546d49750079c0fb7413dbd40fabb23d59d6",
+      "manifestSha256": "3bcd26d95bb3a7f20bae65077889546d49750079c0fb7413dbd40fabb23d59d6",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/mypy.log",
+      "sourceSha256": "dabfe9cda912714cdc654091ac8afe8d42fa03311ac477b1adc45f41fe1610c6",
+      "acceptedSnapshotSha256": "dabfe9cda912714cdc654091ac8afe8d42fa03311ac477b1adc45f41fe1610c6",
+      "manifestSha256": "dabfe9cda912714cdc654091ac8afe8d42fa03311ac477b1adc45f41fe1610c6",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/pytest.log",
+      "sourceSha256": "b8af90101147ab12f622939782ebd62797eb71b144ccc5b28d3a77593cf57021",
+      "acceptedSnapshotSha256": "b8af90101147ab12f622939782ebd62797eb71b144ccc5b28d3a77593cf57021",
+      "manifestSha256": "b8af90101147ab12f622939782ebd62797eb71b144ccc5b28d3a77593cf57021",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/ruff.log",
+      "sourceSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "acceptedSnapshotSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "manifestSha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/t044-backend-stdio.log",
+      "sourceSha256": "606276b358d4502c8e11fcfc36bae62ae8024bc34cf03e134daba072b89666c4",
+      "acceptedSnapshotSha256": "606276b358d4502c8e11fcfc36bae62ae8024bc34cf03e134daba072b89666c4",
+      "manifestSha256": "606276b358d4502c8e11fcfc36bae62ae8024bc34cf03e134daba072b89666c4",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/tsc.log",
+      "sourceSha256": "19f696f2661e94dc27615631e68dcd8d158f3faaed38425fc49e6d12703f1796",
+      "acceptedSnapshotSha256": "19f696f2661e94dc27615631e68dcd8d158f3faaed38425fc49e6d12703f1796",
+      "manifestSha256": "19f696f2661e94dc27615631e68dcd8d158f3faaed38425fc49e6d12703f1796",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/vite-build.log",
+      "sourceSha256": "f99af643afc78647f44ed3458bb0a63d2ef05c599ea73896ead78cd4c77f02ad",
+      "acceptedSnapshotSha256": "f99af643afc78647f44ed3458bb0a63d2ef05c599ea73896ead78cd4c77f02ad",
+      "manifestSha256": "f99af643afc78647f44ed3458bb0a63d2ef05c599ea73896ead78cd4c77f02ad",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/vitest-after-bug005.log",
+      "sourceSha256": "dfb5c2b2443bebc3310ca685f2c9879decfb955c9f8b5aeb2c54509d0908818e",
+      "acceptedSnapshotSha256": "dfb5c2b2443bebc3310ca685f2c9879decfb955c9f8b5aeb2c54509d0908818e",
+      "manifestSha256": "dfb5c2b2443bebc3310ca685f2c9879decfb955c9f8b5aeb2c54509d0908818e",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/logs/vitest-after-bug006.log",
+      "sourceSha256": "19c01e6ff264c62de8841ecc17cab86af66fb0e69dc922e0919755fbc3bafa88",
+      "acceptedSnapshotSha256": "19c01e6ff264c62de8841ecc17cab86af66fb0e69dc922e0919755fbc3bafa88",
+      "manifestSha256": "19c01e6ff264c62de8841ecc17cab86af66fb0e69dc922e0919755fbc3bafa88",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/scripts/archive_accepted_snapshot.py",
+      "sourceSha256": "e0ba543e8146943d885befc0ca506938c9a004bf95ae942dd354bbb4aca3a997",
+      "acceptedSnapshotSha256": "e0ba543e8146943d885befc0ca506938c9a004bf95ae942dd354bbb4aca3a997",
+      "manifestSha256": "e0ba543e8146943d885befc0ca506938c9a004bf95ae942dd354bbb4aca3a997",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/scripts/build_submission_snapshot.py",
+      "sourceSha256": "b83b38780c2f3c0948e4b1c528dc243b3800e20cdb578a14f2ee09934bcfa7a8",
+      "acceptedSnapshotSha256": "b83b38780c2f3c0948e4b1c528dc243b3800e20cdb578a14f2ee09934bcfa7a8",
+      "manifestSha256": "b83b38780c2f3c0948e4b1c528dc243b3800e20cdb578a14f2ee09934bcfa7a8",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/t043-main-link-report.json",
+      "sourceSha256": "f78d2d55b7d0df7b308acb77f37ca1227353b27fadfaf4cdfb5b200ee81605c1",
+      "acceptedSnapshotSha256": "f78d2d55b7d0df7b308acb77f37ca1227353b27fadfaf4cdfb5b200ee81605c1",
+      "manifestSha256": "f78d2d55b7d0df7b308acb77f37ca1227353b27fadfaf4cdfb5b200ee81605c1",
+      "matched": true
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-7-r1/t044-degradation-recovery-report.json",
+      "sourceSha256": "0b3cc7bf4481d815fa4851bff5f962aa58f5ccc68c73c68d0380c7eee480d8c2",
+      "acceptedSnapshotSha256": "0b3cc7bf4481d815fa4851bff5f962aa58f5ccc68c73c68d0380c7eee480d8c2",
+      "manifestSha256": "0b3cc7bf4481d815fa4851bff5f962aa58f5ccc68c73c68d0380c7eee480d8c2",
+      "matched": true
+    },
+    {
+      "path": "tests/contract/api_contract_check.py",
+      "sourceSha256": "69027a8dcfcfa154d250bdef506a2eb0658fea14bac0c0b96d822c60587c6820",
+      "acceptedSnapshotSha256": "69027a8dcfcfa154d250bdef506a2eb0658fea14bac0c0b96d822c60587c6820",
+      "manifestSha256": "69027a8dcfcfa154d250bdef506a2eb0658fea14bac0c0b96d822c60587c6820",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/cdpBrowser.cjs",
+      "sourceSha256": "a25944597ad5cb417c4cceca2e1a9f9825845e843b6e1d2056da5f09ea796a31",
+      "acceptedSnapshotSha256": "a25944597ad5cb417c4cceca2e1a9f9825845e843b6e1d2056da5f09ea796a31",
+      "manifestSha256": "a25944597ad5cb417c4cceca2e1a9f9825845e843b6e1d2056da5f09ea796a31",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/s6ExportHelpers.cjs",
+      "sourceSha256": "25e86ae2dd0330f6619bff6aac6a7d4a72a2ef0e802140409070fc30eebea55a",
+      "acceptedSnapshotSha256": "25e86ae2dd0330f6619bff6aac6a7d4a72a2ef0e802140409070fc30eebea55a",
+      "manifestSha256": "25e86ae2dd0330f6619bff6aac6a7d4a72a2ef0e802140409070fc30eebea55a",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/s6TestCommon.cjs",
+      "sourceSha256": "a4f50076f9f9fa91e20fb6ebd201632d8d937a950c57dd6cda33b1e6d2ec6aad",
+      "acceptedSnapshotSha256": "a4f50076f9f9fa91e20fb6ebd201632d8d937a950c57dd6cda33b1e6d2ec6aad",
+      "manifestSha256": "a4f50076f9f9fa91e20fb6ebd201632d8d937a950c57dd6cda33b1e6d2ec6aad",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/sysJointFixtureServer.py",
+      "sourceSha256": "736bf831d39cd7cb0baf767c49532d342b7029b7d7d3478c02ca9556f2645989",
+      "acceptedSnapshotSha256": "736bf831d39cd7cb0baf767c49532d342b7029b7d7d3478c02ca9556f2645989",
+      "manifestSha256": "736bf831d39cd7cb0baf767c49532d342b7029b7d7d3478c02ca9556f2645989",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/t043SystemMainLink.cjs",
+      "sourceSha256": "dc9b9535a33e0e951deff3e29ffbb2a9076a6438d45f59c0fc657fda0965fe2d",
+      "acceptedSnapshotSha256": "dc9b9535a33e0e951deff3e29ffbb2a9076a6438d45f59c0fc657fda0965fe2d",
+      "manifestSha256": "dc9b9535a33e0e951deff3e29ffbb2a9076a6438d45f59c0fc657fda0965fe2d",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/t044DegradationRecovery.cjs",
+      "sourceSha256": "b7d0978e89017c82f2eb9901ee42c1a7a6cfa8c750bdbc3bd4dcef6d06b6b5d5",
+      "acceptedSnapshotSha256": "b7d0978e89017c82f2eb9901ee42c1a7a6cfa8c750bdbc3bd4dcef6d06b6b5d5",
+      "manifestSha256": "b7d0978e89017c82f2eb9901ee42c1a7a6cfa8c750bdbc3bd4dcef6d06b6b5d5",
+      "matched": true
+    },
+    {
+      "path": "tests/e2e/verify_exported_files.py",
+      "sourceSha256": "ab15727b6187fe82e3084ef0b6b7b984ff8d501221dcd8c386e47ad846a6285c",
+      "acceptedSnapshotSha256": "ab15727b6187fe82e3084ef0b6b7b984ff8d501221dcd8c386e47ad846a6285c",
+      "manifestSha256": "ab15727b6187fe82e3084ef0b6b7b984ff8d501221dcd8c386e47ad846a6285c",
+      "matched": true
+    },
+    {
+      "path": "web/src/App.tsx",
+      "sourceSha256": "c2562bff6c892aa2b34cc6c2e66041d5a95b7261df556642619ecabaca36e14d",
+      "acceptedSnapshotSha256": "c2562bff6c892aa2b34cc6c2e66041d5a95b7261df556642619ecabaca36e14d",
+      "manifestSha256": "c2562bff6c892aa2b34cc6c2e66041d5a95b7261df556642619ecabaca36e14d",
+      "matched": true
+    },
+    {
+      "path": "web/src/core/pipeline/bug005SmartExclude.test.ts",
+      "sourceSha256": "61ab21fb72f8c1c486966e595707e0ac2499cee6ec814b6331adc58c78829879",
+      "acceptedSnapshotSha256": "61ab21fb72f8c1c486966e595707e0ac2499cee6ec814b6331adc58c78829879",
+      "manifestSha256": "61ab21fb72f8c1c486966e595707e0ac2499cee6ec814b6331adc58c78829879",
+      "matched": true
+    },
+    {
+      "path": "web/src/core/pipeline/step4Scope.ts",
+      "sourceSha256": "981ccc5212c85fe1b515879281386c7bcee31d508460497fdfc55aa44e74e45f",
+      "acceptedSnapshotSha256": "981ccc5212c85fe1b515879281386c7bcee31d508460497fdfc55aa44e74e45f",
+      "manifestSha256": "981ccc5212c85fe1b515879281386c7bcee31d508460497fdfc55aa44e74e45f",
+      "matched": true
+    },
+    {
+      "path": "web/src/core/pipeline/step6Exclude.ts",
+      "sourceSha256": "d9ca853d50a58703315bb198757939887e798095d19725ee73e2b257638fd171",
+      "acceptedSnapshotSha256": "d9ca853d50a58703315bb198757939887e798095d19725ee73e2b257638fd171",
+      "manifestSha256": "d9ca853d50a58703315bb198757939887e798095d19725ee73e2b257638fd171",
+      "matched": true
+    },
+    {
+      "path": "web/src/views/bug006AppPointSync.test.tsx",
+      "sourceSha256": "3890ebd4222a2195a6acb12734d32e1df079a078bf72d7707d78032c398c3bf0",
+      "acceptedSnapshotSha256": "3890ebd4222a2195a6acb12734d32e1df079a078bf72d7707d78032c398c3bf0",
+      "manifestSha256": "3890ebd4222a2195a6acb12734d32e1df079a078bf72d7707d78032c398c3bf0",
+      "matched": true
+    }
+  ]
+}

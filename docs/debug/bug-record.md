@@ -1,5 +1,75 @@
 # Bug 原始记录
 
+## [Bug-006] 生产入口 App.tsx 以渲染期 ref 作 getState 导致点选/撤销/重置按上一次 settings 重算不生效
+
+- **ID**：Bug-006
+- **日期**：2026-12-26
+- **发生阶段/切片**：步骤 7 系统联调（`T-043` 点选正文+点选排除+恢复三件套真实 Chrome 跨模块联调发现，归属 `App.tsx` 状态装配与 `sessionController` 即时重算衔接）
+- **严重程度**：High（P0-10 核心人工纠偏在真实入口首次操作普遍失效：点选正文锁定后右栏不按容器裁剪、点选排除后右栏不去除被排除块、撤销/重置后右栏不恢复，仅选择器设置字段变化与界面徽标/chips 变化，出现“栈里有规则但正文没排除”的状态与结果错位）
+- **关联任务/变更**：`T-043`（联调发现并按纯实现缺陷在联调范围最小修复）；根因涉及 `App.tsx` 装配方式，不修改已验收冻结 PRD/API 契约字段或 `sessionReducer` 状态语义，无 CHG
+- **影响对象/影响范围**：生产真实入口 `<App />`（`5180` 开发与 `18080` 同源构建产物）下所有立即触发本地重算的点选会话动作（`requestPointCommit` 点选正文锁定/点选排除、`undoPointExclude` 撤销上次、`removePointExcludeAt` chip 删除与红标恢复、`resetPointAll` 全部重置、`unlockSelection` 徽标解锁）。走 300ms 防抖的 `updateSettings`（三档切换、手输 CSS 输入）因防抖窗口大于 React 重渲染耗时通常不受影响。
+- **现象**：在隔离 Chrome 中对真实入口执行「开启点选 → 点选正文锁定 `#main-article` → 切点选排除点击框内块」，`state.settings.includeSelector` 与 `state.settings.pickedExcludeStack` 已正确更新、锁定徽标与 chips 已显示，但右栏 Markdown（`state.result.markdown` 与编辑器文本）仍保留被排除的推广块，`convertedSourceHtml` 也未按新栈剔除，`removedRegions` 无对应 `manual` 项；连续操作时每次重算使用的都是「上一次」的选择器/排除栈，出现滞后一拍的效果。
+- **复现步骤**：
+  1. 隔离 Chrome 打开 `http://127.0.0.1:5180` 或 `http://127.0.0.1:18080`，抓取一篇 `<article id="main-article">` 内含可见残留块（`id` 非噪声词根、正文长度充足）的文章。
+  2. 点「点选」开启点选，点选正文锁定 `#main-article`（`includeSelector` 变为 `#main-article`），切「点选排除」点击框内残留块（`pickedExcludeStack` 变为非空），等待本地重算完成。
+  3. 观察右栏 Markdown：仍包含刚被点选排除块的文本；再点「撤销上次」或「全部重置」，`settings` 已清空但右栏 Markdown 未恢复。
+  4. 最小自动化复现：挂载真实 `<App />`（`useReducer` + `stateRef` + `getState: () => stateRef.current`），调用 `await controller.requestPointCommit({ includeSelector: '#main-post' })` 并检查传给 `convertSourceDocument` 的 `settings.includeSelector`。
+- **根因**：`App.tsx` 中 `const [state, dispatch] = useReducer(sessionReducer, ...)`，控制器以 `getState: () => stateRef.current` 读取状态，而 `stateRef.current = state` 只在 React 组件渲染期间赋值。`sessionController` 的所有立即点选动作实现均为同步执行 `dispatch(action)` 后紧接着 `await afterPointActionIfApplied()` → 立即 `runRecomputeNow()` → `const s = getState()` 构造 `settingsSnapshot`：此时 React 尚未重渲染，`stateRef.current` 仍是 **dispatch 之前**的旧状态快照，因此流水线以旧 `includeSelector`/`pickedExcludeStack` 完成重算并经 `recomputeCompleted` 正常落库，无任何报错或警告。既有单元测试均使用「同步可变闭包 `let s` 立即更新」的 mock store 注入 `dispatch`/`getState`，从未模拟 React `useReducer` 的延迟渲染语义，导致漏检。
+- **解决方式**：在 `App.tsx` 中为控制器与挂载 effect 提供同步镜像 `dispatch` 包装：内部保留 `baseDispatch`（React `useReducer` 派发函数），包装 `dispatch(action)` 先执行 `stateRef.current = sessionReducer(stateRef.current, action)` 同步推进 `stateRef` 镜像，再调用 `baseDispatch(action)` 派发 React 状态更新；`getState: () => stateRef.current` 因此在同一同步 tick 内即可读到刚派发生效的最新 `SessionState`。`sessionReducer` 已核实为纯函数（无 `Date.now`/`Math.random`/`crypto` 等非确定性调用），同一前置状态与同一 action 分别计算出的 React state 与 ref 镜像完全一致；挂载 `prefsLoaded` 也走同一包装 `dispatch` 保证镜像同步。不改动 `sessionReducer` 任何业务分支、不改 `sessionController` 接口签名。
+- **修复产物/版本**：`web/src/App.tsx`（生产代码，2 处最小修改）；新增 `web/src/views/bug006AppPointSync.test.tsx`（真实 `<App />` 集成测试）；纳入当前工作区步骤 7 联调修复候选（未执行 Git 提交）。
+- **验证证据**：
+  - 测试先行失败复现：`docs/test/evidence/M1/M1-7-r1/logs/bug006-repro-fail.log`（未修复代码真实 `<App />` 挂载后执行 `requestPointCommit({ includeSelector: '#main-post' })`，传给 `convertSourceDocument` 的 `settings.includeSelector` 实测为 `''` 而非 `'#main-post'`，断言失败 exit 1）。
+  - 修复后同测试转绿：`docs/test/evidence/M1/M1-7-r1/logs/bug006-repro-pass.log`（锁定 `#main-post`、排除 `#promo-in`、撤销恢复、再排除后 `resetPointAll` 清空解锁四步控制器实参 `settings` 与 CodeMirror 实际文本均即时一致，1/1 通过 exit 0）。
+  - 全量前端 Vitest：`docs/test/evidence/M1/M1-7-r1/logs/vitest-after-bug006.log`（**194/194 通过、28 文件**，exit 0，原 188 项无回归）；`tsc`/`eslint`/`vite build` 全 exit 0。
+  - 真实 Chrome 跨模块联调：T-043 点选正文/排除/撤销/chip/红标/重置保留手输 CSS/Esc 退出全链路在 `5180` 与 `18080` 通过（报告 `docs/test/evidence/M1/M1-7-r1/t043-main-link-report.json`，`row2` 两组 `pass=true`）。
+- **受影响阶段重验**：按 `STEP-7.md`「纯实现缺陷在当前联调范围按 Bug 分级记录修复；修复后重跑受影响链路」在步骤 7 `T-043` 内闭环，步骤 5C 历史已验收阶段与快照保持不动；相关全量 Vitest/tsc/eslint 与 T-043 主链路 E2E 已重跑通过。
+- **关联 Bug**：无
+- **状态**：已解决
+
+### 时间线
+
+- 2026-12-26 00:25～00:33（UTC+8）：`T-043` Row 2/Row 4 出现「排除栈与 chips 已变、右栏正文未排除」现象；通过纯引擎直调对照（引擎结果正常剔除）与 `querySelectorAll`/`DOMParser` 跨 realm 插桩确认 Step 6 未收到新栈，沿 `runRecomputeNow` → `getState` 追溯到 `App.tsx` `stateRef.current` 渲染期更新滞后于同步 `dispatch`。
+- 2026-12-26 00:37～00:38（UTC+8）：登记 `Bug-006`，编写真实 `<App />` 测试先行跑出 `includeSelector` 实测 `''` 失败（`bug006-repro-fail.log`）→ 在 `App.tsx` 加同步镜像 `dispatch` 后 1/1 转绿，全量 Vitest 194/194 通过并重新构建 `web/dist`，T-043 真实浏览器 Row 2 联调通过，`Bug-006` 更新为 `已解决`。
+
+---
+
+## [Bug-005] smart 默认模式下手输 CSS 与非 #id 点选排除被 Readability 属性/结构改写屏蔽而静默失效
+
+- **ID**：Bug-005
+- **日期**：2026-12-26
+- **发生阶段/切片**：步骤 7 系统联调（`T-043` 点选与手输 CSS 联动验证发现，归属流水线 Step 4 `smart` 范围提取与 Step 6 排除规则执行模块 `step4Scope.ts` / `step6Exclude.ts`）
+- **严重程度**：High（默认 `smart` 模式下用户明确配置的 `.类名` 手输 CSS 忽略规则和非 `#id` 的点选排除选择器在转换结果中不生效、正文仍输出被排除内容，且不产生 `manual`/`manual-css` 移除记录导致左栏红斜纹/手动 CSS 忽略标记缺失）
+- **关联任务/变更**：`T-043`（纯实现缺陷在联调范围最小修复，不改冻结 PRD、不改 `api-contract.md`、不改 `ConversionSettings`/`removedRegions` 字段），无 CHG
+- **影响对象/影响范围**：非锁定的 `smart`（智能正文，默认模式）路径下所有通过 `class`、带 `div` 标签路径或非 `#id` 复合选择器指定的 `customCssSelectors` 与 `pickedExcludeStack` 规则（含 Readability 将 `<div>` 重写为无类 `<p>` 或剥除 `class` 的所有目标块）。`denoised-full`、`raw-full` 及 `includeSelector` 锁定的路径原逻辑在 `workDoc` 原生子树上匹配，不受影响。
+- **现象**：
+  - 在 `smart` 模式输入框输入手输 CSS 忽略规则 `.css-hide-block`（目标块确在 `convertedSourceHtml` 中），`settings.customCssSelectors` 已更新且本地重算已执行（`computeSeq` 递增），但 Markdown 仍包含该块文字、`removedRegions` 中 `manual-css` 记录为 0 条，左栏也无「手动 CSS 忽略」标记。
+  - 未锁定时点选排除一个无 `id` 的残留块（生成选择器如 `.promo-inner-box` 或类路径），排除栈 `pickedExcludeStack` 已追加该规则，右栏 Markdown 却仍保留被排除内容。
+  - 对照实验：同一选择器 `#id` 在 `smart` 下可命中；`.class` 选择器在 `denoised-full`/`raw-full` 下可正常移除并记录 `manual-css`。
+- **复现步骤**：
+  1. 构造正文页：`<article><h1>标题</h1><p>长正文段落...</p><section class="css-hide-block"><p>需剔除内容...</p></section><p>长正文段落2...</p></article>`。
+  2. 以 `contentMode: 'smart'`、`customCssSelectors: ['.css-hide-block']` 调用 `convertSourceDocument` / `runPipeline`（非锁定）。
+  3. 观察 `convertedSourceHtml`：`<section>` 仍在且 `class="css-hide-block"` 已消失，文本未被移除；`removedRegions` 无 `manual-css` 项。同样传入 `pickedExcludeStack: ['.promo-inner-box']` 时目标 `<div>` 被 Readability 改写为 `<p>`，`pickedExcludeStack` 选择器同样无法命中。
+- **根因**：`smart` 模式 Step 4 `trySmartMode` 使用 `@mozilla/readability`（`0.6.0`）提取正文并 `importNode` 到新建的 `wrapper` 作为 `ctx.scopeRoot`：Readability 在 `_clean` 中按 `classesToPreserve` 白名单剥除普通元素的 `class` 属性（`Readability.js:418-427`），并将部分仅含内联内容的 `<div>` 重写为 `<p>` 或解包容器，使原 DOM 的类名、标签路径丢失。而 Step 6 `runStep6Exclude`（`step6Exclude.ts`）只对 Readability 重建后的 `ctx.scopeRoot` 执行 `root.querySelectorAll(rule)` 匹配字符串选择器（插桩实测 `root.querySelectorAll('.manual-hide-me')` 返回 `count: 0`），导致所有非 `#id` 选择器静默命中 0 个节点，`removeWithRecord` 从未调用。PRD Step 6 与 P0-10 要求手输 CSS 与点选排除选择器在转换源内部子节点命中即移除并记录原因，该实现对 Readability DOM 改写后的节点直接做原选择器匹配未考虑属性丢失，属实现层对上游库行为假设偏差的纯实现缺陷。
+- **解决方式**：
+  1. `step6Exclude.ts`：内部 `applySelectorRules` 增加可选 `rootOverride` 参数（默认仍为 `ctx.scopeRoot`，原 `runStep6Exclude` 行为完全不变）；新增导出 `runSmartPreReadabilityExclude(ctx)`，在 `workDoc.body`（保留完整 `class`/`id`/标签结构与 `data-w2m-uid`）子树上复用**同一** `applySelectorRules` 函数执行 `pickedExcludeStack`（`manual`）与 `customCssSelectors`（`manual-css`）去重后的规则——保留 `body` 根保护（`el !== body && root.contains(el)`）、`EXCLUDE_ROOT_SKIPPED` 根跳过警告、`INVALID_SELECTOR` 单规则异常隔离跳过及精确 `reasonLabel`/`excludeSelector` 记录。
+  2. `step4Scope.ts`：在 `runStep4Scope` 非锁定 `smart` 分支调用 `trySmartMode` 之前调用 `runSmartPreReadabilityExclude(ctx)`。被排除节点在 Readability 提取前已从 `workDoc` 移除，故既不进入 `wrapper`/`convertedSourceHtml`/Markdown，又携带原 `data-w2m-uid` 进入 `ctx.removedItems` 与 `removedRegions`（`finalizeRemovedRegions` 按 `record.uid` 聚合且 `manual`/`manual-css` 优先级高于范围裁减类），左栏预览按 `uid` 精准叠加红色「已排除」与浅灰蓝「手动 CSS 忽略」标记；Step 6 常规调用保留作幂等兜底（已移除节点不会重复命中）。锁定、`denoised-full`、`raw-full` 路径完全不改。
+- **修复产物/版本**：`web/src/core/pipeline/step6Exclude.ts`、`web/src/core/pipeline/step4Scope.ts`（生产代码）；新增 `web/src/core/pipeline/bug005SmartExclude.test.ts`（5 个用例）；纳入当前工作区步骤 7 联调修复候选（未执行 Git 提交）。
+- **验证证据**：
+  - 测试先行失败复现：`docs/test/evidence/M1/M1-7-r1/logs/bug005-repro-fail.log`（未修复代码 5 项用例 **4 项失败** exit 1：类选择器手输 CSS 未移除且无 `manual-css` 记录、非 id 点选排除未移除、非锁定 `body` 根选择器未产 `EXCLUDE_ROOT_SKIPPED`、非法选择器同批合法规则未生效；锁定根保护基线用例通过）。
+  - 修复后同测试转绿：`docs/test/evidence/M1/M1-7-r1/logs/bug005-repro-pass.log`（**5/5 通过** exit 0）。
+  - 全量前端 Vitest：`docs/test/evidence/M1/M1-7-r1/logs/vitest-after-bug005.log`（Bug-005 修复时 **193/193** 通过；叠加 Bug-006 后最新 **194/194** 通过）；`tsc`/`eslint`/`vite build` 全 exit 0；后端 `ruff`/`mypy`/`pytest` 全 exit 0。
+  - 真实 Chrome 跨模块联调：T-043 双入口点选正文/点选排除/三色红标/浅灰说明/恢复三件套/手输 CSS 保留与文件导入后点选复用全部通过（`docs/test/evidence/M1/M1-7-r1/t043-main-link-report.json`）。
+- **受影响阶段重验**：按 `STEP-7.md`「纯实现缺陷在当前联调范围按 Bug 分级记录修复」在步骤 7 `T-043` 内闭环；已验收的 5C/5D/6 历史阶段结论与快照未回退未改动；受影响流水线单测、全量前端测试与 T-043 真实链路重跑全部通过。
+- **关联 Bug**：无
+- **状态**：已解决
+
+### 时间线
+
+- 2026-12-26 00:20～00:27（UTC+8）：`T-043` 首轮实测发现 `customCssSelectors` 已写入 `settings` 且重算已跑，但 `convertedSourceHtml` 仍含目标块；通过直接调用 `convertSourceDocument` 三档对照与 iframe realm `querySelectorAll` 插桩，定位为 Readability 剥除 `class`/改写标签导致 `scopeRoot.querySelectorAll` 0 命中。
+- 2026-12-26 00:30～00:31（UTC+8）：登记 `Bug-005`，编写 `bug005SmartExclude.test.ts` 测试先行跑出 4/5 失败（`bug005-repro-fail.log`）→ 在 `step6Exclude.ts`/`step4Scope.ts` 实施共享函数预排除最小修复后 5/5 转绿、全量 Vitest 193/193 通过；随 `Bug-006` 一并重新构建并在 T-043 真实 Chrome 全链路复测通过，`Bug-005` 更新为 `已解决`。
+
+---
+
 ## [Bug-004] 含 JS 入场占位隐藏（内联 visibility:hidden / opacity:0）的正文容器在静态抓取后被误判不可见丢弃，转换与网页预览仅剩标题几字
 
 - **ID**：Bug-004

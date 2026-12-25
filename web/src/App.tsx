@@ -1,6 +1,7 @@
 import { Component, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { sessionReducer, createInitialSessionState } from './state/sessionReducer';
+import type { SessionAction } from './state/sessionReducer';
 import { createSessionController } from './state/sessionController';
 import type { SessionController, UiFocusHint } from './state/sessionController';
 import { loadPrefs, markPrefsResetNoticeShown } from './state/prefs';
@@ -92,9 +93,14 @@ class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryStat
 }
 
 export function App() {
-  const [state, dispatch] = useReducer(sessionReducer, undefined, () => createInitialSessionState());
+  const [state, baseDispatch] = useReducer(sessionReducer, undefined, () => createInitialSessionState());
   const stateRef = useRef(state);
   stateRef.current = state;
+  // Bug-006：控制器在 dispatch 后同一同步 tick 内立即 getState() 触发重算，须同步推进镜像 ref 供 getState 读取（sessionReducer 为纯函数）
+  const dispatch = useCallback((action: SessionAction) => {
+    stateRef.current = sessionReducer(stateRef.current, action);
+    baseDispatch(action);
+  }, []);
 
   const [resetNotice, setResetNotice] = useState<string | null>(null);
 
@@ -120,7 +126,7 @@ export function App() {
     return () => {
       controller.dispose();
     };
-  }, [controller]);
+  }, [controller, dispatch]);
 
   useEffect(() => {
     if (!resetNotice) return;

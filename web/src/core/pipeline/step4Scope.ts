@@ -5,6 +5,7 @@ import type { PipelineContext, PipelineDeps } from './types';
 import { makeQualityWarning, pushWarningUnique } from './types';
 import { tryNormalizeHttpUrl } from './step0Base';
 import { normalizeWsStrip } from './step3CodeFold';
+import { runSmartPreReadabilityExclude } from './step6Exclude';
 
 function escapeCssIdent(value: string): string {
   const cssObj = (globalThis as { CSS?: { escape?: (s: string) => string } }).CSS;
@@ -282,6 +283,9 @@ export function runStep4Scope(ctx: PipelineContext, deps: PipelineDeps): void {
     ctx.scopeMatched = true;
     return;
   }
+
+  // Bug-005：Readability 会清洗普通元素 class 并改写标签，非锁定 smart 先对 workDoc.body 子树执行手输/点选排除
+  runSmartPreReadabilityExclude(ctx);
 
   // smart 模式：Readability 提取，无效则回退 denoised-full 并给 SMART_FALLBACK。
   const extracted = trySmartMode(ctx, deps);
