@@ -4,7 +4,7 @@
 
 - **里程碑**：M1
 - **阶段**：5C
-- **本轮基线**：无（首轮开发；前置已验收基线为冻结 PRD v0.7 与技术架构/契约 v1.1，不含旧版本交付 CHG）
+- **本轮基线**：无（首轮开发；前置已验收基线为冻结 PRD v0.7、技术架构 `v1.1` 与 API 契约 `v1.2`（第 1～5 节与数据字典承 `v1.1` 零改动，第 6 节随 `M1-5B-r2` 生效），不含旧版本交付 CHG）
 - **进度入口**：[project-progress.md](../../project-progress.md)
 - **项目拓扑**：分离式
 
@@ -661,7 +661,7 @@
 | 验收内容与依据 | 必验或阶段反馈 | 前置条件与验证步骤 | 预期结果 | 工具或确认人 | 实际结果与判定 | 证据或补证动作 |
 |---|---|---|---|---|---|---|
 |默认 GFM/删除线/任务列表/代码围栏与参数开关行为正确（P0-4 用例 1、3、5、6）|必验（L1 技术）|运行 `factory.test.ts` 全部用例（`tsc` 与 `vitest run`）|默认输出含 GFM 管道表、`~~...~~`、匹配 `/^-\s+\[[ xX]\]/m` 任务项和带 `python` 语言标签的三反引号围栏；`headingStyle`/`linkStyle` 等参数变更输出随之改变；`tables=false` 零表格输出；竖线代码不被转义；`$E=mc^2$` 与单元格反斜杠竖线转义正确|Agent（Vitest）| 已通过（L1 技术）：factory.test.ts 11 个用例全部通过（全项目累计 68/68），tsc --noEmit 与 eslint . 均 exit 0。默认输出 GFM 管道表、~~双波浪~~（del/s/strike 三标签）、匹配 /^-\s+\[[ xX]\]/m 的 [x]/[ ] 任务项与 ```python 围栏；headingStyle(atx/setext)、bulletListMarker(-/*/+) 、emDelimiter、strongDelimiter、linkStyle(linked/referenced full/shortcut)、hr 参数改变输出随之改变；tables=false 输出无管道表也无 <table> 且重开恢复；Python 竖线代码在 fenced 下原样保留、indented 每行 4 空格不带语言、含三反引号自动用四反引号围栏、非法语言标签过滤；$E=mc^2$ 与 $$a^2 + b^2$$ 正确、关闭 keepMathLatex 按降级文本输出；单元格块级换行折叠 <br>、奇偶反斜杠单层转义使 DOM 回读文本与原网页逐字一致；keepImages=false 无 ![，removeEmptyLinks=true 去空/# 链接保留文字且不误伤含图 <a> 与正常锚点 | [t013-verification.json](../../../test/evidence/M1/M1-5C-r1/t013-verification.json)、[t013-vitest.log](../../../test/evidence/M1/M1-5C-r1/t013-vitest.log)、[t013-tsc.log](../../../test/evidence/M1/M1-5C-r1/t013-tsc.log)、[t013-eslint.log](../../../test/evidence/M1/M1-5C-r1/t013-eslint.log) |
-|复杂表格互斥 HTML 回退与 `tables`/`tableSafety` 优先级正确（I2 规则）|必验（L1 技术）|用独立 `markdown-it({html:true})`（不调用应用渲染模块）回读含普通表、含 `<pre>` 表、`colspan` 表与无 `<th>` 表的混合输入输出|普通表 GFM 回读行列矩阵正确；复杂表 `<pre>` 内代码逐字相等无被 `<br>` 压扁；无 `<th>` 表保留 HTML `<table>` 可回读；代码块内 `![](...)` 或竖线不受规则污染|Agent（Vitest 独立回读断言）| 已通过（L1 技术）：用独立 markdown-it({ html: true, linkify: true }) 回读（未调用应用渲染模块）验证：普通文本表含空白文本节点首格仍带 | 前缀、align left/center/right 分隔符 :--/:-:/ --: 正确、DOM 行列矩阵完全一致；含 <pre> 表、colspan、rowspan 与嵌套表输出 HTML <table> 回读后行列与原结构完整，其中含空行的 <pre> 代码回读后 textContent 逐字相等且 table 内无 <p> 插入（修复了 markdown-it html_block type 6 被 <table> 内空行截断的真实缺陷，详见 t013-notes.json）；无 <th> 表落入 GFM keep 回退输出 HTML <table> 可回读；tableSafety=false 普通表回落 GFM 原生行为；代码块内竖线与图片语法不受表格规则污染 | [t013-verification.json](../../../test/evidence/M1/M1-5C-r1/t013-verification.json)、[t013-vitest.log](../../../test/evidence/M1/M1-5C-r1/t013-vitest.log)、[t013-notes.json](../../../test/evidence/M1/M1-5C-r1/t013-notes.json) |
+|复杂表格互斥 HTML 回退与 `tables`/`tableSafety` 优先级正确（I2 规则）|必验（L1 技术）|用独立 `markdown-it({html:true})`（不调用应用渲染模块）回读含普通表、含 `<pre>` 表、`colspan` 表与无 `<th>` 表的混合输入输出|普通表 GFM 回读行列矩阵正确；复杂表 `<pre>` 内代码逐字相等无被 `<br>` 压扁；无 `<th>` 表保留 HTML `<table>` 可回读；代码块内 `![](...)` 或竖线不受规则污染|Agent（Vitest 独立回读断言）| 已通过（L1 技术）：用独立 markdown-it({ html: true, linkify: true }) 回读（未调用应用渲染模块）验证：普通文本表含空白文本节点首格仍带 \| 前缀、align left/center/right 分隔符 :--/:-:/ --: 正确、DOM 行列矩阵完全一致；含 <pre> 表、colspan、rowspan 与嵌套表输出 HTML <table> 回读后行列与原结构完整，其中含空行的 <pre> 代码回读后 textContent 逐字相等且 table 内无 <p> 插入（修复了 markdown-it html_block type 6 被 <table> 内空行截断的真实缺陷，详见 t013-notes.json）；无 <th> 表落入 GFM keep 回退输出 HTML <table> 可回读；tableSafety=false 普通表回落 GFM 原生行为；代码块内竖线与图片语法不受表格规则污染 | [t013-verification.json](../../../test/evidence/M1/M1-5C-r1/t013-verification.json)、[t013-vitest.log](../../../test/evidence/M1/M1-5C-r1/t013-vitest.log)、[t013-notes.json](../../../test/evidence/M1/M1-5C-r1/t013-notes.json) |
 |多次实例化无规则污染且模块依赖单向|必验（L1 技术）|先用 `tables=false, strikethrough=false` 实例转换，再用默认实例转换同一 HTML；`rg` 扫描 `core/turndown/` import 路径|后一次转换不受前一次关闭开关影响（输出完整表格和双波浪删除线）；`core/turndown/` 无 `pipeline`、`export` 或 `react` import|Agent（Vitest + 静态扫描脚本）| 已通过（L1 技术）：先用 tables=false/strikethrough=false/keepImages=false 实例转换再用默认实例与工厂实例交叉转换，后一次完整输出管道表、~~双波浪~~ 与图片无规则污染；静态扫描 4 个生产文件（剥离注释）无 pipeline、export、react、markdown-it、jsdom import，factory.ts 仅导入 tables 与 taskListItems（无 gfm 总包与原生 strikethrough）。待验证线索 linkStyle=referenced + 含链接复杂表单测通过：引用定义全部位于 </table> 之后，渲染 HTML 无定义文本泄漏、表内外链接 href 回读全部正确 | [t013-verification.json](../../../test/evidence/M1/M1-5C-r1/t013-verification.json)、[t013-vitest.log](../../../test/evidence/M1/M1-5C-r1/t013-vitest.log)、[t013-tsc.log](../../../test/evidence/M1/M1-5C-r1/t013-tsc.log)、[t013-eslint.log](../../../test/evidence/M1/M1-5C-r1/t013-eslint.log)、[t013-notes.json](../../../test/evidence/M1/M1-5C-r1/t013-notes.json) |
 
 - **验证步骤**：本任务测试环境默认 `node`（Turndown 自带浏览器/Node 根节点处理，输入字符串 HTML）或在需要 `window` 时用 jsdom 测试环境，不修改生产包依赖。
@@ -1908,9 +1908,11 @@
 
 > 阶段完成时只记录实际产出与偏差；任务状态和阶段验收结论统一写入 [project-progress.md](../../project-progress.md)。
 
-- **实际产出**：未执行（当前为步骤 4 任务拆解与开发计划阶段，本阶段尚未启动实施）
-- **方案偏差**：无（尚未执行）
-- **外溢发现**：无（步骤 4 计划阶段未开展本阶段业务实施）
-- **遗留项**：无
-- **验收摘要**：未提交（本阶段尚未进入实施；正式提交验收时按 `22-stage-gates.md` 第九节在本节追加当次验收摘要并关联进度文件中的稳定提交锚点，不覆盖历史修订摘要）
-- **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、开发环境 [dev-info.md](../../../info/dev/dev-info.md)、进度 [project-progress.md](../../project-progress.md)；当前无 CHG 或 Bug
+> 阶段进行中说明（2026-12-25 进度巡检据实回填，非整阶段完成提交；任务状态与阶段验收结论唯一以 [project-progress.md](../../project-progress.md) 为准）：
+
+- **实际产出**：阶段进行中，已完成的前段范围产出包括：`web/` 工程底座与精确锁文件（`T-007`）、`web/src/types/`、`core/constants.ts` 与 `core/samples/`（`T-008`）、`core/domHost.ts`/`styleProbe.ts` 与 `core/pipeline/` Step 0–8（`T-009`～`T-012`）、`core/turndown/`（`T-013`）、`core/render/`（`T-014`）、`core/metadata/` 与 `core/images/`（`T-015`）、`core/engine.ts`（`T-016`）、`web/src/api/` 协议层与 http/mock 双适配器（`T-017`）、`web/src/state/` reducer/prefs/controller（`T-018`/`T-019`）、`components/compare/` 基础三面板与懒加载 `CodeEditor`（`T-020`）、`UrlInputPanel`/`HealthBadge`/`AlertStack`/`WorkbenchPage` 最小壳（`T-021`），并配合完成 `T-026` 早期真实链路验证（证据目录 `docs/test/evidence/M1/url-slice-early-check/`）。各任务逐行验证结果已回填上方对应「验证与验收」表；此处仅索引已交付文件范围，不维护任务状态。
+- **方案偏差**：窗口内各任务相对初稿的实现细节调整已在对应任务验证记录如实登记（典型如：`T-014` 提前落地共享文件 `core/metadata/frontmatter.ts` 供渲染剥离出处块；`T-021` 最小壳默认注入真实 `httpAdapter` 并含简洁粘贴入口以支撑早期真实链路；`T-012`/`T-016` 按实测补充内部 `sourceHtmlWithUids` 与图片 `originalUrl` 回退字段）。上述调整均未改变契约 `ConversionResult` 9 字段与已冻结数据字典，整阶段方案尚未收口。
+- **外溢发现**：窗口内及 `T-026` 联跑发现的产品缺陷已在授权范围内修复并补单测回归（见 `T-012`、`T-019`、`T-020` 验证记录及 `STEP-5D.md` `T-026` 验证表第 3 行），无未闭环的超范围功能扩张，未新建 CHG 或正式 Bug 编号。
+- **遗留项**：5C 剩余 `T-027`～`T-032`（导出核心、完整输入/工具栏/抽屉、导出与警告弹窗、三色覆盖层、点选器、漏斗条与完整组装门控）尚未实施。当前按用户授权停在 URL 开发窗口终点，启动剩余任务与 5C 整阶段验收均须用户明确决定。
+- **验收摘要**：未提交（5C 整阶段验收尚未提交；`T-007`～`T-021` 完成与 `T-026` 开发期检查点均属阶段内进展而非阶段验收。正式提交验收时按 `22-stage-gates.md` 第九节在本节追加当次验收摘要并关联进度文件稳定锚点，不覆盖历史修订摘要）
+- **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、开发环境 [dev-info.md](../../../info/dev/dev-info.md)、进度 [project-progress.md](../../project-progress.md)；当前无 CHG 或正式 Bug 编号记录（窗口内缺陷修复留痕见各任务验证记录）

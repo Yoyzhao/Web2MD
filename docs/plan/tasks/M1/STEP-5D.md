@@ -4,7 +4,7 @@
 
 - **里程碑**：M1
 - **阶段**：5D
-- **本轮基线**：无（首轮开发；前置已验收基线为冻结 PRD v0.7 与技术架构/契约 v1.1，不含旧版本交付 CHG）
+- **本轮基线**：无（首轮开发；前置已验收基线为冻结 PRD v0.7、技术架构 `v1.1` 与 API 契约 `v1.2`（第 1～5 节与数据字典承 `v1.1` 零改动，第 6 节随 `M1-5B-r2` 生效），不含旧版本交付 CHG）
 - **进度入口**：[project-progress.md](../../project-progress.md)
 - **项目拓扑**：分离式
 
@@ -1093,9 +1093,11 @@
 
 > 阶段完成时只记录实际产出与偏差；任务状态和阶段验收结论统一写入 [project-progress.md](../../project-progress.md)。
 
-- **实际产出**：未执行（当前为步骤 4 任务拆解与开发计划阶段，本阶段尚未启动实施）
-- **方案偏差**：无（尚未执行）
-- **外溢发现**：无（步骤 4 计划阶段未开展本阶段业务实施）
-- **遗留项**：无
-- **验收摘要**：未提交（本阶段尚未进入实施；正式提交验收时按 `22-stage-gates.md` 第九节在本节追加当次验收摘要并关联进度文件中的稳定提交锚点，不覆盖历史修订摘要）
-- **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、开发环境 [dev-info.md](../../../info/dev/dev-info.md)、进度 [project-progress.md](../../project-progress.md)；当前无 CHG 或 Bug
+> 阶段进行中说明（2026-12-25 进度巡检据实回填，非整阶段完成提交；任务状态与阶段验收结论唯一以 [project-progress.md](../../project-progress.md) 为准）：
+
+- **实际产出**：阶段进行中，URL 段范围产出已落地：`server/pyproject.toml` 与 `server/uv.lock` 工程底座及 Ruff/mypy/pytest 门禁（`T-022`）、`core/config.py`/`constants.py`/`logging.py`、`domain/errors.py` 与 `schemas/` 全部 DTO（`T-023`）、`domain/url_guard.py`/`ip_policy.py` 与固定 IP 出站传输 `services/pinned_http.py`（`T-024`）、`domain/charset_sniff.py`、`services/fetch_service.py`、`api/` 的 `errors.py`/`health.py`/`fetch.py`/`router.py` 与最小装配 `app/main.py`（`T-025`），以及 `T-026` URL 主链路早期真实链路验证证据包 `docs/test/evidence/M1/url-slice-early-check/`。各任务逐行验证结果已回填上方对应「验证与验收」表；此处仅索引已交付范围，不维护任务状态。
+- **方案偏差**：窗口内各任务实现细节偏差已在对应任务验证记录如实登记（如 `T-024` 首跑实测修复 httpx `InvalidURL` 边界并留存日志；`main.py` 按任务卡先建仅含 `/health`、`/fetch`、CORS 与安全头的最小装配，`app.state.temp_store` 暂置 `None`，SPA 托管与 lifespan 留待 `T-038`）。未改变 `api-contract.md` 已冻结字段与错误码体系，整阶段方案尚未收口。
+- **外溢发现**：`T-026` 真实链路验证中后端侧配合验证了内网拦截、PDF/403、重定向 SSRF、编码强制/回退与慢请求取消边界；前端侧暴露的 3 处缺陷已在窗口授权内修复并回归（详见 `T-026` 验证表第 3 行），未新建 CHG 或正式 Bug 编号。
+- **遗留项**：5D 剩余 `T-033`～`T-039`（`TempStore`、ZIP/MHTML 规则与解析接口、图片魔数/SVG 与下载接口、API-5/SPA 托管/`main.py` 总装、`.env.example` 与 5D 收口门控）尚未实施。按既定计划须待 5C 剩余任务完成且 5C 整阶段验收获用户通过后再启动，当前未获授权。
+- **验收摘要**：未提交（5D 整阶段验收尚未提交；`T-022`～`T-026` 完成与窗口成果 Git 提交 `b0f3d4a` 属开发窗口检查点，非阶段验收提交。正式提交验收时按 `22-stage-gates.md` 第九节在本节追加当次验收摘要并关联进度文件稳定锚点，不覆盖历史修订摘要）
+- **关联记录**：PRD [prd.md](../../../prd/prd.md)、技术架构 [tech-arch.md](../../../tech/tech-arch.md)、API 契约 [api-contract.md](../../../tech/api-contract.md)、开发环境 [dev-info.md](../../../info/dev/dev-info.md)、进度 [project-progress.md](../../project-progress.md)；当前无 CHG 或正式 Bug 编号记录（窗口内缺陷修复留痕见各任务验证记录）

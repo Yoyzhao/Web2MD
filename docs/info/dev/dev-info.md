@@ -1,6 +1,6 @@
 # 开发环境信息 — Web2MD
 
-- 版本：`v1.2`（进度巡检同步当前检出、5A 已验收原型与 Skill 原位接续事实；技术栈、端口与依赖精确基线承自 v1.1 / `M1-3-r2` 不变）
+- 版本：`v1.3`（进度巡检同步 URL 开发窗口完成后的 Git 提交/推送状态、运行中前后端服务进程、当前已存在与待建目录边界、最小后端装配现状与配置键事实；技术栈、端口与依赖精确基线承自 v1.1 / `M1-3-r2` 不变）
 - 日期：2026-12-25
 - 需求与规则来源：[PRD v0.7（已定稿冻结）](../../prd/prd.md)、[项目规则](../../rules/project-rules.md)、工作区规则 `.trae/rules/prj.md`
 - 关联架构与契约：[技术架构](../../tech/tech-arch.md)、[API 契约与数据字典](../../tech/api-contract.md)、[技术选型调研与依赖验证记录](../../tech/research/tech-stack-selection.md)
@@ -23,7 +23,7 @@
 | 数据库类型 | 无持久化数据库（浏览器会话内存 + `localStorage` 白名单偏好 + 服务端短时临时文件） | 用户确认本地/内网个人工具，无账号与历史持久化 |
 | 数据访问 | 不适用（无 ORM/SQL 驱动）；服务端临时资源经内存登记表 `TempResourceRecord` 与受控目录文件 IO 读写 | 禁止按客户端传入路径读盘；`localStorage` 仅存白名单参数/界面偏好 |
 | 测试方案 | 前端 Vitest `5.1.2` + jsdom `31.3.0`（仅测试环境）+ `tsc` + ESLint `10.17.0`；后端 Pytest `9.2.0` + pytest-asyncio `1.5.0` + `httpx` ASGI 传输 + Ruff `0.17.8` + mypy `2.5.0`；真实浏览器用 Chrome DevTools MCP | 不使用已弃用的 Starlette `TestClient` 做 httpx 兼容测试；`jsdom` 严禁打进浏览器生产包；P0 不引入 Playwright/Selenium 无头浏览器 |
-| 部署形态 | 本地/内网源码脚本运行（`pnpm build` 后由 FastAPI 单端口同源托管 `web/dist` 与 `/api/v1`） | P0 不使用 Docker；步骤 9 按“仅本地交付”规则核对适用性并登记实际交付方式与验证证据 |
+| 部署形态 | 本地/内网源码脚本运行（目标：`pnpm build` 后由 FastAPI 单端口同源托管 `web/dist` 与 `/api/v1`；SPA 同源托管代码归 `T-038` 落地，当前开发态为 `5180` 前端 + `18080` API 分离运行） | P0 不使用 Docker；步骤 9 按“仅本地交付”规则核对适用性并登记实际交付方式与验证证据 |
 
 ## 2. 版本信息
 
@@ -40,12 +40,12 @@
 
 ### 2.1 当前依赖基线与证据入口
 
-> 本节只呈现当前关键基线，不维护依赖变更历史，也不重复全部传递依赖。完整传递依赖图的唯一权威是锁文件。按 `12-project-structure.md` 初始化顺序，工作区 `web/package.json`、`pnpm-lock.yaml` 在步骤 5C 前（`T-007`）生成，`server/pyproject.toml`、`uv.lock` 在步骤 5D 前（`T-022`）生成——截至 2026-12-25 进度巡检均未在工作区生成（**2026-12-25 T-007 与 T-022 已完成更新**：`web/package.json`、`web/pnpm-workspace.yaml` 与 `web/pnpm-lock.yaml` 以及 `server/pyproject.toml`、`server/uv.lock` 均已在工作区生成，分别通过前端 pnpm 0 漏洞审计/冻结复装与后端精确依赖/漏洞审计门控）；步骤 3 曾在系统临时目录用相同精确版本完成锁文件解析、安装、构建、类型检查与漏洞审计（当时临时 lock 文件现已不存在，见下表如实注记）。
+> 本节只呈现当前关键基线，不维护依赖变更历史，也不重复全部传递依赖。完整传递依赖图的唯一权威是锁文件。截至 2026-12-25 进度巡检，工作区前端 `web/package.json`、`web/pnpm-workspace.yaml` 与 `web/pnpm-lock.yaml`（`T-007` 创建）和后端 `server/pyproject.toml` 与 `server/uv.lock`（`T-022` 创建）均已生成并生效，分别通过前端 pnpm 0 漏洞审计/冻结复装与后端精确依赖/漏洞审计门控，依赖已安装于 `web/node_modules` 与 `server/.venv`。步骤 3 曾在系统临时目录用相同精确版本完成锁文件预解析验证（当时临时 lock 文件现已不存在，当前唯一有效锁文件为仓库内两份锁文件）。
 
 | 项目/包 | 当前关键版本 | 权威清单或锁文件 | 最近依赖变更证据 |
 |---------|-------------|-----------------|------------------|
-| 前端应用（计划位于 `web/`） | Node `24.22.3`、pnpm `12.23.0`、React `19.3.1`、Vite `7.3.8`、TS `5.9.3`、Tailwind `4.3.5`、Turndown `7.2.5`、Readability `0.6.0` | 已生成并生效 `web/package.json`、`web/pnpm-workspace.yaml` 与 `web/pnpm-lock.yaml`（`T-007` 创建，含 `minimumReleaseAge: 1440`、零 `minimumReleaseAgeExclude`、`allowBuilds` 仅 `esbuild: true`，`pnpm audit` 官方源 0 已知漏洞、`--frozen-lockfile` 复装通过）；步骤 3 历史参考：步骤 3 隔离锁文件原位于 `$env:TEMP\w2m-arch-spike\fe-candidates\fe-react-tw\pnpm-lock.yaml`（2026-12-25 实测该临时 lock 文件已不存在，精确版本与审计输出见 [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
-| 后端应用（计划位于 `server/`） | Python `3.13.12`、uv `0.13.5`、FastAPI `0.168.4`、Uvicorn `0.58.0`、httpx `0.29.0`、pydantic-settings `2.16.4` | 计划为 `server/pyproject.toml` 与 `server/uv.lock`（`T-022` / 5D 前初始化，不含 spike 专用的 `cryptography`）；步骤 3 隔离 `uv.lock`（36 个非根包、生产 23 包）原位于 `$env:TEMP\w2m-final-lockcheck\uv.lock`（2026-12-25 实测该临时 lock 文件已不存在，5D 按既定精确版本重新生成并过依赖门控） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
+| 前端应用（`web/`） | Node `24.22.3`、pnpm `12.23.0`、React `19.3.1`、Vite `7.3.8`、TS `5.9.3`、Tailwind `4.3.5`、Turndown `7.2.5`、Readability `0.6.0` | 已生成并生效 `web/package.json`、`web/pnpm-workspace.yaml` 与 `web/pnpm-lock.yaml`（`T-007` 创建，含 `minimumReleaseAge: 1440`、零 `minimumReleaseAgeExclude`、`allowBuilds` 仅 `esbuild: true`，`pnpm audit` 官方源 0 已知漏洞、`--frozen-lockfile` 复装通过）；步骤 3 历史参考：步骤 3 隔离锁文件原位于 `$env:TEMP\w2m-arch-spike\fe-candidates\fe-react-tw\pnpm-lock.yaml`（临时文件已不存在，当前以仓库内 `web/pnpm-lock.yaml` 为准） | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
+| 后端应用（`server/`） | Python `3.13.12`、uv `0.13.5`、FastAPI `0.168.4`、Uvicorn `0.58.0`、httpx `0.29.0`、pydantic-settings `2.16.4` | 已生成并生效 `server/pyproject.toml` 与 `server/uv.lock`（`T-022` 创建，8 生产 + 4 开发精确 `==` 依赖，不含 spike 专用 `cryptography` 与 `[standard]` extra，`uv sync --frozen` 及生产/全量 `pip-audit` 0 已知漏洞通过；验证报告 `docs/test/evidence/M1/M1-5D-r1/t022-verification.json`）。步骤 3 隔离 `uv.lock` 原临时路径 `$env:TEMP\w2m-final-lockcheck\uv.lock` 已不存在，当前以仓库内 `server/uv.lock` 为准 | [tech-stack-selection.md](../../tech/research/tech-stack-selection.md)；[ADR-001](../../tech/arch/ADR-001-前后端技术栈与本地资源打包选型.md) |
 
 ### 2.2 关键直接依赖精确版本（5C/5D 初始化清单须逐项一致）
 
@@ -66,36 +66,36 @@
 
 ## 当前运行版本基线
 
-按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 进入实现窗口时：步骤 1-2、3、4、5A、5B 均已验收通过（5B 基线 `M1-5B-r2`，已本地提交 Git `dc4dbd4`）；当前刚进入 URL 切片开发窗口从 `T-007` 初始化 `web/` 工程，业务服务尚未启动（`5180`/`18080` 均无监听进程）；下表保留基线记录，瞬时检出状态以下方「开发检出状态」最新段落为准。
+按 `00-global-rules.md`「环境运行版本」维护。截至 2026-12-25 进度巡检：步骤 1-2、3、4、5A、5B 均已验收通过（5B 基线 `M1-5B-r2`）；URL 切片开发窗口 `T-007`～`T-026` 已全部完成并停在授权窗口终点，5C/5D 阶段验收均为 `进行中 + 未提交`。当前**有正在运行的本项目开发服务**：后端 uvicorn（监听 PID `34240`，父进程 PID `6240`，均启动于 `12:46:44`，命令为 `server/.venv` 下 `uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload`）与前端 Vite dev（监听 PID `24988`，父进程 PID `2996`，启动于 `12:47:03`，`vite --host 127.0.0.1 --port 5180 --strictPort`）。上述 PID 为本次核实时的瞬态进程标识，复用服务前请重新核验端口与归属。
 
 | 环境 / 服务 / 批次 | 实际应用版本与状态 | 仓库 / 来源分支 / Tag / Commit | 构建编号 / 制品标识或摘要 | 数据库 / Schema / 已应用迁移 | 生效配置版本 | 核实状态 / 时间 / 依据 |
 |---|---|---|---|---|---|---|
-| 开发 / 本地应用 / 全量 | 未启动（尚无业务源码与运行服务）；5A 静态原型 `M1-5A-r3` 已完成并验收通过（`docs/prototype/index.html` 可直接本地双击打开，非 Web 服务）；本机工具链版本承自 v1.1 基线未变 | `main` 分支 / 无 Tag / 当前 HEAD 为 2026-12-25 进度巡检文档提交（巡检前基线 `f895fc63b92962012b1ea0b74f3a56dddb015b03`，当前提交精确哈希以 `git rev-parse HEAD` 为准；领先 `origin/main` `c9268d3` 2 个提交，未 push） | 无（未构建业务制品）；`docs/prototype/` 为已验收静态原型文件 | 不适用（无数据库） | 步骤 3 配置基线 `M1-3-r2`（尚未在任何业务进程加载）；5A 原型基线 `M1-5A-r3` | 已验证 / 2026-12-25T00:25:00+08:00 / 本机实测 `git rev-parse HEAD`、`git status`、端口 5180/18080 无监听、`web/` 与 `server/` 目录核对；原型验收证据见 [M1-5A-r3](../../plan/project-progress.md#m1-5a-r3) |
+| 开发 / 本地应用 / 全量 | 运行中（URL 切片最小闭环）：`127.0.0.1:18080` 后端最小装配（`app` version `0.1.0`，仅挂载 `/api/v1/health` 与 `/api/v1/fetch`，非 `/api` 路径 `/` 返回统一 JSON 404 `NOT_FOUND`）；`127.0.0.1:5180` 前端 Vite dev（URL 最小工作台壳，`/` 返回 200 HTML，默认 `httpAdapter` 经代理调 `/api/v1`）。文件/图片/资源接口与 SPA 同源托管未实现（归 `T-033`～`T-038`）；已验收 5B 原型 `docs/prototype/index.html` 可本地双击打开 | `main` 分支 / 无 Tag / 窗口成果提交为 `b0f3d4acc99dfa5c2e8cc642f8c4d4fd84ae601a`（12:52:22 已推送）；其后本次巡检仅改 8 个 Markdown 文档，经用户「完善更新后提交推送」授权已提交并推送至 `origin/main`（最新 `HEAD` 精确哈希以 `git rev-parse HEAD` 实测为准，推送后与 `origin/main` 一致、领先/落后 `0/0`）。运行中进程启动于 `12:46`～`12:47` 并带热重载（后端 `--reload`、前端 Vite HMR），监控同一工作区源码（当前 `main.py` 响应头与磁盘代码一致），本次纯文档更新不影响运行中的业务代码 | `web/dist/` 已于 2026-12-25 12:50:41 构建生成（含 `index.html`、`.vite/manifest.json` 与本地分包资源，但未由后端挂载托管）；运行中 dev 服务直接加载工作区源码 | 不适用（无数据库） | 后端 `Settings` 代码默认值在运行进程生效（`host=127.0.0.1`、`port=18080` 等；`server/.env.dev` 尚未创建，未加载 dotenv 文件）；契约 `api-contract` v1.2（当前仅 `/health`、`/fetch` 两接口上线）；5B 设计基线 `M1-5B-r2`（前端已落地 `T-021` 最小壳，非 `T-032` 完整页面） | 已验证 / 2026-12-25T12:56:00+08:00 / 本机实测 `Get-NetTCPConnection`（5180/18080 监听中）、`Get-CimInstance Win32_Process`（命令行归属）、`curl`/`Invoke-WebRequest`（18080 `/api/v1/health` 200、`/` 404 JSON `NOT_FOUND`、5180 `/` 200）、`git rev-parse HEAD`/`origin/main` 与 `git reflog show origin/main`（`update by push`） |
 
-**开发检出状态**（按工作区记录，2026-12-25 10:24 更新）：工作区 `E:\Desktop\Workspace2\Web2MD` 为 Git 工作树，分支 `main`，无 Tag。最新本地提交 `dc4dbd4a4d67e02c4e9f2271e6aac4601effc2ba`（`docs(M1-5B): 完成步骤5B细化与契约v1.2定稿并验收通过M1-5B-r2`，用户授权「提交Git」后执行的本地提交，132 个文本/证据文件，PNG 未入库）；父提交链 `c9268d3` → `f895fc6` → `cd1573b` → `dc4dbd4`，`origin/main` 仍为 `c9268d3`，本地领先 3 个提交，**均未 `git push`**（未获 push 授权）。用户已授权进入实现阶段（URL 切片开发窗口）从 `T-007` 启动；窗口 `T-007`～`T-026` 实现与文本/JSON/`.log` 证据经用户 2026-12-25 明确指令「检查复核并提交」本地提交入库（精确提交哈希以 `git rev-parse HEAD` 为准；证据 PNG 与 `.log` 忽略规则按根 `.gitignore` 执行，`node_modules`/虚拟环境/构建产物不入库），**未执行 `git push`**（`origin/main` 仍为 `c9268d3`）；`5C`/`5D` 阶段验收状态仍为 `进行中 + 未提交`（本次 Git 入库属开发窗口检查点提交，非阶段验收提交）。当前无运行中的 Web2MD 服务进程（`5180`/`18080` 均无监听）。长期证据回取以 `docs/test/evidence/M1/` 下持久快照与 `manifest.json` 为准。
+**开发检出状态**（按工作区记录，2026-12-25 13:04 进度巡检完善后更新）：工作区 `E:\Desktop\Workspace2\Web2MD` 为 Git 工作树，分支 `main`，无 Tag。提交链为 `c9268d3` → `f895fc6` → `cd1573b` → `dc4dbd4`（5B 验收基线）→ `b0f3d4a`（`b0f3d4acc99dfa5c2e8cc642f8c4d4fd84ae601a`，窗口成果提交，经用户指令「检查复核并提交」于 12:51:14 入库；证据 PNG 按 `.gitignore` 未入库）→ 本次进度巡检文档提交（仅改 8 个 Markdown 文档，经用户 13:04 明确指令「完善更新后提交推送」授权提交并推送，精确哈希以 `git rev-parse HEAD` 实测为准，推送后 `origin/main` 与本地 `HEAD` 一致、领先/落后 `0/0`，工作区干净）。`b0f3d4a` 本身已于 `12:52:22 +0800` 推送至 `origin/main`（reflog `update by push`）——原记录中「`origin/main` 仍为 `c9268d3`、本地领先、未 push」均已过期作废。`5C`/`5D` 阶段**验收**状态仍为 `进行中 + 未提交`（指未提交阶段验收，非 Git 未 commit；窗口提交与本次文档提交均非阶段验收提交）。当前有运行中的 Web2MD 开发服务（`5180` 与 `18080` 均在监听，详见上方「当前运行版本基线」）。长期证据回取以 `docs/test/evidence/M1/` 下持久快照与 `manifest.json` 为准。
 
 ## 3. 目录与入口
 
-> 下列源码目录为步骤 3 确认的计划落点；截至 2026-12-25 进度巡检，`web/` 与 `server/` 仍为空目录（具体业务文件与包清单分别在 `T-007`、`T-022` 创建），已完成的 5A 原型位于 `docs/prototype/`（非生产代码）。
+> 下列源码目录为步骤 3 确认的目标落点，备注列已按 2026-12-25 进度巡检实际磁盘文件核对并标注「已存在 / 待建（归属任务）」。`web/` 与 `server/` 已初始化并含 URL 切片源码（`T-007`～`T-021`、`T-022`～`T-025` 产物）；已验收原型位于 `docs/prototype/`（非生产代码）。任务状态以 `project-progress.md` 为准。
 
 | 项目部分 | 路径 | 备注 |
 |----------|------|------|
-| 前端目录 | `web/` | 包根（`package.json`、`vite.config.ts`、`tsconfig.json` 在 5C 前初始化）；源码位于 `web/src/` |
-| 后端目录 | `server/` | 包根（`pyproject.toml`、`uv.lock` 在 5D 前初始化）；应用包 `server/app/`，FastAPI 入口 `server/app/main.py` 暴露 `app` |
-| 页面/路由目录 | `web/src/views/`、`web/src/components/` | 单页工作台 `views/WorkbenchPage.tsx`；组件按 `input/`、`toolbar/`、`compare/`、`picker/`、`export/`、`feedback/` 组织 |
-| 前端核心纯 TS 模块 | `web/src/core/` | 与 React 解耦：`pipeline/`（Step 0–8）、`turndown/`（实例工厂与自定义规则）、`metadata/`（出处块解析/生成/精准替换）、`images/`（图片 token 词法替换与 `ImageAsset` 映射）、`export/`（`.md`/单 HTML/ZIP/目录直写/存活终检）、`quality/`（基准指标计算与回读辅助） |
-| 前端状态与偏好 | `web/src/state/` | `sessionReducer.ts`（`ConversionSettings`/`SourceDocument`/`ConversionResult`/`ImageAsset` 会话状态与 dirty 快照回滚）、`sessionController.ts`（防抖、AbortController、最新请求序号守卫、图片子批调度）、`prefs.ts`（`zod` 白名单偏好读写 `localStorage`） |
-| 前端请求封装 | `web/src/api/` | `client.ts`（统一 `fetch` 封装、超时与 `AbortSignal` 合并、错误体 `{error:{code,message,details,requestId}}` 解析、`X-Request-Id` 记录、`zod` 响应边界校验）、`health.ts`、`fetchApi.ts`、`fileApi.ts`、`imageApi.ts`、`resourceUrl.ts`（拼接 `/api/v1/resources/<id>`） |
-| 服务端 API 路由 | `server/app/api/` | `router.py` 聚合 `/api/v1` 前缀路由（`health.py`、`fetch.py`、`files.py`、`images.py`、`resources.py`）与 `errors.py`（异常到统一错误体映射）；路由只编排，不写业务规则 |
-| 服务端业务/领域与适配模块 | `server/app/domain/`、`server/app/services/`、`server/app/schemas/`、`server/app/core/` | `domain/`：IP/SSRF 判定、编码嗅探、URL 预检、ZIP 路径与条目安全规则、MHTML 部件索引规则、图片魔数与 SVG fail-closed 校验（纯函数/纯规则，独立可测）；`services/`：`fetch_service.py`、`file_parse_service.py`、`image_service.py`、固定 IP `httpx` 传输适配 `pinned_http.py`、临时资源登记与 TTL 存储 `temp_store.py`；`schemas/`：Pydantic DTO（`snake_case` 字段 + camelCase alias）；`core/`：`config.py`（`pydantic-settings`）、`logging.py`（脱敏结构化日志与 `requestId`） |
+| 前端目录 | `web/` | 已初始化：包根 `package.json`、`pnpm-lock.yaml`、`pnpm-workspace.yaml`、`vite.config.ts`、`tsconfig.json`、`eslint.config.mjs` 与 `node_modules/` 均已存在；源码位于 `web/src/` |
+| 后端目录 | `server/` | 已初始化：`pyproject.toml`、`uv.lock`、`.venv/` 均已存在；应用包 `server/app/`，FastAPI 入口 `server/app/main.py` 暴露 `app`（当前为 `T-025` 最小装配版，`T-038` 总装 SPA 托管与 lifespan） |
+| 页面/路由目录 | `web/src/views/`、`web/src/components/` | 单页工作台 `views/WorkbenchPage.tsx`（当前为 `T-021` 最小壳，完整组装归 `T-032`）。已存在组件子目录：`input/`（`UrlInputPanel`）、`feedback/`（`HealthBadge`、`AlertStack`）、`compare/`（`CodeEditor`、`LeftPanel`、`RightPanel`）；待建：`toolbar/`、`picker/`、`export/`（归 `T-028`～`T-031`）与 `MetricsStrip`/`SplitPane`（`T-032`） |
+| 前端核心纯 TS 模块 | `web/src/core/` | 与 React 解耦。已存在：`pipeline/`（Step 0–8）、`turndown/`、`metadata/`、`images/`、`render/`、`samples/` 及根级 `engine.ts`、`domHost.ts`、`styleProbe.ts`、`constants.ts`。待建：`export/`（`.md`/单 HTML/ZIP/目录直写/存活终检，归 `T-027`）；原规划提及的 `quality/` 未单建目录，漏斗与质量指标当前在 `engine.ts` 与 `pipeline/` 内实现 |
+| 前端状态与偏好 | `web/src/state/` | 均已存在：`sessionReducer.ts`、`sessionController.ts`、`prefs.ts`，另含 React 接线 `sessionContext.tsx`（`T-021`） |
+| 前端请求封装 | `web/src/api/` | 均已存在：`client.ts`、`health.ts`、`fetchApi.ts`、`fileApi.ts`、`imageApi.ts`、`resourceUrl.ts`，以及 `types.ts`（`ApiAdapter`）、`httpAdapter.ts`、`mockAdapter.ts`。注意：前端 `fileApi`/`imageApi`/`resourceUrl` 封装已就绪，但对应后端接口 `/files/parse`、`/images/download`、`/resources/<id>` 尚未实现（归 `T-035`/`T-037`/`T-038`） |
+| 服务端 API 路由 | `server/app/api/` | 已存在：`router.py`、`errors.py`、`health.py`、`fetch.py`（`router.py` 当前仅聚合 `/health` 与 `/fetch`）。待建：`files.py`（`T-035`）、`images.py`（`T-037`）、`resources.py`（`T-038`）；路由只编排，不写业务规则 |
+| 服务端业务/领域与适配模块 | `server/app/domain/`、`server/app/services/`、`server/app/schemas/`、`server/app/core/` | 已存在：`domain/` 的 `errors.py`、`url_guard.py`、`ip_policy.py`、`charset_sniff.py`；`services/` 的 `fetch_service.py`、`pinned_http.py`；`schemas/` 全部 DTO 文件（`common`/`health`/`fetch`/`files`/`images`，`T-023` 已建齐）；`core/` 的 `config.py`、`constants.py`、`logging.py`。待建：`services/temp_store.py`（`T-033`，当前 `main.py` 中 `app.state.temp_store = None`）、`domain/archive_rules.py` 与 `domain/mhtml_parser.py`（`T-034`）、`services/file_parse_service.py`（`T-035`）、`domain/image_guard.py`（`T-036`）、`services/image_service.py`（`T-037`） |
 | 数据模型目录 | `server/app/schemas/`（接口 DTO）与 `web/src/types/models.ts`（前端领域模型与 `zod` schema） | 无数据库 ORM 模型目录；权威字段定义见 [api-contract.md](../../tech/api-contract.md#数据字典) |
 | 测试源码 | 前端 `web/src/**/*.test.ts`、`web/src/**/*.test.tsx`；后端 `server/tests/`；跨端 E2E 脚本与资产 `tests/e2e/` | 后端 `pyproject.toml` 配置 `testpaths = ["tests"]`（相对 `server/`）；Vitest 配置 `environment` 按测试文件区分（纯函数用 `node` 或局部 `jsdom` 测试环境，**生产构建不含 jsdom**），测试夹具放各包 `tests/fixtures/` 或 `src/**/__fixtures__/` |
 | 测试临时输出 | `web/.artifacts/`、`server/.artifacts/`、`tests/.artifacts/` | 覆盖率报告与测试结果、截图、临时 fixture 输出统一放各包 `.artifacts/`（`.gitignore` 已忽略 `**/.artifacts/`） |
-| 本地静态托管入口 | `web/dist/`（由 FastAPI `SpaStaticFiles` 托管） | 仅非 `/api` 路径回退 `index.html`（SPA fallback），`/api` 未匹配路由返回统一 JSON `404 NOT_FOUND`（防止 Windows 下 `api\v1` 反斜杠路径被静态目录回退误判） |
+| 本地静态托管入口 | `web/dist/`（规划由 FastAPI `SpaStaticFiles` 托管，归 `T-038`） | `web/dist/` 已构建生成，但**当前 `main.py` 尚未挂载静态目录**（`T-038` 未启动），实测 `GET http://127.0.0.1:18080/` 返回统一 JSON `404 NOT_FOUND`。目标规则（待 `T-038` 实现）：仅非 `/api` 路径回退 `index.html`，`/api` 未匹配路由返回统一 JSON `404 NOT_FOUND` |
 
 ## 4. 启动与构建命令
 
-> **当前可用性说明**：截至 2026-12-25 进度巡检（步骤 5A 已通过、5B 待授权），工作区仍未初始化 `web/package.json` 与 `server/pyproject.toml`（分别归任务 `T-007`、`T-022`），下表为后续阶段的标准执行契约；其中构建、类型检查、测试与审计已在步骤 3 隔离环境用同一依赖版本实测通过。所有命令默认在 Windows PowerShell 7 执行。
+> **当前可用性说明**：截至 2026-12-25 进度巡检，步骤 5A、5B 均已验收通过，`web/package.json`、`web/pnpm-lock.yaml` 与 `server/pyproject.toml`、`server/uv.lock` 均已生成且依赖已安装（`web/node_modules`、`server/.venv`）。**前端（`5180`）与后端（`18080`）开发服务当前正在运行**，可直接访问 `http://127.0.0.1:5180` 试用 URL 最小工作台壳——按服务复用原则优先复用既有实例，不要重复启动。下表为标准执行契约（本轮巡检已实跑 `tsc`、`eslint`、Vitest 147/147、`ruff`、`mypy`、`pytest` 113/113 全 exit 0）；注意后端 18080 当前仅提供 API（`/health` 与 `/fetch`），SPA 同源页面托管须待 `T-038` 完成后才可用。所有命令默认在 Windows PowerShell 7 执行。
 
 | 场景 | 命令 | 备注 |
 |------|------|------|
@@ -104,35 +104,35 @@
 | 后端开发 | `uv run --project server --directory server uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload --reload-dir app` | 工作目录 `server/`（即先 `Set-Location server` 后 `uv run uvicorn app.main:app --host 127.0.0.1 --port 18080 --reload --reload-dir app` 亦可）；`watchfiles` 提供重载后端；按项目规则每次改后端代码须核对启动日志与实际接口行为确认重载已生效（Windows 下勿只信 StatReload） |
 | 一体化全栈开发 | `-` | 分离式项目，不适用 |
 | 前端构建 | `pnpm --dir web build` | 脚本 `tsc --noEmit -p tsconfig.json && vite build`；开启 `build.manifest = true`；产出 `web/dist/`（全部 JS/CSS/图标/字体本地打包，无外部 CDN） |
-| 后端构建与本地运行交付 | 构建：无 Python 编译步骤，先执行前端 `pnpm --dir web build` 产出 `web/dist/`；启动：`Set-Location server; uv run uvicorn app.main:app --host 127.0.0.1 --port 18080` | FastAPI 同源托管 `web/dist`（路径由 `app/main.py` 相对仓库根定位 `web/dist`）并挂载 `/api/v1`；若 `web/dist` 尚未构建，`/api/v1/*` 正常可用，非 `/api` 根路径返回 JSON 提示先执行前端构建（不抛 500） |
+| 后端构建与本地运行交付 | 构建：无 Python 编译步骤，先执行前端 `pnpm --dir web build` 产出 `web/dist/`；启动：`Set-Location server; uv run uvicorn app.main:app --host 127.0.0.1 --port 18080` | **当前实况（`T-025` 最小装配）**：`main.py` 仅挂载 `/api/v1/health` 与 `/api/v1/fetch`（已含精确 CORS、`X-Request-Id` 与基础安全响应头），**尚未挂载 `web/dist`**，非 `/api` 路径（含 `/`）返回统一 JSON `404 NOT_FOUND`。**目标形态（待 `T-038` 实现）**：FastAPI 经 `SpaStaticFiles` 同源托管 `web/dist` 并补齐全部 `/api/v1` 路由；未构建 `web/dist` 时非 `/api` 根路径返回 JSON 提示而不抛 500。开发态访问页面请用 `http://127.0.0.1:5180` |
 | 自动化测试 | 前端：`pnpm --dir web test`（`vitest run`），类型与静态检查 `pnpm --dir web exec tsc --noEmit` 与 `pnpm --dir web exec eslint .`<br>后端：`uv run --project server --directory server pytest`（先 `Set-Location server` 执行 `uv run pytest` 亦可），`uv run ruff check .`、`uv run mypy app` | 后端测试统一使用 `httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")`；pytest-asyncio 固定 `strict` 模式消警告 |
 | 依赖安全审计 | 前端：`pnpm --dir web audit --registry=https://registry.npmjs.org`<br>后端（生产隔离环境）：`uvx pip-audit==2.10.1 --path <生产环境 site-packages 路径>`（或 `uv export --project server --frozen --no-dev --no-hashes -o <临时文件> req.txt` 后 `uvx pip-audit==2.10.1 -r <临时文件>`，网络下载波动时优先用 `--path` 对已同步环境审计） | 本机 npm 全局 registry 是 `https://registry.npmmirror.com`（无 audit 接口），审计命令显式加 `--registry=https://registry.npmjs.org`，**不修改用户全局源**；`pip-audit` 用 `uvx` 隔离运行，不进项目依赖 |
-| 浏览器验证 | Chrome DevTools MCP（`mcp_Chrome_DevTools_MCP_*` 工具族）访问 `http://127.0.0.1:5180` 或 `http://127.0.0.1:18080` | 步骤 3 与 5A 已分别使用 Chrome DevTools MCP 隔离上下文（`isolatedContext`，无痕隔离）与独立临时 `user-data-dir` Chrome 完成沙箱、键盘与全流程验证（证据见 `M1-3-r2`、`M1-5A-r3`）；验证结束关闭临时页并清理隔离环境 |
+| 浏览器验证 | Chrome DevTools MCP（`mcp_Chrome_DevTools_MCP_*` 工具族，使用 `isolatedContext` 无痕隔离上下文）或独立 `--incognito` + 临时 `user-data-dir` Chrome，访问 `http://127.0.0.1:5180`（当前 URL 最小壳） | 按工作区规则开发环境浏览器验证一律用无痕/隔离模式（避免插件与缓存干扰），严禁 `allow-scripts` 与 `allow-same-origin` 并存于内容 iframe；步骤 3、5A、5B 与 `T-026` 均已用隔离环境完成验证。验证结束关闭测试页并清理临时 `user-data-dir`（不影响用户正常浏览器） |
 
 ## 5. 端口与访问地址
 
 | 服务 | 本地地址 | 端口 | 备注 |
 |------|---------|------|------|
-| 前端 | `http://127.0.0.1:5180` | `5180` | 开发服务器固定端口，`strictPort: true`，占用即报错停止，禁止自动递增；已实测步骤 3 与 2026-12-25 巡检期间该端口均无监听进程 |
-| 后端 API | `http://127.0.0.1:18080`（接口前缀 `http://127.0.0.1:18080/api/v1`，健康检查 `http://127.0.0.1:18080/api/v1/health`） | `18080` | 固定端口；`--port 18080` 显式指定；2026-12-25 巡检实测该端口仍无监听进程（健康检查接口待 5D 实现后验证） |
+| 前端 | `http://127.0.0.1:5180` | `5180` | 开发服务器固定端口，`strictPort: true`，占用即报错停止，禁止自动递增。**2026-12-25 进度巡检实测正在监听**（本项目 Vite dev，监听 PID `24988`，启动于 `12:47:03`，`GET /` 返回 `200` HTML）——复用该实例，勿重复启动 |
+| 后端 API | `http://127.0.0.1:18080`（接口前缀 `http://127.0.0.1:18080/api/v1`，健康检查 `http://127.0.0.1:18080/api/v1/health`） | `18080` | 固定端口，`--port 18080` 显式指定。**2026-12-25 进度巡检实测正在监听**（本项目 uvicorn `--reload`，监听 PID `34240`，启动于 `12:46:44`）：`/api/v1/health` 实测 `200 {"status":"ok","version":"0.1.0","apiVersion":"v1"}`，`/api/v1/fetch` 已在 `T-026` 实测通过；非 `/api` 根路径 `/` 当前返回统一 JSON `404 NOT_FOUND`（SPA 托管待 `T-038`） |
 | 本地运行交付（同源入口） | `http://127.0.0.1:18080` | `18080` | 与后端 API 同端口同源：FastAPI 托管 `web/dist`，前端默认请求同源相对 `/api/v1/*`（无需跨域）；`http://localhost:18080` 亦可解析到本机但文档与代理统一使用 `127.0.0.1` |
 | 一体化全栈 | `-` | `-` | 分离式项目，无独立一体化端口 |
 | 数据库 | `-` | `-` | 无数据库 |
 | Redis/缓存 | `-` | `-` | 无 Redis |
 
-- **端口占用红线**：本机 `5173` 与 `8000` 在 2026-12-24 步骤 3 实测时曾被其他项目（LLMRouter 进程）监听（2026-12-25 00:08 复测当时已无监听，属对方服务动态状态），Web2MD **固定使用 `5180` 与 `18080`**，不占用、不 kill 上述其他项目进程；若 `5180`/`18080` 被占用，先识别监听 PID 与归属，属于本项目残留实例时核实后停止并重启，不属于本项目时停止启动并报告用户，严禁自动换端口。
+- **端口占用红线**：本机 `5173` 与 `8000` 曾被其他项目（LLMRouter 进程）监听（属对方服务动态状态，2026-12-25 本次巡检实测均无监听），Web2MD **固定使用 `5180` 与 `18080`**。当前 `5180` 与 `18080` 的监听者经命令行核实均为**本项目自身正在运行的开发服务**（应优先复用；如需停止须先核实 PID 及 `uvicorn --reload` 的 `spawn_main` 子进程归属）。未来启动前若发现 `5180`/`18080` 被占用，先识别监听 PID 与归属：属本项目且健康可用则直接复用，异常残留经核实后停止再启动；不属于本项目时停止启动并报告用户，严禁自动换端口或 kill 非本服务进程。
 
 ## 6. 数据库与中间件
 
 | 组件 | 版本 | 连接方式/备注 |
 |------|------|---------------|
 | 主数据库 | 无 | 不引入关系型/文档数据库，不做服务端持久化存储 |
-| 缓存 | 无外部缓存服务 | 进程内字典维护 `TempResourceRecord` 与已验证图片哈希/URL 缓存索引；TTL 用 `time.monotonic()` 单调时钟 |
+| 缓存 | 无外部缓存服务 | 目标设计（待 `T-033`/`T-037` 落地）：进程内字典维护 `TempResourceRecord` 与已验证图片哈希/URL 缓存索引，TTL 用 `time.monotonic()` 单调时钟；当前 URL 切片进程未建 `TempStore`（`app.state.temp_store = None`），抓取不建持久缓存 |
 | 对象存储 | `-` | 无 |
 | 消息队列 | `-` | 无 |
 
-**受控临时资源目录策略（无数据库替代方案）**：
-- 根目录：环境变量 `W2M_TEMP_DIR` 指定，默认 `Path(tempfile.gettempdir()) / "web2md"`；应用启动时确保目录存在并解析为规范化绝对路径 `root`。
+**受控临时资源目录策略（无数据库替代方案；以下为 `T-033`/`T-038` 落地后的目标策略，当前运行进程 `app.state.temp_store = None` 尚未启用磁盘暂存与 TTL 扫描）**：
+- 根目录：环境变量 `W2M_TEMP_DIR` 指定（`Settings.temp_dir` 默认值已定义为 `Path(tempfile.gettempdir()) / "web2md"`）；目标在应用启动时确保目录存在并解析为规范化绝对路径 `root`。
 - 隔离方式：每次文件解包或图片下载批次使用服务端生成的 `resourceSetId`/`batchId`（`uuid4().hex` 32 位小写十六进制）建独立子目录；目录权限尽力限制为当前用户可访问（Windows 默认用户临时目录 ACL 隔离）。
 - 读取安全：前端只能传 `resourceId`（`^[0-9a-f]{32}$`），后端查内存登记表 `TempResourceRecord` 取 `absPath`，并校验 `Path(absPath).resolve().is_relative_to(root.resolve())` 且文件真实存在；绝不拼接用户传入的路径或文件名。
 - 生命周期：固定 TTL 默认 **30 分钟**（`W2M_TEMP_TTL_MINUTES`，以创建时刻 `createdMono = time.monotonic()` 起算，不受系统时钟回拨影响）；每 60 秒后台惰性扫描过期记录 + 访问时命中过期即时清理；启动时扫描并清理 `root` 下非本次进程登记的残留子目录（应对上次异常退出）；应用关闭（FastAPI `lifespan` 正常退出）时尽力清理本次进程创建的临时目录。
@@ -146,11 +146,12 @@
 | `W2M_TRUSTED_PROXY_URL` | 企业受信 HTTP(S) 代理 URL，默认空字符串（空 = 直连 `trust_env=False`）；仅部署者显式配置时启用；启用后域名解析与出口由代理执行（PRD 7.1），内网开关默认仍关闭且提示代理侧 SSRF 边界变化 | 仅系统环境变量注入（推荐）或本地未跟踪配置 | 含凭证时敏感（可能含 `user:pass@`） |
 | `W2M_TEMP_DIR` | 受控临时资源根目录，默认系统临时目录下 `web2md`；支持绝对路径字符串 | 系统环境变量 / `.env.dev` / `.env.example` | 否 |
 | `W2M_TEMP_TTL_MINUTES` | 临时资源存活分钟数，默认 `30`（整数 `5`–`120`，单位分钟） | 系统环境变量 / `.env.dev` / `.env.example` | 否 |
+| `W2M_IMAGE_CONCURRENCY` | 图片下载并发数，默认 `5`（整数 `1`–`6`，对应 `constants.py` 的 `IMAGE_DEFAULT_CONCURRENCY`/`IMAGE_MAX_CONCURRENCY`）；已在 `Settings.image_concurrency`（`T-023`）与单测落地，当前 URL 切片尚未消费（图片下载接口归 `T-037`；跨接口出站全局信号量 20 由 `OUTBOUND_GLOBAL_CONCURRENCY` 常量固定控制，非环境变量） | 系统环境变量 / `.env.dev` / `.env.example` | 否 |
 | `W2M_LOG_LEVEL` | 后端日志级别，默认 `INFO`（`DEBUG` / `INFO` / `WARNING` / `ERROR`） | 系统环境变量 / `.env.dev` / `.env.example` | 否 |
 | `VITE_API_BASE_URL` | 前端 API 基础地址，默认空字符串 `""`（使用同源相对 `/api/v1`，开发态由 Vite 代理 `/api` 到 `18080`）；**构建时/启动 dev 时生效**（Vite 编译期注入 `import.meta.env.VITE_API_BASE_URL`），改动后须重新 `pnpm build` 或重启 `pnpm dev` | `web/.env` / `web/.env.local`（本地未跟踪）/ 构建命令环境变量 | 否 |
 
-- **配置加载与优先级**：后端使用 `pydantic-settings` `BaseSettings`（`SettingsConfigDict(env_prefix="W2M_", case_sensitive=False, extra="ignore")`——`VITE_*` 仅由 Vite 读取不进后端模型）；优先级：显式 OS 环境变量 > 本地 `.env.dev`（若 `uvicorn` 启动通过 `--env-file .env.dev` 显式指定）> 代码默认值；系统环境若存在 `HTTP_PROXY`/`HTTPS_PROXY` 不会被 `httpx` 使用（所有客户端显式 `trust_env=False`，仅当 `W2M_TRUSTED_PROXY_URL` 非空时显式传入 `proxy=`）。
-- **dotenv 共享键一致性**：`.env.example`（入库，不含真实凭证，5D 创建）与本地 `.env.dev`（开发用，未跟踪/已忽略）共享全部 `W2M_*` 键名与含义，`.env.example` 仅给安全公开默认值或空占位并在键旁注释用途；`.env.prd` 不跟踪（本工具 P0 无生产发布，仅保留约定）。`.gitignore` 已忽略 `.env`、`.env.local`、`.env.dev`、`.env.prd` 并显式 `!.env.example` 放行示例文件。
+- **配置加载与优先级**：后端 `server/app/core/config.py` 实际使用 `SettingsConfigDict(env_prefix="W2M_", extra="ignore")`（`pydantic-settings` 默认大小写不敏感；`VITE_*` 仅由 Vite 读取不进后端模型，`Settings` 本身未设置 `env_file`）。优先级：显式 OS 环境变量 > 由 `uvicorn --env-file .env.dev` 加载进进程环境的本地 `.env.dev`（`python-dotenv 1.2.4` 已由 `pydantic-settings` 传递安装并锁定，`uvicorn --env-file` 可用）> 代码默认值。注意当前 `server/.env.dev` 尚未创建，运行中后端实际生效的是 `Settings` 代码默认值。系统环境若存在 `HTTP_PROXY`/`HTTPS_PROXY` 不会被 `httpx` 默认使用（`pinned_http` 出站客户端禁环境代理，仅当 `W2M_TRUSTED_PROXY_URL` 非空时按策略显式使用受信代理）。
+- **dotenv 共享键一致性**：`.env.example`（入库，不含真实凭证）与本地 `.env.dev`（开发用，未跟踪/已忽略）均归任务 `T-039` 创建，**截至本次巡检两者均尚未生成**。届时两者须共享本节环境变量表全部 **7 个** `W2M_*` 键名（`W2M_HOST`、`W2M_PORT`、`W2M_TRUSTED_PROXY_URL`、`W2M_TEMP_DIR`、`W2M_TEMP_TTL_MINUTES`、`W2M_IMAGE_CONCURRENCY`、`W2M_LOG_LEVEL`）与含义，`.env.example` 仅给安全公开默认值或空占位并在键旁注释用途；`.env.prd` 不跟踪（本工具 P0 无生产发布，仅保留约定）。已核对根 `.gitignore` 忽略 `.env`、`.env.local`、`.env.*.local`、`.env.dev`、`.env.prd` 并显式 `!.env.example` 放行示例文件。
 
 ## 8. 测试账号与测试数据
 
@@ -186,7 +187,7 @@
 |------|------|------|
 | 创建时 Skill | `fullstack-general` | 项目立项与步骤 1-2 PRD 即由 `fullstack-general` 驱动创建 `project-progress.md`、`project-rules.md` 与 `prd.md` |
 | 创建时版本 | `general-1.71.8` | 与当前项目 `project-rules.md`、`project-progress.md` 记录版本一致 |
-| 最近接续 Skill | `fullstack-general` | 步骤 3、4、5A 及 2026-12-25 进度巡检均继续使用同一 Skill（每轮经 `Skill` 工具调用） |
+| 最近接续 Skill | `fullstack-general` | 步骤 3、4、5A、5B、URL 切片开发窗口及 2026-12-25 历次进度巡检均继续使用同一 Skill（每轮经 `Skill` 工具调用） |
 | 最近接续版本 | `general-1.72.0` | 2026-12-25 进度巡检经 `Skill` 工具加载并核对本机 `SKILL.md` `metadata.version`；项目创建至 5A 验收的历史基线版本 `general-1.71.8` 保留于「创建时版本」与历史验收记录 |
 | 切换记录 | 2026-12-25：`fullstack-general` `general-1.71.8` → `general-1.72.0`（同一 Skill 原位升级接续，中间经 `general-1.71.9`，非切换主流程 Skill） | 已核对 `CHANGELOG.md` 1.71.9 与 1.72.0 条目：沿用原目录、分卷、任务编号与证据格式，无需批量迁移；已按 1.71.9 临时证据警告规则清理现行 STEP「证据落点」否定句中的临时路径反引号字面（保留持久目录与禁用临时目录语义），按 1.72.0 `--verify-snapshots` 配对语法补入不可变快照核验项；未改动不可变快照、历史验收结论、PRD 与契约；`.trae/rules/prj.md` 继续固化每次调用要求 |
 

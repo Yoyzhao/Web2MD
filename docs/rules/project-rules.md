@@ -1,6 +1,6 @@
 # 项目规则（Web2MD）
 
-> 本文件仅记录当前项目成立的约束与约定。流程、安全与门控底线遵循 `fullstack-general`（Skill 版本基线：`general-1.71.8`）。
+> 本文件仅记录当前项目成立的约束与约定。流程、安全与门控底线遵循 `fullstack-general`（项目创建基线：`general-1.71.8`；当前本机原位接续执行版本：`general-1.72.0`，以 [dev-info.md](../info/dev/dev-info.md)「Skill 使用记录」为准）。
 
 ## 0. 流程声明
 

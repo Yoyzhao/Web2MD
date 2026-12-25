@@ -6,15 +6,15 @@
 
 | 交付线 / 版本 | 能试什么、从哪里进入 | 预期结果 | 已知限制 / 待决定事项 | 下一验收节点 | 依据 / 更新时间 |
 |---|---|---|---|---|---|
-| M1 / v1.0.0（URL 切片开发窗口已完成，停在窗口终点） | 已验收原型仍可双击预览：[index.html](../prototype/index.html)；实现期代码位于 `web/` 与 `server/`（URL 切片最小闭环已跑通）；手动启动命令见本轮汇报（后端 18080 + 前端 5180） | 授权窗口 T-007～T-021（前端）→ T-022～T-025（后端 URL 段）→ T-026（真实链路早期验证）已全部完成；URL 切片早期真实链路验证已完成（开发期检查点） | 5C 与 5D 均为 `进行中 + 未提交`（未做整阶段验收、不代签 L3）；T-027 仍为 `待开发`；正式页面在 T-032 完整组装；窗口成果已经用户授权「检查复核并提交」入库为本地 Git 提交（未 push，精确哈希以 `git rev-parse HEAD` 为准） | 停在窗口终点等待用户决定：是否继续 5C 剩余 T-027～T-032 以提交 5C 整阶段验收 | 用户原话「提交Git，授权进入实现阶段，从 T-007 启动」（2026-12-25 10:24） |
+| M1 / v1.0.0（URL 切片开发窗口已完成，停在窗口终点） | URL 最小工作台壳开发服务当前正在运行，可直接打开 `http://127.0.0.1:5180` 试用 URL 抓取→去噪→左右对比（后端健康检查 `http://127.0.0.1:18080/api/v1/health` 实测 200）；启停命令见 [dev-info.md](../info/dev/dev-info.md) 第 4～5 节（复用既有进程，勿重复启动）。已验收静态原型仍可双击预览：[index.html](../prototype/index.html)（含 5B 全 12 态交互演示，非生产代码） | 授权窗口 `T-007`～`T-021`（前端）→ `T-022`～`T-025`（后端 URL 段）→ `T-026`（真实链路早期验证）已全部完成（累计 `26/52` 任务已完成）；达成「URL 切片早期真实链路验证已完成（开发期检查点）」（无痕隔离 Chrome 断言 20/20；2026-12-25 巡检复跑前端 Vitest 147/147、后端 Pytest 113/113、tsc/eslint/ruff/mypy 全 exit 0） | 5C 与 5D 阶段验收均为 `进行中 + 未提交`（未做整阶段验收、不代签 L3）；当前页面为 URL 最小壳，完整输入/工具栏/导出/点选/三色覆盖归 `T-027`～`T-032`（`T-027` 仍为 `待开发`），文件/图片/资源接口与 SPA 同源托管归 `T-033`～`T-038`（故 `18080` 根路径 `/` 当前返回 JSON 404）；窗口成果已提交 `b0f3d4a` 并推送至 `origin/main`（巡检前 `HEAD` 与 `origin/main` 一致，`0/0`） | 停在窗口终点等待用户决定：是否授权继续 5C 剩余 `T-027`～`T-032`，完成后提交 5C 整阶段验收（`M1-5C-r1`） | 用户授权「提交Git，授权进入实现阶段，从 T-007 启动」（2026-12-25 10:24）与「检查复核并提交」（窗口入库 `b0f3d4a`）；2026-12-25 12:56 进度巡检实测 Git、端口、健康接口与全量单测 |
 
-**Agent 接手**：先读 `docs/rules/project-rules.md` 与本页，再读唯一权威设计入口 [index.md](../prototype/index.md)、[design-spec.md](../prototype/design-spec.md)、[api-contract.md](../tech/api-contract.md)、[dev-info.md](../info/dev/dev-info.md)。前置步骤 1-2、3、4、5A、5B（`M1-5B-r2`）均已验收通过，生效基线为 PRD v0.7、`tech-arch` v1.1、`api-contract` **v1.2** 与原型设计 **`M1-5B-r2`**。用户已于 `2026-12-25 10:24` 明确授权「提交Git，授权进入实现阶段，从 T-007 启动」：① 5B 验收基线与证据已通过本地 Git 提交 `dc4dbd4`（`dc4dbd4a4d67e02c4e9f2271e6aac4601effc2ba`）封存，**未 push**（`origin/main` 仍为 `c9268d3`，本地领先 3 个提交）；② 当前处于 **`project-dev-plan.md` 既定的「URL 切片开发期实现窗口」**，授权任务范围为 **`T-007`～`T-021`（5C 前段 15 个任务）→ `T-022`～`T-025`（5D URL 段 4 个任务）→ `T-026`（URL 主链路早期真实链路验证，归属 5D）**。窗口内 `5C` 与 `5D` 阶段均保持 **`进行中 + 未提交`**（不提前做整阶段验收、不代签 L3）；截至本轮收尾，`T-007`～`T-026` **已全部完成**，`T-026` 达成「**URL 切片早期真实链路验证已完成（开发期检查点）**」（无痕隔离 Chrome 真实链路断言 20/20 通过），Agent 已按约定**停在窗口终点向用户汇报**，未启动 `T-027`（保持 `待开发`）。未经用户后续明确指示不自动进入 5C 剩余 `T-027`～`T-032` 或自动提交阶段验收。本轮 URL 切片开发窗口成果（T-007～T-026）已经用户 2026-12-25 明确指令「检查复核并提交」执行本地 Git 入库（未授权 push）；后续新增改动或 T-027 之后的实现仍须另行授权方可 Git 提交。`multi_agent: false` 单 Agent 串行，浏览器验证一律用隔离上下文（`isolatedContext` 或 `--incognito` + 独立临时 `user-data-dir`）。
+**Agent 接手**：先读 `docs/rules/project-rules.md` 与本页，再读唯一权威设计入口 [index.md](../prototype/index.md)、[design-spec.md](../prototype/design-spec.md)、[api-contract.md](../tech/api-contract.md)、[dev-info.md](../info/dev/dev-info.md)。前置步骤 1-2、3、4、5A、5B（`M1-5B-r2`）均已验收通过，生效基线为 PRD v0.7、`tech-arch` v1.1、`api-contract` **v1.2** 与原型设计 **`M1-5B-r2`**。用户已于 `2026-12-25 10:24` 授权「提交Git，授权进入实现阶段，从 T-007 启动」既定 **URL 切片开发期实现窗口**（`T-007`～`T-021` 前端 15 个任务 → `T-022`～`T-025` 后端 URL 段 4 个任务 → `T-026` URL 主链路早期真实链路验证）。截至 2026-12-25 进度巡检：`T-007`～`T-026` **已全部完成**，`T-026` 达成「**URL 切片早期真实链路验证已完成（开发期检查点）**」（无痕隔离 Chrome 断言 20/20 通过），已按约定**停在窗口终点**，`T-027` 保持 `待开发`；`5C` 与 `5D` 阶段验收状态均保持 **`进行中 + 未提交`**（这里的“未提交”指未提交阶段验收，非 Git 未 commit；不提前做整阶段验收、不代签 L3）。Git 事实：`dc4dbd4`（5B 基线）与 `b0f3d4a`（窗口成果，经用户指令「检查复核并提交」于 12:51:14 提交）均已推送至 `origin/main`（`origin/main` reflog 显示 `2026-12-25 12:52:22 +0800 update by push`），巡检前本地 `HEAD` 与 `origin/main` 均为 `b0f3d4acc99dfa5c2e8cc642f8c4d4fd84ae601a`（领先/落后 `0/0`）。运行环境：`5180`（Vite dev）与 `18080`（uvicorn `--reload`）当前均有本项目开发服务在监听运行。本次巡检文档修正已经用户 2026-12-25 13:04 明确指令「完善更新后提交推送」授权执行 Git 提交并推送至 `origin/main`（随本次文档提交入库，精确哈希以 `git rev-parse HEAD` 实测为准，推送后本地 `HEAD` 与 `origin/main` 一致）；未经用户后续明确指示仍不自动进入 5C 剩余 `T-027`～`T-032`、不提交阶段验收，后续新增代码或文档改动的 Git 提交/推送亦须另行明确授权。`multi_agent: false` 单 Agent 串行，浏览器验证一律用无痕隔离环境（`isolatedContext` 或 `--incognito` + 独立临时 `user-data-dir`）。
 
 ## 待办与下一步总览
 
 | 类型 | 编号 | 一句话 | 对下一步的影响 | 链接 |
 |---|---|---|---|---|
-| 任务 | T-026 | URL 切片开发窗口已完成（T-007～T-026 全部完成；URL 切片早期真实链路验证已完成（开发期检查点）），当前停在授权窗口终点等待用户决定 | 窗口已收官停止执行，不自动进入 T-027（T-027 仍为待开发）；5C/5D 保持 进行中 + 未提交，窗口成果已按用户授权「检查复核并提交」本地提交（未 push）。后续是否继续 5C 剩余 T-027～T-032 由用户决定 | [详情](#t-026-调度) |
+| 任务 | T-026 | URL 切片开发窗口已完成（T-007～T-026 全部完成；URL 切片早期真实链路验证已完成（开发期检查点）），当前停在授权窗口终点等待用户决定 | 窗口已收官停止执行，不自动进入 T-027（T-027 仍为 `待开发`）；5C/5D 阶段验收保持 `进行中 + 未提交`；窗口成果已提交 `b0f3d4a` 并推送同步至 `origin/main`，本次巡检文档修正亦经用户授权「完善更新后提交推送」入库推送。后续是否授权继续 5C 剩余 T-027～T-032 由用户决定 | [详情](#t-026-调度) |
 
 ---
 
@@ -26,7 +26,7 @@
 | 开始日期 | 2026-12-23（UTC+8） |
 | 预计结束 | 待定（不预设无依据日历日期，按任务依赖顺序与阶段验收门控推进） |
 | 交付基线 | 首轮开发中；当前已验收生效基线：PRD v0.7、技术架构 v1.1、`api-contract.md` v1.2（第 1～5 节与数据字典承 v1.1 原文、第 6 节随 `M1-5B-r2` 生效）与原型设计基线 `M1-5B-r2` |
-| 最后更新 | 2026-12-25 12:38（UTC+8） |
+| 最后更新 | 2026-12-25 13:04（UTC+8） |
 
 ## 里程碑概览
 
@@ -538,6 +538,9 @@
 | 2026-12-25 00:29 | 进入步骤 5B 启动授权 | 基线 | 确认进入步骤 5B 并从 `T-004` 启动；按分离式标准路径串行执行 `T-004`～`T-006` 后提交 5B 整阶段验收；**不含进入 5C、写 `web/` 生产代码、初始化包清单或 Git `commit`/`push` 授权** | 用户原话：“授权进入步骤 5B，从 T-004 启动” |
 | 2026-12-25 09:53 | 5B 待验收复核修订与 `M1-5B-r2` 授权 | 基线 | 用户要求「检查复核5B」，只读复核发现 R-1～R-6 后，用户明确选择「全修并提 r2（回控件旁，推荐）」：授权将 5B 转回 `进行中 + 未提交`、保留 `M1-5B-r1` 快照与记录，修复警告清理闭环、下载进度回 PRD 控件旁并去非弹窗阴影、恢复导出离线包文案、修复 `UiWarningView`/details/hasUserInfo 契约缺口与文稿/工具记录问题，重验后以 `M1-5B-r2` 重新提交验收；**不含进入 5C、写 `web/` 生产代码或 Git `commit`/`push` 授权** | 用户原话「检查复核5B」+ AskUserQuestion 明确选择「全修并提 r2（回控件旁，推荐）」 |
 | 2026-12-25 10:18 | 步骤 5B（`M1-5B-r2`）验收通过 | 基线 | 确认 `M1-5B-r2` 验收通过，5B 阶段转为 `已完成 + 已通过`，`api-contract.md` v1.2 第 6 节、`design-spec.md` 第 7～8 章与 `M1-5B-r2` 原型设计正式生效；**未授权自动进入 5C/5D、写生产代码或 Git 提交/推送** | 用户原话：「验收通过 5B」 |
+| 2026-12-25 10:24 | 本地 Git 提交 5B 验收基线 + 进入实现阶段（URL 切片开发窗口）从 `T-007` 启动 | 基线 | ① 授权将当前 5B 验收通过基线（含 r1/r2 持久证据与快照，排除 PNG）本地提交 Git（已执行 `dc4dbd4`，**当时未授权也未执行 `git push`**，后续推送情况见下一行与「风险与阻塞」）；② 授权进入实现阶段并从 `T-007` 启动，覆盖既定 URL 切片开发窗口（`T-007`～`T-021` 前端、`T-022`～`T-025` 后端、`T-026` 早期真实链路验证），窗口内 5C/5D 保持 `进行中 + 未提交`；**窗口完成后停止汇报，未授权自动跳过整阶段验收或执行后续 Git 提交/push** | 用户原话：「提交Git，授权进入实现阶段，从 T-007 启动」（原记录误置于「进度快照」事件表内，2026-12-25 巡检归位至本表） |
+| 2026-12-25 12:51～12:52 | URL 切片开发窗口成果 Git 提交与远端推送事实核对 | 基线 | 用户指令「检查复核并提交」授权窗口成果提交入库，已生成提交 `b0f3d4a`（提交说明注明属开发窗口检查点本地提交、非阶段验收提交）；其后于 `2026-12-25 12:52:22 +0800` 发生向 `origin` 的推送，`origin/main` 已更新至 `b0f3d4a`（本地与远端 `0/0`）。此前文档中「未 push、`origin/main` 仍为 `c9268d3`」的描述已过期并据实测修正；该事实**不授予**后续新增改动自动 `git commit`/`git push`、进入 `T-027` 或提交 5C/5D 阶段验收的权限 | 提交说明记录的授权原话「检查复核并提交」+ 巡检实测 `git reflog show origin/main`（`update by push`）与 `git rev-list --left-right --count origin/main...HEAD`（`0 0`） |
+| 2026-12-25 13:04 | 进度巡检文档完善后 Git 提交与推送授权 | 基线 | 授权将本次进度巡检完善后的全部文档改动执行 Git 提交并推送至 `origin`（`main`）；**仅覆盖本次巡检文档入库与推送**，不包含进入 5C 剩余 `T-027`～`T-032`、提交 5C/5D 阶段验收或后续代码改动的 Git 写操作授权 | 用户原话：「完善更新后提交推送」 |
 
 ---
 
@@ -636,7 +639,7 @@
 - **顺序/并行条件**：5A 串行第 3 个任务（阶段收尾任务），T-001、T-002 完成后执行；全部完成后提交 5A 阶段验收（不自动进入 5B）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5A.md 中 T-003 章节](tasks/M1/STEP-5A.md#t-003)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/index.html`（完整 5A 原型页）、`docs/prototype/app.js`、`docs/prototype/design-spec.md`（5A 完整版）、`docs/test/evidence/M1/M1-5A-r1/` 全流程走查截图与记录；实际产出：已完成缩略图示例画廊空态、左右对比与行号视图、三色标记（随滚动精准跟随）、点选完整状态机、按 PRD 6.3 原文五条流程补齐文件导入/拖拽遮罩/URL 与图片取消态/GFM 渲染预览，并全量重写 `design-spec.md` 与 `index.md`；验证证据：严格按 PRD 6.3 原文流程 1～5 自动化测试 **76/76 布尔断言（`M1-5A-r3` 两轮连续通过）**（[interaction-test-results.json](../test/evidence/M1/M1-5A-r3/interaction-test-results.json)）与 MCP 真实键盘 Escape 交叉验证（[keyboard-cross-check.json](../test/evidence/M1/M1-5A-r3/keyboard-cross-check.json)），console 0 错误/警告
-- **阻塞 / 下一步**：无（T-001～T-003 全部完成，步骤 5A 已随 `M1-5A-r3` 通过验收；下一步待用户授权进入 5B 后启动 T-004）
+- **阻塞 / 下一步**：无（T-001～T-003 全部完成，步骤 5A 已随 `M1-5A-r3` 通过验收） / 本任务已完成；5B 亦已于 2026-12-25 10:18 验收通过，URL 开发窗口已完成并停在授权终点，当前下一步见「当前入口」
 - **正式验收记录**：[M1-5A-r3](#m1-5a-r3)（步骤 5A 整阶段正式验收记录；用户结论以该记录为准）
 
 <a id="t-004-调度"></a>
@@ -648,7 +651,7 @@
 - **顺序/并行条件**：5B 串行第 1 个任务，5A 整阶段验收通过后启动；与 T-005 串行（先定交互状态再定字段级错误/契约映射）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5B.md 中 T-004 章节](tasks/M1/STEP-5B.md#t-004)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：12 状态可交互原型、`design-spec.md` 第 7 章状态矩阵与生命周期表、12 状态验证与截图；实际产出：已完成并经 `M1-5B-r2` 复核修订（新增 `clearNoticesForNewDocument` 与 `reconcileQualityWarningsAfterRecompute` 警告清理闭环、下载胶囊回归图片模式控件旁内联且无阴影、主按钮恢复 `导出离线包 .zip`、DOM 按钮属性三分法与 11 键 `dispatchRecoveryAction` 真实分发），`design-spec.md` 第 7 章同步；验证证据：`M1-5B-r2` 实测 12/12 状态与 228/228 布尔断言、原生 CDP 键盘 12 项与 MCP 隔离上下文 `press_key` 4 组全过、本地态零溢出且 iframe 188～274px，5A 回归 76/76（报告位于 `docs/test/evidence/M1/M1-5B-r2/`：[t004-state-matrix-results.json](../test/evidence/M1/M1-5B-r2/t004-state-matrix-results.json)、[keyboard-cross-check.json](../test/evidence/M1/M1-5B-r2/keyboard-cross-check.json)、[viewport-overflow-check.json](../test/evidence/M1/M1-5B-r2/viewport-overflow-check.json)、[5a-regression-results.json](../test/evidence/M1/M1-5B-r2/5a-regression-results.json)）
-- **阻塞 / 下一步**：无（任务级必验已全部通过，所属步骤 5B 已于 2026-12-25 10:18 经用户「验收通过 5B」整体验收通过） / 本任务工作已完结，后续遵循已生效契约与设计基线；下一阶段启动须用户明确授权
+- **阻塞 / 下一步**：无（任务级必验已全部通过，所属步骤 5B 已于 2026-12-25 10:18 经用户「验收通过 5B」整体验收通过） / 本任务工作已完成；5B 已验收生效，URL 切片开发窗口（`T-007`～`T-026`）已执行完成并停在授权终点，后续启动待用户决定
 - **正式验收记录**：[M1-5B-r2](#m1-5b-r2)（步骤 5B 整阶段正式验收记录；用户结论以该记录为准；历史 `M1-5B-r1` 已失效保留于 `#m1-5b-r1`）
 
 <a id="t-005-调度"></a>
@@ -660,7 +663,7 @@
 - **顺序/并行条件**：5B 串行第 2 个任务，在 T-004 之后、T-006 之前执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5B.md 中 T-005 章节](tasks/M1/STEP-5B.md#t-005)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`api-contract.md` v1.2 第 6 节、`tech/INDEX.md`、`design-spec.md` 7.4 视图映射；实际产出：已完成并经 `M1-5B-r2` 复核修订（`UiWarningView.source` 统一封闭四值 `fetch`/`file`/`quality`/`http` 且与 `key` 前缀同源、新增 `recoveryActions` 与 6.4.5 `UiRecoveryAction.key` 封闭 11 键、6.3.1 第 6 列全部收敛至该 11 键、6.2.3 补 `byteSize`/`contentType`/`redirected`、6.1.3 补齐 `hasUserInfo` 可运行实现、6.4.4 生命周期两条细则精确化；第 1～5 节与 166 行数据字典与 `git show HEAD` 零行改动）；验证证据：35/9/12/5 集合差集全空、11 恢复键 6.3.1 并集与 6.4.5 差集为空、details 使用键差集为空、`hasUserInfo` Node 实测通过，官方 `--strict` 0 错 0 警（报告 [t005-contract-check.json](../test/evidence/M1/M1-5B-r2/t005-contract-check.json) 与 [t005-contract-check.md](../test/evidence/M1/M1-5B-r2/t005-contract-check.md)）
-- **阻塞 / 下一步**：无（任务级必验已全部通过，所属步骤 5B 已于 2026-12-25 10:18 经用户「验收通过 5B」整体验收通过） / 本任务工作已完结，后续遵循已生效契约与设计基线；下一阶段启动须用户明确授权
+- **阻塞 / 下一步**：无（任务级必验已全部通过，所属步骤 5B 已于 2026-12-25 10:18 经用户「验收通过 5B」整体验收通过） / 本任务工作已完成；5B 已验收生效，URL 切片开发窗口（`T-007`～`T-026`）已执行完成并停在授权终点，后续启动待用户决定
 - **正式验收记录**：[M1-5B-r2](#m1-5b-r2)（步骤 5B 整阶段正式验收记录；用户结论以该记录为准；历史 `M1-5B-r1` 已失效保留于 `#m1-5b-r1`）
 
 <a id="t-006-调度"></a>
@@ -672,7 +675,7 @@
 - **顺序/并行条件**：5B 串行收口任务（第 3 个），完成后提交 5B 整阶段用户验收；5B 通过后进入 URL 切片最小闭环开发窗口。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5B.md 中 T-006 章节](tasks/M1/STEP-5B.md#t-006)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`docs/prototype/design-spec.md`（前端模型/白名单/接口冻结版）；实际产出：`design-spec.md` 第 8 章（8.1～8.8 完整模型归属/白黑名单/沙箱/srcdoc/点选/编辑器接口冻结与交付索引），并在 `M1-5B-r2` 完成第 8 章 8.1.2 与 8.5 笔误清理、同步唯一权威入口 `docs/prototype/index.md` 至 `M1-5B-r2` 提交候选；验证证据：5 实体字段对称差全空、28 白名单键与 `tech-arch.md` 8.3 相等且与黑名单互斥、沙箱与接口断言全过、文稿笔误 0 命中，官方 `--strict` 0 错 0 警（`M1-5B-r2` 新报告 [t006-model-prefs-check.json](../test/evidence/M1/M1-5B-r2/t006-model-prefs-check.json) 与 [t006-model-prefs-check.md](../test/evidence/M1/M1-5B-r2/t006-model-prefs-check.md)，r1 原报告保留未覆盖）
-- **阻塞 / 下一步**：无（任务级必验已全部通过，所属步骤 5B 已于 2026-12-25 10:18 经用户「验收通过 5B」整体验收通过） / 本任务工作已完结，后续遵循已生效契约与设计基线；下一阶段启动须用户明确授权
+- **阻塞 / 下一步**：无（任务级必验已全部通过，所属步骤 5B 已于 2026-12-25 10:18 经用户「验收通过 5B」整体验收通过） / 本任务工作已完成；5B 已验收生效，URL 切片开发窗口（`T-007`～`T-026`）已执行完成并停在授权终点，后续启动待用户决定
 - **正式验收记录**：[M1-5B-r2](#m1-5b-r2)（步骤 5B 整阶段正式验收记录；用户结论以该记录为准；历史 `M1-5B-r1` 已失效保留于 `#m1-5b-r1`）
 
 <a id="t-007-调度"></a>
@@ -684,7 +687,7 @@
 - **顺序/并行条件**：前置：步骤 5B 已整体验收通过（契约 v1.2 冻结）。本任务为 URL 切片开发窗口第 1 个任务；开发窗口期间 5C 与 5D 在 progress 中均保持 `进行中 + 未提交`，分别待各自全部任务完成后才整阶段验收。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-007 章节](tasks/M1/STEP-5C.md#t-007)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/package.json`、`web/pnpm-lock.yaml`、`web/pnpm-workspace.yaml`、`web/vite.config.ts`、`web/tsconfig.json`、`web/eslint.config.mjs`、`web/index.html`、`web/src/main.tsx`（占位）；实际产出：全部已创建（另含 `src/vite-env.d.ts`、`src/types/turndown-plugin-gfm.d.ts`、`src/App.tsx` 占位与 `src/smoke.test.ts`），22+14 精确版本零范围符、`minimumReleaseAge: 1440` 零豁免、`esbuild` 唯一构建授权，`web/pnpm-lock.yaml` 已生成并冻结复装一致；验证证据：官方源 `audit` `No known vulnerabilities found`（exit 0），`tsc`/`eslint`/`build`/`vitest` 全 exit 0，core→react 与 JSX `dangerouslySetInnerHTML` 两条 ESLint 负向拦截实测 exit 1 生效，`dist` 零外部 CDN（报告 [t007-verification.json](../test/evidence/M1/M1-5C-r1/t007-verification.json)、[t007-baseline-deps.json](../test/evidence/M1/M1-5C-r1/t007-baseline-deps.json)，日志在同目录 `t007-*.log`，已回填 `STEP-5C.md` T-007 验证表 3/3 行已通过）
-- **阻塞 / 下一步**：无（T-007 三行必验已于 2026-12-25 10:27 全部通过） / 串行启动 T-008（类型与常量、内置示例）；本任务新增文件按开发窗口约定暂不执行 Git 提交
+- **阻塞 / 下一步**：无（T-007 三行必验已于 2026-12-25 10:27 全部通过） / 本任务已完成（改动后续已统一随窗口成果提交 `b0f3d4a` 并同步 `origin/main`）；URL 开发窗口已收官，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-008-调度"></a>
@@ -696,7 +699,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 2 个任务，在 T-007 后立即执行，是所有前端模块的叶子类型源。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-008 章节](tasks/M1/STEP-5C.md#t-008)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/types/models.ts`、`web/src/types/api.ts`、`web/src/core/constants.ts`、`web/src/core/samples/index.ts`、`web/src/types/models.test.ts`、`web/src/core/constants.test.ts`；实际产出：全部已创建（`web/src/types/models.ts`、`web/src/types/api.ts`、`web/src/core/constants.ts`、`web/src/core/samples/index.ts` 4 内置示例与 COMPLEX_PAGE_FIXTURE 复杂夹具、`models.test.ts`、`constants.test.ts` 与 `web/tests/fixtures/dict-fields.json` 字段基线）；按契约 v1.2 第 6.1.4/6.6 节 `WarningItemSchema.code` 用 `z.string()` 兼容未来新增码，同时提供 `WarningItemCode` 9 字面量联合与 `isKnownWarningCode` 窄化；验证证据：`tsc`/`eslint`/`vitest` 全 exit 0（Vitest 3 文件 17 测试全过；首跑漏导出 schema 失败日志已存 first-run 文件），21 实体字段对称差=0，报告 [t008-verification.json](../test/evidence/M1/M1-5C-r1/t008-verification.json) 与字段基线 [t008-dict-baseline.json](../test/evidence/M1/M1-5C-r1/t008-dict-baseline.json)，已回填 `STEP-5C.md` T-008 验证表 3/3 行已通过
-- **阻塞 / 下一步**：无（T-008 三行必验已于 2026-12-25 全部通过） / 串行启动 T-009（离屏宿主、StyleProbe 与 Step 0–2）；开发窗口改动继续留在工作区不 commit
+- **阻塞 / 下一步**：无（T-008 三行必验已于 2026-12-25 全部通过） / 本任务已完成（改动后续已统一随窗口成果提交 `b0f3d4a` 并同步 `origin/main`）；URL 开发窗口已收官，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-009-调度"></a>
@@ -708,7 +711,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 3 个任务（流水线第 1 段），T-008 完成后执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-009 章节](tasks/M1/STEP-5C.md#t-009)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/domHost.ts`、`web/src/core/styleProbe.ts`、`web/src/core/pipeline/securityHtml.ts`、`web/src/core/pipeline/types.ts`、`web/src/core/pipeline/step0Base.ts`、`web/src/core/pipeline/step1Extract.ts`、`web/src/core/pipeline/step2Sanitize.ts`；实际产出：全部已创建（`web/src/core/domHost.ts` 浏览器负坐标离屏 iframe 与内存宿主、`web/src/core/styleProbe.ts` 三种探针、`securityHtml.ts` CSP/挂载副本、`types.ts` Pipeline 类型与 removeWithRecord、`step0Base.ts`、`step1Extract.ts`、`step2Sanitize.ts` 与测试 `step0Step2.test.ts`）；验证证据：`tsc`/`eslint`/`vitest` 全 exit 0（累计 24 测试通过）；真实 Chrome 无痕隔离实测离屏 1280×800、禁脚本、类隐藏计算样式读取、StyleProbe 快照与 dispose 清零全过，core/pipeline 直接样式 API 0 处；首跑 about:blank 竞态修复与测试修正日志均留存（报告 [t009-verification.json](../test/evidence/M1/M1-5C-r1/t009-verification.json)、[t009-chrome-offscreen.json](../test/evidence/M1/M1-5C-r1/t009-chrome-offscreen.json)），已回填 `STEP-5C.md` T-009 验证表 3/3 行已通过
-- **阻塞 / 下一步**：无（T-009 三行必验已于 2026-12-25 全部通过） / 串行启动 T-010（Step 3 代码/折叠与 Step 4 范围 B1/B2）；开发窗口改动继续留在工作区不 commit
+- **阻塞 / 下一步**：无（T-009 三行必验已于 2026-12-25 全部通过） / 本任务已完成（改动后续已统一随窗口成果提交 `b0f3d4a` 并同步 `origin/main`）；URL 开发窗口已收官，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-010-调度"></a>
@@ -720,7 +723,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 4 个任务（流水线第 2 段），在 T-009 之后执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-010 章节](tasks/M1/STEP-5C.md#t-010)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/pipeline/step3CodeFold.ts`、`web/src/core/pipeline/step4Scope.ts`、`web/src/core/pipeline/step3Step4.test.ts`；实际产出：已创建 `web/src/core/pipeline/step3CodeFold.ts`（代码规范化/语言提取/details 展开/快照判定折叠与可见签名去重预检恢复）与 `web/src/core/pipeline/step4Scope.ts`（锁定按 uid 在 workDoc 定位、B1 prepareDocForReadability/restoreRawImgSrc、B2 restoreMainHeading、含图片维度有效性判定与 SMART_FALLBACK、三档根选择与 effectiveContentMode）及 `step3Step4.test.ts`（11 项测试）；验证证据：`tsc`/`eslint`/`vitest` 全 exit 0（累计 35 测试全过），Readability 仅 `step4Scope.ts` 一处 import（静态扫描日志归档）；首跑段落长度夹具修正日志留存（报告 [t010-verification.json](../test/evidence/M1/M1-5C-r1/t010-verification.json)），已回填 `STEP-5C.md` T-010 验证表 3/3 行已通过
-- **阻塞 / 下一步**：无（T-010 三行必验已于 2026-12-25 全部通过） / 串行启动 T-011（Step 5–6 两个去噪子开关与 9 枚举归因）；开发窗口改动继续留在工作区不 commit
+- **阻塞 / 下一步**：无（T-010 三行必验已于 2026-12-25 全部通过） / 本任务已完成（改动后续已统一随窗口成果提交 `b0f3d4a` 并同步 `origin/main`）；URL 开发窗口已收官，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-011-调度"></a>
@@ -732,7 +735,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 5 个任务（流水线第 3 段），在 T-010 之后执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-011 章节](tasks/M1/STEP-5C.md#t-011)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/pipeline/step5Denoise.ts`、`web/src/core/pipeline/step6Exclude.ts`、`web/src/core/pipeline/step5Step6.test.ts`；实际产出：已创建 `web/src/core/pipeline/step5Denoise.ts`（Tab 面板策略、快照隐藏/透明/追踪/sr-only 与相邻去重、保守几何悬浮弹窗、分词/链接密度/外围去噪与双保护）和 `web/src/core/pipeline/step6Exclude.ts`（manual/manual-css 区分、非法选择器与根保护警告）及 `step5Step6.test.ts`（13 项测试）；验证证据：`tsc`/`eslint`/`vitest` 全 exit 0（累计 48 测试全过），closest 与非法 category 静态扫描均 0 匹配；首跑测试夹具与规则交叉耦合修正日志已留存（报告 [t011-verification.json](../test/evidence/M1/M1-5C-r1/t011-verification.json)、扫描 [t011-static-scan.log](../test/evidence/M1/M1-5C-r1/t011-static-scan.log)），已回填 `STEP-5C.md` T-011 验证表 3/3 行已通过
-- **阻塞 / 下一步**：无（T-011 三行必验已于 2026-12-25 全部通过） / 串行启动 T-012（Step 7–8 与 runPipeline 收口）；开发窗口改动继续留在工作区不 commit
+- **阻塞 / 下一步**：无（T-011 三行必验已于 2026-12-25 全部通过） / 本任务已完成（改动后续已统一随窗口成果提交 `b0f3d4a` 并同步 `origin/main`）；URL 开发窗口已收官，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-012-调度"></a>
@@ -744,7 +747,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 6 个任务（流水线收口段），在 T-011 之后执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-012 章节](tasks/M1/STEP-5C.md#t-012)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/pipeline/step7Normalize.ts`、`web/src/core/pipeline/step8Output.ts`、`web/src/core/pipeline/pipelineMeta.ts`、`web/src/core/pipeline/index.ts`、`web/src/core/pipeline/pipeline.test.ts`；实际产出：step7Normalize.ts、step8Output.ts、pipelineMeta.ts、index.ts、types.ts（PipelineOutput 增加内部字段 sourceHtmlWithUids 供左栏原网页预览按 uid 对齐）与 pipeline.test.ts；并因 Chrome 实测暴露的真实缺陷修改 step5Denoise.ts（isTrackingPixelBox 防 0×0 未加载图误删）、step4Scope.ts（isContentImage 0×0 回退）、domHost.ts（挂载按 readyState interactive/complete 就绪不等 window load 图片下载）；验证证据：tsc/eslint/vitest（57 passed）exit 0；真实 Chrome 隔离场景三档类隐藏/悬浮清理、1920/1200 100% 一致、24~56ms 慢图不阻塞、异常/取消 iframe 全销毁。证据归档 docs/test/evidence/M1/M1-5C-r1/（t012-verification.json、t012-chrome.json、t012-real-defects.json 等）；首跑失败日志已留存 *-first-run.log
-- **阻塞 / 下一步**：无（前置 T-011 已完成） / T-012 已完成，按窗口顺序进入 T-013 Turndown 引擎规则实现
+- **阻塞 / 下一步**：无（前置 T-011 已完成） / 本任务已完成；URL 开发窗口已整体收官并入库 `b0f3d4a`，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-013-调度"></a>
@@ -756,7 +759,7 @@
 - **顺序/并行条件**：5C 串行第 9 个任务，与 T-012 流水线收尾衔接（纯输入字符串可并行准备测试思路，但本计划单 Agent 串行排在 T-012 之后）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-013 章节](tasks/M1/STEP-5C.md#t-013)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/turndown/factory.ts`、`web/src/core/turndown/rules/tableRules.ts`、`web/src/core/turndown/rules/codeRule.ts`、`web/src/core/turndown/rules/textRules.ts`、`web/src/core/turndown/factory.test.ts`；实际产出：web/src/core/turndown/factory.ts、rules/tableRules.ts（含 serializeComplexTableHtml 防 markdown-it html_block 空行截断）、rules/codeRule.ts、rules/textRules.ts 与 factory.test.ts；验证证据：tsc/eslint/vitest（68 passed）全部 exit 0；markdown-it 独立回读矩阵/复杂表 <pre> 逐字相等/无 <th> keep 回退/实例隔离与依赖扫描全过，待验证线索实测关闭。证据 docs/test/evidence/M1/M1-5C-r1/t013-*（首跑失败日志留存 t013-*-first-run.log）
-- **阻塞 / 下一步**：无（前置 T-012 已完成） / T-013 已完成，按窗口顺序进入 T-014 渲染与沙箱构造模块
+- **阻塞 / 下一步**：无（前置 T-012 已完成） / 本任务已完成；URL 开发窗口已整体收官并入库 `b0f3d4a`，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-014-调度"></a>
@@ -768,7 +771,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 8 个任务（紧接 Turndown 任务），在 T-013 之后执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-014 章节](tasks/M1/STEP-5C.md#t-014)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/render/taskListRule.ts`、`web/src/core/render/markdownRenderer.ts`、`web/src/core/render/previewStyles.ts`、`web/src/core/render/previewDoc.ts`、`web/src/core/render/index.ts`、`web/src/core/render/render.test.ts`；实际产出：web/src/core/render/ 下 taskListRule.ts、markdownRenderer.ts、previewStyles.ts、previewDoc.ts、index.ts、render.test.ts；并提前落地 T-015 共享文件 web/src/core/metadata/frontmatter.ts（完整实现 stripFrontmatter/buildMetadataBlock/replaceMetadataBlock，避免 T-014 引用不存在模块），在 T-015 再补 frontmatter.test.ts 全量用例；验证证据：tsc/eslint/vitest（74 passed）全部 exit 0；真实 Chrome 隔离键盘/鼠标零自导航且含阳性对照通过。证据 docs/test/evidence/M1/M1-5C-r1/t014-*（首跑失败日志留存 t014-*-first-run.log）
-- **阻塞 / 下一步**：无（前置 T-013 已完成） / T-014 已完成，按窗口顺序进入 T-015 出处元数据与图片映射模块
+- **阻塞 / 下一步**：无（前置 T-013 已完成） / 本任务已完成；URL 开发窗口已整体收官并入库 `b0f3d4a`，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-015-调度"></a>
@@ -780,7 +783,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 9 个任务，与核心渲染任务顺序串行（排在 T-014 之后）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-015 章节](tasks/M1/STEP-5C.md#t-015)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/metadata/sourceMeta.ts`、`web/src/core/metadata/frontmatter.ts`、`web/src/core/images/markdownTokens.ts`、`web/src/core/images/assetMap.ts`、`web/src/core/metadata/frontmatter.test.ts`、`web/src/core/images/images.test.ts`；实际产出：web/src/core/metadata/sourceMeta.ts（extractSourceMeta 真实元数据）、frontmatter.test.ts；images/imageDataStore.ts（dataUriStore 旁表）、assetMap.ts（buildImageAssetsFromMarkdown、mergeImageResults、toImageDownloadItem、createImagePreviewResolver）、markdownTokens.ts（replaceImageTargets、collectMarkdownImages、mapImageTargetsForMode、removeFailedImageTargets）与 images.test.ts；frontmatter.ts 已在 T-014 提前落地共享；验证证据：tsc/eslint/vitest（84 passed）全部 exit 0，全 12 字段无 as 强转与乱序 clientKey 合并实测通过。证据 docs/test/evidence/M1/M1-5C-r1/t015-*（首跑失败日志留存 t015-*-first-run.log）
-- **阻塞 / 下一步**：无（前置 T-014 已完成） / T-015 已完成，按窗口顺序进入 T-016 转换组合门面
+- **阻塞 / 下一步**：无（前置 T-014 已完成） / 本任务已完成；URL 开发窗口已整体收官并入库 `b0f3d4a`，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-016-调度"></a>
@@ -792,7 +795,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 10 个任务，在流水线、Turndown、render、metadata/images 全部完成后执行。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-016 章节](tasks/M1/STEP-5C.md#t-016)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/engine.ts`、`web/src/core/engine.test.ts`；实际产出：web/src/core/engine.ts（EngineDeps 含 domHost/domHostFactory/styleProbe/onProgress/signal/onPreviewSources）与 engine.test.ts；联动微调 images/assetMap.ts 中 resource 无 resolvedUrl 时 originalUrl 保存原 Markdown 引用以便 engine 仅凭 imageAssets 完成三来源 token 映射；验证证据：tsc/eslint/vitest（88 passed）全部 exit 0，ConversionResult 9 键与 FunnelMetrics 6 键运行时 schema 通过、漏斗 20→8→8 实测。证据 docs/test/evidence/M1/M1-5C-r1/t016-*（首跑失败日志留存 t016-*-first-run.log）
-- **阻塞 / 下一步**：无（前置 T-015 已完成） / T-016 已完成，按窗口顺序进入 T-017 API 协议适配层
+- **阻塞 / 下一步**：无（前置 T-015 已完成） / 本任务已完成；URL 开发窗口已整体收官并入库 `b0f3d4a`，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-017-调度"></a>
@@ -804,7 +807,7 @@
 - **顺序/并行条件**：URL 切片开发窗口第 11 个任务（可与 render/meta/engine 串行链按编号顺序执行，排在 T-016 之后）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-017 章节](tasks/M1/STEP-5C.md#t-017)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/api/client.ts`、`web/src/api/health.ts`、`web/src/api/fetchApi.ts`、`web/src/api/fileApi.ts`、`web/src/api/imageApi.ts`、`web/src/api/resourceUrl.ts`、`web/src/api/types.ts`、`web/src/api/httpAdapter.ts`、`web/src/api/mockAdapter.ts`；实际产出：web/src/api/ 下 client.ts（ApiError/ClientContractError/超时与 signal 合并/6.3 错误文案与恢复动作映射/requestJson/requestResourceBytes）、types.ts（ApiAdapter）、health.ts、fetchApi.ts、fileApi.ts、imageApi.ts、resourceUrl.ts、httpAdapter.ts、mockAdapter.ts 与 api.test.ts；验证证据：tsc/eslint/vitest（92 passed）全部 exit 0；15s 504 先于 18s 超时、5 接口超时阈值 fake timer、strip/固定契约提示、Mock zod 全过。证据 docs/test/evidence/M1/M1-5C-r1/t017-*（首跑日志留存 t017-*-first-run.log 与 *-second-run.log）
-- **阻塞 / 下一步**：无（前置 T-016 已完成） / T-017 已完成，按窗口顺序进入 T-018 纯状态机与偏好模块
+- **阻塞 / 下一步**：无（前置 T-016 已完成） / 本任务已完成；URL 开发窗口已整体收官并入库 `b0f3d4a`，后续任务待用户授权启动
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-018-调度"></a>
@@ -924,7 +927,7 @@
 - **顺序/并行条件**：开发期 URL 早期真实链路验证完成后回到 5C 的第 1 个剩余任务（需 `url_early_check` 已通过，保证核心 URL 链路已验证再叠加导出）。 项目 `multi_agent: false`，单 Agent 串行执行（任务编号顺序即推荐执行顺序），无并行派发。
 - **阶段任务文档**：[STEP-5C.md 中 T-027 章节](tasks/M1/STEP-5C.md#t-027)
 - **预期产出 / 实际产出 / 验证证据**：预期产出：`web/src/core/export/fileName.ts`、`web/src/core/export/liveness.ts`、`web/src/core/export/exportMarkdown.ts`、`web/src/core/export/exportZip.ts`、`web/src/core/export/exportHtml.ts`、`web/src/core/export/folderWrite.ts`、`web/src/core/export/index.ts`、`web/src/core/export/export.test.ts`；实际产出：未产生（待开发）；验证证据：未验证（步骤 4 计划阶段尚未执行；执行后归档至 `docs/test/evidence/M1/M1-5C-r1/` 并在所属阶段 STEP「验证与验收」回填实际证据链接）
-- **阻塞 / 下一步**：前置 URL 早期验证未完成前不启动 / 启动第一步：实现 `fileName.ts` 与 `liveness.ts` Mock IO 测试。
+- **阻塞 / 下一步**：前置 `T-026`（URL 早期验证）已完成；当前未启动的唯一原因是 URL 开发窗口按授权停在终点（启动须用户明确授权） / 获授权后启动第一步：实现 `fileName.ts` 与 `liveness.ts` Mock IO 测试。
 - **正式验收记录**：未提交（归属步骤 5C 阶段整体验收；该阶段提交修订时在上方「阶段/切片验收记录」建立链接，此处不另填用户结论）
 
 <a id="t-028-调度"></a>
@@ -1257,18 +1260,18 @@
 
 ## 风险与阻塞
 
-- **当前阶段门控**：步骤 1-2、3、4、5A、5B（`M1-5B-r2`）均已验收通过；5B 基线已按用户授权本地提交 Git（`dc4dbd4`，未 push）。当前处于用户已明确授权的 **URL 切片开发期实现窗口**（`T-007`～`T-021` → `T-022`～`T-025` → `T-026` 早期真实链路验证），按 `project-dev-plan.md` 规则窗口内 5C/5D 保持 `进行中 + 未提交`，不提前做 5C/5D 整阶段验收。超出该窗口范围的任务（如 5C 剩余 `T-027` 起）、自动验收通过、`git commit`（5B 那次提交已完成，后续新提交未授权）与 `git push`（含 push 到 `origin`）均**未授权**，到窗口节点或需提交时须先请示用户。
+- **当前阶段门控**：步骤 1-2、3、4、5A、5B（`M1-5B-r2`）均已验收通过。已获授权的 **URL 切片开发期实现窗口**（`T-007`～`T-021` → `T-022`～`T-025` → `T-026` 早期真实链路验证）**已全部执行完成并停在窗口终点**；窗口内及完成后 5C/5D 阶段验收均保持 `进行中 + 未提交`（不提前做整阶段验收、不代签 L3）。窗口范围外的任务（5C 剩余 `T-027`～`T-032` 起）、自动验收通过/代签阶段验收，以及窗口外新增代码或文档改动的 `git commit`/`git push` 均**未获授权**，须先请示用户（本次巡检文档改动提交并推送已获 13:04「完善更新后提交推送」专项授权，仅限本次文档提交）。
 - **已确认生效的 4 项口径（不再是待确认事项）**：技术栈精确基线（`tailwindcss` 在 `devDependencies`）、PRD 用例 7 URL 测试预期 `https://target-site.com/post/doc`（不改 PRD）、去噪标记/点选沙箱 `allow-same-origin`（无 `allow-scripts`）细化与 `sandbox=""` 预览去 `href`、`raw-full` 用例 1 分模式断言口径（不改 PRD）——均已登记在上方「用户确认记录」，后续步骤 4/5/8 直接遵循。
-- **验收基线可回取性**：`M1-3-r2` 提交时原始文件快照保存在 `docs/test/evidence/M1/M1-3-r2/submission-snapshot/`（不可变，已验证 manifest 哈希一致；更早期 `%TEMP%` 下的 `M1-3-r1` 快照已被清理不可回取，历史记录已如实披露），验收生效后快照在同目录 `accepted-snapshot/`；`M1-4-r2` 快照（`submission-snapshot/` 与 `accepted-snapshot/`）与 `M1-5A-r1`～`r3` 快照均位于 `docs/test/evidence/M1/` 持久目录。上述持久证据已纳入 Git（`M1-3-r2` 与 `M1-4-r2` 随 `0dbe0f5` 入库，5A 原型与文本证据随 `c9268d3`、验收后快照随 `f895fc6` 入库）；2026-12-25 巡检手工核对全部主 `manifest.json` 记录的快照文件 SHA256 均一致，不可变快照未被回写。
+- **验收基线可回取性**：`M1-3-r2` 提交时原始文件快照保存在 `docs/test/evidence/M1/M1-3-r2/submission-snapshot/`（不可变，已验证 manifest 哈希一致；更早期 `%TEMP%` 下的 `M1-3-r1` 快照已被清理不可回取，历史记录已如实披露），验收生效后快照在同目录 `accepted-snapshot/`；`M1-4-r2` 快照（`submission-snapshot/` 与 `accepted-snapshot/`）与 `M1-5A-r1`～`r3` 快照均位于 `docs/test/evidence/M1/` 持久目录。上述持久证据已纳入 Git（`M1-3-r2` 与 `M1-4-r2` 随 `0dbe0f5` 入库，5A 原型与文本证据随 `c9268d3`、验收后快照随 `f895fc6` 入库）；2026-12-25 进度巡检复核全部 12 份主 `manifest.json` 共 **234/234** 个快照文件 SHA256 匹配、8 份内嵌镜像 `manifest.json` 均与原版逐字节一致，且官方 `--verify-snapshots` 匹配 15 项通过，不可变快照未被回写。
 - **版本管理与跨机可恢复边界**：
-  - 本地 `main` 领先 `origin/main`（`c9268d3`）2 个提交（`f895fc6` 与 2026-12-25 进度巡检文档提交，后者精确哈希以 `git rev-parse HEAD` 为准），尚未 `git push`（无推送授权）。
+  - 本地 `main` 提交链为 `c9268d3` → `f895fc6` → `cd1573b` → `dc4dbd4` → `b0f3d4a`。`origin/main` 已于 `2026-12-25 12:52:22 +0800` 经推送更新至 `b0f3d4a`（reflog `update by push`）；巡检前本地 `HEAD` 与 `origin/main` 一致（领先/落后 `0/0`），工作区干净。本次巡检产生的文档修正已获用户 13:04 指令「完善更新后提交推送」授权，随本次巡检文档提交入库并推送至 `origin/main`（该提交精确哈希以 `git rev-parse HEAD` 实测为准，推送后与本地 `HEAD` 一致）。
   - `docs/test/evidence/**/*.png` 按 `.gitignore` 不入库，仅本地磁盘存在（可由各 `verification/` 脚本复跑生成）；现行 `STEP-5A.md` 已将 PNG 引用改为代码路径并优先链接已入库的 JSON/MD 报告，干净克隆中如需核对截图须先复跑截图脚本。
   - `.artifacts/acceptance/M1-3-r2/` 为早期迁移前遗留的本地未跟踪目录（已被 `**/.artifacts/` 忽略），权威归档以 `docs/test/evidence/M1/M1-3-r2/` 为准，本轮未擅自删除。
   - 官方 `check_project_docs.py`（`general-1.72.0`）会递归加载被 Markdown 链接指向的快照内 `project-progress.md`/`STEP-*.md` 并视为活动分卷；故现行文档对快照内部进度副本改用代码路径与 `manifest.json` 引用，不通过篡改不可变快照来消除误报。
 - **留待后续阶段完成的工作与未验证项**：
   - 基准标注集（≥12 固定合成样本 + ≥10 公开网页及核心元素人工标注清单，H-18）已在步骤 4 拆解为任务 `T-046`，留待步骤 8 在 `T-045` 测试计划与用例完成后固化（当前未执行）。
   - 冻结 PRD 全部 71 个 Given/When/Then 业务场景须在 5C/5D/6/7/8 对实际应用代码执行并达到 100% 通过（现有 spike、步骤 3 的 11 项回归与 5A 原型 76 项模拟断言只证明对应范围可行，不替代业务验收）。
-  - 步骤 4 已完成验证项拆解（当前均未执行）：全链路 50,000 节点/2MB P95 ≤2.5s、≥5 并发与北极星指标归 `T-048`；导出独立解析器回读与 71 场景执行归 `T-047`；外部 CSS 不可达、复杂行号/KaTeX、固定 IP/SNI 与 SSRF 等边界归 `T-024`/`T-032`/`T-047`/`T-049`；前端/后端依赖锁文件初始化与审计门控归 `T-007`（22 生产 + 14 开发）与 `T-022`（8 生产 + 4 开发）。
+  - 步骤 4 验证项执行进度分层：`T-007`（22 生产 + 14 开发）与 `T-022`（8 生产 + 4 开发）依赖锁文件初始化与审计门控、`T-024` 固定 IP/SNI 与 SSRF 防线单测均已完成并通过；全链路 50,000 节点/2MB P95 ≤2.5s、≥5 并发与北极星指标（归 `T-048`）、导出独立解析器回读与 71 场景整版执行（归 `T-047`）、外部 CSS 不可达与复杂行号/KaTeX 全场景（部分归 `T-032`/`T-047`）及步骤 8 专项安全测试（归 `T-049`）尚未执行。
   - `httpx._pool` 私有字段耦合已锁版本并约束升级回归；后端重启后无外部在线 URL 的内嵌图片需重新导入源文件恢复（界面提示，不产本地死链）。
 - **PRD 产品风险继续适用**（PRD 7.3）：SPA/反爬静态抓取受限（空壳/截断警告 + 浏览器另存导入兜底）、合并单元格表格语法边界（架构已对复杂表保留 HTML `<table>` 并在界面说明）、图片防盗链部分失败保留在线 URL（H-10）、真实网页去噪长尾由三档模式与点选模式人工闭环兜底。
 
@@ -1397,7 +1400,7 @@
 | 2026-12-24 21:18 | 步骤 5A 修订重开（r1 未通过保留快照） | 用户视觉反馈与只读复核发现门控问题，T-001～T-003 退回开发中 | [STEP-5A.md](tasks/M1/STEP-5A.md) |
 | 2026-12-24 21:49 | 步骤 5A 第二轮提交 `M1-5A-r2`（待验收） | [M1-5A-r2](#m1-5a-r2)（重做布局与 UI 并闭环复核问题，T-001～T-003 完成，持久快照已生成） | [STEP-5A.md](tasks/M1/STEP-5A.md) |
 | 2026-12-24 23:51 | 步骤 5A 第三轮提交 `M1-5A-r3`（待验收） | [M1-5A-r3](#m1-5a-r3)（技术图纸/仪器面板方向美化，76/76 两轮连续通过、22/22 对比度、16 项零溢出，持久快照已生成；r2 待验收提交按约定被取代） | [STEP-5A.md](tasks/M1/STEP-5A.md) |
-| 2026-12-25 10:24 | 本地 Git 提交 5B 验收基线 + 进入实现阶段（URL 切片开发窗口）从 T-007 启动 | 基线 | ① 授权将当前 5B 验收通过基线（含 r1/r2 持久证据与快照，排除 PNG）本地提交 Git（已执行 `dc4dbd4`，**未授权也未执行 `git push`**）；② 授权进入实现阶段并从 `T-007` 启动，覆盖既定 URL 切片开发窗口（`T-007`～`T-021` 前端、`T-022`～`T-025` 后端、`T-026` 早期真实链路验证），窗口内 5C/5D 保持 `进行中 + 未提交`；**窗口完成后停止汇报，未授权自动跳过整阶段验收或执行后续 Git 提交/push** | 用户原话：「提交Git，授权进入实现阶段，从 T-007 启动」 |
+> 注：原误置于本 4 列事件表内的 `2026-12-25 10:24` 用户授权记录（5 列，含 `类型=基线`）已于 2026-12-25 进度巡检按原文归位至上方「用户确认记录」表；该时点事件事实亦已完整记录于下方「2026-12-25 10:24 进度快照」。
 
 ### 2026-12-25 00:14 进度快照
 
@@ -1533,3 +1536,32 @@
 
 **验证与验收状态**：
 - 5B 已正式验收通过；5C/5D 处于开发窗口实施中，尚未做任何阶段级用户验收。
+
+### 2026-12-25 12:57 进度快照
+
+**当前进度**：里程碑 M1 共 11 个阶段中 5 个已验收通过（步骤 1-2、3、4、5A、5B）；URL 切片开发窗口 `T-007`～`T-026` 已全部完成并停在授权窗口终点。任务池 52 个任务中 `T-001`～`T-026` 共 **26/52 已完成（50%）**，其余 `T-027`～`T-052` 共 **26 个 `待开发`**（0 个开发中/已搁置/已取消）；其中 5C 完成 15/21、5D 完成 5/12，5C 与 5D 阶段验收均为 `进行中 + 未提交`。
+
+**已完成**：
+- 窗口全部任务与早期真实链路验证：`T-007`～`T-021`（前端工程底座、全字段类型与 zod、流水线 Step 0–8、Turndown 自定义规则、render/metadata/images/engine、API 协议层 http/mock 适配、reducer/prefs/controller、CodeMirror 懒加载基础对比面板、URL 最小工作台壳）、`T-022`～`T-025`（后端工程与 8+4 精确依赖审计、`Settings`/DTO/脱敏日志、SSRF 固定 IP 出站与编码嗅探、`/api/v1/health` 与 `/api/v1/fetch`）、`T-026`（无痕隔离 Chrome 真实链路断言 20/20 通过，公开页对照与内网拦截/错误保留/取消/离线粘贴降级实测通过）。
+- Git 入库与远端同步：5B 基线 `dc4dbd4` 与窗口成果 `b0f3d4a`（2026-12-25 12:51:14 提交）均已推送至 `origin/main`（reflog `2026-12-25 12:52:22 +0800 update by push`），本次巡检前本地 `HEAD` 与 `origin/main` 一致（领先/落后 `0/0`）。
+
+**进行中**：
+- 无正在开发的业务任务（`T-007`～`T-026` 均为 `已完成`，`T-027`～`T-052` 均为 `待开发`）。前后端开发服务进程仍在运行（`127.0.0.1:5180` Vite dev 与 `127.0.0.1:18080` uvicorn `--reload`），用户可直接访问 `http://127.0.0.1:5180` 试用 URL 最小工作台壳。
+
+**下一步**：
+- 等待用户决定是否授权继续 5C 剩余 `T-027`～`T-032`（全部完成后提交 5C 整阶段验收 `M1-5C-r1`；5C 通过后再做 5D 剩余 `T-033`～`T-039` 与 5D 整阶段验收）。
+- 本次进度巡检修正的文档改动位于工作区未提交状态，是否执行 Git `commit`/`push` 待用户明确授权。
+
+**风险与阻塞**：
+- 当前唯一推进门控为授权窗口终点的用户决定（无技术阻塞）；不得把窗口成果的 Git 提交/推送或 `T-026` 开发期检查点误当作 5C/5D 阶段验收通过。
+- `18080` 当前为 `T-025` 最小后端装配（仅挂载 `/api/v1/health` 与 `/api/v1/fetch`，非 `/api` 根路径 `/` 返回统一 JSON 404 `NOT_FOUND`），SPA 同源托管须待 `T-038` 实现；`docs/test/evidence/**/*.png` 截图按 `.gitignore` 不入库，干净克隆须复跑验证脚本生成。
+
+**关键决策/变更**（本次巡检仅修正文档与实况偏差，无需求/范围/契约/验收结论变更）：
+- 修正进度首页与 `dev-info.md` 中「未 push、`origin/main` 仍为 `c9268d3`、本地领先 2/3 个提交」的过期表述为实测已同步 `b0f3d4a`（`12:52:22` 推送动作有 git reflog 客观实证，文档此前未记录推送指令原话，已在「用户确认记录」如实注明依据而不虚构引文）。
+- 修正 `dev-info.md` 中「`web/`、`server/` 仍为空目录」「锁文件未初始化」「5B 待授权」「无监听服务进程」「`main.py` 已托管 `web/dist` / 健康接口待实现」等过期或不实描述，补登 `W2M_IMAGE_CONCURRENCY` 环境变量并区分当前已存在模块与 `T-027`～`T-039` 待建模块。
+- 将误置于「2026-12-24 20:52～23:51 阶段事件补记」4 列表中的 5 列授权记录（`2026-12-25 10:24`）归位至「用户确认记录」并补记 `12:51`～`12:52` 提交/推送事实；同步 `STEP-5C`/`STEP-5D` 文末「阶段完成结果」由「本阶段尚未启动实施」改为阶段进行中实际产出与未验收说明（不新建验收提交）；清理原型入口 `docs/prototype/index.md` 的 `5B 候选` 与「右下角下载浮动任务胶囊」残留。
+
+**验证与验收状态**：
+- 官方只读脚本与快照哈希：修正后复跑 `check_project_docs.py --strict` 与 `--strict --verify-snapshots` 均 **exit 0（0 错误 0 警告，`--verify-snapshots` 匹配 15 项）**，`check_project_info.py` 与 `check_local_secrets.py` 均 exit 0；12 份主 `manifest.json` 共 **234/234** 个文件 SHA256 匹配、8 份内嵌镜像 manifest 逐字节一致；8 份修改文档按 CommonMark 代码跨度规则扫描表格列数、链接与锚点 **0 错误**（顺带修复了 `STEP-5C.md` `T-013` 既有验证结果中未转义竖线 `首格仍带 | 前缀` 导致表格多拆一列的格式问题，改为 `\|`，仅修格式不改验证结论）；`git diff --check` exit 0。
+- 巡检现场复跑当前代码门控（2026-12-25 12:56）：前端 `tsc --noEmit`、`eslint .`、`vitest run`（18 文件 **147/147** 通过）全部 exit 0；后端 `ruff check .`、`mypy app`（strict，25 个源文件）、`pytest -q -W error::DeprecationWarning`（**113 passed**）全部 exit 0；`GET http://127.0.0.1:18080/api/v1/health` 返回 `200 {"status":"ok","version":"0.1.0","apiVersion":"v1"}`，`GET http://127.0.0.1:5180/` 返回 `200` HTML。
+- 5C/5D 未提交阶段验收，L3 业务验收未代签；冻结 PRD v0.7 与已验收契约/设计基线未改动；71 个 PRD 业务场景整版测试、H-18 基准集与全链路性能/专项安全测试仍未执行。
