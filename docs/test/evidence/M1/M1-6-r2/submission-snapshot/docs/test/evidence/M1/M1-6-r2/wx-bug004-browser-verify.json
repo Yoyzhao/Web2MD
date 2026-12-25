@@ -1,0 +1,219 @@
+{
+  "revision": "M1-6-r2",
+  "bugId": "Bug-004",
+  "testedAt": "2026-12-25T15:43:08.830Z",
+  "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+  "allPassed": true,
+  "entries": {
+    "5180": {
+      "origin": "http://127.0.0.1:5180",
+      "passed": true,
+      "checks": [
+        {
+          "name": "smart 模式 Markdown 正文显著恢复（非仅标题几字，textChars ≥ 1500）",
+          "pass": true,
+          "detail": {
+            "smartChars": 10914,
+            "markdownLen": 16950
+          }
+        },
+        {
+          "name": "smart 模式 Markdown 含正文开篇真实段落与调优关键词",
+          "pass": true,
+          "detail": {
+            "hasBodyStart": true,
+            "hasVllm": true,
+            "markdownHead": "--- title: \"DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%\" source: \"https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w\" author: \"老Q\" created: \"2026-12-25\" --- # DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% > 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，"
+          }
+        },
+        {
+          "name": "smart 模式保留正文表格（tables ≥ 1）",
+          "pass": true,
+          "detail": {
+            "smartTables": 11
+          }
+        },
+        {
+          "name": "左栏「仅看转换范围」网页预览可见正文内容",
+          "pass": true,
+          "detail": {
+            "innerTextLen": 13035,
+            "textHead": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，做了性能和精度测试。对比下来，单机部署 W4A8 版本权重的收益最高。这一篇把镜像升到 vllm-ascend v0.35.0rc1，基于最新镜像做了参数调优和性能对比，取得了非常不错的优化成绩。 结论先说：单流 decode 4k/128k/512k 提",
+            "hasBodyStart": true,
+            "hasConclusion": true,
+            "jcPresent": true,
+            "jcVisibility": "visible",
+            "jcOpacity": "1"
+          }
+        },
+        {
+          "name": "关闭「仅看转换范围」后完整网页预览 #js_content 可见（visibility=visible、正文 innerText ≥ 3000）",
+          "pass": true,
+          "detail": {
+            "innerTextLen": 13294,
+            "textHead": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% 原创 老Q 老Q的模型实验室 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，做了性能和精度测试。对比下来，单机部署 W4A8 版本权重的收益最高。这一篇把镜像升到 vllm-ascend v0.35.0rc1，基于最新镜像做了参数调优和性能对比，取得了非常不错的优化成绩。 结论先说：单流 decode",
+            "hasBodyStart": true,
+            "hasConclusion": true,
+            "jcPresent": true,
+            "jcVisibility": "visible",
+            "jcOpacity": "1"
+          }
+        },
+        {
+          "name": "denoised-full（全文去噪）模式保留完整正文与表格",
+          "pass": true,
+          "detail": {
+            "markdownLen": 17420
+          }
+        },
+        {
+          "name": "raw-full（原始全文）模式保留完整正文与表格",
+          "pass": true,
+          "detail": {
+            "markdownLen": 17860
+          }
+        },
+        {
+          "name": "全程无错误级提示与未捕获页面异常",
+          "pass": true,
+          "detail": {
+            "errorNotices": [],
+            "pageErrors": []
+          }
+        }
+      ],
+      "metrics": {
+        "original": {
+          "images": 6,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 11196
+        },
+        "source": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "pipelineMs": 793.5,
+        "turndownMs": 25.899999998509884,
+        "totalMs": 890.0999999977648
+      },
+      "warnings": []
+    },
+    "18080": {
+      "origin": "http://127.0.0.1:18080",
+      "passed": true,
+      "checks": [
+        {
+          "name": "smart 模式 Markdown 正文显著恢复（非仅标题几字，textChars ≥ 1500）",
+          "pass": true,
+          "detail": {
+            "smartChars": 10914,
+            "markdownLen": 16950
+          }
+        },
+        {
+          "name": "smart 模式 Markdown 含正文开篇真实段落与调优关键词",
+          "pass": true,
+          "detail": {
+            "hasBodyStart": true,
+            "hasVllm": true,
+            "markdownHead": "--- title: \"DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42%\" source: \"https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w\" author: \"老Q\" created: \"2026-12-25\" --- # DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% > 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，"
+          }
+        },
+        {
+          "name": "smart 模式保留正文表格（tables ≥ 1）",
+          "pass": true,
+          "detail": {
+            "smartTables": 11
+          }
+        },
+        {
+          "name": "左栏「仅看转换范围」网页预览可见正文内容",
+          "pass": true,
+          "detail": {
+            "innerTextLen": 13035,
+            "textHead": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，做了性能和精度测试。对比下来，单机部署 W4A8 版本权重的收益最高。这一篇把镜像升到 vllm-ascend v0.35.0rc1，基于最新镜像做了参数调优和性能对比，取得了非常不错的优化成绩。 结论先说：单流 decode 4k/128k/512k 提",
+            "hasBodyStart": true,
+            "hasConclusion": true,
+            "jcPresent": true,
+            "jcVisibility": "visible",
+            "jcOpacity": "1"
+          }
+        },
+        {
+          "name": "关闭「仅看转换范围」后完整网页预览 #js_content 可见（visibility=visible、正文 innerText ≥ 3000）",
+          "pass": true,
+          "detail": {
+            "innerTextLen": 13294,
+            "textHead": "DeepSeek-V4.1-Flash-1214昇腾调优：单流 decode提升84%，延迟降低42% 原创 老Q 老Q的模型实验室 前两篇文章给大家分享了 W8A8 和 W4A8 权重分别在双机和单机的部署情况，做了性能和精度测试。对比下来，单机部署 W4A8 版本权重的收益最高。这一篇把镜像升到 vllm-ascend v0.35.0rc1，基于最新镜像做了参数调优和性能对比，取得了非常不错的优化成绩。 结论先说：单流 decode",
+            "hasBodyStart": true,
+            "hasConclusion": true,
+            "jcPresent": true,
+            "jcVisibility": "visible",
+            "jcOpacity": "1"
+          }
+        },
+        {
+          "name": "denoised-full（全文去噪）模式保留完整正文与表格",
+          "pass": true,
+          "detail": {
+            "markdownLen": 17420
+          }
+        },
+        {
+          "name": "raw-full（原始全文）模式保留完整正文与表格",
+          "pass": true,
+          "detail": {
+            "markdownLen": 17860
+          }
+        },
+        {
+          "name": "全程无错误级提示与未捕获页面异常",
+          "pass": true,
+          "detail": {
+            "errorNotices": [],
+            "pageErrors": []
+          }
+        }
+      ],
+      "metrics": {
+        "original": {
+          "images": 6,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 11196
+        },
+        "source": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "markdown": {
+          "images": 0,
+          "tables": 11,
+          "codeBlocks": 2,
+          "headings": 21,
+          "textChars": 10914
+        },
+        "pipelineMs": 640.1000000014901,
+        "turndownMs": 29,
+        "totalMs": 759.6999999992549
+      },
+      "warnings": []
+    }
+  }
+}

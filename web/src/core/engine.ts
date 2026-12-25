@@ -5,7 +5,7 @@ import { convertHtmlToMarkdown } from './turndown/factory';
 import { extractSourceMeta } from './metadata/sourceMeta';
 import { buildMetadataBlock } from './metadata/frontmatter';
 import { mapImageTargetsForMode } from './images/markdownTokens';
-import { createImagePreviewResolver } from './images/assetMap';
+import { buildImageAssetsFromMarkdown, createImagePreviewResolver } from './images/assetMap';
 import { renderMarkdownToSafeHtml } from './render/markdownRenderer';
 import type {
   ConversionResult,
@@ -99,7 +99,15 @@ export async function convertSourceDocument(
   const metadataBlock = buildMetadataBlock(sourceMeta, settings.metadataStyle);
   const metadataLength = metadataBlock.length;
 
-  const mappedBodyMarkdown = mapImageTargetsForMode(rawBodyMarkdown, imageAssets, imageMode);
+  const assetAliases = buildImageAssetsFromMarkdown({
+    markdown: rawBodyMarkdown,
+    baseUrl: source.baseUrl,
+    resources: source.resources,
+    existingAssets: imageAssets,
+  }).targetAliases;
+  const mappedBodyMarkdown = mapImageTargetsForMode(rawBodyMarkdown, imageAssets, imageMode, {
+    targetAliases: assetAliases,
+  });
   const markdown = metadataBlock + mappedBodyMarkdown;
 
   const markdownRendered = renderMarkdownToSafeHtml(markdown, {

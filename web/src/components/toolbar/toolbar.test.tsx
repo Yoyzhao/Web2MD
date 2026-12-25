@@ -74,6 +74,26 @@ afterEach(() => {
 });
 
 describe('T-028 输入区、配置工具栏与高级设置抽屉', () => {
+  it('展示当前文档真实解码编码徽标（契约 5.3：UI 直接展示真实编码）', () => {
+    const props = {
+      contentMode: 'smart' as const,
+      onContentModeChange: () => undefined,
+      imageMode: 'online' as const,
+      onImageModeChange: () => undefined,
+      metadataStyle: 'frontmatter' as const,
+      onMetadataStyleChange: () => undefined,
+      onOpenDrawer: () => undefined,
+      onExportMain: () => undefined,
+      onExportHtml: () => undefined,
+      onExportFolder: () => undefined,
+      onCopyMarkdown: () => undefined,
+    };
+    const m = mount(<ConfigToolbar {...props} sourceCharset="gb18030" />);
+    expect(m.container.querySelector('[data-testid="source-charset-badge"]')?.textContent).toContain('gb18030');
+    const m2 = mount(<ConfigToolbar {...props} />);
+    expect(m2.container.querySelector('[data-testid="source-charset-badge"]')).toBeNull();
+  });
+
   it('主界面精简无 Turndown 细节；抽屉覆盖全量持久化键、两去噪开关精确键名、linkStyle 联动与抽屉限宽 ≤560px', () => {
     const onChange = vi.fn();
     const onResetDefaults = vi.fn();

@@ -1,5 +1,69 @@
 # Bug 原始记录
 
+## [Bug-004] 含 JS 入场占位隐藏（内联 visibility:hidden / opacity:0）的正文容器在静态抓取后被误判不可见丢弃，转换与网页预览仅剩标题几字
+
+- **ID**：Bug-004
+- **日期**：2026-12-25
+- **发生阶段/切片**：步骤 6 前后端整合（用户 L3 试用候选 `M1-6-r1` 时发现，归属 URL 主链路转换正文提取与预览 `T-040`）
+- **严重程度**：High（北极星「内容不缺失」核心链路：约 3.5 万字符公众号正文与 11 张表格全部丢失，仅剩 73 字且无任何告警）
+- **关联任务/变更**：`T-040`；无 CHG（不改变接口路径、字段或 UI 结构，仅修正静态无脚本环境下正文提取与预览对「JS 就绪前占位隐藏内联样式」的识别）
+- **影响对象/影响范围**：内联使用 `visibility: hidden`（常伴随 `opacity: 0`）且依赖页面 JS 执行后再揭示正文的网站（典型如微信公众号 `#js_content`，以及 Webflow/Framer/GSAP 等入场动画初始隐藏正文的站点）。在 `smart`、`denoised-full`、`raw-full` 三种正文模式及左栏「网页预览」均会表现为正文丢失或不可见。
+- **现象**：用户以微信公众号文章 `https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w` 点击「解析并转化」后，界面出现报错反馈，且「网页预览」里面只有几个字。Agent 在隔离 Chrome 对 `18080` 复现：API-2 返回 HTTP 200、HTML 4.48 MB（正文容器 `#js_content` 内真实文本约 3.5 万字符），但漏斗显示「原始输入 11196 字 / 图 6 / 表 11 / 标题 21 → 转换源 73 字 / 图 0 / 表 0 / 代码 1 → Markdown 73 字」，正文 Markdown 只剩标题和一段「在小说阅读器读本章 / 去阅读」代码块，`warnings` 与界面 `notices` 均为空；关闭「仅看转换范围」查看完整原网页时，预览 iframe 中 `#js_content` 计算样式仍为 `visibility: hidden`、`opacity: 0`，可见正文文本长度仅 68 字符。
+- **复现步骤**：
+  1. 在 `http://127.0.0.1:18080`（或 `5180`）URL 输入框填入 `https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w`（编码自动识别，不勾选内网放行），点击「解析并转换」。
+  2. 观察右侧 Markdown 与左侧「网页预览」：正文与表格全部消失，仅剩标题与「在小说阅读器读本章」短文本（73 字）；开启「原始全文」或关闭「仅看转换范围」同样看不到正文（被内联 `visibility: hidden; opacity: 0` 隐藏）。
+  3. 离线最小复现素材：原始 HTML 中正文容器形如 `<div id="js_content" style="visibility: hidden; opacity: 0;">...大段正文/表格...</div>`（含丰富正文文本），外层有正常可见 `<h1>` 标题与一个可见的含 `<pre>` 的小浮层。
+- **根因**：微信等服务端渲染页面为防止 FOUC 给正文容器内联写入 `style="visibility: hidden; opacity: 0; "`，依赖客户端 JS 加载后改为可见；本工具后端静态抓取（契约 P0-1 无头浏览器不进入 P0）与前端禁脚本预览 iframe 均不执行目标页 JS，导致该「JS 入场占位隐藏」永久残留并触发三处连锁失效：① Step 4 `smart` 模式的 `@mozilla/readability` 在 `Readability.js:2698` `_isProbablyVisible` 直接判断 `node.style.visibility != "hidden"`（内联样式），将整个 `#js_content` 子树跳过，只抓到标题与可见浮层（73 字）；而 `step4Scope.ts` `evaluateExtractedScope` 因提取残留里含一个 `<pre>`（浮层代码框）使 `hasPreOrTable=true`，绕过 `effectiveTextMinChars=80` 字数门槛误判 `valid=true`，未触发 `SMART_FALLBACK` 也无警告（`removedRegions` 全部为 `scope`）。② 若改用 `denoised-full`/`raw-full` 绕过 Readability，因 CSS `visibility` 可继承，父容器 `visibility:hidden` 使全部子元素计算样式均为 `visibility: hidden`，Step 3 `step3CodeFold.ts` 与 Step 5 `step5Denoise.ts` `runHiddenAndDuplicatePass`（L147）读取计算样式后把整棵正文子树当「不可见隐藏块」删除。③ 左栏预览 `previewDoc.ts` `buildPreviewSrcdoc` 保留内联 `visibility: hidden; opacity: 0` 而预览沙箱禁脚本，正文在预览中永远透明不可见。此外该页 `<title>` 为空字符串导致后端 `title` 返回 `null`（前端已通过 `<h1>`/meta 回退取得正确标题，非主因）。
+- **解决方式**：新增纯函数 `revealInlineJsPlaceholderHidden(doc)`（定义于 `web/src/core/pipeline/step2Sanitize.ts`）并在两处调用：① `runStep2Sanitize` 末尾（Step 3 代码折叠与 Step 4 Readability `outerHTML` 序列化及 Step 5 `styleProbe` 之前，使 `workDoc` 计算样式同步变为可见）；② 左栏预览 `previewDoc.ts` `buildPreviewSrcdoc` 第 2 步清洗之后（仅改预览副本，解决禁脚本预览 iframe 永远等不到微信 JS 揭示的问题）。函数**仅**对同时满足「无 `hidden` 属性、非 `aria-hidden="true"`、内联 `style` 含 `visibility: hidden` 且不含 `display: none`」的元素移除内联 `visibility` 声明及同元素 `opacity: 0` 声明（若 `style` 清空则一并移除空 `style` 属性）；`display: none`（含与 `visibility:hidden` 同时出现的元素）、单独 `opacity: 0`、`hidden` 属性、`aria-hidden="true"` 一律保持原有语义不改写。未改 `evaluateExtractedScope` 阈值、未改 `Readability` 第三方库、未改任何接口字段或 UI 结构。
+- **修复产物/版本**：`web/src/core/pipeline/step2Sanitize.ts`、`web/src/core/render/previewDoc.ts`（生产代码）；新增 `web/src/core/pipeline/bug004EntranceHidden.test.ts`（5 个用例）；`tests/contract/api_contract_check.py` 与 `tests/e2e/t040UrlIntegration.cjs`、`t041FileIntegration.cjs`、`t042ImageModes.cjs`、`t042ExportFlows.cjs` 仅新增可选环境变量 `S6_EVIDENCE_DIR`（默认仍输出 `M1-6-r1` 不变）以便修订回归写入独立目录 `docs/test/evidence/M1/M1-6-r2/`；纳入步骤 6 修订候选 `M1-6-r2`（`M1-6-r1` 的 `submission-snapshot/` 与其目录下 5 份原报告均已核验 SHA-256 原字节未动）。
+- **验证证据**：
+  - 测试先行失败复现：`docs/test/evidence/M1/M1-6-r2/logs/bug004-repro-fail.log`（未修复代码 5 项测试中 **4 项失败**，exit 1：`smart` 缺正文哨兵、`denoised-full` 缺正文哨兵、`raw-full` 缺正文哨兵、预览 `#js_content` 仍 `visibility === 'hidden'`；负向保护用例基线通过）。
+  - 修复后同测试转绿：`docs/test/evidence/M1/M1-6-r2/logs/bug004-repro-pass.log`（**5/5 通过**，exit 0；确认 `display:none`、同时含 `display:none`、`hidden` 属性、纯 `opacity:0`、`aria-hidden="true"` 的内联样式/隐藏语义均未被误改）。
+  - 真实微信公众号 URL 双入口隔离 Chrome 实测：**16/16 全部通过**（报告 `docs/test/evidence/M1/M1-6-r2/wx-bug004-browser-verify.json`，复跑脚本 `docs/test/evidence/M1/M1-6-r2/scripts/verify-wx-article.cjs`；截图 `wx-18080-full-preview.png`、`wx-5180-full-preview.png` 等已目视核对正文清晰可读）。实测指标：`18080` 与 `5180` 的 `smart` 模式均从修复前 `textChars=73`（表 0、标题 1）恢复为 **`textChars=10914`（原始 11196，保留率 97.5%）、表格 11/11、标题 21/21、代码块 2/2**；左栏「仅看转换范围」预览 `innerTextLen=13035`（`#js_content` `visibility: visible`、`opacity: 1`），关闭「仅看转换范围」完整预览 `innerTextLen=13294` 且正文首段完整可见；`denoised-full` 与 `raw-full` 亦完整保留正文；全程无错误级提示、无未捕获页面异常。
+  - 整阶段质量门控与整合回归（同一 `M1-6-r2` 候选全绿，报告与日志均在 `docs/test/evidence/M1/M1-6-r2/`）：前端 `tsc`/`eslint` exit 0、`Vitest` **188/188**（26 文件，`logs/final-web-vitest.log`）、`vite build` exit 0；后端 `ruff`/`mypy` exit 0、`pytest` **200/200**（`logs/final-backend-pytest.log`）；全 5 接口契约 **79/79**（`api-contract-regression-report.json`）、T-040 URL 整合 **36/36**（`t040-url-integration-report.json`）、T-041 文件导入 **32/32**（`t041-file-integration-report.json`）、图片双模式 **19/19**（`t042-image-modes-report.json`）、四种导出 **17/17**（`t042-export-flows-report.json`）。
+- **受影响阶段重验**：步骤 6 已于发现时从 `待验收 + 待结论` 按规则转回 `进行中 + 未提交`，`T-040` 退回 `开发中` 完成上述全部重验后恢复 `已完成`（任务池恢复 42/52）；步骤 6 重新提交修订候选 `M1-6-r2` 处于 `待验收 + 待结论` 待用户 L3 复验（L3 未通过前正式生效实现基线仍为 5C `M1-5C-r2` 与 5D `M1-5D-r2`）。已验收通过的 5C（`M1-5C-r2`）与 5D（`M1-5D-r2`）阶段结论与快照未回退、未改动；步骤 7～9 继续 `待启动 + 未提交`。
+- **关联 Bug**：无
+- **状态**：已解决
+
+### 时间线
+
+- 2026-12-25 23:39:45（UTC+8）：用户 L3 试用步骤 6 候选 `M1-6-r1` 反馈微信公众号文章解析报错且预览只有几个字（用户原话：「我刚才使用 https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w 测试解析并转化就出现这个报错了，网页预览里面只有几个字」）。
+- 2026-12-25 23:39:45（UTC+8）：直连 API-2 取得 200 完整 4.48 MB HTML，隔离 Chrome 复现 11196→73 字无告警截断；通过 `removedRegions`（全 `scope`）与 `Readability.js` L2694-2707 源码定位到内联 `visibility: hidden` 占位隐藏被 Readability 跳过 + 计算样式继承触发隐藏清理 + 预览无 JS 永久隐藏三重根因；按待验收提交失效回退步骤 6 并登记 `Bug-004`（状态 `待处理`）。
+- 2026-12-25 23:40～23:49（UTC+8）：`bug004EntranceHidden.test.ts` 测试先行跑出 4/4 目标断言失败（`bug004-repro-fail.log`）→ 在 `step2Sanitize.ts` 与 `previewDoc.ts` 实施最小占位揭示修复后 5/5 转绿（`bug004-repro-pass.log`）；前端 `Vitest` 188/188 与后端 `pytest` 200/200 全绿；真实微信公众号 URL 在 `18080`/`5180` 双入口实测 16/16 通过（正文恢复 10914 字、11 表全保留、预览正文可见）；契约 79/79、T-040 36/36、T-041 32/32、图片双模式 19/19、导出 17/17 全部在 `M1-6-r2` 最终候选重跑通过并写入独立目录（`M1-6-r1` 目录文件 SHA-256 原字节未动），`Bug-004` 更新为 `已解决`，提交 `M1-6-r2` 待用户 L3 复验。
+
+---
+
+## [Bug-003] URL 抓取（API-2）前端取消断开后后端未取消抓取任务，上游 TCP 连接空跑至 15s 超时才关闭
+
+- **ID**：Bug-003
+- **日期**：2026-12-25
+- **发生阶段/切片**：步骤 6 前后端整合（`T-040` URL 主链路正式汇合整合回归；归属后端 API-2 路由层取消桥接）
+- **严重程度**：Medium
+- **关联任务/变更**：`T-040`；无 CHG（不改变接口路径、字段、错误码或授权模型，仅恢复契约 2.6 已冻结的「客户端断开/取消时 ASGI 任务取消并立即关闭上游 TCP 连接」行为）
+- **影响对象/影响范围**：用户在 URL 抓取慢响应页面时点击「取消抓取」（或关闭页面/断开网络），前端按钮虽已立即恢复并保留上次结果，但后端抓取协程未取消，继续占用后端出站连接与目标站带宽直至 15s 服务端超时才释放。
+- **现象**：无痕 Chrome 在 `5180` 与 `18080` 抓取慢滴漏端点 `/slow-hang` 后点击「取消抓取」，前端在 <3s 内恢复可输入、无红色错误且保留上次 Markdown；但本机测试站在随后 6s 内未检测到上游 TCP 断开，上游连接实际在请求开始后约 15.5s（15s 总超时触发）才收到关闭。
+- **复现步骤**：
+  - 启动本机慢滴漏 HTTP 端点（发送 `200` 响应头后每 0.5s 写小块数据，持续 35~40s）与计数观测接口。
+  - 用 `AbortController` 调用 `POST http://127.0.0.1:18080/api/v1/fetch`（`{url: <慢流端点>, allowPrivate: true}`），在 t≈2s 时 `abort()` 断开客户端到后端连接，持续轮询测试站上游 socket 写失败/关闭记录：未修复时上游连接在请求开始后 `15.515s` 才收到 `ConnectionAbortedError`（客户端断开后的空跑时长 ≈13.8s）。
+  - 最小确定性测试 `server/tests/test_fetch_disconnect.py`：① mock 慢抓取协程 + ASGI `http.disconnect` 断言 1.5s 内任务被取消并执行 `finally`；② 真实 `asyncio.start_server` TCP 慢流上游断言客户端断开后 2.5s 内上游 `reader.read()` 收到 EOF。
+- **根因**：`server/app/api/fetch.py` 路由 `fetch_by_url_endpoint` 仅 `return await fetch_webpage(req, settings)`，未注入 `Request` 监听 `request.is_disconnected()`。Starlette/uvicorn 对普通 `async def` handler 在请求体已消费完毕后，客户端断开连接不会自动取消 handler 协程，导致前端 `AbortController` 取消仅关闭「浏览器 ↔ 后端」连接，后端「后端 ↔ 目标站」抓取协程继续阻塞在 `pinned_http.safe_get_stream` 的流式读取中直到 15s `asyncio.timeout` 到期。底层 `pinned_http.py` 与 `fetch_service.py` 均未吞 `CancelledError`（`BaseException`），任务一旦 `cancel()` 即可正常沿 `async with client.stream` / `async with httpx.AsyncClient` 退出关闭上游 TCP。
+- **解决方式**：在 `server/app/api/fetch.py` 路由内将 `fetch_webpage(req, settings)` 包装为独立 `asyncio.Task`，启动轻量监听协程每 50ms 检查 `await request.is_disconnected()`，一旦客户端断开立即 `work.cancel()` 并退出；主协程 `await work` 传播正常结果或业务异常，外层 `finally` 清理监听任务并确保未完成 `work` 被取消收尾。未修改 `fetch_service`/`pinned_http` 核心出站逻辑与任何契约字段。
+- **修复产物/版本**：`server/app/api/fetch.py`、`server/tests/test_fetch_disconnect.py`；纳入步骤 6 整阶段候选 `M1-6-r1`（步骤 6 未验收前由 `M1-6-r1` 阶段验收覆盖，不回改已通过的 `M1-5D-r2` 历史结论；本次变更同步使后端与 `M1-5D-r2` 快照差异在 `M1-6-r1` 说明中登记）。
+- **验证证据**：
+  - 测试先行失败复现：`docs/test/evidence/M1/M1-6-r1/logs/bug003-repro-fail.log`（未修复时 2/2 失败，均 `TimeoutError`，客户端断开后任务未取消、上游 3s 内未关 EOF，exit 1）。
+  - 修复后转绿：`docs/test/evidence/M1/M1-6-r1/logs/bug003-repro-pass.log`（新增 2 项 + 既有 `test_fetch_api.py` 7 项共 9/9 通过；`ruff check`、`mypy app` 均 exit 0）。
+  - 在线 `18080` 热重载实测：客户端 t=1514ms `abort()` 后，上游测试站在请求开始后 2108ms（距客户端断开约 0.59s）检测到 `ConnectionAbortedError`（`elapsedSec=2.002s`），上游 TCP 立即关闭。
+- **受影响阶段重验**：步骤 6 `T-040` 内复测通过（双入口慢请求主动取消断言上游在取消后 5s 内断开）；后端全量 `pytest` 与 `M1-6-r1` 整阶段质量门控统一回归（已验收历史基线 `M1-5D-r2` 快照与结论保持原样，步骤 6 完成后如用户对受影响面有要求再按门控评估，不擅自回退已验收里程碑记录）。
+- **关联 Bug**：无
+- **状态**：已解决
+
+### 时间线
+
+- 2026-12-25 22:25 左右：步骤 6 `T-040` 慢请求取消整合测试首次发现「前端取消后 6s 内测试站未记录上游断开」，直连 `AbortController` 诊断确认上游在 15.5s（服务端总超时）才关闭，定位为 `api/fetch.py` 未监听客户端断开。
+- 2026-12-25：编写 `test_fetch_disconnect.py` 两项测试先行复现失败（2/2 `TimeoutError`）并留存 `bug003-repro-fail.log`；在 `api/fetch.py` 实施断开监听取消桥接后 2/2 转绿，`ruff`/`mypy` 通过，在线 `18080` `--reload` 自动热加载实测客户端断开约 0.59s 后上游 TCP 即关闭，`Bug-003` 更新为 `已解决`（步骤 6 阶段 L3 待 `M1-6-r1` 用户验收）。
+
+---
+
 ## [Bug-002] 开发态 StrictMode 首屏健康请求被 `dispose` 取消且未清去重引用，出现 `ERR_ABORTED` 与徽标 ≤5s 变绿延迟
 
 - **ID**：Bug-002

@@ -70,6 +70,28 @@ function hashCode(s: string): number {
 }
 
 describe('T-015 图片映射、词法替换与批次合并', () => {
+  it('步骤6 T-041：包内图被绝对化为 resolvedUrl 仍归 resource 且 local 零外网映射；无在线地址 originalUrl 为 "" 且 online 保留原引用', () => {
+    const rid = 'a'.repeat(32);
+    const resolvedUrl = 'https://blog.example.com/posts/pic-a.png';
+    const resources = [
+      { resourceId: rid, kind: 'image' as const, refs: ['./pic-a.png', 'pic-a.png'], resolvedUrl, previewUrl: `/api/v1/resources/${rid}`, mimeType: 'image/png', byteSize: 100 },
+    ];
+    const mdOnline = '![A](' + resolvedUrl + ')';
+    const built = buildImageAssetsFromMarkdown({ markdown: mdOnline, baseUrl: 'https://blog.example.com/posts/page', resources });
+    expect(built.assets[0].sourceRef).toEqual({ type: 'resource', key: rid });
+    expect(built.assets[0].originalUrl).toBe(resolvedUrl);
+    expect(toImageDownloadItem(built.assets[0])).toEqual({ clientKey: built.assets[0].imageId, sourceType: 'resource', sourceResourceId: rid });
+
+    const rid2 = 'b'.repeat(32);
+    const res2 = [{ resourceId: rid2, kind: 'image' as const, refs: ['assets/pic-b.png'], resolvedUrl: null, previewUrl: `/api/v1/resources/${rid2}`, mimeType: 'image/png', byteSize: 80 }];
+    const b2 = buildImageAssetsFromMarkdown({ markdown: '![B](./assets/pic-b.png)', baseUrl: '', resources: res2 });
+    expect(b2.assets[0].sourceRef).toEqual({ type: 'resource', key: rid2 });
+    expect(b2.assets[0].originalUrl).toBe('');
+    const onlineMapped = mapImageTargetsForMode('![B](./assets/pic-b.png)', b2.assets, 'online');
+    expect(onlineMapped).toBe('![B](./assets/pic-b.png)');
+    expect(onlineMapped).not.toContain('/api/v1/resources/');
+  });
+
   it('ImageSourceRef 严格用 key（无 ref），data 旁表可存取，mergeImageResults 按乱序 clientKey 回填全部 12 字段', () => {
     clearAllDataUriStore();
     const dataUri = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';

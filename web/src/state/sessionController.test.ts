@@ -468,6 +468,84 @@ describe('sessionController 异步编排（T-019）', () => {
     expect(h.getState().result!.markdown).toContain('URL:https://example.com/success');
   });
 
+  it('步骤6 T-041：online 无在线地址内嵌图给出切本地下载提示，切 local 后 resource 零外网落盘且提示消失', async () => {
+    const rid = 'c'.repeat(32);
+    const resources: EmbeddedResource[] = [
+      { resourceId: rid, kind: 'image', refs: ['./pic-a.png', 'pic-a.png'], resolvedUrl: null, previewUrl: `/api/v1/resources/${rid}`, mimeType: 'image/png', byteSize: 120 },
+    ];
+    const h = createHarness({
+      convert: async (source, settings) => defaultConvertResult(source, settings, '## 标题\n\n![内嵌A](./pic-a.png)'),
+    });
+    (h.api.parseFile as ReturnType<typeof vi.fn>).mockImplementation(async (file: File) => ({
+      ...makeFileResp(file.name, resources),
+      sourceType: 'mhtml' as const,
+      baseUrl: '',
+    }));
+    h.setState(sessionReducer(h.getState(), { type: 'backendOnlineChanged', online: true, checkedAt: 1 }));
+
+    const ok = await h.controller.submitFile(new File(['x'], 'sample.mhtml'));
+    expect(ok).toBe(true);
+    expect(h.getState().imageAssets[0].sourceRef).toEqual({ type: 'resource', key: rid });
+    const tip = h.getState().warnings.find((w) => w.key === 'local:inline-resource-online-tip');
+    expect(tip).toBeTruthy();
+    expect(tip!.message).toContain('建议切换到「本地下载」导出离线包');
+    expect(h.getState().result!.markdown).toContain('![内嵌A](./pic-a.png)');
+    expect(h.getState().result!.markdown).not.toContain('/api/v1/resources/');
+
+    await h.controller.setImageMode('local');
+    await flushAsync(20);
+    expect(h.getState().warnings.some((w) => w.key === 'local:inline-resource-online-tip')).toBe(false);
+    const dlCalls = (h.api.downloadImages as ReturnType<typeof vi.fn>).mock.calls;
+    expect(dlCalls.length).toBeGreaterThan(0);
+    const items = dlCalls[0][0].items as Array<{ sourceType: string; sourceResourceId?: string | null; url?: string | null }>;
+    expect(items[0].sourceType).toBe('resource');
+    expect(items[0].sourceResourceId).toBe(rid);
+    expect(items[0].url ?? null).toBeNull();
+    expect(h.getState().result!.markdown).toContain('images/img-');
+  });
+
+  it('步骤6 T-041：后端重启致预览资源 404 时经 focus/探活弹出 RESOURCE_NOT_FOUND 与「重新导入原文件」动作', async () => {
+    const rid = 'd'.repeat(32);
+    const resources: EmbeddedResource[] = [
+      { resourceId: rid, kind: 'image', refs: ['./pic-a.png'], resolvedUrl: null, previewUrl: `/api/v1/resources/${rid}`, mimeType: 'image/png', byteSize: 120 },
+    ];
+    const origFetch = globalThis.fetch;
+    const fetchMock = vi.fn(async () =>
+      new Response(
+        JSON.stringify({ error: { code: 'RESOURCE_NOT_FOUND', message: '临时资源已不存在', details: {}, requestId: 'e'.repeat(32) } }),
+        { status: 404, headers: { 'Content-Type': 'application/json', 'X-Request-Id': 'e'.repeat(32) } },
+      ),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    try {
+      const h = createHarness({
+        convert: async (source, settings) => defaultConvertResult(source, settings, '## 标题\n\n![内嵌A](./pic-a.png)'),
+      });
+      (h.api.parseFile as ReturnType<typeof vi.fn>).mockImplementation(async (file: File) => ({
+        ...makeFileResp(file.name, resources),
+        sourceType: 'zip' as const,
+      }));
+      await h.controller.submitFile(new File(['x'], 'pack.zip'));
+      await flushAsync(20);
+      let notice = h.getState().warnings.find((w) => w.key === 'http:RESOURCE_NOT_FOUND');
+      if (!notice) {
+        window.dispatchEvent(new Event('focus'));
+        await flushAsync(20);
+        notice = h.getState().warnings.find((w) => w.key === 'http:RESOURCE_NOT_FOUND');
+      }
+      expect(notice).toBeTruthy();
+      expect(notice!.message).toContain('重新导入原文件');
+      expect(notice!.recoveryActions.some((a) => a.key === 'reimport-source-file')).toBe(true);
+      expect(notice!.requestId).toBe('e'.repeat(32));
+      // 点击「重新导入原文件」动作分发后切到 file 输入 Tab
+      h.controller.dispatchRecoveryAction('reimport-source-file');
+      expect(h.getState().ui.inputTab).toBe('file');
+      expect(h.getState().ui.saveGuideExpanded).toBe(true);
+    } finally {
+      vi.stubGlobal('fetch', origFetch);
+    }
+  });
+
   it('P0-9 图片子批：30 图按 10/10/10 顺序串行、三种 sourceRef 映射正确且 data 从旁表取真实 dataUri', async () => {
     const targetLines: string[] = [];
     const resources: EmbeddedResource[] = [];

@@ -43,16 +43,41 @@ function decodeSafe(raw: string): string {
   }
 }
 
-function matchResourceByRef(rawTarget: string, resources: EmbeddedResource[] | undefined): EmbeddedResource | null {
-  if (!resources || resources.length === 0) return null;
-  const variants = new Set<string>();
-  const t = rawTarget.trim();
-  for (const v of [t, decodeSafe(t), t.replace(/\\/g, '/'), decodeSafe(t).replace(/\\/g, '/')]) {
-    if (v) variants.add(v);
+function expandRefVariants(raw: string, baseUrl: string): string[] {
+  const trimmed = raw.trim();
+  if (!trimmed || /^data:/i.test(trimmed)) return [];
+  const decoded = decodeSafe(trimmed);
+  const out = new Set<string>();
+  for (const v of [trimmed, decoded, trimmed.replace(/\\/g, '/'), decoded.replace(/\\/g, '/')]) {
+    if (!v) continue;
+    out.add(v);
+    const noDot = v.replace(/^\.\//, '');
+    if (noDot) out.add(noDot);
   }
+  if (baseUrl && !/^cid:/i.test(trimmed)) {
+    try {
+      out.add(new URL(trimmed, baseUrl).href);
+      out.add(new URL(decodeSafe(trimmed), baseUrl).href);
+    } catch {
+      // 非法相对引用忽略绝对化
+    }
+  }
+  return Array.from(out);
+}
+
+function matchResourceByRef(
+  rawTarget: string,
+  resources: EmbeddedResource[] | undefined,
+  baseUrl = '',
+): EmbeddedResource | null {
+  if (!resources || resources.length === 0) return null;
+  const variants = new Set(expandRefVariants(rawTarget, baseUrl));
+  if (variants.size === 0) return null;
   for (const item of resources) {
-    for (const ref of item.refs || []) {
-      for (const rv of [ref.trim(), decodeSafe(ref.trim()), ref.trim().replace(/\\/g, '/')]) {
+    const candidates = [...(item.refs || [])];
+    if (item.resolvedUrl) candidates.push(item.resolvedUrl);
+    for (const ref of candidates) {
+      for (const rv of expandRefVariants(ref, baseUrl)) {
         if (variants.has(rv)) return item;
       }
     }
@@ -100,26 +125,24 @@ function classifyTarget(
     };
   }
 
-  const absHttp = normalizeHttpImageUrl(target, baseUrl);
-  if (absHttp) {
-    // 若该 target 同时精确命中包内 resources 的 refs 且来源是内嵌引用，仍优先用规范化 http(s) 作为 url ref；
-    // 内嵌非 http 相对引用走下方 resource 分支。
+  // 包内资源优先匹配：Step 7 可能已把相对 src 绝对化为 resolvedUrl（http(s)），仍须归属 sourceType='resource' 以兑现本地零外网落盘。
+  const res = matchResourceByRef(target, resources, baseUrl || '');
+  if (res) {
     return {
-      dedupeKey: `url:${absHttp}`,
-      originalUrl: absHttp,
-      sourceRef: { type: 'url', key: absHttp },
+      dedupeKey: `resource:${res.resourceId}`,
+      originalUrl: res.resolvedUrl || '',
+      sourceRef: { type: 'resource', key: res.resourceId },
       sourceTarget: target,
       alt: '',
     };
   }
 
-  const res = matchResourceByRef(target, resources);
-  if (res) {
-    // originalUrl：有还原在线地址取 resolvedUrl；否则保留原 Markdown 引用字符串作为在线态引用基准（非 data 类型可为空但此处非空更便于 token 精确映射）
+  const absHttp = normalizeHttpImageUrl(target, baseUrl);
+  if (absHttp) {
     return {
-      dedupeKey: `resource:${res.resourceId}`,
-      originalUrl: res.resolvedUrl || target,
-      sourceRef: { type: 'resource', key: res.resourceId },
+      dedupeKey: `url:${absHttp}`,
+      originalUrl: absHttp,
+      sourceRef: { type: 'url', key: absHttp },
       sourceTarget: target,
       alt: '',
     };

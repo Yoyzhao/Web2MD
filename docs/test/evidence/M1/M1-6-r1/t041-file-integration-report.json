@@ -1,0 +1,804 @@
+{
+  "task": "T-041",
+  "startedAt": "2026-12-25T15:22:02.424Z",
+  "fixtureBase": "http://127.0.0.1:4913",
+  "sourceRefDotRefScanCount": 0,
+  "l1FileContractChecks": [
+    {
+      "name": "API-3 ZIP 成功响应精确 8 键与 EmbeddedResource 精确 7 键、zod 对应不变量",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "baseUrl",
+          "charset",
+          "html",
+          "resourceSetId",
+          "resources",
+          "sourceType",
+          "title",
+          "warnings"
+        ],
+        "resourceCount": 3,
+        "baseUrl": "http://127.0.0.1:4913/rich-page"
+      }
+    },
+    {
+      "name": "API-3 multipart forcedCharset=gb2312 归一 gb18030",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "charset": "gb18030"
+      }
+    },
+    {
+      "name": "API-3 forcedCharset 非允许值返回 422 INVALID_PARAMS（与 400 空文件区分）",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "INVALID_PARAMS",
+            "message": "不支持的字符编码标签：not-a-charset（允许 utf-8/gbk/gb18030/big5/gb2312）",
+            "details": {
+              "issues": [
+                {
+                  "path": "forcedCharset",
+                  "message": "forcedCharset 必须在允许编码集合内"
+                }
+              ]
+            },
+            "requestId": "58df531be2eb43ddb9630e267dc1fa68"
+          }
+        }
+      }
+    },
+    {
+      "name": "API-3 0 字节空文件返回精确 HTTP 400 INVALID_PARAMS + reason=EMPTY_FILE + byteSize=0",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "INVALID_PARAMS",
+            "message": "上传的文件为空（0 字节）",
+            "details": {
+              "reason": "EMPTY_FILE",
+              "byteSize": 0
+            },
+            "requestId": "98f30d54e7c24d7684964842d8ed1f24"
+          }
+        }
+      }
+    },
+    {
+      "name": "API-3 .pdf 与伪装 .zip 的 PDF 魔数返回 415 UNSUPPORTED_FILE_TYPE",
+      "pass": true,
+      "detail": {
+        "fakeZip": [
+          415,
+          "UNSUPPORTED_FILE_TYPE"
+        ],
+        "pdf": [
+          415,
+          "UNSUPPORTED_FILE_TYPE"
+        ]
+      }
+    },
+    {
+      "name": "API-5 200 实读字节非空且 Content-Length/no-store/nosniff/inline 头齐全，If-None-Match 不返回 304",
+      "pass": true,
+      "detail": {
+        "status1": 200,
+        "status2": 200,
+        "bytes": 74,
+        "cd": "inline; filename=\"res-001-e21fbc59.png\""
+      }
+    }
+  ],
+  "entries": {
+    "http://127.0.0.1:5180": [
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-2-1 UTF-8 .html 导入解析成功自动转换，左预览与相对链接绝对化正确",
+        "pass": true,
+        "detail": {
+          "sourceType": "html",
+          "charset": "utf-8",
+          "baseUrl": "https://blog.example.com/posts/utf8-sample",
+          "hasAbsLink": true,
+          "multipartContentType": "multipart/form-data; boundary=----WebKitFormBoundary8YkwgB7kU5DInxJN",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-2-1-utf8-html.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-2-2 GBK .htm 上传中文无乱码且界面展示实际检测编码",
+        "pass": true,
+        "detail": {
+          "charset": "gb18030",
+          "badgeText": "编码 gb18030",
+          "clean": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-2-2-gbk-htm.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-2-3 Chrome 原生另存 .mhtml 提取正文与内嵌图映射（含 onlyInScope 两种态预览不裂图、链接不含临时后端地址）",
+        "pass": true,
+        "detail": {
+          "sourceType": "mhtml",
+          "baseUrl": "http://127.0.0.1:4913/rich-page",
+          "resourcesCount": 3,
+          "resourceAssetsCount": 2,
+          "sourceRefsAllKey": true,
+          "onlyScopeBefore": true,
+          "onlyScopeAfterBack": true,
+          "imgsOnlyScopeTrue": [
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/dea4cb3a36434182aea7e082ea60fcaf",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/dea4cb3a36434182aea7e082ea60fcaf",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            },
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/8ca598f5164f4841bc771d3bb44a7823",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/8ca598f5164f4841bc771d3bb44a7823",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "imgsOnlyScopeFalse": [
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/dea4cb3a36434182aea7e082ea60fcaf",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/dea4cb3a36434182aea7e082ea60fcaf",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            },
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/8ca598f5164f4841bc771d3bb44a7823",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/8ca598f5164f4841bc771d3bb44a7823",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "dlNetInOnline": 0,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-2-3-mhtml-preview.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-9 / T-041 local 对包内资源 sourceType=resource 零外网落盘、Markdown 写 images/ 且右预览不裂图",
+        "pass": true,
+        "detail": {
+          "localReadyCount": 2,
+          "api4RequestCount": 1,
+          "submittedItemSourceTypes": [
+            "resource",
+            "resource"
+          ],
+          "externalImgHitsOnFixture": 0,
+          "rightPreviewImgs": [
+            {
+              "src": "/api/v1/resources/9ecbda08dbf04eecb762a56ea6f6e0f0",
+              "naturalWidth": 8,
+              "complete": true
+            },
+            {
+              "src": "/api/v1/resources/39c109d430f342afa0785ecbf90894a6",
+              "naturalWidth": 8,
+              "complete": true
+            }
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-9-resource-local-zero-external.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "T-041 local → online 切换还原为原在线地址且无临时资源地址残留",
+        "pass": true,
+        "detail": {
+          "mdHasImagesLocal": false,
+          "mdExcerpt": [
+            "![真实配图一](http://127.0.0.1:4913/img/pic1.png) 配图一说明文字",
+            "![真实配图二](http://127.0.0.1:4913/img/pic2.png) 配图二说明文字"
+          ]
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-2-4 ZIP 完整网页定位主 HTML 并映射 _files 图片预览与链接绝对化（不含 localhost）",
+        "pass": true,
+        "detail": {
+          "sourceType": "zip",
+          "baseUrl": "http://127.0.0.1:4913/rich-page",
+          "zImgs": [
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/e561266e93934a689f3b578a36c9d8d3",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/e561266e93934a689f3b578a36c9d8d3",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            },
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/a7755ac68c9d4363b3d0cf94a57efaf3",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/a7755ac68c9d4363b3d0cf94a57efaf3",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-2-4-zip-package.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "无基准内嵌 ZIP：online 保留原相对引用并提示切本地下载（零临时地址污染），local 全部 resource 零外网落盘",
+        "pass": true,
+        "detail": {
+          "baseUrl": "",
+          "originalUrls": [
+            "",
+            ""
+          ],
+          "tipVisible": true,
+          "nbExternalHits": 0,
+          "localStatuses": [
+            "ready",
+            "ready"
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-no-base-local-zero-external.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-2-5 恶意 Zip Slip ZIP 与超 50MB ZIP 被拒且保留上次结果、未写出目录外文件",
+        "pass": true,
+        "detail": {
+          "zipSlipNotice": {
+            "key": "http:ZIP_SLIP_DETECTED",
+            "code": "ZIP_SLIP_DETECTED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "824450e29b58455f8a36d932fdcb023f",
+            "text": "请求失败 ZIP_SLIP_DETECTED 压缩包包含不安全的路径或符号链接条目，已拒绝解压（未写出任何目录外文件） 请求编号：824450e29b58455f8a36d932fdcb023f（requestId） 重新选择文件 复制错误摘要 ×"
+          },
+          "zipLimitNotice": {
+            "key": "http:ZIP_LIMIT_EXCEEDED",
+            "code": "ZIP_LIMIT_EXCEEDED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "0b3d45afa21145bdb3d7579d24d0df61",
+            "text": "请求失败 ZIP_LIMIT_EXCEEDED 压缩包超过安全上限（条目 ≤2000 个、解压总量 ≤50MB），建议只打包必要网页目录或另存为 MHTML 请求编号：0b3d45afa21145bdb3d7579d24d0df61（requestId） 展开另存指引 重新选择文件 复制错误摘要 ×"
+          },
+          "slipMdPreserved": true,
+          "limitMdPreserved": true,
+          "outsideEvilFileWritten": false,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-2-5-malicious-zip-rejected.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-2-6 .pdf 提示格式不支持、0 字节提示「上传的文件为空（0 字节）」且保留右栏原 Markdown",
+        "pass": true,
+        "detail": {
+          "precheckPdfText": "文件「sample.pdf」扩展名不支持，仅支持 .html/.htm/.mhtml/.mht/.zip（仅支持 .html/.htm/.mhtml/.mht/.zip 且 ≤20MB）",
+          "disguisedZipNotice": {
+            "key": "http:UNSUPPORTED_FILE_TYPE",
+            "code": "UNSUPPORTED_FILE_TYPE",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "50d5fda7dc814a5a89220c5aef9d1f32",
+            "text": "请求失败 UNSUPPORTED_FILE_TYPE 不支持的文件格式，仅支持 .html、.htm、.mhtml、.mht、.zip 文件 请求编号：50d5fda7dc814a5a89220c5aef9d1f32（requestId） 重新选择文件 复制错误摘要 ×"
+          },
+          "emptyNotice": {
+            "key": "http:INVALID_PARAMS",
+            "code": "INVALID_PARAMS",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "fe9ef0bd41e04337ac35d18630b31f5e",
+            "text": "请求参数不符合要求 INVALID_PARAMS 上传的文件为空（0 字节） 请求编号：fe9ef0bd41e04337ac35d18630b31f5e（requestId） 重新选择文件 复制错误摘要 ×"
+          },
+          "emptyHttpStatus": 400,
+          "mdUnchangedAll": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-p0-2-6-pdf-empty-preserve.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "包内单资源 >10MB 跳过登记、给出未映射/超限提示且不影响其他图片预览与转换",
+        "pass": true,
+        "detail": {
+          "resourcesCount": 1,
+          "unmappedWarn": {
+            "key": "file:LOCAL_RELATIVE_RESOURCE_UNMAPPED",
+            "source": "file",
+            "code": "LOCAL_RELATIVE_RESOURCE_UNMAPPED",
+            "severity": "warning",
+            "title": "部分本地相对图片未随包导入或超过单文件上限",
+            "message": "有 1 处本地相对图片未随包导入或单张超过 10MB 未登记（其中超限跳过资源 1 个），建议打包完整 ZIP 或另存为 MHTML 后导入，或切换到在线链接",
+            "action": null,
+            "recoveryActions": [],
+            "requestId": null,
+            "dismissible": true,
+            "count": 1,
+            "detailsText": "{\n  \"count\": 1,\n  \"skippedOversizeCount\": 1,\n  \"limitBytes\": 10485760,\n  \"reason\": \"SINGLE_RESOURCE_LIMIT_OR_UNMAPPED\"\n}"
+          },
+          "bigImgs": [
+            {
+              "src": "./big.png",
+              "currentSrc": "http://127.0.0.1:5180/big.png",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0
+            },
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/b17c4f9808a541ffa328c2b06d77a824",
+              "currentSrc": "http://127.0.0.1:5180/api/v1/resources/b17c4f9808a541ffa328c2b06d77a824",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-5180-oversize-one-resource-warn.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "页面运行无未捕获 JS 异常",
+        "pass": true,
+        "detail": {
+          "pageErrors": []
+        }
+      }
+    ],
+    "http://127.0.0.1:18080": [
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-2-1 UTF-8 .html 导入解析成功自动转换，左预览与相对链接绝对化正确",
+        "pass": true,
+        "detail": {
+          "sourceType": "html",
+          "charset": "utf-8",
+          "baseUrl": "https://blog.example.com/posts/utf8-sample",
+          "hasAbsLink": true,
+          "multipartContentType": "multipart/form-data; boundary=----WebKitFormBoundaryky7QnkMRflXkuBtf",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-2-1-utf8-html.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-2-2 GBK .htm 上传中文无乱码且界面展示实际检测编码",
+        "pass": true,
+        "detail": {
+          "charset": "gb18030",
+          "badgeText": "编码 gb18030",
+          "clean": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-2-2-gbk-htm.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-2-3 Chrome 原生另存 .mhtml 提取正文与内嵌图映射（含 onlyInScope 两种态预览不裂图、链接不含临时后端地址）",
+        "pass": true,
+        "detail": {
+          "sourceType": "mhtml",
+          "baseUrl": "http://127.0.0.1:4913/rich-page",
+          "resourcesCount": 3,
+          "resourceAssetsCount": 2,
+          "sourceRefsAllKey": true,
+          "onlyScopeBefore": true,
+          "onlyScopeAfterBack": true,
+          "imgsOnlyScopeTrue": [
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/ec094c97b686468d97d97afade849451",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/ec094c97b686468d97d97afade849451",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            },
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/3584e2240a2c4e00a8ce2970f1a8c428",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/3584e2240a2c4e00a8ce2970f1a8c428",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "imgsOnlyScopeFalse": [
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/ec094c97b686468d97d97afade849451",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/ec094c97b686468d97d97afade849451",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            },
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/3584e2240a2c4e00a8ce2970f1a8c428",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/3584e2240a2c4e00a8ce2970f1a8c428",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "dlNetInOnline": 0,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-2-3-mhtml-preview.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-9 / T-041 local 对包内资源 sourceType=resource 零外网落盘、Markdown 写 images/ 且右预览不裂图",
+        "pass": true,
+        "detail": {
+          "localReadyCount": 2,
+          "api4RequestCount": 1,
+          "submittedItemSourceTypes": [
+            "resource",
+            "resource"
+          ],
+          "externalImgHitsOnFixture": 0,
+          "rightPreviewImgs": [
+            {
+              "src": "/api/v1/resources/3765c07feabf416a9a010025372933f9",
+              "naturalWidth": 8,
+              "complete": true
+            },
+            {
+              "src": "/api/v1/resources/0d5c46e999e94293900e7f6c68d383b3",
+              "naturalWidth": 8,
+              "complete": true
+            }
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-9-resource-local-zero-external.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "T-041 local → online 切换还原为原在线地址且无临时资源地址残留",
+        "pass": true,
+        "detail": {
+          "mdHasImagesLocal": false,
+          "mdExcerpt": [
+            "![真实配图一](http://127.0.0.1:4913/img/pic1.png) 配图一说明文字",
+            "![真实配图二](http://127.0.0.1:4913/img/pic2.png) 配图二说明文字"
+          ]
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-2-4 ZIP 完整网页定位主 HTML 并映射 _files 图片预览与链接绝对化（不含 localhost）",
+        "pass": true,
+        "detail": {
+          "sourceType": "zip",
+          "baseUrl": "http://127.0.0.1:4913/rich-page",
+          "zImgs": [
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/00a88d863bd341f18983339f9b57712d",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/00a88d863bd341f18983339f9b57712d",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            },
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/d572c13bfa0a459b82cf41c37ce11658",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/d572c13bfa0a459b82cf41c37ce11658",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-2-4-zip-package.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "无基准内嵌 ZIP：online 保留原相对引用并提示切本地下载（零临时地址污染），local 全部 resource 零外网落盘",
+        "pass": true,
+        "detail": {
+          "baseUrl": "",
+          "originalUrls": [
+            "",
+            ""
+          ],
+          "tipVisible": true,
+          "nbExternalHits": 0,
+          "localStatuses": [
+            "ready",
+            "ready"
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-no-base-local-zero-external.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-2-5 恶意 Zip Slip ZIP 与超 50MB ZIP 被拒且保留上次结果、未写出目录外文件",
+        "pass": true,
+        "detail": {
+          "zipSlipNotice": {
+            "key": "http:ZIP_SLIP_DETECTED",
+            "code": "ZIP_SLIP_DETECTED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "9ecc1bcabd934200829cc05878f2126e",
+            "text": "请求失败 ZIP_SLIP_DETECTED 压缩包包含不安全的路径或符号链接条目，已拒绝解压（未写出任何目录外文件） 请求编号：9ecc1bcabd934200829cc05878f2126e（requestId） 重新选择文件 复制错误摘要 ×"
+          },
+          "zipLimitNotice": {
+            "key": "http:ZIP_LIMIT_EXCEEDED",
+            "code": "ZIP_LIMIT_EXCEEDED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "61c05cc696374421a2f76d6dccf21936",
+            "text": "请求失败 ZIP_LIMIT_EXCEEDED 压缩包超过安全上限（条目 ≤2000 个、解压总量 ≤50MB），建议只打包必要网页目录或另存为 MHTML 请求编号：61c05cc696374421a2f76d6dccf21936（requestId） 展开另存指引 重新选择文件 复制错误摘要 ×"
+          },
+          "slipMdPreserved": true,
+          "limitMdPreserved": true,
+          "outsideEvilFileWritten": false,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-2-5-malicious-zip-rejected.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-2-6 .pdf 提示格式不支持、0 字节提示「上传的文件为空（0 字节）」且保留右栏原 Markdown",
+        "pass": true,
+        "detail": {
+          "precheckPdfText": "文件「sample.pdf」扩展名不支持，仅支持 .html/.htm/.mhtml/.mht/.zip（仅支持 .html/.htm/.mhtml/.mht/.zip 且 ≤20MB）",
+          "disguisedZipNotice": {
+            "key": "http:UNSUPPORTED_FILE_TYPE",
+            "code": "UNSUPPORTED_FILE_TYPE",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "a6e79a99cc384cc692c8e64e120c45a9",
+            "text": "请求失败 UNSUPPORTED_FILE_TYPE 不支持的文件格式，仅支持 .html、.htm、.mhtml、.mht、.zip 文件 请求编号：a6e79a99cc384cc692c8e64e120c45a9（requestId） 重新选择文件 复制错误摘要 ×"
+          },
+          "emptyNotice": {
+            "key": "http:INVALID_PARAMS",
+            "code": "INVALID_PARAMS",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "9391287f024f4f21ae01fd271b517745",
+            "text": "请求参数不符合要求 INVALID_PARAMS 上传的文件为空（0 字节） 请求编号：9391287f024f4f21ae01fd271b517745（requestId） 重新选择文件 复制错误摘要 ×"
+          },
+          "emptyHttpStatus": 400,
+          "mdUnchangedAll": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-p0-2-6-pdf-empty-preserve.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "包内单资源 >10MB 跳过登记、给出未映射/超限提示且不影响其他图片预览与转换",
+        "pass": true,
+        "detail": {
+          "resourcesCount": 1,
+          "unmappedWarn": {
+            "key": "file:LOCAL_RELATIVE_RESOURCE_UNMAPPED",
+            "source": "file",
+            "code": "LOCAL_RELATIVE_RESOURCE_UNMAPPED",
+            "severity": "warning",
+            "title": "部分本地相对图片未随包导入或超过单文件上限",
+            "message": "有 1 处本地相对图片未随包导入或单张超过 10MB 未登记（其中超限跳过资源 1 个），建议打包完整 ZIP 或另存为 MHTML 后导入，或切换到在线链接",
+            "action": null,
+            "recoveryActions": [],
+            "requestId": null,
+            "dismissible": true,
+            "count": 1,
+            "detailsText": "{\n  \"count\": 1,\n  \"skippedOversizeCount\": 1,\n  \"limitBytes\": 10485760,\n  \"reason\": \"SINGLE_RESOURCE_LIMIT_OR_UNMAPPED\"\n}"
+          },
+          "bigImgs": [
+            {
+              "src": "./big.png",
+              "currentSrc": "http://127.0.0.1:18080/big.png",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0
+            },
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/73869f385c5144d694e15239b4a32b94",
+              "currentSrc": "http://127.0.0.1:18080/api/v1/resources/73869f385c5144d694e15239b4a32b94",
+              "complete": true,
+              "naturalWidth": 8,
+              "naturalHeight": 8
+            }
+          ],
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t041-18080-oversize-one-resource-warn.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "页面运行无未捕获 JS 异常",
+        "pass": true,
+        "detail": {
+          "pageErrors": []
+        }
+      }
+    ]
+  },
+  "restartRecovery": [
+    {
+      "entry": "restart-recovery(5180+18080)",
+      "id": "重启前双入口 ZIP 包内预览图片均正常显示",
+      "pass": true,
+      "detail": {
+        "preResIds1": [
+          "20f348ed48244c45b3604d645190fd2c",
+          "6275a14014bf459c97c67f22964f00a9",
+          "6f026184d33d45f2b165cf4e69724632"
+        ],
+        "imgsBefore1": [
+          8,
+          8
+        ]
+      }
+    },
+    {
+      "entry": "restart-recovery(5180+18080)",
+      "id": "后端重启后旧 resourceId 返回 404 且双入口页面出现明确「重新导入原文件」提示（不刷新页面）",
+      "pass": true,
+      "detail": [
+        {
+          "name": "5180",
+          "expiredNotice": {
+            "key": "http:RESOURCE_NOT_FOUND",
+            "code": "RESOURCE_NOT_FOUND",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "ab6f74d313a24ccda9c7867ccee153e8",
+            "text": "临时资源引用已失效 RESOURCE_NOT_FOUND 临时资源已不存在（可能后端已重启或已清理），请重新导入原文件或重新下载图片 请求编号：ab6f74d313a24ccda9c7867ccee153e8（requestId） 重新导入原文件 复制错误摘要 ×"
+          },
+          "btnExists": true,
+          "oldResCheck": {
+            "status": 404,
+            "code": "RESOURCE_NOT_FOUND"
+          },
+          "mdNoTempAddress": true
+        },
+        {
+          "name": "18080",
+          "expiredNotice": {
+            "key": "http:RESOURCE_NOT_FOUND",
+            "code": "RESOURCE_NOT_FOUND",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "27491e6633154353b47e7baa820a5a14",
+            "text": "临时资源引用已失效 RESOURCE_NOT_FOUND 临时资源已不存在（可能后端已重启或已清理），请重新导入原文件或重新下载图片 请求编号：27491e6633154353b47e7baa820a5a14（requestId） 重新导入原文件 复制错误摘要 ×"
+          },
+          "btnExists": true,
+          "oldResCheck": {
+            "status": 404,
+            "code": "RESOURCE_NOT_FOUND"
+          },
+          "mdNoTempAddress": true
+        }
+      ]
+    },
+    {
+      "entry": "restart-recovery(5180+18080)",
+      "id": "点击「重新导入原文件」切文件 Tab 并展开指引；重新上传后新 resourceId 生效、旧过期提示清除、左预览恢复",
+      "pass": true,
+      "detail": [
+        {
+          "inputTabAfterAction": "file",
+          "guideOpen": true,
+          "newResourceSetId": "c8e234cfa7254ffb95dc2e5ad524366d",
+          "newResourceIds": [
+            "da942cc40cdc440abefd174721817a02",
+            "bc583f242e1a473d9c72cff0582f6935",
+            "0d5b989e5e1641e29cbb4ddb452ac0d5"
+          ],
+          "oldResourceErrorCleared": true,
+          "remainingNotices": [
+            {
+              "code": "",
+              "text": "后端已重新连接 后端已重新连接 ×",
+              "requestId": ""
+            }
+          ],
+          "imgsAfter": [
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/da942cc40cdc440abefd174721817a02",
+              "naturalWidth": 8
+            },
+            {
+              "src": "http://127.0.0.1:5180/api/v1/resources/bc583f242e1a473d9c72cff0582f6935",
+              "naturalWidth": 8
+            }
+          ],
+          "screenshotNote": "见前一步截图"
+        },
+        {
+          "inputTabAfterAction": "file",
+          "guideOpen": true,
+          "newResourceSetId": "cbceac419353466c8a12072e7995c6cf",
+          "newResourceIds": [
+            "f7068fa1e55c40d4b3c7b217cb4a8065",
+            "d57807218a7d401e8729250a94f68faa",
+            "187b46d7d3ec497992a78810b577b3f6"
+          ],
+          "oldResourceErrorCleared": true,
+          "remainingNotices": [
+            {
+              "code": "",
+              "text": "后端已重新连接 后端已重新连接 ×",
+              "requestId": ""
+            }
+          ],
+          "imgsAfter": [
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/f7068fa1e55c40d4b3c7b217cb4a8065",
+              "naturalWidth": 8
+            },
+            {
+              "src": "http://127.0.0.1:18080/api/v1/resources/d57807218a7d401e8729250a94f68faa",
+              "naturalWidth": 8
+            }
+          ],
+          "screenshotNote": "见前一步截图"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0
+  },
+  "chromeRealMhtml": {
+    "filePath": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t041-fixtures\\chrome-real.mhtml",
+    "sizeBytes": 5907,
+    "isBlinkNative": true,
+    "headerExcerpt": "From: <Saved by Blink>\r\nSnapshot-Content-Location: http://127.0.0.1:4913/rich-page\r\nSubject: =?utf-8?Q?Chrome=E5=8F=A6=E5=AD=98=E5=AF=8C=E8=B5=84=E6=BA=90=E6=96=87=E7?=\r\n =?utf-8?Q?=AB=A0=E9=A1=B5?=\r\nDate: Fri, 25 Dec 2026 15:22:04 GMT\r\nMIME-Version: 1.0\r\nContent-Type: multipart/related;\r\n\ttype=\"text/html\";\r\n\tboundary=\"----MultipartBoundary--5ppdSpqxJLhd52gRLgtGXdaW39gJpWM4JZgBjDphSw----\"\r\n\r\n\r\n---"
+  },
+  "backendRestartInfo": {
+    "before": {
+      "listenPid": 14268,
+      "procs": [
+        {
+          "pid": 14216,
+          "ppid": 29992,
+          "name": "python.exe",
+          "cmd": "\"E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe\" -m app --host 127.0.0.1 --port 18080"
+        },
+        {
+          "pid": 14268,
+          "ppid": 14216,
+          "name": "python.exe",
+          "cmd": "\"E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe\" -m app --host 127.0.0.1 --port 18080"
+        }
+      ]
+    },
+    "after": {
+      "listenPid": 31304,
+      "procs": [
+        {
+          "pid": 13716,
+          "ppid": 10224,
+          "name": "python.exe",
+          "cmd": "E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe -m app --host 127.0.0.1 --port 18080"
+        },
+        {
+          "pid": 31304,
+          "ppid": 13716,
+          "name": "python.exe",
+          "cmd": "E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe -m app --host 127.0.0.1 --port 18080"
+        }
+      ],
+      "spawnedPid": 13716,
+      "healthy": true,
+      "command": "E:\\Desktop\\Workspace2\\Web2MD\\server\\.venv\\Scripts\\python.exe -m app --host 127.0.0.1 --port 18080"
+    }
+  },
+  "finishedAt": "2026-12-25T15:23:02.751Z"
+}

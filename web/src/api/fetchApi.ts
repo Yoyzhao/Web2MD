@@ -15,7 +15,7 @@ export function fetchByUrl(req: FetchRequest, signal?: AbortSignal): Promise<Fet
     throw new ApiError({
       status: 0,
       code: 'CLIENT_INVALID_PARAMS',
-      message: '请输入合法的 http/https 链接（不含账号密码）',
+      message: '仅支持 http/https 链接，请输入完整且不含账号密码的地址',
       details: { issues: valid.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })) },
       requestId: null,
     });

@@ -9,9 +9,10 @@ import type {
   UiRecoveryActionKey,
 } from '../types/models';
 import { makeQualityWarning } from '../types/models';
-import type { ImageDownloadItem } from '../types/api';
+import type { EmbeddedResource, ImageDownloadItem } from '../types/api';
 import type { ApiAdapter } from '../api/types';
-import { ApiError, isClientAbortError, normalizeForcedCharset } from '../api/client';
+import { ApiError, buildApiErrorRecoveryActions, formatApiErrorMessage, isClientAbortError, normalizeForcedCharset } from '../api/client';
+import { resourceAbsoluteUrl } from '../api/resourceUrl';
 import { convertSourceDocument } from '../core/engine';
 import type { EngineDeps, PreviewSourcesPayload } from '../core/engine';
 import type { PipelineDomHost } from '../core/domHost';
@@ -261,6 +262,12 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
 
   let lastRequest: LastRequest | null = null;
   let visibilityListenerAttached = false;
+  let focusListenerAttached = false;
+  let resourceCheckInflight: Promise<void> | null = null;
+  let resourceInflightDocId: string | null = null;
+  let resourceCheckSeq = 0;
+
+  const INLINE_RESOURCE_ONLINE_TIP_KEY = 'local:inline-resource-online-tip';
 
   let boundGetState: (() => SessionState) | null = deps.getState || null;
   function getState(): SessionState {
@@ -360,6 +367,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         convertedSourceHtml: preview?.convertedSourceHtml,
         sourcePreviewHtml: preview?.sourceHtmlWithUids,
       });
+      syncInlineResourceOnlineTip({ imageMode: modeSnapshot, imageAssets: rebuilt.assets, hasSource: true });
     } catch (err) {
       if (rac.signal.aborted || cSeq !== localSeq.compute || isClientAbortError(err)) {
         if (cSeq === localSeq.compute) {
@@ -399,6 +407,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
       if (ac.signal.aborted || reqSeq !== localSeq.request) return false;
 
       const stateNow = getState();
+      const modeAtLoadStart = stateNow.imageMode;
       const cleanSettings: ConversionSettings = {
         ...stateNow.settings,
         includeSelector: '',
@@ -455,6 +464,8 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         computeSeq,
       });
       if (loadAbort === ac) loadAbort = null;
+      syncInlineResourceOnlineTip({ imageMode: modeAtLoadStart, imageAssets: built.assets, hasSource: true });
+      void checkResourceAvailability({ documentId: doc.documentId, resources: doc.resources });
 
       // 新文档沿用 local 图片模式时自动启动本地下载子批
       const afterLoad = getState();
@@ -501,6 +512,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
       activeImageLoop = null;
     }
     nextSeq('compute');
+    resourceCheckSeq += 1;
     const batchSeq = nextSeq('batch');
     const reqSeq = nextSeq('request');
 
@@ -667,10 +679,12 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
     clearDebounceTimer();
     const reqSeq = nextSeq('request');
     nextSeq('batch');
+    resourceCheckSeq += 1;
 
     try {
       dispatch({ type: 'loadStarted', requestSeq: reqSeq, batchSeq: localSeq.batch, computeSeq: localSeq.compute });
       const s = getState();
+      const afterModeSnapshot = s.imageMode;
       const cleanSettings: ConversionSettings = {
         ...s.settings,
         includeSelector: '',
@@ -713,6 +727,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         computeSeq: nextSeq('compute'),
       });
 
+      syncInlineResourceOnlineTip({ imageMode: afterModeSnapshot, imageAssets: built.assets, hasSource: true });
       const after = getState();
       if (after.imageMode === 'local' && after.imageAssets.some((a) => a.status !== 'ready')) {
         void runImageBatchLoop({ allowPrivate: after.allowPrivate });
@@ -893,11 +908,156 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
     }
   }
 
+  function syncInlineResourceOnlineTip(explicit: { imageMode: 'online' | 'local'; imageAssets: ImageAsset[]; hasSource: boolean }): void {
+    dispatch({ type: 'noticeDismissed', key: INLINE_RESOURCE_ONLINE_TIP_KEY });
+    if (!explicit.hasSource || explicit.imageMode !== 'online') return;
+    const hasUnresolvedInline = explicit.imageAssets.some((a) => a.sourceRef.type === 'resource' && !a.originalUrl);
+    if (!hasUnresolvedInline) return;
+    dispatch({
+      type: 'noticeUpserted',
+      incrementCount: false,
+      notice: {
+        key: INLINE_RESOURCE_ONLINE_TIP_KEY,
+        source: 'quality',
+        code: '',
+        severity: 'warning',
+        title: '部分内嵌图片无原始在线链接',
+        message: '部分内嵌图片无原始在线链接，当前「在线链接」模式已保留原引用；建议切换到「本地下载」导出离线包（内嵌字节本地落盘，离线可读）',
+        action: null,
+        recoveryActions: [],
+        requestId: null,
+        dismissible: true,
+        count: 1,
+      },
+    });
+  }
+
+  interface ResourceInvalidHit {
+    code: string;
+    status: number;
+    message: string;
+    details: Record<string, unknown>;
+    requestId: string | null;
+  }
+
+  async function probeSingleResource(previewUrl: string): Promise<ResourceInvalidHit | null> {
+    try {
+      const url = resourceAbsoluteUrl(previewUrl);
+      const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+      if (res.ok) {
+        // 只确认 2xx 可读即取消响应流，不下载整张图片字节
+        if (res.body) {
+          try {
+            void res.body.cancel().catch(() => {});
+          } catch {
+            // 忽略取消流异常
+          }
+        }
+        return null;
+      }
+      if (res.status !== 404 && res.status !== 400) return null;
+      const json = (await res.json().catch(() => null)) as { error?: { code?: unknown; message?: unknown; details?: unknown; requestId?: unknown } } | null;
+      const errObj = json?.error;
+      const code = errObj && typeof errObj.code === 'string' ? errObj.code : '';
+      if (code !== 'RESOURCE_NOT_FOUND' && code !== 'RESOURCE_EXPIRED' && code !== 'INVALID_RESOURCE_ID') return null;
+      const headerRid = res.headers.get('X-Request-Id');
+      return {
+        code,
+        status: res.status,
+        message: typeof errObj?.message === 'string' ? errObj.message : '',
+        details: errObj && errObj.details && typeof errObj.details === 'object' ? (errObj.details as Record<string, unknown>) : {},
+        requestId: (typeof errObj?.requestId === 'string' && errObj.requestId) || headerRid || null,
+      };
+    } catch {
+      // 网络层异常交由健康探测报告，不误判为资源过期
+      return null;
+    }
+  }
+
+  function checkResourceAvailability(sourceHint?: { documentId: string; resources: EmbeddedResource[] }): Promise<void> {
+    const targetDocId = sourceHint ? sourceHint.documentId : getState().source?.documentId;
+    if (!targetDocId) return Promise.resolve();
+    if (resourceCheckInflight && resourceInflightDocId === targetDocId) return resourceCheckInflight;
+    const myCheckSeq = ++resourceCheckSeq;
+    resourceInflightDocId = targetDocId;
+    const p = (async () => {
+      try {
+        const s = getState();
+        const hint = sourceHint;
+        const docId = hint ? hint.documentId : s.source?.documentId;
+        const resources = hint ? hint.resources : s.source?.resources || [];
+        if (!docId) return;
+        const candidates: string[] = [];
+        for (const r of resources) {
+          if (r.kind === 'image' && r.previewUrl && !candidates.includes(r.previewUrl)) candidates.push(r.previewUrl);
+          if (candidates.length >= 3) break;
+        }
+        if (!hint) {
+          for (const a of s.imageAssets) {
+            if (a.status === 'ready' && a.previewUrl && !candidates.includes(a.previewUrl)) candidates.push(a.previewUrl);
+            if (candidates.length >= 6) break;
+          }
+        }
+        if (candidates.length === 0) return;
+
+        const results = await Promise.all(candidates.map((u) => probeSingleResource(u)));
+        if (myCheckSeq !== resourceCheckSeq) return;
+        const hit = results.find((r) => r !== null);
+        if (!hit) return;
+        const latest = getState();
+        if (!latest.source || latest.source.documentId !== docId) return;
+
+        const message = formatApiErrorMessage(hit.code, hit.status, hit.details, hit.message, hit.requestId ?? undefined);
+        dispatch({
+          type: 'noticeUpserted',
+          incrementCount: true,
+          notice: {
+            key: `http:${hit.code}`,
+            source: 'http',
+            code: hit.code,
+            severity: 'error',
+            title: hit.code === 'RESOURCE_EXPIRED' ? '临时资源已过期' : '临时资源引用已失效',
+            message,
+            action: null,
+            recoveryActions: buildApiErrorRecoveryActions(hit.code, hit.status, hit.details),
+            requestId: hit.requestId,
+            dismissible: true,
+            count: 1,
+          },
+        });
+      } finally {
+        if (resourceInflightDocId === targetDocId) {
+          resourceCheckInflight = null;
+          resourceInflightDocId = null;
+        }
+      }
+    })();
+    resourceCheckInflight = p;
+    return p;
+  }
+
+  const onWindowFocus = () => {
+    void checkResourceAvailability();
+  };
+
+  function attachFocusListener(): void {
+    if (focusListenerAttached || typeof window === 'undefined') return;
+    window.addEventListener('focus', onWindowFocus);
+    focusListenerAttached = true;
+  }
+
+  function detachFocusListener(): void {
+    if (!focusListenerAttached || typeof window === 'undefined') return;
+    window.removeEventListener('focus', onWindowFocus);
+    focusListenerAttached = false;
+  }
+
   const onVisibilityChange = () => {
     if (!healthPollingActive) return;
     if (!isDocumentHidden()) {
       restartHealthInterval();
       void checkHealthInternal();
+      void checkResourceAvailability();
     }
   };
 
@@ -1251,6 +1411,8 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
           dispatch({ type: 'imageBatchCancelled', silent: true });
         }
         dispatch({ type: 'imageModeChanged', imageMode: 'online' });
+        const cur = getState();
+        syncInlineResourceOnlineTip({ imageMode: 'online', imageAssets: cur.imageAssets, hasSource: Boolean(cur.source) });
         return;
       }
 
@@ -1277,6 +1439,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
       }
 
       dispatch({ type: 'imageModeChanged', imageMode: 'local' });
+      dispatch({ type: 'noticeDismissed', key: INLINE_RESOURCE_ONLINE_TIP_KEY });
       await runImageBatchLoop({ allowPrivate: options?.allowPrivate ?? getState().allowPrivate });
     },
 
@@ -1340,6 +1503,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
       if (healthPollingActive) return;
       healthPollingActive = true;
       attachVisibilityListener();
+      attachFocusListener();
       void checkHealthInternal();
       restartHealthInterval();
     },
@@ -1352,6 +1516,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         healthTimer = null;
       }
       detachVisibilityListener();
+      detachFocusListener();
       if (healthAbort) {
         healthAbort.abort();
         healthAbort = null;
@@ -1451,6 +1616,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         healthTimer = null;
       }
       detachVisibilityListener();
+      detachFocusListener();
 
       if (loadAbort) {
         loadAbort.abort();

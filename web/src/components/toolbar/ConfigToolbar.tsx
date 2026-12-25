@@ -13,6 +13,7 @@ export interface ConfigToolbarImageDownloadState {
 export interface ConfigToolbarProps {
   title?: string | null;
   textChars?: number | null;
+  sourceCharset?: string | null;
   contentMode: ContentMode;
   onContentModeChange: (mode: ContentMode) => void;
   imageMode: 'online' | 'local';
@@ -72,6 +73,7 @@ export function ConfigToolbar(props: ConfigToolbarProps) {
   const {
     title = null,
     textChars = null,
+    sourceCharset = null,
     contentMode,
     onContentModeChange,
     imageMode,
@@ -121,6 +123,11 @@ export function ConfigToolbar(props: ConfigToolbarProps) {
             <span className="source-empty-text">尚未载入网页</span>
           )}
           {textChars !== null && textChars !== undefined ? <span className="badge badge-neutral">{textChars} 字</span> : null}
+          {sourceCharset ? (
+            <span className="badge badge-neutral" data-testid="source-charset-badge" title="实际用于解码的编码">
+              编码 {sourceCharset}
+            </span>
+          ) : null}
         </div>
         <div className="mt-1">
           {includeSelector ? (

@@ -1,0 +1,366 @@
+{
+  "task": "T-042-export-flows",
+  "startedAt": "2026-12-25T15:23:14.556Z",
+  "entries": {
+    "http://127.0.0.1:18080": [
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-1 online 模式导出安全文件名 .md 为 UTF-8 无 BOM 全 LF 且内容与右栏完全一致",
+        "pass": true,
+        "detail": {
+          "fileName": "在线笔记导出.md",
+          "r1": {
+            "allPassed": true,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "cases": [
+              {
+                "kind": "markdown",
+                "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-1\\在线笔记导出.md",
+                "size": 2364,
+                "noBomAllLf": true,
+                "id": "md",
+                "pass": true
+              }
+            ]
+          },
+          "toast": "已内嵌 0 张图片，1 张保留在线链接。文件：在线笔记导出.md",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t042-export-p0-7-1-md.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-2 local 模式离线包 .zip 含 <标题>.md 与 images/ 且每个引用内容一致存在",
+        "pass": true,
+        "detail": {
+          "zipFileName": "Web2MD 本机可控标准文章.zip",
+          "r2": {
+            "kind": "zip",
+            "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-2\\Web2MD 本机可控标准文章.zip",
+            "mdBytes": 2356,
+            "localRefCount": 1,
+            "uniqueLocalRefs": [
+              "images/img-001-e21fbc59.png"
+            ],
+            "allLocalImagesValid": true,
+            "mdText": "---\ntitle: \"Web2MD 本机可控标准文章\"\nsource: \"http://127.0.0.1:12609/article\"\nauthor: \"LocalFixture\"\ncreated: \"2026-12-25\"\n---\n\n# Web2MD 本机可控标准文章\n\n第 1 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P01，用于验证智能正文提取与对比预览。\n\n第 2 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P02，用于验证智能正文提取与对比预览。\n\n第 3 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P03，用于验证智能正文提取与对比预览。\n\n第 4 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P04，用于验证智能正文提取与对比预览。\n\n第 5 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P05，用于验证智能正文提取与对比预览。\n\n第 6 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P06，用于验证智能正文提取与对比预览。\n\n第 7 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P07，用于验证智能正文提取与对比预览。\n\n第 8 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P08，用于验证智能正文提取与对比预览。\n\n```python\ndef hello_w2m():\n    return \"不缺失不重复\"\n```\n\n| 项目 | 指标 |\n| --- | --- |\n| 完整度 | 100% |\n| 重复率 | 0% |\n\n![正文配图一](images/img-001-e21fbc59.png)\n\n图一说明\n\n[相关阅读指南](http://127.0.0.1:12609/guide.html)",
+            "id": "zip",
+            "pass": true
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-3 目录直写生成 .md 与 images/，同名文件弹覆盖确认：取消不改写、确认覆盖更新",
+        "pass": true,
+        "detail": {
+          "firstWriteDisk": {
+            "kind": "folder",
+            "dir": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-folder-bridge",
+            "mdBytes": 2356,
+            "localRefCount": 1,
+            "uniqueLocalRefs": [
+              "images/img-001-e21fbc59.png"
+            ],
+            "allLocalImagesValid": true,
+            "mdText": "---\ntitle: \"Web2MD 本机可控标准文章\"\nsource: \"http://127.0.0.1:12609/article\"\nauthor: \"LocalFixture\"\ncreated: \"2026-12-25\"\n---\n\n# Web2MD 本机可控标准文章\n\n第 1 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P01，用于验证智能正文提取与对比预览。\n\n第 2 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P02，用于验证智能正文提取与对比预览。\n\n第 3 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P03，用于验证智能正文提取与对比预览。\n\n第 4 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P04，用于验证智能正文提取与对比预览。\n\n第 5 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P05，用于验证智能正文提取与对比预览。\n\n第 6 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P06，用于验证智能正文提取与对比预览。\n\n第 7 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P07，用于验证智能正文提取与对比预览。\n\n第 8 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P08，用于验证智能正文提取与对比预览。\n\n```python\ndef hello_w2m():\n    return \"不缺失不重复\"\n```\n\n| 项目 | 指标 |\n| --- | --- |\n| 完整度 | 100% |\n| 重复率 | 0% |\n\n![正文配图一](images/img-001-e21fbc59.png)\n\n图一说明\n\n[相关阅读指南](http://127.0.0.1:12609/guide.html)",
+            "id": "folder1",
+            "pass": true
+          },
+          "cancelKeptUnchanged": true,
+          "overwriteApplied": false,
+          "finalDisk": {
+            "kind": "folder",
+            "dir": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-folder-bridge",
+            "mdBytes": 2220,
+            "localRefCount": 1,
+            "uniqueLocalRefs": [
+              "images/img-001-e21fbc59.png"
+            ],
+            "allLocalImagesValid": true,
+            "mdText": "# Web2MD 本机可控标准文章\n\n第 1 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P01，用于验证智能正文提取与对比预览。\n\n第 2 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P02，用于验证智能正文提取与对比预览。\n\n第 3 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P03，用于验证智能正文提取与对比预览。\n\n第 4 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P04，用于验证智能正文提取与对比预览。\n\n第 5 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P05，用于验证智能正文提取与对比预览。\n\n第 6 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P06，用于验证智能正文提取与对比预览。\n\n第 7 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P07，用于验证智能正文提取与对比预览。\n\n第 8 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P08，用于验证智能正文提取与对比预览。\n\n```python\ndef hello_w2m():\n    return \"不缺失不重复\"\n```\n\n| 项目 | 指标 |\n| --- | --- |\n| 完整度 | 100% |\n| 重复率 | 0% |\n\n![正文配图一](images/img-001-e21fbc59.png)\n\n图一说明\n\n[相关阅读指南](http://127.0.0.1:12609/guide.html)",
+            "id": "folder2",
+            "pass": true
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t042-export-p0-7-3-overwrite-dialog.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-4 单 HTML（保留图片链接）含完整内联样式与排版、无 script 无 Frontmatter 泄漏",
+        "pass": true,
+        "detail": {
+          "r4": {
+            "kind": "html",
+            "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-4\\Web2MD 本机可控标准文章.html",
+            "size": 4954,
+            "scriptCount": 0,
+            "dataImageCount": 0,
+            "onlineImageCount": 1,
+            "title": "Web2MD 本机可控标准文章",
+            "id": "html-link",
+            "pass": true
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t042-export-p0-7-4-html-link.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-5 local 模式 2 张成功 1 张失败：单 HTML 内嵌 2 张 Base64、1 张保留原链接且无 script/images/ 残留并提示数量",
+        "pass": true,
+        "detail": {
+          "readyCount": 2,
+          "failedUrl": "http://127.0.0.1:12609/img/fake.png?tag=204539",
+          "r5": {
+            "kind": "html",
+            "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-5\\两张内嵌一张在线.html",
+            "size": 3487,
+            "scriptCount": 0,
+            "dataImageCount": 2,
+            "onlineImageCount": 1,
+            "title": "图片场景-two-ok-one-fail",
+            "id": "html-local-2-1",
+            "pass": true
+          },
+          "toast": "已内嵌 2 张图片，1 张保留在线链接；本地就绪图片 2 张（引用本地文件）；内嵌解码字节 148 B。文件：两张内嵌一张在线.html",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t042-export-p0-7-5-html-local-embed.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "补充：online 单 HTML 选择「内嵌图片（Base64）」经 ExportIo 拉字节内嵌成功且无 images/ 残留",
+        "pass": true,
+        "detail": {
+          "r5b": {
+            "kind": "html",
+            "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-5-online-inline\\图片场景-two-ok-one-fail.html",
+            "size": 3487,
+            "scriptCount": 0,
+            "dataImageCount": 2,
+            "onlineImageCount": 1,
+            "title": "图片场景-two-ok-one-fail",
+            "id": "html-online-base64",
+            "pass": true
+          },
+          "toast": "已内嵌 2 张图片，1 张保留在线链接；内嵌解码字节 148 B。文件：图片场景-two-ok-one-fail.html"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-6 标题 a/b:c*d? 导出文件名与扩展名清洗合法，自定义文件名后再次导出使用自定义名",
+        "pass": true,
+        "detail": {
+          "sourceTitleDomText": "a/b:c*d?",
+          "autoName": "a-b-c-d.md",
+          "customName": "我的自定义文件名.md"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-7 frontmatter/quote/none 三档导出含真实 title/source/created 不编造 author/published 且 UTF-8 无 BOM 全 LF",
+        "pass": true,
+        "detail": {
+          "fmHead": "---\ntitle: \"GBK编码未声明测试页\"\nsource: \"http://127.0.0.1:12609/gbk-undeclared\"\ncreated: \"2026-12-25\"\n---\n\n# GBK编码中文测试文章\n\n中文编码测",
+          "quoteHead": "> 原文：[GBK编码未声明测试页](http://127.0.0.1:12609/gbk-undeclared) ｜ 抓取日期：2026-12-25\n\n# GBK编码中文测试文章\n\n中文编码测试第 1 段：确认简体中文不缺失、不重复且无乱",
+          "noneHead": "# GBK编码中文测试文章\n\n中文编码测试第 1 段：确认简体中文不缺失、不重复且无乱码，标点符号与数字 12345 完整保留。\n\n中文编码测试第 2 段：确认",
+          "r7AllPassed": true
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-8 用户手改两话后将出处从 frontmatter 切为 quote：仅文首块变化、正文手改逐字保留且不触发重转确认",
+        "pass": true,
+        "detail": {
+          "dirtyBefore": true,
+          "dirtyAfter": true,
+          "dirtyDialogOpened": false,
+          "r8": {
+            "kind": "markdown",
+            "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-8-after\\切出处后.md",
+            "size": 1148,
+            "noBomAllLf": true,
+            "id": "after-body-eq",
+            "pass": true
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "图片仍在下载中导出提示「等待下载完成 / 按当前已完成部分导出」分支正常（部分导出 ZIP 零死链且等待完成自动弹确认）",
+        "pass": true,
+        "detail": {
+          "partialZipDiskPassed": true,
+          "progressDialogText": "图片仍在下载中 0 / 20 已完成 0 项，剩余 20 项正在下载中。 选择「等待下载完成」将在下载结束后提示再次导出；选择「按当前已完成部分导出（未完成项保留在线链接）」立即导出当前就绪部分。 取消 等待下载完成 按当前已完成部分导出",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t042-export-p0-7-downloading-branch-dialog.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-7-9 / 用例10 本地图片过期存活终检：可重下 2 张打入 ZIP 本地引用、1 张重下失败回退在线 URL、零死链并提示回退且不修改右栏原文；单 HTML 无 images/ 残留且代码块字符串不动",
+        "pass": true,
+        "detail": {
+          "oldResourceHttpStatusAfterRestart": 404,
+          "twoLocalRefsInZip": 2,
+          "zipReferences": [
+            "images/img-001-e21fbc59.png",
+            "images/img-002-a86ed1f1.png"
+          ],
+          "fallbackOnlinePresent": true,
+          "userEditorMarkdownUnchanged": true,
+          "zipToast": "已内嵌 0 张图片，1 张保留在线链接；本地就绪图片 2 张（引用本地文件）。文件：过期存活终检包.zip；1 张本地图片临时缓存已失效，已在导出文件中回退为原在线链接",
+          "htmlCheck": {
+            "kind": "html",
+            "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\18080-p0-7-9-html\\过期后单HTML.html",
+            "size": 3461,
+            "scriptCount": 0,
+            "dataImageCount": 2,
+            "onlineImageCount": 1,
+            "title": "图片场景-ttl3",
+            "id": "html9",
+            "pass": true
+          },
+          "zipDiskCheckPassed": true
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "18080 P0-7 全流程运行无未捕获页面 JS 异常",
+        "pass": true,
+        "detail": {
+          "pageErrors": []
+        }
+      }
+    ],
+    "http://127.0.0.1:5180": [
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "5180 online 导出 .md 真实落盘 UTF-8 无 BOM 全 LF 且与右栏逐字一致",
+        "pass": true,
+        "detail": {
+          "files": [
+            "5180在线导出.md"
+          ],
+          "r1": {
+            "allPassed": true,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "cases": [
+              {
+                "kind": "markdown",
+                "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\5180-md\\5180在线导出.md",
+                "size": 2364,
+                "noBomAllLf": true,
+                "id": "md",
+                "pass": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "5180 local 导出离线 ZIP 真实落盘且图片引用零死链",
+        "pass": true,
+        "detail": {
+          "files": [
+            "Web2MD 本机可控标准文章.zip"
+          ],
+          "r2": {
+            "allPassed": true,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "cases": [
+              {
+                "kind": "zip",
+                "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\5180-zip\\Web2MD 本机可控标准文章.zip",
+                "mdBytes": 2356,
+                "localRefCount": 1,
+                "uniqueLocalRefs": [
+                  "images/img-001-e21fbc59.png"
+                ],
+                "allLocalImagesValid": true,
+                "mdText": "---\ntitle: \"Web2MD 本机可控标准文章\"\nsource: \"http://127.0.0.1:12609/article\"\nauthor: \"LocalFixture\"\ncreated: \"2026-12-25\"\n---\n\n# Web2MD 本机可控标准文章\n\n第 1 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P01，用于验证智能正文提取与对比预览。\n\n第 2 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P02，用于验证智能正文提取与对比预览。\n\n第 3 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P03，用于验证智能正文提取与对比预览。\n\n第 4 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P04，用于验证智能正文提取与对比预览。\n\n第 5 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P05，用于验证智能正文提取与对比预览。\n\n第 6 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P06，用于验证智能正文提取与对比预览。\n\n第 7 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P07，用于验证智能正文提取与对比预览。\n\n第 8 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P08，用于验证智能正文提取与对比预览。\n\n```python\ndef hello_w2m():\n    return \"不缺失不重复\"\n```\n\n| 项目 | 指标 |\n| --- | --- |\n| 完整度 | 100% |\n| 重复率 | 0% |\n\n![正文配图一](images/img-001-e21fbc59.png)\n\n图一说明\n\n[相关阅读指南](http://127.0.0.1:12609/guide.html)",
+                "id": "zip",
+                "pass": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "5180 导出单 HTML 自动 Base64 内嵌且无 script、无 images/ 残留",
+        "pass": true,
+        "detail": {
+          "files": [
+            "5180单HTML.html"
+          ],
+          "r3": {
+            "allPassed": true,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "cases": [
+              {
+                "kind": "html",
+                "file": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\5180-html\\5180单HTML.html",
+                "size": 5041,
+                "scriptCount": 0,
+                "dataImageCount": 1,
+                "onlineImageCount": 0,
+                "title": "Web2MD 本机可控标准文章",
+                "id": "html",
+                "pass": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "5180 目录直写经授权目录桥真实落盘 .md 与 images/（零死链）",
+        "pass": true,
+        "detail": {
+          "r4": {
+            "allPassed": true,
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "cases": [
+              {
+                "kind": "folder",
+                "dir": "E:\\Desktop\\Workspace2\\Web2MD\\tests\\.artifacts\\t042-dl-export\\5180-folder",
+                "mdBytes": 2356,
+                "localRefCount": 1,
+                "uniqueLocalRefs": [
+                  "images/img-001-e21fbc59.png"
+                ],
+                "allLocalImagesValid": true,
+                "mdText": "---\ntitle: \"Web2MD 本机可控标准文章\"\nsource: \"http://127.0.0.1:12609/article\"\nauthor: \"LocalFixture\"\ncreated: \"2026-12-25\"\n---\n\n# Web2MD 本机可控标准文章\n\n第 1 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P01，用于验证智能正文提取与对比预览。\n\n第 2 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P02，用于验证智能正文提取与对比预览。\n\n第 3 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P03，用于验证智能正文提取与对比预览。\n\n第 4 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P04，用于验证智能正文提取与对比预览。\n\n第 5 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P05，用于验证智能正文提取与对比预览。\n\n第 6 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P06，用于验证智能正文提取与对比预览。\n\n第 7 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P07，用于验证智能正文提取与对比预览。\n\n第 8 段：Web2MD 北极星准则是把网页上我想要的主要内容不缺失、不重复地转化保存下来，导出无死链。本段为可重复的确定性正文内容标记 P08，用于验证智能正文提取与对比预览。\n\n```python\ndef hello_w2m():\n    return \"不缺失不重复\"\n```\n\n| 项目 | 指标 |\n| --- | --- |\n| 完整度 | 100% |\n| 重复率 | 0% |\n\n![正文配图一](images/img-001-e21fbc59.png)\n\n图一说明\n\n[相关阅读指南](http://127.0.0.1:12609/guide.html)",
+                "id": "folder",
+                "pass": true
+              }
+            ]
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "5180 运行无未捕获页面 JS 异常",
+        "pass": true,
+        "detail": {
+          "pageErrors": []
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "finishedAt": "2026-12-25T15:24:09.692Z"
+}

@@ -1,0 +1,632 @@
+{
+  "task": "T-040",
+  "startedAt": "2026-12-25T15:19:49.904Z",
+  "fixtureBase": "http://127.0.0.1:5523",
+  "staticAndMockCheck": {
+    "nonTestMockImports": [],
+    "distMockTokenHits": [],
+    "distJsCount": 7,
+    "sourceRefDotRefFiles": [],
+    "pass": true
+  },
+  "l1DirectContractChecks": [
+    {
+      "name": "API-2 成功响应精确 7 键与 baseUrl===finalUrl、X-Request-Id",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "keys": [
+          "baseUrl",
+          "charset",
+          "finalUrl",
+          "html",
+          "sourceType",
+          "title",
+          "warnings"
+        ],
+        "charset": "utf-8",
+        "rid": "9ffac63ce33146b0996017bcb118284b"
+      }
+    },
+    {
+      "name": "API-2 file:// 协议拒绝 UNSUPPORTED_PROTOCOL 400 + ErrorBody 四键",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": "UNSUPPORTED_PROTOCOL",
+            "message": "仅支持 http/https 协议，不支持 file 协议",
+            "details": {},
+            "requestId": "7c33064e7c854aa4805f6226e040449d"
+          }
+        }
+      }
+    },
+    {
+      "name": "API-2 extra=\"forbid\" 未知 snake_case 键返回 422 INVALID_PARAMS",
+      "pass": true,
+      "detail": {
+        "status": 422,
+        "body": {
+          "error": {
+            "code": "INVALID_PARAMS",
+            "message": "请求参数不符合接口契约要求",
+            "details": {
+              "issues": [
+                {
+                  "path": "allow_private",
+                  "message": "Extra inputs are not permitted"
+                }
+              ]
+            },
+            "requestId": "c774a8f2ec104487acf0bcdeddeafdc3"
+          }
+        }
+      }
+    },
+    {
+      "name": "API-2 forcedCharset=gb2312 归一返回 gb18030 且 CHARSET_FORCED.details.charset 一致",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "charset": "gb18030",
+        "forcedWarn": {
+          "code": "CHARSET_FORCED",
+          "message": "已按手动指定编码解码（实际规范编码：gb18030）",
+          "details": {
+            "charset": "gb18030"
+          }
+        }
+      }
+    },
+    {
+      "name": "API-2 慢流 15s 服务端超时返回 504 UPSTREAM_TIMEOUT 且四键非空 requestId 匹配",
+      "pass": true,
+      "detail": {
+        "status": 504,
+        "elapsedMs": 15018,
+        "body": {
+          "error": {
+            "code": "UPSTREAM_TIMEOUT",
+            "message": "目标站点请求总时长超过 15s 上限",
+            "details": {
+              "phase": "total"
+            },
+            "requestId": "89040d8ca55343d3b4d21bb6c2af0c87"
+          }
+        }
+      }
+    }
+  ],
+  "entries": {
+    "http://127.0.0.1:5180": [
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "ENTRY-HEALTH 默认入口经真实 HTTP 健康检查且返回 X-Request-Id",
+        "pass": true,
+        "detail": {
+          "healthRequests": [
+            {
+              "url": "http://127.0.0.1:5180/api/v1/health",
+              "status": 200
+            }
+          ]
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-1 公网标准文章自动抓取转换左右展示",
+        "pass": true,
+        "detail": {
+          "publicUrl": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "mdLength": 638057,
+          "mdHead": "---\ntitle: \"RFC 9110: HTTP Semantics\"\nsource: \"https://www.rfc-editor.org/rfc/rfc9110.html\"\nauthor: \"Roy T. Fielding\"\npublished: \"2022-06\"\ncreated: \"2026-12-25\"",
+          "iframeTextLen": 402976,
+          "fetchStatus": 200,
+          "rid": "7d206a8e328440b7a71a241050125a9d",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-1-public-article.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-2 内网开关关闭抓 127.0.0.1 被拒、零目标 TCP 连接且保留上次结果",
+        "pass": true,
+        "detail": {
+          "ssrfNotice": {
+            "key": "http:SSRF_BLOCKED",
+            "code": "SSRF_BLOCKED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "20648b8f6a3342d6937248e3195a2cd1",
+            "text": "目标地址被安全策略拦截（SSRF） SSRF_BLOCKED 目标地址指向内网或本机，已被安全策略拦截。如确为本机/内网页面，可勾选「允许抓取内网/本机地址」后重试（链路本地与保留地址不放行） 请求编号：20648b8f6a3342d6937248e3195a2cd1（requestId） 改用网页文件导入 检查内网授权设置 复制错误摘要 ×"
+          },
+          "targetTcpHits": 0,
+          "mdUnchanged": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-2-ssrf-blocked.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-3a 内网开关开启可抓本机页且单次授权不残留到下一请求",
+        "pass": true,
+        "detail": {
+          "mdHasLocalArticle": true,
+          "allowCheckedAfterSuccess": false,
+          "ssrfOnImmediateReuse": true,
+          "targetHitsOnReuse": 0,
+          "allowCheckedAfterFailure": false,
+          "preservedLocalMd": true
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-3b 内网开关开启时 file:///C:/test.html 仍被拒绝并保留上次结果",
+        "pass": true,
+        "detail": {
+          "notice": {
+            "key": "http:CLIENT_INVALID_PARAMS",
+            "code": "CLIENT_INVALID_PARAMS",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "",
+            "text": "请求失败 CLIENT_INVALID_PARAMS 仅支持 http/https 链接，请输入完整且不含账号密码的地址 复制错误摘要 ×"
+          },
+          "networkFetchCountLast": 0,
+          "mdUnchanged": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-3-file-protocol-rejected.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-4a GBK 未声明 charset 自动识别无乱码且展示 NON_UTF8_CONVERTED 警告",
+        "pass": true,
+        "detail": {
+          "hasTitle": true,
+          "hasLastPara": true,
+          "hasReplacementChar": false,
+          "nonUtfNotice": {
+            "key": "fetch:NON_UTF8_CONVERTED",
+            "code": "NON_UTF8_CONVERTED",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "非 UTF-8 编码已转换 NON_UTF8_CONVERTED 检测到非 UTF-8 编码（gb18030），已自动转换为 UTF-8 展开明细 ×"
+          },
+          "respCharset": "gb18030",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-4-gbk-auto.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-4b gb2312 别名手动指定重抓无乱码且界面展示真实编码 gb18030",
+        "pass": true,
+        "detail": {
+          "mdClean": true,
+          "forcedNotice": {
+            "key": "fetch:CHARSET_FORCED",
+            "code": "CHARSET_FORCED",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "已按手动指定编码解码 CHARSET_FORCED 已按手动指定编码解码（实际规范编码：gb18030） 展开明细 ×"
+          },
+          "charsetDisplay": {
+            "source": "badge",
+            "text": "编码 gb18030"
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-4-gb2312-forced.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-5a 连续重定向 >5 次中止返回 REDIRECT_LIMIT_EXCEEDED 且仅跟随 5 跳",
+        "pass": true,
+        "detail": {
+          "notice": {
+            "key": "http:REDIRECT_LIMIT_EXCEEDED",
+            "code": "REDIRECT_LIMIT_EXCEEDED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "fa76f88e30614fd0a701dfa99d36a070",
+            "text": "请求失败 REDIRECT_LIMIT_EXCEEDED 页面重定向次数超过 5 次上限，已中止抓取 请求编号：fa76f88e30614fd0a701dfa99d36a070（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "fixtureRequestsOnRedirChain": 6,
+          "preservedPrev": true
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-5b 重定向目标未通过安全策略返回 REDIRECT_SSRF_BLOCKED 并保留上次结果",
+        "pass": true,
+        "detail": {
+          "notice": {
+            "key": "http:REDIRECT_SSRF_BLOCKED",
+            "code": "REDIRECT_SSRF_BLOCKED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "52de58efaee14a60ab8b6ed23a2fae41",
+            "text": "目标地址被安全策略拦截（SSRF） REDIRECT_SSRF_BLOCKED 页面跳转目标指向受保护的内网/本机地址，已被拦截 请求编号：52de58efaee14a60ab8b6ed23a2fae41（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-5-redirect-ssrf-blocked.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "REDIRECTED 警告正常展示且重定向落地页转换成功",
+        "pass": true,
+        "detail": {
+          "redirWarn": {
+            "key": "fetch:REDIRECTED",
+            "code": "REDIRECTED",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "页面发生重定向 REDIRECTED 页面发生了 1 次重定向，已使用最终落地地址作为基准 展开明细 ×"
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "P0-1-6 application/pdf 与 HTTP 403 显示对应业务说明且保留上次左右栏结果",
+        "pass": true,
+        "detail": {
+          "pdfNotice": {
+            "key": "http:NON_HTML_RESPONSE",
+            "code": "NON_HTML_RESPONSE",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "cbfddffdfee8466c97e1d20a3b6075d4",
+            "text": "链接返回的不是 HTML 网页 NON_HTML_RESPONSE 该链接返回的不是 HTML 网页（返回类型：application/pdf），如需查看请直接下载或改用网页文件导入 请求编号：cbfddffdfee8466c97e1d20a3b6075d4（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "forbiddenNotice": {
+            "key": "http:UPSTREAM_HTTP_ERROR",
+            "code": "UPSTREAM_HTTP_ERROR",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "ea09cb78bc304fa7b3c9cfe08711f889",
+            "text": "目标站点返回异常状态 UPSTREAM_HTTP_ERROR 目标站点拒绝访问（HTTP 403，可能有反爬或防盗链），可尝试浏览器另存为网页文件后导入 请求编号：ea09cb78bc304fa7b3c9cfe08711f889（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "preservedPdf": true,
+          "preserved403": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-p0-1-6-error-preserves-last-result.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "SPA 空壳警告 LIKELY_SPA_SHELL 文案展示正确",
+        "pass": true,
+        "detail": {
+          "spaNotice": {
+            "key": "fetch:LIKELY_SPA_SHELL",
+            "code": "LIKELY_SPA_SHELL",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×"
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-spa-shell-warning.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "慢请求主动取消：前端终止恢复、无红色取消错误、保留上次结果且后端关闭上游连接",
+        "pass": true,
+        "detail": {
+          "buttonTextWhileLoading": "取消抓取",
+          "disconnectDetectMsAfterCancel": 1033,
+          "slowDisconnectRecord": {
+            "path": "/slow-hang",
+            "elapsedSec": 2.502,
+            "reason": "ConnectionAbortedError",
+            "time": 1798212028.266
+          },
+          "redClientAbortedError": null,
+          "mdPreserved": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-cancel-slow-request.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "浏览器端 15s 服务端 504 UPSTREAM_TIMEOUT 先于 18s 到达，requestId 非空且保留上次结果",
+        "pass": true,
+        "detail": {
+          "browserTimeoutMs": 15058,
+          "httpStatus": 504,
+          "noticeRequestId": "54d9786f124649d38dae104fd22d865b",
+          "headerXRequestId": "54d9786f124649d38dae104fd22d865b",
+          "messageMatches": true,
+          "notClientTimeoutText": true,
+          "preservedPrev": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-5180-upstream-timeout-15s.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:5180",
+        "id": "运行期间无未捕获页面 JS 异常",
+        "pass": true,
+        "detail": {
+          "fatalPageErrors": [],
+          "consoleErrorsTail": []
+        }
+      }
+    ],
+    "http://127.0.0.1:18080": [
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "ENTRY-HEALTH 默认入口经真实 HTTP 健康检查且返回 X-Request-Id",
+        "pass": true,
+        "detail": {
+          "healthRequests": [
+            {
+              "url": "http://127.0.0.1:18080/api/v1/health",
+              "status": 200
+            }
+          ]
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-1 公网标准文章自动抓取转换左右展示",
+        "pass": true,
+        "detail": {
+          "publicUrl": "https://www.rfc-editor.org/rfc/rfc9110.html",
+          "mdLength": 638057,
+          "mdHead": "---\ntitle: \"RFC 9110: HTTP Semantics\"\nsource: \"https://www.rfc-editor.org/rfc/rfc9110.html\"\nauthor: \"Roy T. Fielding\"\npublished: \"2022-06\"\ncreated: \"2026-12-25\"",
+          "iframeTextLen": 402976,
+          "fetchStatus": 200,
+          "rid": "b6f25d06ee4c4ddfac40c2e3d8234c55",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-1-public-article.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-2 内网开关关闭抓 127.0.0.1 被拒、零目标 TCP 连接且保留上次结果",
+        "pass": true,
+        "detail": {
+          "ssrfNotice": {
+            "key": "http:SSRF_BLOCKED",
+            "code": "SSRF_BLOCKED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "b7c8b85f42ba48148e2f26df62541f5a",
+            "text": "目标地址被安全策略拦截（SSRF） SSRF_BLOCKED 目标地址指向内网或本机，已被安全策略拦截。如确为本机/内网页面，可勾选「允许抓取内网/本机地址」后重试（链路本地与保留地址不放行） 请求编号：b7c8b85f42ba48148e2f26df62541f5a（requestId） 改用网页文件导入 检查内网授权设置 复制错误摘要 ×"
+          },
+          "targetTcpHits": 0,
+          "mdUnchanged": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-2-ssrf-blocked.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-3a 内网开关开启可抓本机页且单次授权不残留到下一请求",
+        "pass": true,
+        "detail": {
+          "mdHasLocalArticle": true,
+          "allowCheckedAfterSuccess": false,
+          "ssrfOnImmediateReuse": true,
+          "targetHitsOnReuse": 0,
+          "allowCheckedAfterFailure": false,
+          "preservedLocalMd": true
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-3b 内网开关开启时 file:///C:/test.html 仍被拒绝并保留上次结果",
+        "pass": true,
+        "detail": {
+          "notice": {
+            "key": "http:CLIENT_INVALID_PARAMS",
+            "code": "CLIENT_INVALID_PARAMS",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "",
+            "text": "请求失败 CLIENT_INVALID_PARAMS 仅支持 http/https 链接，请输入完整且不含账号密码的地址 复制错误摘要 ×"
+          },
+          "networkFetchCountLast": 0,
+          "mdUnchanged": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-3-file-protocol-rejected.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-4a GBK 未声明 charset 自动识别无乱码且展示 NON_UTF8_CONVERTED 警告",
+        "pass": true,
+        "detail": {
+          "hasTitle": true,
+          "hasLastPara": true,
+          "hasReplacementChar": false,
+          "nonUtfNotice": {
+            "key": "fetch:NON_UTF8_CONVERTED",
+            "code": "NON_UTF8_CONVERTED",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "非 UTF-8 编码已转换 NON_UTF8_CONVERTED 检测到非 UTF-8 编码（gb18030），已自动转换为 UTF-8 展开明细 ×"
+          },
+          "respCharset": "gb18030",
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-4-gbk-auto.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-4b gb2312 别名手动指定重抓无乱码且界面展示真实编码 gb18030",
+        "pass": true,
+        "detail": {
+          "mdClean": true,
+          "forcedNotice": {
+            "key": "fetch:CHARSET_FORCED",
+            "code": "CHARSET_FORCED",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "已按手动指定编码解码 CHARSET_FORCED 已按手动指定编码解码（实际规范编码：gb18030） 展开明细 ×"
+          },
+          "charsetDisplay": {
+            "source": "badge",
+            "text": "编码 gb18030"
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-4-gb2312-forced.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-5a 连续重定向 >5 次中止返回 REDIRECT_LIMIT_EXCEEDED 且仅跟随 5 跳",
+        "pass": true,
+        "detail": {
+          "notice": {
+            "key": "http:REDIRECT_LIMIT_EXCEEDED",
+            "code": "REDIRECT_LIMIT_EXCEEDED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "fceae299e443467fa64032a0a424ba1e",
+            "text": "请求失败 REDIRECT_LIMIT_EXCEEDED 页面重定向次数超过 5 次上限，已中止抓取 请求编号：fceae299e443467fa64032a0a424ba1e（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "fixtureRequestsOnRedirChain": 6,
+          "preservedPrev": true
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-5b 重定向目标未通过安全策略返回 REDIRECT_SSRF_BLOCKED 并保留上次结果",
+        "pass": true,
+        "detail": {
+          "notice": {
+            "key": "http:REDIRECT_SSRF_BLOCKED",
+            "code": "REDIRECT_SSRF_BLOCKED",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "f395c07b68924677b88409d71f45a2cc",
+            "text": "目标地址被安全策略拦截（SSRF） REDIRECT_SSRF_BLOCKED 页面跳转目标指向受保护的内网/本机地址，已被拦截 请求编号：f395c07b68924677b88409d71f45a2cc（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-5-redirect-ssrf-blocked.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "REDIRECTED 警告正常展示且重定向落地页转换成功",
+        "pass": true,
+        "detail": {
+          "redirWarn": {
+            "key": "fetch:REDIRECTED",
+            "code": "REDIRECTED",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "页面发生重定向 REDIRECTED 页面发生了 1 次重定向，已使用最终落地地址作为基准 展开明细 ×"
+          }
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "P0-1-6 application/pdf 与 HTTP 403 显示对应业务说明且保留上次左右栏结果",
+        "pass": true,
+        "detail": {
+          "pdfNotice": {
+            "key": "http:NON_HTML_RESPONSE",
+            "code": "NON_HTML_RESPONSE",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "b10a412c4a654882985d21fd0c9bdfbc",
+            "text": "链接返回的不是 HTML 网页 NON_HTML_RESPONSE 该链接返回的不是 HTML 网页（返回类型：application/pdf），如需查看请直接下载或改用网页文件导入 请求编号：b10a412c4a654882985d21fd0c9bdfbc（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "forbiddenNotice": {
+            "key": "http:UPSTREAM_HTTP_ERROR",
+            "code": "UPSTREAM_HTTP_ERROR",
+            "source": "http",
+            "role": "alert",
+            "severity": "error",
+            "requestId": "95004828a3e542d8a554e1c238b560cf",
+            "text": "目标站点返回异常状态 UPSTREAM_HTTP_ERROR 目标站点拒绝访问（HTTP 403，可能有反爬或防盗链），可尝试浏览器另存为网页文件后导入 请求编号：95004828a3e542d8a554e1c238b560cf（requestId） 改用网页文件导入 复制错误摘要 ×"
+          },
+          "preservedPdf": true,
+          "preserved403": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-p0-1-6-error-preserves-last-result.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "SPA 空壳警告 LIKELY_SPA_SHELL 文案展示正确",
+        "pass": true,
+        "detail": {
+          "spaNotice": {
+            "key": "fetch:LIKELY_SPA_SHELL",
+            "code": "LIKELY_SPA_SHELL",
+            "source": "fetch",
+            "role": "status",
+            "severity": "warning",
+            "requestId": "",
+            "text": "页面疑似前端渲染空壳（SPA Shell） LIKELY_SPA_SHELL 该页面可能依赖 JavaScript 动态渲染，若内容不完整请用浏览器另存为网页后导入 展开明细 ×"
+          },
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-spa-shell-warning.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "慢请求主动取消：前端终止恢复、无红色取消错误、保留上次结果且后端关闭上游连接",
+        "pass": true,
+        "detail": {
+          "buttonTextWhileLoading": "取消抓取",
+          "disconnectDetectMsAfterCancel": 1039,
+          "slowDisconnectRecord": {
+            "path": "/slow-hang",
+            "elapsedSec": 2.502,
+            "reason": "ConnectionAbortedError",
+            "time": 1798212063.85
+          },
+          "redClientAbortedError": null,
+          "mdPreserved": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-cancel-slow-request.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "浏览器端 15s 服务端 504 UPSTREAM_TIMEOUT 先于 18s 到达，requestId 非空且保留上次结果",
+        "pass": true,
+        "detail": {
+          "browserTimeoutMs": 15045,
+          "httpStatus": 504,
+          "noticeRequestId": "b7ed71730aae42aaa955b18dfc8ea559",
+          "headerXRequestId": "b7ed71730aae42aaa955b18dfc8ea559",
+          "messageMatches": true,
+          "notClientTimeoutText": true,
+          "preservedPrev": true,
+          "screenshot": "docs/test/evidence/M1/M1-6-r1/screenshots/t040-18080-upstream-timeout-15s.png"
+        }
+      },
+      {
+        "entry": "http://127.0.0.1:18080",
+        "id": "运行期间无未捕获页面 JS 异常",
+        "pass": true,
+        "detail": {
+          "fatalPageErrors": [],
+          "consoleErrorsTail": []
+        }
+      }
+    ]
+  },
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0
+  },
+  "finishedAt": "2026-12-25T15:21:20.581Z"
+}

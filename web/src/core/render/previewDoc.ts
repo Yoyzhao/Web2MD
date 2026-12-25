@@ -1,5 +1,6 @@
 import type { EmbeddedResource } from '../../types/api';
 import { W2M_PREVIEW_CSS } from './previewStyles';
+import { revealInlineJsPlaceholderHidden } from '../pipeline/step2Sanitize';
 
 const PREVIEW_CSP_CONTENT = "script-src 'none'; object-src 'none'";
 const FORBIDDEN_SCRIPT_TOKEN = 'allow-' + 'scripts';
@@ -111,14 +112,14 @@ function decodeSafe(raw: string): string {
 function refVariants(raw: string): string[] {
   const trimmed = raw.trim();
   const decoded = decodeSafe(trimmed);
-  return Array.from(
-    new Set([
-      trimmed,
-      decoded,
-      trimmed.replace(/\\/g, '/'),
-      decoded.replace(/\\/g, '/'),
-    ]),
-  ).filter((s) => s !== '');
+  const out = new Set<string>();
+  for (const v of [trimmed, decoded, trimmed.replace(/\\/g, '/'), decoded.replace(/\\/g, '/')]) {
+    if (!v) continue;
+    out.add(v);
+    const noDot = v.replace(/^\.\//, '');
+    if (noDot) out.add(noDot);
+  }
+  return Array.from(out);
 }
 
 function buildResourceMap(resources: EmbeddedResource[] | undefined, baseUrl: string): Map<string, string> {
@@ -172,6 +173,14 @@ function applyEmbeddedResources(doc: Document, resources: EmbeddedResource[] | u
   const map = buildResourceMap(resources, baseUrl);
   if (map.size === 0) return;
 
+  const lookupHit = (raw: string): string | undefined => {
+    for (const v of refVariants(raw)) {
+      const hit = map.get(v);
+      if (hit) return hit;
+    }
+    return undefined;
+  };
+
   const pairs: Array<[string, string]> = [
     ['img', 'src'],
     ['img', 'data-src'],
@@ -182,7 +191,7 @@ function applyEmbeddedResources(doc: Document, resources: EmbeddedResource[] | u
   for (const [tag, attr] of pairs) {
     doc.querySelectorAll(`${tag}[${attr}]`).forEach((el) => {
       const raw = el.getAttribute(attr) || '';
-      const hit = map.get(raw.trim()) || map.get(decodeSafe(raw.trim())) || map.get(raw.trim().replace(/\\/g, '/'));
+      const hit = lookupHit(raw);
       if (hit) {
         el.setAttribute(attr, hit);
         if (tag === 'img' && attr === 'data-src') el.setAttribute('src', hit);
@@ -208,6 +217,8 @@ export function buildPreviewSrcdoc(sourceHtml: string, opts: PreviewSrcdocOption
   // 2. 剔除脚本、meta[http-equiv]（含攻击者 CSP 与 refresh）与 on*/srcdoc/action/formaction/method 属性
   doc.querySelectorAll('meta[http-equiv]').forEach((el) => el.remove());
   stripScriptsAndAttrs(doc);
+  // 预览副本同步揭示内联 JS 占位隐藏正文（预览 iframe 禁脚本，无法等待目标页 JS 自行揭示 visibility:hidden）
+  revealInlineJsPlaceholderHidden(doc);
 
   // 3. head 第 1 位插入基线 CSP meta
   const head = ensureHead(doc);

@@ -429,6 +429,7 @@ export function WorkbenchView(props: WorkbenchViewProps) {
             <ConfigToolbar
               title={state.result?.sourceMeta?.title || state.source?.title || null}
               textChars={state.result ? state.result.metrics.markdown.textChars : null}
+              sourceCharset={state.source?.charset || null}
               contentMode={state.settings.contentMode}
               onContentModeChange={(mode) => controller.updateSettings({ contentMode: mode })}
               imageMode={state.imageMode}
