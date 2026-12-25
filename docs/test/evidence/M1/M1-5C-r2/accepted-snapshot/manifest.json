@@ -1,0 +1,81 @@
+{
+  "revision": "M1-5C-r2",
+  "milestone": "M1",
+  "stage": "5C",
+  "acceptedAt": "2026-12-25T22:06:50+08:00",
+  "archivedAt": "2026-12-25T22:08:03+08:00",
+  "userFeedback": "验收通过 M1-5C-r2，并提交推送",
+  "sourceSubmissionManifestSha256": "1f479b1c73123bacbf3630eb399ac705088aea7a746012f3f41f03a8cad056ab",
+  "files": [
+    {
+      "path": "web/src/state/sessionController.ts",
+      "sha256": "e2f5b63660de216c9ace7ee31149278d822c77bc92eb13f8d9a1a921633978b3",
+      "sizeBytes": 49184
+    },
+    {
+      "path": "web/src/state/sessionController.test.ts",
+      "sha256": "7d84a76b1fec29e39f17065f9c419d9a1cf0e39a5c281ef7e779db2b4e69203c",
+      "sizeBytes": 40062
+    },
+    {
+      "path": "docs/plan/project-progress.md",
+      "sha256": "263c170682946f0969561ef93049ce714d523949c2bd3f67399dacfb8bc7e4ba",
+      "sizeBytes": 401634
+    },
+    {
+      "path": "docs/plan/tasks/M1/STEP-5C.md",
+      "sha256": "a2ccd15a1465c4dcae8384323a10d7578bda07c78ef420cc6f54c21b3d4b70ec",
+      "sizeBytes": 293052
+    },
+    {
+      "path": "docs/info/dev/dev-info.md",
+      "sha256": "dd3c75c61ff036ce15c3e44794d458d51b4e323e217c43c1679f9a3d2adad459",
+      "sizeBytes": 57484
+    },
+    {
+      "path": "docs/debug/bug-record.md",
+      "sha256": "3e26b90dc91e7f877e933981c47baac5505b8f5da2bc716bc133d53c968db22a",
+      "sizeBytes": 15530
+    },
+    {
+      "path": "docs/debug/bug-index.md",
+      "sha256": "31f0aa2fb4645c70df8e4beaf3a37933eff2ed952712b3a82affa513e5977928",
+      "sizeBytes": 1434
+    },
+    {
+      "path": "README.md",
+      "sha256": "4b81072ed1a8698d56316037c6be1d1ce31920f83e0956945a48731063cd8216",
+      "sizeBytes": 26064
+    },
+    {
+      "path": "docs/test/README.md",
+      "sha256": "e1f127f80d387da6740f3bfeedcf7aeb988e7a88c0fdac15694b760f3ac1bf83",
+      "sizeBytes": 13221
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r2/browser-health-verify.json",
+      "sha256": "b77103734ead47b5939738ca98976e99a0c1c1ddea66c404a90fbfa714acf9bd",
+      "sizeBytes": 1153
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r2/scripts/browser-verify.cjs",
+      "sha256": "d8b467a91b50a575e6ccf40e287bc9f45f08519759f460e70017f7542815b9e7",
+      "sizeBytes": 10545
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r2/logs/t019-bug002-repro-fail.log",
+      "sha256": "61b2e3fd91f63556c3c83f27d084252c80a1bcf2d31b4940ed6a301968b165ef",
+      "sizeBytes": 3777
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r2/logs/t019-bug002-repro-pass.log",
+      "sha256": "d4f444884fe95f4b45b76e7543fc2908ea3ef91950a7bc9490a244f89cce104a",
+      "sizeBytes": 476
+    },
+    {
+      "path": "docs/test/evidence/M1/M1-5C-r2/logs/vitest-all.log",
+      "sha256": "5cf0ee061e4e9bed267522302c745bacb2a44c20d49609e78d4382b2d42eb247",
+      "sizeBytes": 7616
+    }
+  ]
+}

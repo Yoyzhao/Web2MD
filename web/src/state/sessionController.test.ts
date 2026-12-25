@@ -753,6 +753,48 @@ describe('sessionController 异步编排（T-019）', () => {
     expect(h.api.checkHealth.mock.calls.length).toBeGreaterThan(countAfterStop);
   });
 
+  it('Bug-002：StrictMode 在途健康请求同步 dispose→startHealthPolling 复用未取消请求立即变绿，真实卸载仍取消', async () => {
+    const h = createHarness();
+    const signals: Array<AbortSignal | undefined> = [];
+    const resolvers: Array<() => void> = [];
+    h.api.checkHealth.mockImplementation((signal?: AbortSignal) => {
+      signals.push(signal);
+      return new Promise<HealthResponse>((resolve) => {
+        resolvers.push(() => resolve({ status: 'ok', version: '1.0.0', apiVersion: 'v1' }));
+      });
+    });
+
+    // 1) StrictMode 同步模拟卸载→重挂载（不推进任何微任务或定时器）
+    h.controller.startHealthPolling();
+    expect(h.api.checkHealth).toHaveBeenCalledTimes(1);
+    expect(signals[0]?.aborted).toBe(false);
+
+    h.controller.dispose();
+    h.controller.startHealthPolling();
+
+    expect(h.api.checkHealth).toHaveBeenCalledTimes(1); // 复用在途请求 #1，不重复发请求
+    expect(signals[0]?.aborted).toBe(false); // 请求 #1 未被取消（浏览器不会报 net::ERR_ABORTED）
+
+    resolvers[0]();
+    await flushAsync(0);
+    expect(h.getState().load.backendOnline).toBe(true); // 请求完成后立即变绿，无需等 5000ms 周期
+
+    // 2) 真实卸载（dispose 后不重挂载）：未完成的下一次健康请求在延迟清理后应被取消且不遗留轮询
+    h.controller.startHealthPolling(); // healthPollingActive 已为 true，幂等返回
+    void h.controller.recheckHealth(); // inflight 已结束 -> 发起下一次请求（第 2 次调用）仍 pending
+    expect(h.api.checkHealth).toHaveBeenCalledTimes(2);
+    expect(signals[1]?.aborted).toBe(false);
+
+    h.controller.dispose();
+    expect(signals[1]?.aborted).toBe(false); // 同步卸载时刻尚未 abort（给紧随的 StrictMode 重挂载留同步窗口）
+    await flushAsync(0); // 推进 0ms 延迟清理 timer 并 flush 微任务
+    expect(signals[1]?.aborted).toBe(true); // 真实卸载后未完成在途健康请求被取消
+    expect(h.getState().load.backendOnline).toBe(true); // 主动取消不覆盖上次已知在线状态
+
+    await flushAsync(20000);
+    expect(h.api.checkHealth).toHaveBeenCalledTimes(2); // 真实卸载后不再产生任何周期健康请求
+  });
+
   it('P0-3 粘贴纯文本：空输入提示、纯文本先确认再转义包 <p> 并带 PLAIN_TEXT_PASTE 警告，后端离线纯本地零 api 调用', async () => {
     const h = createHarness();
     h.setState(sessionReducer(h.getState(), { type: 'backendOnlineChanged', online: false, checkedAt: 1, notice: null }));

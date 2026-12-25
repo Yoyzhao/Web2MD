@@ -242,6 +242,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
   let loadAbort: AbortController | null = null;
   let recomputeAbort: AbortController | null = null;
   let healthAbort: AbortController | null = null;
+  let healthDisposeTimer: ReturnType<typeof setTimeout> | null = null;
   let healthInflight: Promise<boolean> | null = null;
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -922,7 +923,15 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
     visibilityListenerAttached = false;
   }
 
+  function cancelPendingHealthDispose(): void {
+    if (healthDisposeTimer !== null) {
+      clearTimeout(healthDisposeTimer);
+      healthDisposeTimer = null;
+    }
+  }
+
   async function checkHealthInternal(): Promise<boolean> {
+    cancelPendingHealthDispose();
     if (healthInflight) return healthInflight;
 
     const hac = new AbortController();
@@ -1336,6 +1345,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
     },
 
     stopHealthPolling() {
+      cancelPendingHealthDispose();
       healthPollingActive = false;
       if (healthTimer !== null) {
         clearInterval(healthTimer);
@@ -1346,6 +1356,7 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         healthAbort.abort();
         healthAbort = null;
       }
+      healthInflight = null;
     },
 
     async recheckHealth() {
@@ -1454,10 +1465,19 @@ export function createSessionController(dispatch: SessionDispatch, deps: Control
         activeImageLoop.ac.abort();
         activeImageLoop = null;
       }
-      if (healthAbort) {
-        healthAbort.abort();
-        healthAbort = null;
-      }
+      // 健康请求延迟一轮宏任务取消：React StrictMode 模拟卸载→重挂载在同一同步块执行，
+      // 紧随的重挂载会通过 checkHealthInternal/startHealthPolling 撤销该定时器并复用在途请求，
+      // 避免无谓取消产生 net::ERR_ABORTED 与首屏徽标等待下个周期；真实卸载则在该宏任务中正常取消。
+      cancelPendingHealthDispose();
+      healthDisposeTimer = setTimeout(() => {
+        healthDisposeTimer = null;
+        if (healthPollingActive) return;
+        if (healthAbort) {
+          healthAbort.abort();
+          healthAbort = null;
+        }
+        healthInflight = null;
+      }, 0);
       inflightLoadPromise = null;
       // 推进序号使在途异步回执全部失效；不锁死实例方法，StrictMode 重挂载后可继续正常使用
       localSeq.request += 1;

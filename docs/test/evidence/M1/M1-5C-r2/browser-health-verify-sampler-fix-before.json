@@ -1,0 +1,57 @@
+{
+  "startedAt": "2026-12-25T14:02:10.091Z",
+  "incognito": true,
+  "profileDirUsed": true,
+  "targets": [
+    {
+      "label": "dev-5180-StrictMode",
+      "url": "http://127.0.0.1:5180",
+      "healthRequests": 2,
+      "healthFailedOrAborted": [],
+      "errAbortedInLog": [],
+      "consoleErrors": [],
+      "uncaughtExceptions": [
+        "Uncaught"
+      ],
+      "watch": {
+        "firstOnlineAt": null,
+        "lastOnlineAt": null,
+        "onlineSamples": 0
+      },
+      "badgeAtEnd": {
+        "online": "true",
+        "text": "后端已连接"
+      },
+      "passed": false
+    },
+    {
+      "label": "prod-18080-spa",
+      "url": "http://127.0.0.1:18080",
+      "healthRequests": 2,
+      "healthFailedOrAborted": [],
+      "errAbortedInLog": [],
+      "consoleErrors": [],
+      "uncaughtExceptions": [
+        "Uncaught"
+      ],
+      "watch": {
+        "firstOnlineAt": null,
+        "lastOnlineAt": null,
+        "onlineSamples": 0
+      },
+      "badgeAtEnd": {
+        "online": "true",
+        "text": "后端已连接"
+      },
+      "passed": false
+    }
+  ],
+  "offlineRecovery": {
+    "url": "http://127.0.0.1:5180",
+    "offlineObserved": true,
+    "recoveredOnline": true,
+    "passed": true
+  },
+  "allPassed": false,
+  "finishedAt": "2026-12-25T14:02:29.577Z"
+}

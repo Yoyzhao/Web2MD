@@ -1,0 +1,18 @@
+{
+  "revision": "M1-5C-r2",
+  "stage": "5C",
+  "conclusion": "已通过",
+  "userFeedbackOriginal": "验收通过 M1-5C-r2，并提交推送",
+  "acceptedAt": "2026-12-25T22:06:50+08:00",
+  "verifiedAt": "2026-12-25T22:08:03+08:00",
+  "authoritativeRecord": "docs/plan/project-progress.md#m1-5c-r2",
+  "submissionSnapshotManifestSha256": "1f479b1c73123bacbf3630eb399ac705088aea7a746012f3f41f03a8cad056ab",
+  "acceptedSnapshotManifestSha256": "e41f7ae84f1f4ed3102af69c98fb04b81ed6a72528cdab32d534684efc847d17",
+  "checks": {
+    "submissionSnapshotImmutableUnchanged": true,
+    "acceptedSnapshotMatchesWorkingTreeAndManifest": true,
+    "frontendCodeIdenticalToSubmissionSnapshot": true,
+    "historicalSnapshotsUnchanged": true
+  },
+  "authorizationBoundary": "包含 M1-5C-r2 L3 验收通过与本批工作区改动本地提交并推送 origin/main；不包含启动步骤 6"
+}

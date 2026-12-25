@@ -1,5 +1,35 @@
 # Bug 原始记录
 
+## [Bug-002] 开发态 StrictMode 首屏健康请求被 `dispose` 取消且未清去重引用，出现 `ERR_ABORTED` 与徽标 ≤5s 变绿延迟
+
+- **ID**：Bug-002
+- **日期**：2026-12-25
+- **发生阶段/切片**：5C-前端实现（`M1-5C-r1` 已验收基线内局部开发态体验缺陷，归属 `T-019` `sessionController` 健康轮询生命周期）
+- **严重程度**：Low
+- **关联任务/变更**：`T-019`（异步会话控制器 `sessionController`）；无 CHG（不改变接口、UI 结构或视觉契约，仅修复控制器生命周期清理缺陷）
+- **影响对象/影响范围**：仅 React `<StrictMode>` 开发模式（`http://127.0.0.1:5180`）首屏挂载过程的控制台日志与后端连接徽标变绿时机；正式生产构建产物（`web/dist` 经 `18080` 同源托管）不做 StrictMode 模拟卸载，不触发该链路
+- **现象**：开发模式 `5180` 首屏刷新时，浏览器 DevTools 控制台偶发/固定出现 `net::ERR_ABORTED http://127.0.0.1:5180/api/v1/health`，且右上角后端连接徽标需等约 5 秒才变绿（后端实际一直在线）。JS 层未抛未捕获异常、不显示错误横幅，后续接口功能正常。
+- **复现步骤**：
+  - 保持前端 `5180`（Vite dev）与后端 `18080` 在线，用无痕浏览器打开 `http://127.0.0.1:5180`，观察 Console 网络日志与右上角后端徽标变绿耗时：可见 `/api/v1/health` 请求状态为 `(aborted)` / `net::ERR_ABORTED`，随后约 5s 后才出现成功 200 并把徽标变绿。
+  - 控制器级最小复现：mock `checkHealth` 返回可控未完成 Promise，捕获传入 `signal`；同步依次执行 `startHealthPolling()` → `dispose()` → `startHealthPolling()`（不推进任何微任务/定时器）→ 观察到第一次请求的 `signal.aborted === true`（被 `dispose` 主动取消），且第二次 `startHealthPolling` 未发起新请求，resolve 原 Promise 也不会使 `backendOnline` 变 true。
+- **根因**：`App.tsx:102` 通过 `useState(() => createSessionController(...))` 使 `controller` 实例在 StrictMode 模拟卸载-重挂载间复用。首次挂载 `startHealthPolling()` 发起健康请求并设置 `healthAbort` 与 `healthInflight`；模拟卸载执行 `dispose()`（`sessionController.ts:1457`）立即 `healthAbort.abort()` 取消该请求，却**未同步清空 `healthInflight`**（其仅在请求 settle 后的 `finally`（line 968）清空）；紧接着同步重挂载 `startHealthPolling()` 调 `checkHealthInternal()` 时撞上 line 926 的 `if (healthInflight) return healthInflight;` 守卫，复用了已被 abort 的旧 Promise 而不发起新请求——旧 Promise 因 `hac.signal.aborted` 为 true 只 `return lastKnownOnline` 不 `dispatch`，故须等 5s 周期定时器下一次 tick 才探测成功。浏览器对任何被 abort 的 `fetch` 固定打印 `net::ERR_ABORTED`（JS 捕获无法抑制）。既有单测（`sessionController.test.ts:749`）因先调 `stopHealthPolling` 清空 `healthAbort`、且 mock 立即 resolved 并在 `flushAsync(0)` 后才断言，未覆盖在途请求同步重挂载场景，导致漏检。
+- **解决方式**：在 `sessionController.ts` 中将 `dispose()` 对未完成的 `healthAbort` 的取消延迟到下一轮宏任务（`setTimeout(..., 0)`）并校验 `!healthPollingActive`，在 `checkHealthInternal()` 入口取消该待执行清理：① StrictMode 同步重挂载会在 timer 触发前撤销延迟 abort 并通过 `healthInflight` 正常复用仍在途的请求 #1，使其自然完成后立即把徽标置为在线，不产生 `ERR_ABORTED` 也不等 5s；② 真实卸载（未重新挂载）时 timer 正常执行 `abort()` 并清空 `healthInflight`，确保不遗留未完成请求。同时 `stopHealthPolling()` 同步清理 `healthInflight = null` 保持显式停止后立即重启的一致性。
+- **修复产物/版本**：`web/src/state/sessionController.ts`、`web/src/state/sessionController.test.ts`；前端修订候选 `M1-5C-r2`（本地工作区版本，未执行 Git 提交，代码与不可变提交快照一致）
+- **验证证据**：
+  - 测试先行失败复现：[t019-bug002-repro-fail.log](../test/evidence/M1/M1-5C-r2/logs/t019-bug002-repro-fail.log)（未修复代码在同断言 `expect(signals[0]?.aborted).toBe(false)` 处失败，`signals[0].aborted` 实测 `true`，exit 1）；修复后同断言转绿：[t019-bug002-repro-pass.log](../test/evidence/M1/M1-5C-r2/logs/t019-bug002-repro-pass.log)（13/13 通过）。
+  - 全量前端门控全 exit 0：日志 `docs/test/evidence/M1/M1-5C-r2/logs/` 下 `tsc.log`、`eslint.log`、`vitest-all.log`（**179/179 通过**）、`vite-build.log`（入口 gzip 306.08 kB ≤ 800 KiB）。
+  - 真实 Chrome 无痕验证报告 [browser-health-verify.json](../test/evidence/M1/M1-5C-r2/browser-health-verify.json)（`allPassed=true`）：开发态 `5180`（StrictMode）`ERR_ABORTED=0`、取消/失败请求 `0`、6s 内 health 请求恰 `2` 次、徽标 **737.4ms** 变绿；正式构建 `18080` `ERR_ABORTED=0`、徽标 **284.1ms** 变绿；断连拦截 `/api/v1/health` 时徽标正确转离线（`data-online=false`），解除拦截后恢复在线（`offlineObserved=true`、`recoveredOnline=true`）。测试脚本 `docs/test/evidence/M1/M1-5C-r2/scripts/browser-verify.cjs`。
+- **受影响阶段重验**：步骤 5C 已完成局部回退重验，`T-019` 已按 `已完成 → 开发中 → 已完成` 恢复（5C 21/21 任务 `已完成`，任务池 39/52）；`M1-5C-r2` 已于 2026-12-25 22:06:50（UTC+8）经用户明确原话「验收通过 M1-5C-r2，并提交推送」L3 验收通过（5C 恢复 `已完成 + 已通过`，`M1-5C-r2` 成为当前正式生效前端实现基线；`accepted-snapshot/` 已归档，代码与验收材料已本地提交并推送 `origin/main`）。后端 `M1-5D-r2` 保持 `已完成 + 已通过`。
+- **关联 Bug**：无
+- **状态**：已解决
+
+### 时间线
+
+- 2026-12-25 早前：5C/5D 验收时已记录为「开发态 StrictMode `ERR_ABORTED` 与首屏 ≤5s 徽标延迟」观察项，用户当时未授权修改，保留原样。
+- 2026-12-25 21:52 后：用户在看到日志后先询问 `ERR_ABORTED` 成因，随后明确指令「先修健康轮询小瑕疵」授权修复；登记 `Bug-002` 并按回退失效规则回退 5C（仅 `T-019` 转 `开发中`），开始测试先行修复。
+- 2026-12-25 22:00：测试先行写入可控 pending Promise 的 StrictMode 同步重挂载测试，在未修复代码上复现失败（`signals[0].aborted` 实测 `true`）；实施最小修复后同一断言转绿，全量 tsc/eslint/Vitest（179/179）/vite build 全过，`T-019` 恢复 `已完成`。
+- 2026-12-25 22:02：真实 Chrome 无痕实测全过（开发态 `5180` `ERR_ABORTED=0`、徽标 737.4ms 变绿；正式构建 `18080` 284.1ms 变绿；断连变灰与恢复在线负向验证通过）。注：首轮测量脚本因在文档创建早期对未生成的 `document.documentElement` 调 `MutationObserver.observe` 导致计时字段为 `null`（但失败/取消/请求计数指标已全对），已留存首测报告 `browser-health-verify-sampler-fix-before.json` 并将计时采样改为不依赖根节点存在的 5ms 轮询后复测通过；`Bug-002` 更新为 `已解决`（阶段 L3 待 `M1-5C-r2` 用户验收）。
+
 ## [Bug-001] `W2M_HOST`/`W2M_PORT` 未接入 uvicorn 监听绑定且非回环安全告警与实际监听地址不一致
 
 - **ID**：Bug-001
